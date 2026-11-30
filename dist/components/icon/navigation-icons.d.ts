@@ -1,5 +1,70 @@
 /** Lucide navigation shapes from the approved admin, white-label and merchant prototypes. */
 export declare const navigationIconDefinitions: {
+    readonly "clipboard-check": readonly [readonly ["rect", {
+        readonly width: "8";
+        readonly height: "4";
+        readonly x: "8";
+        readonly y: "2";
+        readonly rx: "1";
+        readonly ry: "1";
+    }], readonly ["path", {
+        readonly d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2";
+    }], readonly ["path", {
+        readonly d: "m9 14 2 2 4-4";
+    }]];
+    readonly "flask-conical": readonly [readonly ["path", {
+        readonly d: "M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2";
+    }], readonly ["path", {
+        readonly d: "M6.453 15h11.094";
+    }], readonly ["path", {
+        readonly d: "M8.5 2h7";
+    }]];
+    readonly "trending-down": readonly [readonly ["path", {
+        readonly d: "M16 17h6v-6";
+    }], readonly ["path", {
+        readonly d: "m22 17-8.5-8.5-5 5L2 7";
+    }]];
+    readonly "file-pen-line": readonly [readonly ["path", {
+        readonly d: "M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z";
+    }], readonly ["path", {
+        readonly d: "M14.487 7.858A1 1 0 0 1 14 7V2";
+    }], readonly ["path", {
+        readonly d: "M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516";
+    }], readonly ["path", {
+        readonly d: "M8 18h1";
+    }]];
+    readonly medal: readonly [readonly ["path", {
+        readonly d: "M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15";
+    }], readonly ["path", {
+        readonly d: "M11 12 5.12 2.2";
+    }], readonly ["path", {
+        readonly d: "m13 12 5.88-9.8";
+    }], readonly ["path", {
+        readonly d: "M8 7h8";
+    }], readonly ["circle", {
+        readonly cx: "12";
+        readonly cy: "17";
+        readonly r: "5";
+    }], readonly ["path", {
+        readonly d: "M12 18v-2h-.5";
+    }]];
+    readonly monitor: readonly [readonly ["rect", {
+        readonly width: "20";
+        readonly height: "14";
+        readonly x: "2";
+        readonly y: "3";
+        readonly rx: "2";
+    }], readonly ["line", {
+        readonly x1: "8";
+        readonly x2: "16";
+        readonly y1: "21";
+        readonly y2: "21";
+    }], readonly ["line", {
+        readonly x1: "12";
+        readonly x2: "12";
+        readonly y1: "17";
+        readonly y2: "21";
+    }]];
     readonly "calendar-clock": readonly [readonly ["path", {
         readonly d: "M16 14v2.2l1.6 1";
     }], readonly ["path", {

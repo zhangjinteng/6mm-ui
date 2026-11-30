@@ -2,7 +2,6 @@ import { createApp } from "vue";
 
 import MmUI from "../src";
 import App from "./App.vue";
-import CopyApplicationsPreview from "./CopyApplicationsPreview.vue";
 import ComponentInfoPage from "./ComponentInfoPage.vue";
 import FuturesTradeReportPreviewPage from "./FuturesTradeReportPreviewPage.vue";
 import HandlingFeeConfigPreview from "./HandlingFeeConfigPreview.vue";
@@ -19,7 +18,6 @@ import TenantCompliancePreview from "./TenantCompliancePreview.vue";
 
 const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
 const RootView =
-  ["/copy-preview/platform", "/copy-preview/merchant", "/copy-preview/white-label"].includes(normalizedPath) ? CopyApplicationsPreview :
   normalizedPath === "/tenant-compliance" ? TenantCompliancePreview :
   normalizedPath === "/tenant-seo" ? TenantSeoPreview :
   normalizedPath === "/tenant-features" ? TenantFeaturesPreview :

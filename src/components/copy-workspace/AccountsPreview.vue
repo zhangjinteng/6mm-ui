@@ -3,22 +3,18 @@ import { computed, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import type { Host } from '../copy-applications/preview'
 import { MmProTable } from '../pro-table'
-import { MmTag } from '../tag'
 import { MmButton } from '../button'
 import { MmDrawer } from '../drawer'
 import type { QueryBarField,QueryBarValue } from '../query-bar'
-import { useBook } from './session-book'
-import { usePeople } from './people-model'
-import { accountSnapshots } from './asset-data'
+import type { CopyWorkspaceData } from './data'
 import { choice,tableColumns,downloadTable,type Field } from './finance-view'
-const props=defineProps<{host:Host;page:string;reference?:string}>()
+const props=defineProps<{host:Host;data?:CopyWorkspaceData;page:string;reference?:string}>()
 const emit=defineEmits<{navigate:[page:string,ref?:string]}>()
 const {locale}=useLocale(), english=computed(()=>locale.value==='en-US')
 const t=(zh:string,en:string)=>english.value?en:zh
 const follows=computed(()=>props.page==='asset-follow-subaccounts')
 const title=computed(()=>follows.value?t('跟单子账户','Copy subaccounts'):t('带单子账户','Lead subaccounts'))
-const people=usePeople(), book=useBook(()=>props.host)
-const records=computed(()=>accountSnapshots(people,book.value,props.host,follows.value))
+const records=computed(()=>props.data?.accounts?.(follows.value) ?? [])
 const draft=ref<QueryBarValue>({}), filters=ref<QueryBarValue>({})
 const current=ref(1), size=ref(20), selectedId=ref('')
 const selected=computed(()=>records.value.find(r=>r.account===selectedId.value))
@@ -46,7 +42,7 @@ watch(()=>[props.host,props.page,props.reference],()=>{draft.value={};query({});
 function go(page:string,reference:string){selectedId.value='';emit('navigate',page,reference)}
 </script>
 <template>
-  <section class="cw-fin"><header><h1>{{title}}</h1><MmTag type="info">{{t('示例预览','Preview data')}}</MmTag></header>
+  <section class="cw-fin">
     <MmProTable :aria-label="title" :columns="columns" :data="visible" row-key="account" :total="filtered.length" v-model:current-page="current"
       v-model:page-size="size" v-model:filters="draft" :query-fields="fields" :refreshable="false" :auto-refreshable="false" @query="query" @reset="query">
       <template #toolbar-actions><MmButton size="sm" @click="downloadTable(title,columns,filtered)">{{t('导出','Export')}}</MmButton></template>

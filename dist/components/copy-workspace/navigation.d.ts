@@ -7,6 +7,7 @@ export interface CopyPage {
     id: string;
     name: string;
     en: string;
+    icon: IconName;
     screen: Screen;
     section: Section;
     platformOnly?: boolean;
@@ -24,4 +25,3 @@ export declare const areas: {
 }[];
 export declare const pages: readonly CopyPage[];
 export declare function findPage(host: Host, id: string): CopyPage | undefined;
-export declare function previewPath(page: CopyPage, reference?: string): string;

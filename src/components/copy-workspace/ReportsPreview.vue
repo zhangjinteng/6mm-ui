@@ -4,22 +4,21 @@ import { useLocale } from '../../composables/use-locale'
 import type { Host } from '../copy-applications/preview'
 import { MmProTable } from '../pro-table'
 import { MmButton } from '../button'
-import { MmTag } from '../tag'
 import { MmDrawer } from '../drawer'
 import type { QueryBarField,QueryBarValue } from '../query-bar'
-import { useBook } from './session-book'
+import { emptyOrders, type CopyWorkspaceData } from './data'
 import { reportRows } from './report-data'
 import { choice,downloadTable,tableColumns,type Field } from './finance-view'
 import { pages } from './navigation'
 
-const props=defineProps<{host:Host;page:string}>()
+const props=defineProps<{host:Host;data?:CopyWorkspaceData;page:string}>()
 const emit=defineEmits<{navigate:[page:string,ref?:string]}>()
 const {locale}=useLocale()
 const en=computed(()=>locale.value==='en-US')
 const t=(zh:string,enLabel:string)=>en.value?enLabel:zh
 const tabs=pages.filter(p=>p.screen==='reports')
 const title=computed(()=>{const p=tabs.find(x=>x.id===props.page)!;return t(p.name,p.en)})
-const book=useBook(()=>props.host)
+const book=computed(()=>props.data?.orders ?? emptyOrders)
 const draft=ref<QueryBarValue>({}), filters=ref<QueryBarValue>({})
 const current=ref(1),size=ref(20),detail=ref('')
 const rows=computed(()=>reportRows(book.value,props.page,filters.value))
@@ -50,7 +49,7 @@ watch(()=>[props.host,props.page],()=>{draft.value={interval:'day'};query(draft.
 function go(page:string,ref?:string){detail.value='';emit('navigate',page,ref)}
 </script>
 <template>
-  <section class="cw-fin"><header><h1>{{title}}</h1><MmTag type="info">{{t('示例预览','Preview data')}}</MmTag></header>
+  <section class="cw-fin">
     <nav class="cw-actions" :aria-label="t('跟单报表','Copy trading reports')">
       <MmButton v-for="tab in tabs" :key="tab.id" size="sm" :variant="tab.id===page?'primary':'default'" @click="go(tab.id)">{{t(tab.name,tab.en)}}</MmButton>
     </nav>

@@ -1,6 +1,7 @@
 export declare const MmCopyWorkspacePreview: {
     new (...args: any[]): import('vue').CreateComponentPublicInstanceWithMixins<Readonly<{
-        host: import('../copy-applications/preview').Host;
+        host: import('./people-model').Host;
+        data?: import('./data').CopyWorkspaceData;
         page: string;
         reference?: string;
     }> & Readonly<{
@@ -15,7 +16,8 @@ export declare const MmCopyWorkspacePreview: {
         M: {};
         Defaults: {};
     }, Readonly<{
-        host: import('../copy-applications/preview').Host;
+        host: import('./people-model').Host;
+        data?: import('./data').CopyWorkspaceData;
         page: string;
         reference?: string;
     }> & Readonly<{
@@ -25,7 +27,8 @@ export declare const MmCopyWorkspacePreview: {
     __isTeleport?: never;
     __isSuspense?: never;
 } & import('vue').ComponentOptionsBase<Readonly<{
-    host: import('../copy-applications/preview').Host;
+    host: import('./people-model').Host;
+    data?: import('./data').CopyWorkspaceData;
     page: string;
     reference?: string;
 }> & Readonly<{
@@ -35,3 +38,4 @@ export declare const MmCopyWorkspacePreview: {
 }, string, {}, {}, string, {}, import('vue').GlobalComponents, import('vue').GlobalDirectives, string, import('vue').ComponentProvideOptions> & import('vue').VNodeProps & import('vue').AllowedComponentProps & import('vue').ComponentCustomProps & {
     name: string;
 };
+export type { CopyWorkspaceData, CopySettingsData } from './data';

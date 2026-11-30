@@ -2,24 +2,25 @@
 import { computed, onDeactivated, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { MmButton } from '../button'
+import { downloadTable } from './finance-view'
 import { MmTag } from '../tag'
 import { MmDrawer } from '../drawer'
 import { MmProTable } from '../pro-table'
 import type { QueryBarField, QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
 import type { Host } from '../copy-applications/preview'
-import { useBook } from './session-book'
+import { emptyOrders, type CopyWorkspaceData } from './data'
 import { operationPages, selectOperationRows, type OperationPage, type OperationRow } from './operations-data'
 import { columnKeys, fieldLabel, lossWindow, summarizeLosses, titles, translate } from './operations-view'
 
-const props=defineProps<{host:Host;page:string;reference?:string}>()
+const props=defineProps<{host:Host;data?:CopyWorkspaceData;page:string;reference?:string}>()
 const emit=defineEmits<{navigate:[page:string,reference?:string]}>()
 const {locale}=useLocale()
 const t=(v:unknown)=>translate(v,locale.value)
 const key=computed(()=>props.page as OperationPage)
 const title=computed(()=>t(titles[key.value]))
 const platform=computed(()=>props.host==='platform')
-const book=useBook(()=>props.host)
+const book=computed(()=>props.data?.orders ?? emptyOrders)
 const isLoss=computed(()=>key.value==='copy-exit-losses')
 const isOrder=computed(()=>key.value==='copy-lead-orders'||key.value==='copy-follow-orders')
 const all=computed(()=>book.value[operationPages[key.value]]??[])
@@ -71,12 +72,7 @@ watch(()=>[props.host,props.page,props.reference],()=>{
  draft.value={[field]:target};query(draft.value)
 },{immediate:true})
 watch(()=>[filtered.value.length,size.value],()=>{pageNumber.value=Math.min(pageNumber.value,Math.max(1,Math.ceil(filtered.value.length/size.value)))})
-function exportCsv(){
- const quote=(v:string)=>'"'+v.replace(/^[=+@]/,"'$&").replaceAll('"','""')+'"'
- const rows=[keys.value.map(colTitle),...filtered.value.map(r=>keys.value.map(k=>t(r[k])))]
- const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(c=>c.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
- const a=document.createElement('a');a.href=url;a.download=`${title.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
-}
+function exportCsv(){ downloadTable(title.value,columns.value,filtered.value,t) }
 const labelKeys=computed(()=>{
  const row=selected.value;if(!row)return []
  const common=['id','uid',...(platform.value?['ownerType','ownerName']:[]),'nickname','business','account','relation']
@@ -116,23 +112,34 @@ const related=computed<Related[]>(()=>{
 })
 const drawerTitle=computed(()=>t(isOrder.value?'订单详情':isLoss.value?'亏损详情':key.value==='copy-executions'?'跟单执行详情':key.value==='copy-settlements'?'结算详情':'资金明细'))
 function drill(row:OperationRow){lossTab('users');draft.value={...filters.value,leader:row.leaderId};query(draft.value)}
-function inspectReceipt(){const row=selected.value;if(row)receipt.value=Number(row.leaderId.slice(3))%2?'交易方尚未返回最终结果':'交易方确认未成交'}
-function saveReview(){
- const r=selected.value;if(!r||!receipt.value)return
- if(!note.value.trim()){error.value='请填写核查说明';return}
- r.evidence=receipt.value;r.review=note.value.trim();r.status=receipt.value==='交易方确认未成交'?'已核查':'核查中'
- if(r.status==='已核查'){
-  r.reason=r.evidence
-  const src=book.value.leadOrders.find(o=>o.id===r.sourceOrder);if(src)src.unresolved=String(book.value.executions.filter(e=>e.sourceOrder===src.id&&['待核查','核查中'].includes(e.status)).length)
- }
- reviewing.value=false;note.value='';receipt.value='';error.value=''
+const pending = ref(false)
+async function inspectReceipt() {
+  const row = selected.value, inspect = props.data?.inspectReceipt
+  if (!row || !inspect || pending.value) return
+  pending.value = true
+  try {
+    const result = await inspect(row)
+    if (selected.value === row) receipt.value = result
+  } catch { if (selected.value === row) error.value = '查询失败' }
+  finally { pending.value = false }
+}
+async function saveReview() {
+  const row = selected.value, save = props.data?.reviewExecution
+  if (!row || !save || pending.value || !receipt.value) return
+  if (!note.value.trim()) { error.value = '请填写核查说明'; return }
+  pending.value = true
+  try {
+    await save(row, receipt.value, note.value.trim())
+    if (selected.value === row) { reviewing.value = false; note.value = ''; receipt.value = ''; error.value = '' }
+  } catch { if (selected.value === row) error.value = '保存失败' }
+  finally { pending.value = false }
 }
 function statusType(value:string){return /不足|异常/.test(value)?'danger':/待|核查中|持仓|预留/.test(value)?'warning':/到账|入账|已生成|中奖|已抵扣/.test(value)?'success':'info'}
 </script>
 
 <template>
  <section class="ops">
-  <header><h1>{{title}}</h1><MmTag type="info">{{t('示例预览')}}</MmTag></header>
+
   <div v-if="isLoss" class="ops-tabs" role="group" :aria-label="title">
    <MmButton :variant="summary?'primary':'default'" :aria-pressed="summary" @click="lossTab('leaders')">{{t('带单员汇总')}}</MmButton>
    <MmButton :variant="!summary?'primary':'default'" :aria-pressed="!summary" @click="lossTab('users')">{{t('用户明细')}}</MmButton>
@@ -158,11 +165,11 @@ function statusType(value:string){return /不足|异常/.test(value)?'danger':/�
     <section v-for="group in labelKeys" :key="group.name"><h3>{{t(group.name)}}</h3><dl><template v-for="k in group.keys" :key="k"><dt>{{colTitle(k)}}</dt><dd>{{t(selected[k])}}</dd></template></dl></section>
     <p v-if="key==='copy-settlements'&&Number(selected.due)>0">{{t('分润全部归带单员。')}}</p>
     <p v-if="isLoss&&selected.phase==='已退出'">{{t('正式退出后，本轮剩余亏损终止结转。')}}</p>
-    <div v-if="key==='copy-executions'&&['核查中','待核查'].includes(selected.status)" class="ops-review">
+    <div v-if="data?.inspectReceipt && data.reviewExecution && key==='copy-executions'&&['核查中','待核查'].includes(selected.status)" class="ops-review">
      <MmButton v-if="!reviewing" @click="reviewing=true">{{t('核查执行结果')}}</MmButton>
      <template v-else><MmButton @click="inspectReceipt">{{t('核对原请求')}}</MmButton><p v-if="receipt" role="status">{{t(receipt)}}</p>
       <label>{{t('核查说明')}}<textarea v-model="note" maxlength="300" rows="2"/></label>
-      <p v-if="error" role="alert">{{t(error)}}</p><MmButton variant="primary" :disabled="!receipt" @click="saveReview">{{t('保存核查记录')}}</MmButton>
+      <p v-if="error" role="alert">{{t(error)}}</p><MmButton variant="primary" :disabled="!receipt || pending" @click="saveReview">{{t('保存核查记录')}}</MmButton>
      </template>
     </div>
     <section v-if="related.length"><h3>{{t('关联记录')}}</h3><ul><li v-for="link in related" :key="link.key"><button class="ops-link" @click="navigate(link.page,link.ref)">{{t(link.text)}} · {{link.ref}}</button></li></ul></section>
@@ -173,5 +180,5 @@ function statusType(value:string){return /不足|异常/.test(value)?'danger':/�
 </template>
 
 <style scoped>
-.ops{min-width:0;color:var(--mm-color-text,inherit)}.ops header,.ops-tabs{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ops h1{margin:0;font-size:20px}.ops-link{padding:0;border:0;background:none;color:var(--mm-color-primary,#2877c6);cursor:pointer;font:inherit;text-align:start}.ops-link:hover{text-decoration:underline}.ops-detail h3{margin:20px 0 10px;font-size:15px}.ops-detail dl{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:8px 16px;margin:0}.ops-detail dt{opacity:.75}.ops-detail dd{margin:0;overflow-wrap:anywhere}.ops-detail ul{list-style:none;margin:0;padding:0}.ops-detail li{margin:9px 0}.ops-review{margin:18px 0}.ops-review label{display:grid;gap:6px;margin:10px 0}.ops-review textarea{color:inherit;background:transparent;border:1px solid var(--mm-color-border,#94a3b8);border-radius:4px;padding:8px;font:inherit}.ops-review [role=alert]{color:var(--mm-color-danger,#b33535)}
+.ops{min-width:0;color:var(--mm-color-text,inherit)}.ops-tabs{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ops-link{padding:0;border:0;background:none;color:var(--mm-color-primary,#2877c6);cursor:pointer;font:inherit;text-align:start}.ops-link:hover{text-decoration:underline}.ops-detail h3{margin:20px 0 10px;font-size:15px}.ops-detail dl{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:8px 16px;margin:0}.ops-detail dt{opacity:.75}.ops-detail dd{margin:0;overflow-wrap:anywhere}.ops-detail ul{list-style:none;margin:0;padding:0}.ops-detail li{margin:9px 0}.ops-review{margin:18px 0}.ops-review label{display:grid;gap:6px;margin:10px 0}.ops-review textarea{color:inherit;background:transparent;border:1px solid var(--mm-color-border,#94a3b8);border-radius:4px;padding:8px;font:inherit}.ops-review [role=alert]{color:var(--mm-color-danger,#b33535)}
 </style>

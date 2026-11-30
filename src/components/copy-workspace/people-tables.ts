@@ -39,7 +39,7 @@ export function peopleColumns(page: PeoplePage, platform: boolean, t: (value: un
 function options(key: string, label: string, values: string[], t: (value: unknown) => string): QueryBarField {
   return { key, label:t(label), type:'select', clearable:true, options:values.map(value=>({value,label:t(value)})) }
 }
-export function peopleFields(page: PeoplePage, platform: boolean, t: (value: unknown) => string): QueryBarField[] {
+export function peopleFields(page: PeoplePage, platform: boolean, t: (value: unknown) => string, owners: string[]): QueryBarField[] {
   const fields: QueryBarField[] = [{key:'keyword',label:t('搜索'),type:'keyword',placeholder:t('编号 / UID / 昵称'),width:215}]
   if (page !== 'copy-leaders') fields.push(options('business','业务',['合约','预测'],t))
   switch(page) {
@@ -60,7 +60,7 @@ export function peopleFields(page: PeoplePage, platform: boolean, t: (value: unk
       break
   }
   fields.push({key:'date',label:t(page === 'copy-leaders' ? '最近带单时间' : page === 'copy-leader-changes' ? '变更时间' : '开始时间'),type:'date-range'})
-  if (platform) fields.push(options('ownerType','归属类型',['白标','商户'],t),options('ownerName','归属名称',['AlphaEx','Alpha Embed','NovaTrade'],t))
+  if (platform) fields.push(options('ownerType','归属类型',['白标','商户'],t),options('ownerName','归属名称',owners,t))
   return fields
 }
 export function matchPeople(row: TableRow, filters: QueryBarValue) {

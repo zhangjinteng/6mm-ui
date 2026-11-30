@@ -2,6 +2,39 @@ import type { IconNode } from "./icons";
 
 /** Lucide navigation shapes from the approved admin, white-label and merchant prototypes. */
 export const navigationIconDefinitions = {
+  "clipboard-check": [
+    ["rect", {"width": "8", "height": "4", "x": "8", "y": "2", "rx": "1", "ry": "1"}],
+    ["path", {"d": "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],
+    ["path", {"d": "m9 14 2 2 4-4"}],
+  ],
+  "flask-conical": [
+    ["path", {"d": "M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],
+    ["path", {"d": "M6.453 15h11.094"}],
+    ["path", {"d": "M8.5 2h7"}],
+  ],
+  "trending-down": [
+    ["path", {"d": "M16 17h6v-6"}],
+    ["path", {"d": "m22 17-8.5-8.5-5 5L2 7"}],
+  ],
+  "file-pen-line": [
+    ["path", {"d": "M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],
+    ["path", {"d": "M14.487 7.858A1 1 0 0 1 14 7V2"}],
+    ["path", {"d": "M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],
+    ["path", {"d": "M8 18h1"}],
+  ],
+  "medal": [
+    ["path", {"d": "M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"}],
+    ["path", {"d": "M11 12 5.12 2.2"}],
+    ["path", {"d": "m13 12 5.88-9.8"}],
+    ["path", {"d": "M8 7h8"}],
+    ["circle", {"cx": "12", "cy": "17", "r": "5"}],
+    ["path", {"d": "M12 18v-2h-.5"}],
+  ],
+  "monitor": [
+    ["rect", {"width": "20", "height": "14", "x": "2", "y": "3", "rx": "2"}],
+    ["line", {"x1": "8", "x2": "16", "y1": "21", "y2": "21"}],
+    ["line", {"x1": "12", "x2": "12", "y1": "17", "y2": "21"}],
+  ],
   "calendar-clock": [
     ["path", { d: "M16 14v2.2l1.6 1" }],
     ["path", { d: "M16 2v3" }],

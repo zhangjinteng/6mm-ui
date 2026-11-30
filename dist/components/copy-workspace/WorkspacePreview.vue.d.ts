@@ -1,6 +1,8 @@
 import { Host } from '../copy-applications/preview';
+import { CopyWorkspaceData } from './data';
 type __VLS_Props = {
     host: Host;
+    data?: CopyWorkspaceData;
     page: string;
     reference?: string;
 };

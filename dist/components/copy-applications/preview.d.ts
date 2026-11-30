@@ -3,7 +3,10 @@ export type Host = 'platform' | 'white-label' | 'merchant';
 export declare const statuses: readonly ["待人工审核", "检查中", "已通过", "未通过"];
 type Status = typeof statuses[number];
 export type Decision = Extract<Status, '已通过' | '未通过'>;
-export declare function createApplications(host: Host): {
+export type Application = {
+    ownerId: string;
+    ownerType: string;
+    ownerName: string;
     id: string;
     uid: string;
     nickname: string;
@@ -11,7 +14,7 @@ export declare function createApplications(host: Host): {
     attempt: number;
     accountActive: boolean;
     ruleVersion: number;
-    status: "待人工审核" | "检查中" | "已通过" | "未通过";
+    status: Status;
     registeredDays: number;
     trades: number;
     check: string;
@@ -22,33 +25,13 @@ export declare function createApplications(host: Host): {
     reason: string;
     note: string;
     historical: boolean;
-    ownerId: string;
-    ownerType: string;
-    ownerName: string;
-}[];
-export type Application = ReturnType<typeof createApplications>[number];
-export declare function filterApplications(rows: Application[], filters: QueryBarValue): {
-    id: string;
-    uid: string;
-    nickname: string;
-    business: string;
-    attempt: number;
-    accountActive: boolean;
-    ruleVersion: number;
-    status: "待人工审核" | "检查中" | "已通过" | "未通过";
-    registeredDays: number;
-    trades: number;
-    check: string;
-    method: string;
-    submitted: string;
-    processed: string;
-    operator: string;
-    reason: string;
-    note: string;
-    historical: boolean;
-    ownerId: string;
-    ownerType: string;
-    ownerName: string;
-}[];
-export declare function decide(row: Application, result: Decision, reason: string, note: string, time: string): boolean;
+    checks?: {
+        item: string;
+        requirement: string;
+        actual: string;
+        result: string;
+    }[];
+    authorized?: boolean;
+};
+export declare function filterApplications(rows: Application[], filters: QueryBarValue): Application[];
 export {};

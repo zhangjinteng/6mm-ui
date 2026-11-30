@@ -5,9 +5,7 @@ import { useLocale } from '../../composables/use-locale'
 import ApplicationsPreview from '../copy-applications/ApplicationsPreview.vue'
 import { findPage } from './navigation'
 
-import { provideBook } from './session-book'
-import { provideSettings } from './settings-model'
-import { providePeople } from './people-model'
+import type { CopyWorkspaceData } from './data'
 
 const PeoplePreview = defineAsyncComponent(() => import('./PeoplePreview.vue').then(module => module.default))
 const OperationsPreview = defineAsyncComponent(() => import('./OperationsPreview.vue').then(module => module.default))
@@ -15,10 +13,8 @@ const SettingsPreview = defineAsyncComponent(() => import('./SettingsPreview.vue
 const AccountsPreview = defineAsyncComponent(() => import('./AccountsPreview.vue').then(module => module.default))
 const ReportsPreview = defineAsyncComponent(() => import('./ReportsPreview.vue').then(module => module.default))
 const {locale} = useLocale()
-const props = defineProps<{ host:Host; page:string; reference?:string }>()
-const book = provideBook(()=>props.host)
-providePeople(()=>props.host,()=>book.value)
-provideSettings()
+const props = defineProps<{ host:Host; data?:CopyWorkspaceData; page:string; reference?:string }>()
+const scoped = computed(() => props.data?.host === props.host ? props.data : undefined)
 const emit = defineEmits<{ navigate:[page:string, reference?:string] }>()
 const current = computed(() => findPage(props.host,props.page))
 const screens = { applications:ApplicationsPreview, people:PeoplePreview, operations:OperationsPreview,
@@ -30,11 +26,12 @@ function navigate(id:string, reference?:string) {
 </script>
 <template>
   <div class="copy-workspace">
-    <KeepAlive>
-      <component v-if="current" :is="screens[current.screen]" :host="host"
+    <KeepAlive :key="[host, scoped?.scopeKey].join(':')">
+      <component v-if="current && (current.screen !== 'settings' || scoped?.settings)" :data="scoped" :is="screens[current.screen]" :host="host"
         :page="current.id === 'asset-copy-ledger' ? 'copy-share-ledger' : current.id"
         :reference="reference" :key="host + ':' + current.screen" @navigate="navigate"/>
     </KeepAlive>
+    <p v-if="current?.screen === 'settings' && !scoped?.settings" role="status">{{locale === 'en-US' ? 'No configuration data' : '暂无配置数据'}}</p>
     <p v-if="!current" role="status">{{locale === 'en-US' ? 'Page unavailable for this account.' : '当前身份无法访问此页面。'}}</p>
   </div>
 </template>

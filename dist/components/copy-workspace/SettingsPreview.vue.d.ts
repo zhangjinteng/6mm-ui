@@ -1,6 +1,8 @@
+import { CopyWorkspaceData } from './data';
 import { SettingsHost } from './settings-model';
 type __VLS_Props = {
     host: SettingsHost;
+    data: CopyWorkspaceData;
     page: string;
     authorized?: boolean;
 };

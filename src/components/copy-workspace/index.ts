@@ -3,3 +3,4 @@ export const MmCopyWorkspacePreview = Object.assign(
   defineAsyncComponent(() => import('./WorkspacePreview.vue').then(module => module.default)),
   { name:'MmCopyWorkspacePreview' },
 )
+export type { CopyWorkspaceData, CopySettingsData } from './data'

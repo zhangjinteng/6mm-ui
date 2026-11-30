@@ -9,5 +9,5 @@ export declare const peopleTitles: {
     'copy-trials': string;
 };
 export declare function peopleColumns(page: PeoplePage, platform: boolean, t: (value: unknown) => string, days?: number): ProTableColumn[];
-export declare function peopleFields(page: PeoplePage, platform: boolean, t: (value: unknown) => string): QueryBarField[];
+export declare function peopleFields(page: PeoplePage, platform: boolean, t: (value: unknown) => string, owners: string[]): QueryBarField[];
 export declare function matchPeople(row: TableRow, filters: QueryBarValue): boolean;

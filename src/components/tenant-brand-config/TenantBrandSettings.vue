@@ -225,6 +225,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
         <template v-else>
           <DomainBindingPanel v-if="bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
             :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
+            :save-quota="saveDomainQuota"
             @updated="managedDomains=$event" @publication="load" />
           <p v-if="validationError && activeTab === 'domains'" class="mm-tenant-brand-settings__validation" role="alert">{{ validationError }}</p>
           <p v-if="!draft.length && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ copy.empty }}</p>

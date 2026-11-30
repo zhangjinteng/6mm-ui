@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { MmButton } from '../button'
 import { MmInput } from '../input'
-import type { DomainBindingRow, DomainBindingRequest } from './model'
+import type { DomainBindingRow, DomainBindingRequest, DomainQuota, TenantBrandSettingsProps } from './model'
 
-const p=defineProps<{siteId:string; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean}>()
+const p=defineProps<{siteId:string; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']}>()
 const emit=defineEmits<{ updated:[names:string[]]; publication:[] }>()
 const rows=ref<DomainBindingRow[]>([]), input=ref(''), busy=ref(false), error=ref(''), copied=ref('')
+const quota=ref<DomainQuota>(), limitDraft=ref(3)
+const full=computed(()=>!!quota.value && quota.value.used>=quota.value.limit)
 let disposed=false, timer:ReturnType<typeof setTimeout>, loaded=false
 const t=(zh:string,en:string)=>p.english?en:zh
 const labels:Record<string,[string,string]>={
@@ -17,13 +19,24 @@ const labels:Record<string,[string,string]>={
   not_found:['绑定未找到，请联系运维','Binding not found; contact support']
 }
 const title=(s:string)=>labels[s]?.[p.english?1:0]??s
-async function run(action:Parameters<DomainBindingRequest>[1]='list', domain?:string) {
+async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
+  if(action==='prepare'&&full.value)return
+  if(action==='quota'&&!p.saveQuota)return
   if(action==='remove'&&!window.confirm(t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
   clearTimeout(timer); busy.value=true; error.value=''
   try{
+    if(action==='quota'){
+      const result=await p.saveQuota!(p.siteId,limitDraft.value)
+      if(!disposed){ quota.value=result.quota; limitDraft.value=result.quota.limit }
+      return
+    }
     const result=await p.request(p.siteId,action,domain)
     if(disposed)return
+    if(result.quota){
+      if(!quota.value || limitDraft.value===quota.value.limit) limitDraft.value=result.quota.limit
+      quota.value=result.quota
+    }
     const active=(items:DomainBindingRow[])=>JSON.stringify(items.filter(r=>r.status==='active').map(r=>r.domain).sort())
     const changed=loaded&&active(rows.value)!==active(result.bindings)
     rows.value=result.bindings; loaded=true
@@ -44,9 +57,19 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
   <section class="wl-bindings" :aria-label="t('域名接入','Domain onboarding')">
     <div class="wl-bindings__line"><strong>{{t('域名接入','Domain onboarding')}}</strong>
       <MmButton size="sm" :disabled="busy" @click="run()">{{t('刷新状态','Refresh')}}</MmButton></div>
+    <div v-if="quota" class="wl-bindings__line">
+      <span>{{t('域名配额：已用','Domains used:')}} {{quota.used}} / {{quota.limit}}</span>
+      <div v-if="editable && saveQuota" class="wl-bindings__actions">
+        <label>{{t('分配上限','Limit')}} <select v-model.number="limitDraft" :disabled="busy||disabled">
+          <option v-for="n in 20" :key="n" :value="n">{{n}}</option>
+        </select></label>
+        <MmButton size="sm" :disabled="busy||disabled||limitDraft===quota.limit" @click="run('quota')">{{t('保存配额','Save limit')}}</MmButton>
+      </div>
+    </div>
+    <small v-if="full">{{t('名额已用完，已有域名不受影响。','No slots available. Existing domains are unaffected.')}}</small>
     <form v-if="editable" class="wl-bindings__line" @submit.prevent="run('prepare',input.trim())">
       <MmInput v-model="input" :aria-label="t('新域名','New hostname')" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
-      <MmButton native-type="submit" :disabled="busy||disabled||!input.trim()">{{t('获取解析说明','Get DNS records')}}</MmButton>
+      <MmButton native-type="submit" :disabled="full||busy||disabled||!input.trim()">{{t('获取解析说明','Get DNS records')}}</MmButton>
     </form>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
     <p v-if="error" role="alert">{{error}}</p>

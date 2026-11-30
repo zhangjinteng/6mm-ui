@@ -1,10 +1,11 @@
-import { DomainBindingRequest } from './model';
+import { DomainBindingRequest, TenantBrandSettingsProps } from './model';
 type __VLS_Props = {
     siteId: string;
     request: DomainBindingRequest;
     editable: boolean;
     disabled: boolean;
     english: boolean;
+    saveQuota?: TenantBrandSettingsProps['saveDomainQuota'];
 };
 declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     updated: (names: string[]) => any;

@@ -20,6 +20,7 @@ export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string;
 export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; brand_revision?: string; updated_at?: string }
 export interface TenantBrandSettingsProps {
   bindingRequest?: DomainBindingRequest
+  saveDomainQuota?: (siteId: string, limit: number) => Promise<{quota: DomainQuota}>
   load: (signal: AbortSignal) => Promise<TenantBrandDetail>
   save: (input: TenantBrandSaveInput) => Promise<TenantBrandSaveResult>
   uploadImage?: (siteId: string, file: File, signal: AbortSignal) => Promise<import('../../services/media-upload').MediaUploadResult>
@@ -32,7 +33,8 @@ export interface DomainBindingRow {
   domain: string; status: string; error?: string | null; retryable?: boolean
   dnsRecords: {type: string; name: string; values: string[]}[]
 }
-export type DomainBindingRequest = (siteId: string, action: 'list'|'prepare'|'verify'|'remove'|'retry', domain?: string) => Promise<{bindings: DomainBindingRow[]}>
+export interface DomainQuota { used: number; limit: number }
+export type DomainBindingRequest = (siteId: string, action: 'list'|'prepare'|'verify'|'remove'|'retry', domain?: string) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
 
 export interface TenantEmailConfig {
   site_id: string

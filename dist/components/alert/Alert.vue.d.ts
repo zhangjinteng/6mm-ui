@@ -12,11 +12,11 @@ declare const __VLS_base: import('vue').DefineComponent<AlertProps, {}, {}, {}, 
 }>, {
     type: import('./types').AlertType;
     title: string;
-    closable: boolean;
     center: boolean;
+    description: string;
+    closable: boolean;
     showIcon: boolean;
     banner: boolean;
-    description: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

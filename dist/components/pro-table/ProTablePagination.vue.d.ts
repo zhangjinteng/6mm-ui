@@ -22,12 +22,12 @@ declare const __VLS_export: import('vue').DefineComponent<ProTablePaginationProp
 }>, {
     disabled: boolean;
     size: PaginationSize;
-    total: number;
     currentPage: number;
     pageSize: number;
     pageSizes: number[];
     showJumper: boolean;
     showSizeChanger: boolean;
+    total: number;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const _default: typeof __VLS_export;
 export default _default;

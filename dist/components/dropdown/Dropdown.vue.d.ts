@@ -41,11 +41,11 @@ declare const __VLS_base: import('vue').DefineComponent<DropdownProps, {}, {}, {
 }>, {
     disabled: boolean;
     modelValue: MenuValue;
-    width: number | string;
     floatingClass: string;
     placement: import('../..').FloatingPlacement;
     teleport: boolean;
     trigger: import('..').PopoverTrigger;
+    width: number | string;
     visible: boolean;
     closeOnSelect: boolean;
     items: DropdownItem[];

@@ -1,4 +1,6 @@
 import { Component } from 'vue';
+export * from './copy-workspace';
+export * from './copy-applications';
 export * from './multilingual-fields';
 export * from './tenant-customer-service';
 export * from './tenant-compliance-settings';

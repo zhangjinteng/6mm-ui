@@ -1,0 +1,22 @@
+import { Business, SettingField, SettingGroup, SettingsHost, Values, ReadSettings } from './settings-model';
+export declare const games: string[];
+export declare const symbols: string[];
+export declare function authorizedSymbols(host: SettingsHost): string[];
+export declare const periods: string[];
+export declare function hasPeriods(product: string): boolean;
+export declare function coinFields(product: string): SettingField[];
+export declare function coinScope(host: SettingsHost, product: string, symbol: string): string;
+export declare function scopedCoinFields(loadSettings: ReadSettings, host: SettingsHost, product: string, symbol: string): SettingField[];
+export declare function effectiveCoin(loadSettings: ReadSettings, host: SettingsHost, product: string, symbol: string): Values;
+export declare function coinError(values: Values, product: string): "" | "单笔最小金额不能超过单笔上限" | "最低杠杆不能超过最高杠杆" | "累计限额不能低于单笔最小金额" | "请至少开放一个原玩法周期";
+export declare function tagCatalog(business: Business): {
+    name: string;
+    kind: string;
+    period: string;
+    rule: string;
+    index: number;
+}[];
+export declare const tagFields: (index: number) => SettingField[];
+export declare const followModes: string[];
+export declare function demoGroups(business: Business): SettingGroup[];
+export declare function demoAmount(values: Values): string;

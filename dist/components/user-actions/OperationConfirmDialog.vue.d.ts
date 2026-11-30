@@ -20,17 +20,17 @@ type __VLS_Slots = {} & {
 };
 declare const __VLS_base: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (value: boolean) => any;
-    closed: () => any;
     confirm: (reason: string) => any;
+    closed: () => any;
 }, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{
     "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
-    onClosed?: (() => any) | undefined;
     onConfirm?: ((reason: string) => any) | undefined;
+    onClosed?: (() => any) | undefined;
 }>, {
-    loading: boolean;
     width: number | string;
-    description: string;
+    loading: boolean;
     confirmText: string;
+    description: string;
     objectId: number | string | null;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

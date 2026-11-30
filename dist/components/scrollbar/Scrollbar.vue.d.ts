@@ -16,10 +16,10 @@ declare const __VLS_base: import('vue').DefineComponent<ScrollbarProps, {
 }, string, import('vue').PublicProps, Readonly<ScrollbarProps> & Readonly<{
     onScroll?: ((position: ScrollbarPosition) => any) | undefined;
 }>, {
-    height: number | string;
-    tabindex: number;
     always: boolean;
+    height: number | string;
     maxHeight: number | string;
+    tabindex: number;
     viewClass: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

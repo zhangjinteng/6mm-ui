@@ -10,9 +10,9 @@ declare const __VLS_export: import('vue').DefineComponent<MessageBoxProps, {}, {
 }>, {
     modelValue: boolean;
     type: import('./types').MessageBoxType;
-    message: string;
     closeOnEscape: boolean;
     closeOnClickModal: boolean;
+    message: string;
     inputValidator: import('./types').MessageBoxInputValidator;
     inputValue: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

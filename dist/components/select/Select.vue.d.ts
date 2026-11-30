@@ -24,10 +24,10 @@ declare const __VLS_base: import('vue').DefineComponent<SelectProps, {}, {}, {},
     readonly: boolean;
     size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
-    loading: boolean;
-    max: number;
     multiple: boolean;
+    loading: boolean;
     options: SelectOption[];
+    max: number;
     filterable: boolean;
     maxTagCount: number;
     remoteMethod: import('./types').SelectRemoteMethod;

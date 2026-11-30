@@ -17,10 +17,12 @@ const labels:Record<string,[string,string]>={
   waiting_for_platform_ips:['等待平台固定 IP','Waiting for platform IPs'],waiting_for_dns:['等待 DNS 验证','Waiting for DNS'],
   creating:['正在提交开通','Creating'],provisioning:['开通中','Provisioning'],pending_validation:['证书验证中','Validating certificate'],
   deploying:['部署中','Deploying'],publishing:['正在发布到站点','Publishing to site'],active:['已启用','Active'],deleting:['解绑中','Removing'],
+  cleanup_paused:['解绑清理已暂停，请联系运维核查','Unbinding cleanup is paused. Contact operations.'],
   disabled:['已禁用，请联系运维','Disabled; contact support'],certificate_error:['证书异常，请检查 DNS','Certificate error; check DNS'],
   not_found:['绑定未找到，请联系运维','Binding not found; contact support']
 }
 const title=(s:string)=>labels[s]?.[p.english?1:0]??s
+const inProgress=(status:string)=>['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(status)
 async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
   if(action==='prepare'&&full.value)return
@@ -49,7 +51,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     if(!disposed)error.value=(e as {response?:{data?:{msg?:string}}})?.response?.data?.msg || (typeof e==='string'?e:(e as Error)?.message) || t('操作失败，请刷新重试','Request failed; please refresh')
   }finally{
     busy.value=false
-    if(!disposed&&rows.value.some(r=>!r.retryable&&['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(r.status)))timer=setTimeout(()=>void run(),15000)
+    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run(),15000)
   }
 }
 async function copy(value:string){try{await navigator.clipboard.writeText(value);copied.value=value}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
@@ -82,10 +84,10 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       <div v-for="rec in r.dnsRecords" :key="rec.type"><span>{{rec.type}} · {{rec.name}}</span>
         <div v-for="v in rec.values" :key="v" class="wl-bindings__line"><code>{{v}}</code>
           <MmButton size="sm" @click="copy(v)">{{copied===v?t('已复制','Copied'):t('复制','Copy')}}</MmButton></div></div>
-      <div v-if="editable" class="wl-bindings__actions">
+      <div v-if="editable && r.status!=='cleanup_paused' && (r.retryable || !inProgress(r.status))" class="wl-bindings__actions">
         <MmButton v-if="r.retryable" size="sm" :disabled="busy||disabled" @click="run('retry',r.domain)">{{t('重试原操作','Retry operation')}}</MmButton>
         <MmButton v-if="r.status==='waiting_for_dns'" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',r.domain)">{{t('我已配置，开始验证','Verify DNS')}}</MmButton>
-        <MmButton v-if="r.status!=='deleting' && r.status!=='creating'" size="sm" :disabled="busy||disabled" @click="run('remove',r.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
+        <MmButton v-if="!inProgress(r.status)" size="sm" :disabled="busy||disabled" @click="run('remove',r.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
       </div>
     </article>
   </section>

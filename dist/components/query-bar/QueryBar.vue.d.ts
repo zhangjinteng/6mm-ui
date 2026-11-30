@@ -47,8 +47,8 @@ declare const __VLS_base: import('vue').DefineComponent<QueryBarProps, {
     disabled: boolean;
     modelValue: QueryBarValue;
     size: import('../..').FormControlSize;
-    fields: QueryBarField[];
     loading: boolean;
+    fields: QueryBarField[];
     returnContext: QueryBarReturnContext;
     showReset: boolean;
     singleLine: boolean;

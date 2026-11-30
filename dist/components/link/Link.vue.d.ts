@@ -13,8 +13,8 @@ declare const __VLS_base: import('vue').DefineComponent<LinkProps, {}, {}, {}, {
     onClick?: ((event: MouseEvent) => any) | undefined;
 }>, {
     disabled: boolean;
-    target: string;
     underline: import('./types').LinkUnderline;
+    target: string;
     href: string;
     external: boolean;
     rel: string;

@@ -4,6 +4,36 @@ import DomainBindingPanel from './DomainBindingPanel.vue'
 import type { DomainBindingRequest } from './model'
 
 describe('shared domain onboarding', () => {
+  it('leaves paused cleanup read-only and polls only while another domain is pending',async()=>{
+    vi.useFakeTimers()
+    const paused={domain:'paused.example.com',status:'cleanup_paused',dnsRecords:[]}
+    const request=vi.fn<DomainBindingRequest>()
+      .mockResolvedValueOnce({bindings:[paused,{...paused,domain:'other.example.com',status:'deleting'}]})
+      .mockResolvedValue({bindings:[paused]})
+    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    try {
+      await flushPromises()
+      expect(w.get('article').text()).toContain('解绑清理已暂停，请联系运维核查')
+      expect(w.get('article').find('button').exists()).toBe(false)
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(request).toHaveBeenCalledTimes(2)
+      await vi.advanceTimersByTimeAsync(60000)
+      expect(request).toHaveBeenCalledTimes(2)
+    } finally { w.unmount(); vi.useRealTimers() }
+  })
+  it('hides cancellation during onboarding without hiding retry or the active binding’s unlink action',async()=>{
+    const statuses=['waiting_for_dns','creating','provisioning','pending_validation','deploying','publishing','deleting','active']
+    const request=vi.fn<DomainBindingRequest>(async()=>({bindings:statuses.map(status=>({
+      domain:status+'.example.com',status,dnsRecords:[],retryable:status==='deploying'
+    }))}))
+    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    await flushPromises()
+    const cards=w.findAll('article')
+    expect(cards.filter(card=>card.text().includes('取消接入 / 解绑')).map(card=>card.get('strong').text()))
+      .toEqual(['waiting_for_dns.example.com','active.example.com'])
+    expect(cards.find(card=>card.get('strong').text()==='deploying.example.com')!.get('button').text()).toBe('重试原操作')
+    w.unmount()
+  })
   it('shows tenant usage and blocks new requests when over quota, without offering tenant-side edits',async()=>{
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[],quota:{used:5,limit:3}}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})

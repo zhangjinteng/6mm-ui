@@ -23,20 +23,20 @@ type __VLS_Slots = {} & {
 declare const __VLS_base: import('vue').DefineComponent<FilterDrawerProps, FilterDrawerExpose, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (value: QueryBarValue) => any;
     reset: (value: QueryBarValue) => any;
-    "update:open": (value: boolean) => any;
     query: (value: QueryBarValue) => any;
+    "update:open": (value: boolean) => any;
 }, string, import('vue').PublicProps, Readonly<FilterDrawerProps> & Readonly<{
     "onUpdate:modelValue"?: ((value: QueryBarValue) => any) | undefined;
     onReset?: ((value: QueryBarValue) => any) | undefined;
-    "onUpdate:open"?: ((value: boolean) => any) | undefined;
     onQuery?: ((value: QueryBarValue) => any) | undefined;
+    "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {
     disabled: boolean;
     modelValue: QueryBarValue;
     size: number | string;
-    fields: import('..').QueryBarField[];
-    loading: boolean;
     open: boolean;
+    loading: boolean;
+    fields: import('..').QueryBarField[];
     subtitle: string;
     activeCount: number;
     triggerAriaLabel: string;

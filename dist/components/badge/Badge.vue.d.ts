@@ -7,8 +7,8 @@ declare const __VLS_base: import('vue').DefineComponent<BadgeProps, {}, {}, {}, 
     value: number | string;
     type: import('./types').BadgeType;
     hidden: boolean;
-    max: number;
     dot: boolean;
+    max: number;
     ariaLabel: string;
     showZero: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

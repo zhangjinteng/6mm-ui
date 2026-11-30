@@ -1,4 +1,6 @@
 import type { Component } from "vue";
+import { MmCopyApplicationsPreview } from "./copy-applications";
+export * from "./copy-applications";
 import { MmMultilingualFields } from './multilingual-fields';
 export * from './multilingual-fields';
 import { MmTenantCustomerServiceCard } from "./tenant-customer-service";
@@ -240,6 +242,7 @@ export type InstallableComponent = Component & { name?: string };
 
 export const components: InstallableComponent[] = [
   MmAlert,
+  MmCopyApplicationsPreview,
   MmAccountChangeLogTable,
   MmManualAdjustmentTable,
   MmAdminLoginShell,

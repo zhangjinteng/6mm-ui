@@ -7,7 +7,9 @@ import type { DomainBindingRow, DomainBindingRequest, DomainQuota, TenantBrandSe
 const p=defineProps<{siteId:string; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']}>()
 const emit=defineEmits<{ updated:[names:string[]]; publication:[] }>()
 const rows=ref<DomainBindingRow[]>([]), input=ref(''), busy=ref(false), error=ref(''), copied=ref('')
-const quota=ref<DomainQuota>(), limitDraft=ref(3)
+const quota=ref<DomainQuota>(), limitDraft=ref('')
+const validLimit=computed(()=>/^(?:[1-9]|1[0-9]|20)$/.test(limitDraft.value))
+const canSaveLimit=computed(()=>validLimit.value && !!quota.value && Number(limitDraft.value)!==quota.value.limit)
 const full=computed(()=>!!quota.value && quota.value.used>=quota.value.limit)
 let disposed=false, timer:ReturnType<typeof setTimeout>, loaded=false
 const t=(zh:string,en:string)=>p.english?en:zh
@@ -22,19 +24,19 @@ const title=(s:string)=>labels[s]?.[p.english?1:0]??s
 async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
   if(action==='prepare'&&full.value)return
-  if(action==='quota'&&!p.saveQuota)return
+  if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
   if(action==='remove'&&!window.confirm(t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
   clearTimeout(timer); busy.value=true; error.value=''
   try{
     if(action==='quota'){
-      const result=await p.saveQuota!(p.siteId,limitDraft.value)
-      if(!disposed){ quota.value=result.quota; limitDraft.value=result.quota.limit }
+      const result=await p.saveQuota!(p.siteId,Number(limitDraft.value))
+      if(!disposed){ quota.value=result.quota; limitDraft.value=String(result.quota.limit) }
       return
     }
     const result=await p.request(p.siteId,action,domain)
     if(disposed)return
     if(result.quota){
-      if(!quota.value || limitDraft.value===quota.value.limit) limitDraft.value=result.quota.limit
+      if(!quota.value || limitDraft.value===String(quota.value.limit)) limitDraft.value=String(result.quota.limit)
       quota.value=result.quota
     }
     const active=(items:DomainBindingRow[])=>JSON.stringify(items.filter(r=>r.status==='active').map(r=>r.domain).sort())
@@ -60,10 +62,11 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
     <div v-if="quota" class="wl-bindings__line">
       <span>{{t('域名配额：已用','Domains used:')}} {{quota.used}} / {{quota.limit}}</span>
       <div v-if="editable && saveQuota" class="wl-bindings__actions">
-        <label>{{t('分配上限','Limit')}} <select v-model.number="limitDraft" :disabled="busy||disabled">
-          <option v-for="n in 20" :key="n" :value="n">{{n}}</option>
-        </select></label>
-        <MmButton size="sm" :disabled="busy||disabled||limitDraft===quota.limit" @click="run('quota')">{{t('保存配额','Save limit')}}</MmButton>
+        <label class="wl-bindings__quota">{{t('分配上限','Limit')}}
+          <MmInput v-model="limitDraft" size="sm" type="number" inputmode="numeric" min="1" max="20" step="1"
+            placeholder="1–20" :aria-invalid="!validLimit" :disabled="busy||disabled" />
+        </label>
+        <MmButton size="sm" :disabled="busy||disabled||!canSaveLimit" @click="run('quota')">{{t('保存配额','Save limit')}}</MmButton>
       </div>
     </div>
     <small v-if="full">{{t('名额已用完，已有域名不受影响。','No slots available. Existing domains are unaffected.')}}</small>
@@ -88,5 +91,6 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
   </section>
 </template>
 <style scoped>
+.wl-bindings__quota{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.wl-bindings__quota .mm-input{width:5rem}
 .wl-bindings{display:grid;gap:.65rem;margin-block:1rem}.wl-bindings article{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--mm-border-color,#d7dce3);border-radius:.5rem}.wl-bindings__line,.wl-bindings__actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.wl-bindings__actions{justify-content:flex-end}.wl-bindings code{overflow-wrap:anywhere}.wl-bindings small{opacity:.78}.wl-bindings [role=alert]{color:var(--mm-danger,#bd3838)}
 </style>

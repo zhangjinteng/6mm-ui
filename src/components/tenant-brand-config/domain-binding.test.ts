@@ -9,7 +9,7 @@ describe('shared domain onboarding', () => {
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
     expect(w.text()).toContain('5 / 3')
-    expect(w.find('select').exists()).toBe(false)
+    expect(w.find('input[type="number"]').exists()).toBe(false)
     await w.get('input').setValue('fourth.example.com')
     await w.get('form').trigger('submit')
     expect(request).toHaveBeenCalledTimes(1)
@@ -20,8 +20,16 @@ describe('shared domain onboarding', () => {
     const saveQuota=vi.fn(async()=>({quota:{used:3,limit:5}}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,saveQuota,editable:true,english:false,disabled:false}})
     await flushPromises()
-    await w.get('select').setValue('5')
-    await w.findAll('button').find(b=>b.text()==='保存配额')!.trigger('click')
+    const limit=w.get('input[type="number"]')
+    const save=w.findAll('button').find(b=>b.text()==='保存配额')!
+    expect((limit.element as HTMLInputElement).value).toBe('3')
+    for(const invalid of ['', '0', '21', '1.5', '3']){
+      await limit.setValue(invalid)
+      expect(save.element.disabled).toBe(true)
+    }
+    await limit.setValue('5')
+    expect(save.element.disabled).toBe(false)
+    await save.trigger('click')
     await flushPromises()
     expect(saveQuota).toHaveBeenCalledWith('10',5)
     expect(w.text()).toContain('3 / 5')

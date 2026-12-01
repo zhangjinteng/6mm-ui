@@ -7,8 +7,8 @@ export type Decision = Extract<Status, '已通过' | '未通过'>
 
 export type Application = {
   ownerId:string; ownerType:string; ownerName:string; id:string; uid:string; nickname:string
-  business:string; attempt:number; accountActive:boolean; ruleVersion:number; status:Status
-  registeredDays:number; trades:number; check:string; method:string; submitted:string; processed:string
+  business:string; attempt:number; accountActive:boolean|null; ruleVersion:number|null; status:Status
+  registeredDays:number|null; trades:number|null; check:string; method:string; submitted:string; processed:string
   operator:string; reason:string; note:string; historical:boolean
   checks?: {item:string; requirement:string; actual:string; result:string}[]
   history?: {time:string; status:string; method:string; note:string}[]

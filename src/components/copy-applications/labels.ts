@@ -1,4 +1,6 @@
 const english: Record<string, string> = {
+  '申请编号 / UID':'Application ID / UID', 申请列表加载失败:'Could not load applications.',
+  正在加载申请详情:'Loading application details…', 申请详情加载失败:'Could not load application details.', 重试:'Retry',
   全部:'All',全部符合:'All checks passed',不符合:'Failed checks',检查结果:'Check result',提交时间:'Submitted at',
   基本信息:'Basic information',历史审核:'Review history',申请状态:'Application status',来源:'Source',用户UID:'User UID',
   申请业务:'Product applied for',申请检查:'Application checks',检查项:'Check',条件:'Condition',方式:'Method',时间:'Time',说明:'Description',管理操作:'Management actions',暂无记录:'No records',

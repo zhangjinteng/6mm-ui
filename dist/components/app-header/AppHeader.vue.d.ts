@@ -59,9 +59,9 @@ declare const __VLS_base: import('vue').DefineComponent<AppHeaderProps, {}, {}, 
     "onUpdate:theme"?: ((theme: AppHeaderTheme) => any) | undefined;
 }>, {
     display: import('./types').AppHeaderDisplay;
+    metrics: import('./types').AppHeaderMetric[];
     theme: AppHeaderTheme;
     contextActions: AppHeaderAction[];
-    metrics: import('./types').AppHeaderMetric[];
     mobileBreakpoint: number;
     mobileOpen: boolean;
     pageTitle: string;

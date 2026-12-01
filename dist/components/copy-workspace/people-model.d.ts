@@ -33,6 +33,7 @@ export type Leader = Owner & {
     winRate: string;
     applied: string;
     lastOrder: string;
+    description?: string;
 };
 export type Follow = Owner & {
     id: string;
@@ -64,6 +65,12 @@ export type Trial = Pick<Follow, 'ownerId' | 'ownerType' | 'ownerName' | 'uid' |
     roi: string;
     counts: string;
     ended: string;
+    endRequested?: string;
+    seatStatus?: string;
+    progress?: string;
+    balance?: string;
+    available?: string;
+    occupied?: string;
 };
 export type Change = Owner & {
     id: string;

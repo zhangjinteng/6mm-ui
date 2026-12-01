@@ -22,9 +22,9 @@ declare const __VLS_base: import('vue').DefineComponent<FormProps, {
     disabled: boolean;
     size: import('../..').FormControlSize;
     inline: boolean;
+    rules: import('../..').FormRules;
     labelPosition: import('../..').FormLabelPosition;
     labelWidth: number | string;
-    rules: import('../..').FormRules;
     scrollToError: boolean;
     showMessage: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

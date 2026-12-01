@@ -1,5 +1,6 @@
 import { ProTableColumn } from '../pro-table';
 import { QueryBarField, QueryBarValue } from '../query-bar';
+import { Follow } from './people-model';
 import { TableRow } from '../table';
 export type PeoplePage = 'copy-leaders' | 'copy-leader-changes' | 'copy-follow-accounts' | 'copy-trials';
 export declare const peopleTitles: {
@@ -9,5 +10,38 @@ export declare const peopleTitles: {
     'copy-trials': string;
 };
 export declare function peopleColumns(page: PeoplePage, platform: boolean, t: (value: unknown) => string, days?: number): ProTableColumn[];
-export declare function peopleFields(page: PeoplePage, platform: boolean, t: (value: unknown) => string, owners: string[]): QueryBarField[];
+type Translate = (value: unknown) => string;
+export declare function choice(key: string, label: string, values: string[], t: Translate, segmented?: boolean): QueryBarField;
+export declare function ownerFields(owners: string[], t: Translate): QueryBarField[];
+export declare function peopleFields(page: PeoplePage, platform: boolean, t: Translate, rows: TableRow[]): QueryBarField[];
+export declare function groupFollowers(relations: Follow[]): {
+    status: string;
+    active: number;
+    cumulative: number;
+    first: string;
+    last: string | undefined;
+    records: Follow[];
+    ownerId: string;
+    ownerType: string;
+    ownerName: string;
+    id: string;
+    uid: string;
+    executionUid: string;
+    nickname: string;
+    follower: string;
+    leaderId: string;
+    leaderKey: string;
+    account: string;
+    business: import('./people-model').Business;
+    product: string;
+    budget: string;
+    pnl: string;
+    equity: string;
+    fee: string;
+    reserve: string;
+    started: string;
+    ended: string;
+}[];
 export declare function matchPeople(row: TableRow, filters: QueryBarValue): boolean;
+export declare function sortPeopleRows<T extends TableRow>(rows: T[], key: string, order: 'asc' | 'desc' | null, locale: string): T[];
+export {};

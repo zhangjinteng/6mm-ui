@@ -1,12 +1,16 @@
 //#region src/components/copy-workspace/finance-view.ts
-function e(e, t) {
-	return e.map(([e, n, r, i]) => ({
-		key: e,
-		title: t ? r : n,
-		width: i ?? 132
+function e(e, t = 0) {
+	let n = Array.from(e).reduce((e, t) => e + (t.charCodeAt(0) > 255 ? 12 : 7), 0);
+	return Math.max(96, n + 34 + t);
+}
+function t(t, n) {
+	return t.map(([t, r, i, a]) => ({
+		key: t,
+		title: n ? i : r,
+		width: a ?? e(n ? i : r)
 	}));
 }
-function t(e, t, n) {
+function n(e, t, n) {
 	return {
 		key: e,
 		label: t,
@@ -18,7 +22,7 @@ function t(e, t, n) {
 		}))
 	};
 }
-function n(e, t, n, r = (e) => e) {
+function r(e, t, n, r = (e) => e) {
 	let i = (e) => {
 		let t = String(e ?? "");
 		return (/^[=+@\t\r]/.test(t) || /^-/.test(t) && !/^-\d+(\.\d+)?$/.test(t)) && (t = "'" + t), "\"" + t.replaceAll("\"", "\"\"") + "\"";
@@ -26,6 +30,6 @@ function n(e, t, n, r = (e) => e) {
 	c.href = s, c.download = e + ".csv", c.click(), setTimeout(() => URL.revokeObjectURL(s), 1e3);
 }
 //#endregion
-export { n, e as r, t };
+export { t as i, e as n, r, n as t };
 
-//# sourceMappingURL=finance-view-CjbuMIaH.js.map
+//# sourceMappingURL=finance-view-DzlB4FNp.js.map

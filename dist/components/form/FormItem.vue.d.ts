@@ -18,8 +18,8 @@ declare const __VLS_base: import('vue').DefineComponent<FormItemProps, {
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<FormItemProps> & Readonly<{}>, {
     error: string;
     required: boolean;
-    labelWidth: number | string;
     rules: FormRule | FormRule[];
+    labelWidth: number | string;
     showMessage: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

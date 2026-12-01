@@ -1,29 +1,57 @@
 import { OperationBook } from './operations-data';
+import { Follow } from './people-model';
 import { QueryBarValue } from '../query-bar';
-interface Detail {
+type Metric = 'orders' | 'traded' | 'closed' | 'tasks' | 'skipped' | 'pending' | 'dueBatches' | 'paidBatches' | 'exceptionBatches' | 'joined' | 'cancelled' | 'transfer' | 'leaderPnl' | 'settled';
+type Detail = {
     id: string;
     page: string;
     time: string;
-}
-export declare function reportRows(book: OperationBook, page: string, filters: QueryBarValue): {
+    uid: string;
+    product: string;
+    status: string;
+    metrics: Metric[];
+};
+export declare function reportRows(book: OperationBook, page: string, filters: QueryBarValue, relations?: Follow[]): {
     id: string;
     period: string;
-    identity: string;
+    uid: string;
+    leaderId: string;
+    leaderUid: string;
+    nickname: string;
+    ownerId: string;
     owner: string;
+    ownerType: string;
     business: string;
-    users: number;
+    traders: number;
+    leaders: number;
     orders: number;
+    traded: number;
     closed: number;
     volume: string;
     stake: string;
     net: string;
+    fee: string;
+    funding: string;
+    leaderPnl: string;
     winRate: string;
+    joined: number;
+    cancelled: number;
+    invested: string;
+    returned: string;
+    tasks: number;
     skipped: number;
     pending: number;
     batches: number;
+    dueBatches: number;
+    dueUsers: number;
     due: string;
     paid: string;
     recovery: string;
+    paidBatches: number;
+    shareUsers: number;
+    exceptionBatches: number;
+    users: number;
+    statStatus: string;
     details: Detail[];
 }[];
 export {};

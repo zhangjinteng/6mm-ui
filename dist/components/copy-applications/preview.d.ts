@@ -31,7 +31,14 @@ export type Application = {
         actual: string;
         result: string;
     }[];
+    history?: {
+        time: string;
+        status: string;
+        method: string;
+        note: string;
+    }[];
     authorized?: boolean;
 };
 export declare function filterApplications(rows: Application[], filters: QueryBarValue): Application[];
+export declare function applicationCheck(row: Application): string;
 export {};

@@ -1,4 +1,4 @@
-import { createApp, defineComponent, h, reactive } from 'vue'
+import { createApp, defineComponent, h, nextTick, reactive, TransitionGroup } from 'vue'
 import type { App } from 'vue'
 
 import { MmMessage } from '../components/message'
@@ -42,7 +42,7 @@ function normalize(options: MessageOptions | string, type?: MessageType): Messag
 }
 
 function destroyHost(): void {
-  if (records.length > 0) return
+  if (records.length || hostContainer?.querySelector('.mm-message')) return
   hostApp?.unmount()
   hostContainer?.remove()
   hostApp = undefined
@@ -53,7 +53,7 @@ function remove(id: string): void {
   const index = records.findIndex((record) => record.id === id)
   if (index < 0) return
   records.splice(index, 1)
-  if (records.length === 0) queueMicrotask(destroyHost)
+  if (!records.length) void nextTick(destroyHost)
 }
 
 function ensureHost(): boolean {
@@ -66,12 +66,19 @@ function ensureHost(): boolean {
   const host = defineComponent({
     name: 'MmMessageServiceHost',
     setup: () => () => h(
-      'div',
+      TransitionGroup,
       {
+        tag: 'div',
+        name: 'mm-message-fade',
+        onBeforeLeave(el: Element) {
+          const item = el as HTMLElement
+          item.style.top = `${item.offsetTop}px`
+        },
+        onAfterLeave: destroyHost,
         'aria-label': localeContext.messages.value.message.notifications,
         class: 'mm-message-stack',
       },
-      records.map((record) =>
+      () => records.map((record) =>
         h(MmMessage, { ...record, key: record.id, onClose: () => remove(record.id) }),
       ),
     ),
@@ -105,7 +112,7 @@ service.warning = (options) => open(options, 'warning')
 service.error = (options) => open(options, 'error')
 service.closeAll = () => {
   records.splice(0)
-  destroyHost()
+  void nextTick(destroyHost)
 }
 
 export const message = service

@@ -378,7 +378,7 @@ function recordNavigation(event: string): void {
 }
 
 function sendFeedbackMessage(): void {
-  message.success({ message: '策略配置已进入发布队列', duration: 2600 })
+  message.success({ closable: true, message: '策略配置已进入发布队列', duration: 2600 })
   feedbackEvent.value = 'MESSAGE_SENT'
 }
 

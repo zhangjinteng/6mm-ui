@@ -2,14 +2,20 @@
   position: fixed;
   z-index: var(--mm-z-message);
   top: 16px;
-  left: 50%;
+  left: 0;
   display: flex;
-  width: calc(100% - 32px);
+  width: 100%;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
-  transform: translateX(-50%);
   pointer-events: none;
+}
+
+.mm-message-stack > .mm-message {
+  position: relative;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  translate: -50% 0;
 }
 
 .mm-message {
@@ -26,9 +32,11 @@
   background-color: var(--mm-message-bg);
   border: 1px solid var(--mm-message-border);
   border-radius: var(--el-border-radius-base, 4px);
-  font-family: var(--mm-font-family);
   pointer-events: auto;
 }
+
+/* Override the library-wide component typography just for messages. */
+.mm-message[data-mm-component] { font: inherit; }
 
 .mm-message--info {
   --mm-message-color: var(--el-color-info, #909399);
@@ -60,8 +68,13 @@
   --mm-message-border: var(--el-color-primary-light-8, var(--mm-message-line));
 }
 
-.mm-message__icon { flex: none; }
-.mm-message__content { min-width: 0; font-size: 14px; line-height: 1; overflow-wrap: anywhere; }
+.mm-message__icon { width: 1em; height: 1em; flex: none; }
+.mm-message__content { min-width: 0; font-size: 14px; line-height: 1; overflow-wrap: break-word; }
+.mm-message-fade-enter-active, .mm-message-fade-leave-active, .mm-message-fade-move {
+  transition: opacity var(--el-transition-duration, .3s), transform .4s;
+}
+.mm-message-stack > .mm-message-fade-leave-active { position: absolute; pointer-events: none; }
+.mm-message-fade-enter-from, .mm-message-fade-leave-to { opacity: 0; transform: translateY(-100%); }
 .mm-message__close { display: inline-grid; width: 16px; height: 16px; padding: 0; flex: none; place-items: center; color: var(--el-text-color-placeholder, #a8abb2); background: transparent; border: 0; cursor: pointer; }
 .mm-message__close:hover { color: var(--el-text-color-secondary, #909399); }
 .mm-message__close:focus-visible { outline: none; box-shadow: var(--mm-focus-ring); }

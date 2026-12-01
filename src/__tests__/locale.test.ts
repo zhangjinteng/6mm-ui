@@ -43,7 +43,7 @@ describe('MmUI locale', () => {
     expect(wrapper.get('nav').attributes('aria-label')).toBe('分页导航')
     expect(wrapper.get('.mm-pagination__total').text()).toBe('共 42 条')
 
-    message.info({ duration: 0, message: 'Saved' })
+    message.info({ closable: true, duration: 0, message: 'Saved' })
     await nextTick()
     expect(document.body.querySelector('.mm-message-stack')?.getAttribute('aria-label')).toBe('消息通知')
 

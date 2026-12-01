@@ -3,8 +3,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { message } from '../message'
 
-afterEach(() => {
+afterEach(async () => {
   message.closeAll()
+  await nextTick()
+  if (vi.isFakeTimers()) await vi.runAllTimersAsync()
+  await vi.waitFor(() => expect(document.querySelector('[data-mm-message-host]')).toBeNull())
   vi.useRealTimers()
 })
 
@@ -33,7 +36,7 @@ describe('message service', () => {
     first.close()
     first.close()
     await nextTick()
-    expect(document.body.textContent).not.toContain('队列第一项')
+    await vi.waitFor(() => expect(document.body.textContent).not.toContain('队列第一项'))
     expect(document.body.textContent).toContain('队列第二项')
   })
 
@@ -43,7 +46,7 @@ describe('message service', () => {
     await nextTick()
     vi.advanceTimersByTime(80)
     await nextTick()
-    await Promise.resolve()
+    await vi.runAllTimersAsync()
     expect(document.body.querySelector('.mm-message-stack')).toBeNull()
   })
 })

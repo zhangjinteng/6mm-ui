@@ -105,7 +105,7 @@
 | Dialog      | `MmDialog`                   | 可选 `title`/`subtitle` 双行标题、`header` 插槽、Teleport、焦点陷阱、Escape、遮罩与焦点回退 |
 | Drawer      | `MmDrawer`                   | 四方向、尺寸、遮罩、滚动锁定与焦点管理         |
 | Loading     | `MmLoading`、`vMmLoading`    | 组件、局部指令、fullscreen 与清理              |
-| Message     | `MmMessage`、`message`       | 五种提示：`success`、`warning`、`info`、`error`、`primary`；例如 `message.primary('有新消息')`。默认 3 秒后关闭，`duration: 0` 时常驻并显示关闭按钮，可用 `closable` 覆盖。 |
+| Message     | `MmMessage`、`message`       | `success`、`warning`、`info`、`error` 与 Element Plus 提示样式对齐；`message.primary('有新消息')` 是蓝色的成功样式。默认 3 秒关闭，`duration: 0` 时常驻；两者都仅在 `closable: true` 时显示关闭按钮。 |
 | Message Box | `MmMessageBox`、`messageBox` | alert、confirm、prompt、Promise 与输入校验     |
 | Popover     | `MmPopover`                  | placement、trigger、outside、Escape 和焦点回退 |
 | Tooltip     | `MmTooltip`                  | hover/focus、延迟、禁用与 `aria-describedby`   |

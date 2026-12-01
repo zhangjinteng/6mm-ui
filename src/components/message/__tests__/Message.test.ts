@@ -7,6 +7,16 @@ import Message from '../Message.vue'
 afterEach(() => vi.useRealTimers())
 
 describe('MmMessage', () => {
+  it('uses the success glyph for primary and keeps persistent messages non-closable by default', async () => {
+    const wrapper = mount(Message, { props: { duration: 0, message: '有新消息', type: 'success' } })
+    const success = wrapper.get('svg path').attributes('d')
+    await wrapper.setProps({ type: 'primary' })
+    expect(wrapper.classes()).toContain('mm-message--primary')
+    expect(wrapper.get('svg path').attributes('d')).toBe(success)
+    expect(wrapper.find('button').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
   it('announces semantic status and closes from its button once', async () => {
     const wrapper = mount(Message, {
       props: { closable: true, duration: 0, message: '发布失败', type: 'error' },

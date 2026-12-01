@@ -1,4 +1,4 @@
-import { r as e } from "./ApplicationsPreview--lcyPP48.js";
+import { r as e } from "./ApplicationsPreview-BfhHmAYL.js";
 //#region src/components/copy-workspace/operations-data.ts
 var t = {
 	"copy-lead-orders": "leadOrders",
@@ -502,4 +502,4 @@ function p(e, t, n) {
 //#endregion
 export { f as a, t as c, d as i, n as l, l as n, s as o, p as r, a as s, u as t };
 
-//# sourceMappingURL=operations-view-u9Cv-tHq.js.map
+//# sourceMappingURL=operations-view-CeDyyroE.js.map

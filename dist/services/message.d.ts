@@ -11,6 +11,7 @@ export interface MessageService {
     closeAll: () => void;
     error: (options: MessageOptions | string) => MessageHandler;
     info: (options: MessageOptions | string) => MessageHandler;
+    primary: (options: MessageOptions | string) => MessageHandler;
     success: (options: MessageOptions | string) => MessageHandler;
     warning: (options: MessageOptions | string) => MessageHandler;
 }

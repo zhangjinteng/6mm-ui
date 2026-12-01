@@ -69,6 +69,8 @@ const themes = [
 let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
+const manualDomains = computed(() => detail.value?.domain_mode === 'manual')
+const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
 const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== (selectedSite.value.template_id ?? 'template-1')
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
@@ -122,15 +124,15 @@ function confirmSwitch(): void {
   switchVisible.value = false
 }
 function addDomain(): void {
-  if (busy.value || !editable.value || !selectedSite.value || draft.value.length >= 20) return
+  if (busy.value || !editable.value || !manualDomains.value || !selectedSite.value || draft.value.length >= 20) return
   draft.value.push({ key: ++nextKey, domain: '', is_primary: !draft.value.length, existing: false })
 }
 function setPrimary(key: number): void {
-  if (busy.value || !editable.value) return
+  if (busy.value || !canEditDomains.value) return
   draft.value.forEach(row => { row.is_primary = row.key === key })
 }
 function removeDomain(key: number): void {
-  if (busy.value || !editable.value) return
+  if (busy.value || !canEditDomains.value) return
   draft.value = draft.value.filter(row => row.key !== key)
 }
 function discard(): void { if (!busy.value && selectedSite.value) useSite(selectedSite.value) }
@@ -216,14 +218,14 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       <div v-else-if="loadFailed" role="alert" class="mm-tenant-brand-settings__empty"><p>{{ copy.loadFailed }}</p><MmButton @click="load">{{ copy.reload }}</MmButton></div>
       <div v-else-if="detail" class="mm-tenant-brand-settings__content">
         <div v-show="activeTab === 'domains'" class="mm-tenant-brand-settings__toolbar"><h3>{{ copy.titleDomains }}</h3>
-          <MmButton v-if="editable && selectedSite && !bindingRequest" variant="primary" size="sm" :disabled="busy || draft.length >= 20" @click="addDomain"><template #icon><MmIcon name="plus" :size="14" /></template>{{ copy.add }}</MmButton>
+          <MmButton v-if="editable && selectedSite && manualDomains" variant="primary" size="sm" :disabled="busy || draft.length >= 20" @click="addDomain"><template #icon><MmIcon name="plus" :size="14" /></template>{{ copy.add }}</MmButton>
         </div>
         <label v-if="detail.sites.length > 1" class="mm-tenant-brand-settings__site"><span>{{ copy.site }}</span>
           <MmSelect :model-value="selectedSiteId" :options="siteOptions" :aria-label="copy.site" :disabled="busy" @update:model-value="selectSite(String($event))" />
         </label>
         <p v-if="!detail.sites.length" class="mm-tenant-brand-settings__empty">{{ copy.emptySites }}</p>
         <template v-else>
-          <DomainBindingPanel v-if="bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
+          <DomainBindingPanel v-if="!manualDomains && bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
             :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
             :save-quota="saveDomainQuota"
             @updated="managedDomains=$event" @publication="load" />
@@ -233,16 +235,16 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             <legend class="mm-tenant-brand-settings__sr-only">{{ copy.titleDomains }}</legend>
             <div v-for="(row, index) in draft" :key="row.key" class="mm-tenant-brand-settings__row">
               <label class="mm-tenant-brand-settings__address"><span>{{ copy.address }}</span>
-                <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" placeholder="trade.example.com" :maxlength="254" :readonly="!editable || !!bindingRequest" :disabled="busy || !editable">
+                <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" placeholder="trade.example.com" :maxlength="254" :readonly="!editable || !manualDomains" :disabled="busy || !editable">
                   <template #prefix><MmIcon name="globe" :size="15" /></template>
                 </MmInput>
               </label>
               <div class="mm-tenant-brand-settings__role"><span>{{ copy.type }}</span>
-                <MmRadio button size="sm" :name="`${id}-primary-domain`" :model-value="primaryKey" :value="row.key" :disabled="busy || !editable" :aria-label="`${copy.setPrimary} ${row.domain || index + 1}`" @update:model-value="setPrimary(row.key)">
+                <MmRadio button size="sm" :name="`${id}-primary-domain`" :model-value="primaryKey" :value="row.key" :disabled="busy || !canEditDomains" :aria-label="`${copy.setPrimary} ${row.domain || index + 1}`" @update:model-value="setPrimary(row.key)">
                   {{ row.is_primary ? copy.primary : copy.backup }}
                 </MmRadio>
               </div>
-              <MmButton v-if="editable && !(bindingRequest && managedDomains.includes(row.domain))" class="mm-tenant-brand-settings__delete" icon-only :aria-label="`${copy.remove} ${row.domain || index + 1}`" :title="copy.remove" :disabled="busy" @click="removeDomain(row.key)"><MmIcon name="trash-2" :size="15" /></MmButton>
+              <MmButton v-if="canEditDomains && (manualDomains || !managedDomains.includes(row.domain))" class="mm-tenant-brand-settings__delete" icon-only :aria-label="`${copy.remove} ${row.domain || index + 1}`" :title="copy.remove" :disabled="busy" @click="removeDomain(row.key)"><MmIcon name="trash-2" :size="15" /></MmButton>
             </div>
           </fieldset>
           <div v-show="activeTab === 'templates'">

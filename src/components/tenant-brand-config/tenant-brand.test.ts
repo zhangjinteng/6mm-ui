@@ -5,7 +5,7 @@ import { MmSelect } from '../select'
 import TenantBrandSettings from './TenantBrandSettings.vue'
 import { brandDomainError, brandDomainsEqual, normalizeBrandDomains, type TenantBrandDetail } from './model'
 
-const fixture = (): TenantBrandDetail => ({ tenant_id: '101', tenant_name: 'Alpha', can_edit: true, sites: [
+const fixture = (): TenantBrandDetail => ({ tenant_id: '101', tenant_name: 'Alpha', can_edit: true, domain_mode: 'manual', sites: [
   { site_id: '10', config_version: '8', site_name: 'Main', domains: [{ domain: 'one.example', is_primary: true }], revision: 'a'.repeat(64) },
   { site_id: '11', config_version: '8', site_name: 'Other site', domains: [], revision: 'b'.repeat(64) },
 ] })
@@ -26,6 +26,28 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it.each([true, false])('uses the server mode for the domain editor (fullPage=%s)', async fullPage => {
+    for (const mode of ['manual', 'managed', undefined] as const) {
+      const bindingRequest = vi.fn().mockResolvedValue({ bindings: [] })
+      const wrapper = mount(TenantBrandSettings, { ...options, props: { fullPage, bindingRequest,
+        load: async () => ({ ...fixture(), domain_mode: mode }), save: vi.fn() } })
+      await flushPromises()
+      expect(!!button(wrapper, '添加域名')).toBe(mode === 'manual')
+      expect(wrapper.get('input[aria-label="访问域名 1"]').attributes('readonly') === undefined).toBe(mode === 'manual')
+      expect(bindingRequest.mock.calls.length > 0).toBe(mode !== 'manual')
+      wrapper.unmount()
+    }
+  })
+
+  it('does not fall back to manual editing when the binding adapter and mode are absent', async () => {
+    const wrapper = mount(TenantBrandSettings, { ...options, props: {
+      load: async () => ({ ...fixture(), domain_mode: undefined }), save: vi.fn() } })
+    await flushPromises()
+    expect(button(wrapper, '添加域名')).toBeUndefined()
+    expect(wrapper.get('input[aria-label="访问域名 1"]').attributes('readonly')).toBeDefined()
+    expect(wrapper.find('.mm-tenant-brand-settings__delete').exists()).toBe(false)
+    wrapper.unmount()
+  })
   it('follows the template until overridden and restores its default', async () => {
     const detail = fixture()
     detail.sites[0].brand_revision = 'a'.repeat(64)

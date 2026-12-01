@@ -1,4 +1,4 @@
-export type MessageType = 'error' | 'info' | 'success' | 'warning';
+export type MessageType = 'error' | 'info' | 'primary' | 'success' | 'warning';
 export interface MessageProps {
     closable?: boolean;
     duration?: number;

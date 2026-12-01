@@ -26,6 +26,7 @@ export interface TenantBrandDetail {
     tenant_name: string;
     sites: BrandDomainSite[];
     can_edit?: boolean;
+    domain_mode?: 'manual' | 'managed';
 }
 export interface TenantBrandSaveInput extends SiteBrandAssets {
     site_id: string;

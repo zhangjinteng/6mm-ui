@@ -12,11 +12,11 @@ export type Application = {
     nickname: string;
     business: string;
     attempt: number;
-    accountActive: boolean;
-    ruleVersion: number;
+    accountActive: boolean | null;
+    ruleVersion: number | null;
     status: Status;
-    registeredDays: number;
-    trades: number;
+    registeredDays: number | null;
+    trades: number | null;
     check: string;
     method: string;
     submitted: string;

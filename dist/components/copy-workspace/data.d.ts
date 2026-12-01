@@ -1,4 +1,6 @@
 import { Application, Decision, Host } from '../copy-applications/preview';
+import { QueryBarValue } from '../query-bar';
+import { TableSortState } from '../table';
 import { Leader, People, PeopleAction, Trial, Business, Follow } from './people-model';
 import { OperationBook, OperationRow } from './operations-data';
 import { ReadSettings, SettingField, SettingGroup, Values } from './settings-model';
@@ -52,6 +54,16 @@ export interface CopyWorkspaceData {
     refreshPage?: (page: string) => Result<void>;
     followerStats?: (relations: Follow[], days: number) => Partial<Record<'roi' | 'net' | 'equityChange' | 'invested' | 'paid' | 'remaining' | 'floating' | 'winRate' | 'drawdown' | 'winsLosses' | 'completed' | 'allInvestment' | 'allPaid', string>>;
     applications?: Application[];
+    queryApplications?: (args: {
+        page: number;
+        size: number;
+        filters: QueryBarValue;
+        sort: TableSortState;
+    }) => Promise<{
+        rows: Application[];
+        total: number;
+    }>;
+    getApplication?: (id: string) => Promise<Application>;
     decideApplication?: (row: Application, decision: Decision, reason: string, note: string) => Result<boolean>;
     people?: People;
     openRelated?: (target: 'trade-order' | 'asset-transfers' | 'main-account', reference: string, context: Record<string, string>) => void;

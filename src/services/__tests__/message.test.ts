@@ -9,6 +9,15 @@ afterEach(() => {
 })
 
 describe('message service', () => {
+  it.each(['success', 'warning', 'info', 'error', 'primary'] as const)('renders the %s shortcut without a close button by default', async (type) => {
+    message[type]('测试提示')
+    await nextTick()
+    const item = document.body.querySelector(`.mm-message--${type}`)
+    expect(item?.textContent).toBe('测试提示')
+    expect(item?.querySelector('.mm-message__icon')).not.toBeNull()
+    expect(item?.querySelector('button')).toBeNull()
+  })
+
   it('queues messages and returns idempotent close handles', async () => {
     const first = message.info({ duration: 0, message: '队列第一项' })
     message.success({ duration: 0, message: '队列第二项' })

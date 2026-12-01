@@ -1,4 +1,4 @@
-import { t as e } from "./ApplicationsPreview--lcyPP48.js";
+import { t as e } from "./ApplicationsPreview-BfhHmAYL.js";
 import { i as t, u as n } from "./Loading-DsPriS-4.js";
 import { t as r } from "./navigation-B01eDV0w.js";
 import { KeepAlive as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, defineAsyncComponent as l, defineComponent as u, openBlock as d, resolveDynamicComponent as f, toDisplayString as p, unref as m } from "vue";
@@ -19,7 +19,7 @@ var h = { class: "copy-workspace" }, g = {
 	},
 	emits: ["navigate"],
 	setup(t, { emit: u }) {
-		let v = l(() => import("./PeoplePreview-CEMDD9nC.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-CZ4hiGSg.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-CsPeSUhr.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-CUm6r1Bf.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-ouM_bwPz.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
+		let v = l(() => import("./PeoplePreview-7rQ9Ur_z.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-YrPTWdLd.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-CsPeSUhr.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-CUm6r1Bf.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-ouM_bwPz.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
 			applications: e,
 			people: v,
 			operations: y,
@@ -49,8 +49,8 @@ var h = { class: "copy-workspace" }, g = {
 			D.value ? s("", !0) : (d(), c("p", _, p(m(C) === "en-US" ? "Page unavailable for this account." : "当前身份无法访问此页面。"), 1))
 		]));
 	}
-}), [["__scopeId", "data-v-0e342833"]]);
+}), [["__scopeId", "data-v-88635879"]]);
 //#endregion
 export { v as default };
 
-//# sourceMappingURL=WorkspacePreview-BTRaSLps.js.map
+//# sourceMappingURL=WorkspacePreview-G43kMtM3.js.map

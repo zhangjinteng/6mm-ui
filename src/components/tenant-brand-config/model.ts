@@ -15,7 +15,7 @@ export interface BrandDomainSite extends SiteBrandAssets {
   revision: string
   updated_at?: string | null
 }
-export interface TenantBrandDetail { tenant_id: string; tenant_name: string; sites: BrandDomainSite[]; can_edit?: boolean }
+export interface TenantBrandDetail { tenant_id: string; tenant_name: string; sites: BrandDomainSite[]; can_edit?: boolean; domain_mode?: 'manual' | 'managed' }
 export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[] }
 export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; brand_revision?: string; updated_at?: string }
 export interface TenantBrandSettingsProps {

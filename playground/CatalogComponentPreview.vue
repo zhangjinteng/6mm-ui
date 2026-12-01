@@ -1113,6 +1113,7 @@ watch(
           message="请求执行失败"
           type="error"
         />
+        <MmMessage :closable="false" :duration="0" message="有新消息" type="primary" />
       </div>
 
       <MmMessage

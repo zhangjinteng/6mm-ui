@@ -19,11 +19,12 @@ export interface MessageService {
   closeAll: () => void
   error: (options: MessageOptions | string) => MessageHandler
   info: (options: MessageOptions | string) => MessageHandler
+  primary: (options: MessageOptions | string) => MessageHandler
   success: (options: MessageOptions | string) => MessageHandler
   warning: (options: MessageOptions | string) => MessageHandler
 }
 
-interface MessageRecord extends Required<MessageOptions> {
+interface MessageRecord extends MessageOptions {
   id: string
 }
 
@@ -32,14 +33,11 @@ let hostApp: App | undefined
 let hostContainer: HTMLElement | undefined
 let nextMessageId = 0
 
-function normalize(options: MessageOptions | string, type?: MessageType): Required<MessageOptions> {
+function normalize(options: MessageOptions | string, type?: MessageType): MessageOptions {
   const value = typeof options === 'string' ? { message: options } : options
   return {
-    closable: value.closable ?? true,
-    duration: value.duration ?? 3000,
-    message: value.message,
-    showIcon: value.showIcon ?? true,
-    type: type ?? value.type ?? 'info',
+    ...value,
+    type: type ?? value.type,
   }
 }
 
@@ -101,6 +99,7 @@ function open(options: MessageOptions | string, type?: MessageType): MessageHand
 
 const service = ((options: MessageOptions | string) => open(options)) as MessageService
 service.info = (options) => open(options, 'info')
+service.primary = (options) => open(options, 'primary')
 service.success = (options) => open(options, 'success')
 service.warning = (options) => open(options, 'warning')
 service.error = (options) => open(options, 'error')

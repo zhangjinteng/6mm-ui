@@ -136,7 +136,7 @@ const componentUsage: Record<string, string> = {
   "Sidebar Nav":
     "<MmSidebarNav\n  model-value=\"online-accounts\"\n  :open-keys=\"['users']\"\n  :items=\"[{ key: 'users', label: '用户管理', icon: 'users', children: [{ key: 'online-accounts', label: '在线账户', icon: 'users-round' }] }]\"\n>\n  <template #brand=\"{ collapsed }\">{{ collapsed ? '6' : '6MM 管理后台' }}</template>\n  <template #footer=\"{ collapsed }\">{{ collapsed ? '7.3K' : '在线用户 7,320' }}</template>\n</MmSidebarNav>",
   Message:
-    '<MmMessage :duration="0" message="普通信息提示" type="info" />\n<MmMessage :duration="0" message="配置保存成功" type="success" />\n<MmMessage :duration="0" message="保证金接近阈值" type="warning" />\n<MmMessage :duration="0" message="请求执行失败" type="error" />',
+    '<MmMessage :duration="0" message="普通信息提示" type="info" />\n<MmMessage :duration="0" message="配置保存成功" type="success" />\n<MmMessage :duration="0" message="保证金接近阈值" type="warning" />\n<MmMessage :duration="0" message="请求执行失败" type="error" />\n<MmMessage :duration="0" message="有新消息" type="primary" />',
   "Message Box":
     '<MmMessageBox :model-value="true" message="确认执行该操作？" title="操作确认" type="confirm" />',
   "Page Header":

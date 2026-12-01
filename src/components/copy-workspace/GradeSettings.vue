@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { MmButton } from '../button'
-import { MmInputNumber } from '../input-number'
-import { MmSegmented } from '../segmented'
-import { MmTable } from '../table'
+import { MmButton, MmInputNumber, MmSegmented, MmTable } from '@work-gpt/6mm-ui'
 import type { CopySettingsData } from './data'
 import { gradeError, grades, numberField, validateFields, type Business, type SettingsHost, type SettingField, type Values } from './settings-model'
 

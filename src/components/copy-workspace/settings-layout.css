@@ -1,19 +1,19 @@
-.copy-config-form{min-width:0;color:var(--mm-color-text);border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-md);background:var(--mm-color-panel);font-size:13px}
+.copy-config-form{min-width:0;color:var(--mm-color-text);border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-md);background:var(--mm-color-panel);font-size:var(--mm-font-size-sm)}
 .copy-config-head,.copy-config-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .copy-config-head{justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--mm-color-line)}
-.copy-config-head h2,.copy-config-section h3{margin:0;font-size:15px;line-height:1.5}
+.copy-config-head h2,.copy-config-section h3{margin:0;font-size:var(--mm-font-size-md);line-height:1.5}
 .copy-config-head p,.copy-config-section p{margin:4px 0;color:var(--mm-color-text-muted);line-height:1.5}
-.copy-config-form small,.copy-config-form .copy-config-head p,.mm-copy-settings-editor small{display:block;color:var(--mm-color-text-muted);font-size:12px}
+.copy-config-form small,.copy-config-form .copy-config-head p,.mm-copy-settings-editor small{display:block;color:var(--mm-color-text-muted);font-size:var(--mm-font-size-sm)}
 .copy-config-body{min-width:0;padding:0 18px}
 .copy-config-body>.mm-segmented{margin:16px 0 0}
 .copy-config-section{min-width:0;padding:18px 0}
 .copy-config-section+.copy-config-section{border-top:1px solid var(--mm-color-line)}
-.copy-config-section h3{font-size:14px;margin-bottom:10px}
+.copy-config-section h3{font-size:var(--mm-font-size-md);margin-bottom:10px}
 .copy-config-grid,.mm-copy-settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .copy-config-grid>label,.copy-config-field,.mm-copy-settings-field{display:grid;align-content:start;gap:6px;min-width:0}
-.copy-config-field strong{font-weight:550}.copy-config-grid+small{margin-top:10px}
+.copy-config-field strong{font-weight:var(--mm-font-weight-medium)}.copy-config-grid+small{margin-top:10px}
 .copy-config-field.switch-line,.copy-condition{display:flex;align-items:center;gap:8px;border:1px solid var(--mm-color-line);border-radius:5px;padding:12px;min-width:0}
-.copy-config-field.switch-line{justify-content:space-between}.switch-line small{margin-top:4px}
+.copy-config-field.switch-line{justify-content:space-between}.copy-config-field.switch-line small{margin-top:4px}
 .copy-condition .mm-checkbox{margin-inline-end:auto}.copy-condition .mm-input-number{width:85px;min-width:55px}
 .copy-config-field.single-number{display:flex;align-items:center;gap:12px}.copy-config-field.single-number .mm-input-number{width:120px}
 .copy-config-grid>label .mm-input-number,.copy-config-field:not(.single-number)>.mm-input-number{width:100%}
@@ -26,14 +26,14 @@
 .mm-copy-settings :is(.mm-pro-table__body,.mm-table__scroll){min-width:0}
 
 .copy-pair{display:flex;align-items:center;white-space:nowrap}.copy-pair img{width:20px;height:20px;border-radius:50%;margin-right:6px}.copy-pair small{color:var(--mm-color-text-muted)}
-.copy-tag-help dt{font-weight:600;color:var(--mm-color-text)}.copy-tag-help dd{margin:3px 0 12px}
+.copy-tag-help dt{font-weight:var(--mm-font-weight-semibold);color:var(--mm-color-text)}.copy-tag-help dd{margin:3px 0 12px}
 @media(max-width:600px){.mm-copy-settings-fields{grid-template-columns:1fr}}
 
 .mm-copy-settings-field :is(.mm-select,.mm-input-number){width:100%}
 .copy-coin-periods{min-width:0;margin:0;padding:8px;border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-md)}
 .copy-coin-periods .mm-checkbox{margin-inline-end:8px}
 .copy-coin-footer{align-self:center;margin-inline-end:auto;color:var(--mm-color-text-muted);text-align:start}
-.copy-grade-scope,.copy-coin-periods small{color:var(--mm-color-text-muted);font-size:12px}
+.copy-grade-scope,.copy-coin-periods small{color:var(--mm-color-text-muted);font-size:var(--mm-font-size-sm)}
 .copy-player-config{background:transparent;border:0}
 .copy-player-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .copy-player-panel,.copy-player-summary,.copy-player-config>.copy-config-head{border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-md);background:var(--mm-color-panel);padding:14px;margin-bottom:12px}
@@ -47,12 +47,11 @@
 
 .copy-coin-dialog{box-sizing:border-box}
 .copy-coin-dialog .mm-dialog__header{box-sizing:border-box;min-height:74px;padding:14px 20px}
-.copy-coin-dialog .mm-dialog__title{font-size:16px}
 .copy-coin-dialog .mm-dialog__body{padding:20px}
 .copy-coin-dialog .mm-copy-settings-fields{gap:16px}
 .copy-coin-dialog .mm-copy-settings-field{gap:4px}
-.copy-coin-dialog .mm-copy-settings-field>span{font-weight:600;font-size:11px;color:var(--mm-color-text-muted)}
-.copy-coin-dialog .mm-copy-settings-field small{font-size:10.5px;line-height:1.4}
+.copy-coin-dialog .mm-copy-settings-field>span{font-weight:var(--mm-font-weight-semibold);font-size:var(--mm-font-size-sm);color:var(--mm-color-text-muted)}
+.copy-coin-dialog .mm-copy-settings-field small{font-size:var(--mm-font-size-xs);line-height:1.4}
 .copy-coin-dialog .mm-dialog__footer{box-sizing:border-box;min-height:64px;padding:12px 20px}
 
 .copy-coin-overlay.has-mask{backdrop-filter:none;background:rgb(5 12 16 / 78%)}

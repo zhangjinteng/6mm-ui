@@ -8,8 +8,8 @@
   box-sizing: border-box;
 }
 
-/* Component typography takes precedence regardless of bundle order. */
-:where(.mm-ui, [data-mm-component]) {
+.mm-ui,
+[data-mm-component] {
   color: var(--mm-color-text);
   font-family: var(--mm-font-family);
   font-size: var(--mm-font-size-md);

@@ -15,9 +15,10 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      { find: /^@work-gpt\/6mm-ui$/, replacement: fileURLToPath(new URL('./src/index.ts', import.meta.url)) },
+    ],
   },
   build: {
     emptyOutDir: true,
@@ -33,7 +34,8 @@ export default defineConfig({
       name: 'MmUI',
     },
     rollupOptions: {
-      external: id => id === 'vue' || id === 'vue-router' || id === 'element-plus' || id.startsWith('element-plus/') || id === '@element-plus/icons-vue' || id.startsWith('@tiptap/') || id === '@lucide/vue',
+      // Lazy copy pages reuse the public UI entry without moving shared component CSS into their chunks.
+      external: id => id === '@work-gpt/6mm-ui' || id === 'vue' || id === 'vue-router' || id === 'element-plus' || id.startsWith('element-plus/') || id === '@element-plus/icons-vue' || id.startsWith('@tiptap/') || id === '@lucide/vue',
     },
     sourcemap: true,
   },

@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { MmButton } from '../button'
-import { MmCheckbox } from '../checkbox'
-import { MmInputNumber } from '../input-number'
-import { MmSegmented } from '../segmented'
-import { MmSelect } from '../select'
+import { MmButton, MmCheckbox, MmInputNumber, MmSegmented, MmSelect } from '@work-gpt/6mm-ui'
 import SettingSwitch from './SettingSwitch.vue'
 import { games } from './settings-catalog'
 import { validateFields, type Business, type SettingField, type Values } from './settings-model'

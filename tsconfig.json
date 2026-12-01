@@ -4,6 +4,9 @@
     "useDefineForClassFields": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "paths": {
+      "@work-gpt/6mm-ui": ["./src/index.ts"]
+    },
     "strict": true,
     "jsx": "preserve",
     "resolveJsonModule": true,

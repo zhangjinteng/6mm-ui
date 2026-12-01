@@ -1,14 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { MmButton } from '../button'
-import { MmDrawer } from '../drawer'
-import { MmTable } from '../table'
-import { MmProTable } from '../pro-table'
+import { MmButton, MmDrawer, MmIcon, MmProTable, MmTable, MmTag } from '@work-gpt/6mm-ui'
 import type { QueryBarField, QueryBarValue } from '../query-bar'
-import { MmIcon } from '../icon'
 import type { TableSortState } from '../table'
 import { choice, ownerFields, sortPeopleRows } from '../copy-workspace/people-tables'
-import { MmTag } from '../tag'
 import { filterApplications, applicationCheck } from './preview'
 import type { Application, Decision, Host } from './preview'
 
@@ -159,11 +154,11 @@ async function confirm() {
 <style scoped>
 .copy-applications { min-width:0; color:var(--mm-text-primary,inherit) }
 .copy-actions { display:flex; align-items:center; gap:12px }
-.copy-applications h1 { margin:0; font-size:20px }
+.copy-applications h1 { margin:0; font-size:var(--mm-font-size-xl) }
 .copy-link { padding:0; border:0; background:none; color:var(--mm-color-primary,#2877c6); cursor:pointer; font:inherit }
 .copy-link:hover { text-decoration:underline }
 .copy-actions { justify-content:flex-end }
-.copy-details h3 { margin:20px 0 10px; font-size:15px }
+.copy-details h3 { margin:20px 0 10px; font-size:var(--mm-font-size-md) }
 .copy-details dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin:0 }
 .copy-subtitle,.copy-details dt {color:var(--mm-color-text-muted)}
 .copy-details dd {margin-top:4px}

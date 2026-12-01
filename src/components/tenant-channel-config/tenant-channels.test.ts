@@ -1,5 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { message } from '../../services/message'
+vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { nextTick } from 'vue'
 import SocialChannels from './SocialChannels.vue'
 import TenantChannelSettings from './TenantChannelSettings.vue'
@@ -70,6 +72,8 @@ describe('tenant channel settings page', () => {
     await wrapper.find('input').setValue('https://x.com/unsaved')
     await button(wrapper, '保存配置').trigger('click'); await flushPromises()
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('https://x.com/unsaved')
+    expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
+    expect(wrapper.find('footer [role="alert"]').exists()).toBe(false)
     await button(wrapper, '放弃并重新加载').trigger('click'); await flushPromises()
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('https://x.com/alpha')
     wrapper.unmount()
@@ -88,5 +92,6 @@ describe('tenant channel settings page', () => {
     await button(wrapper, '保存配置').trigger('click'); await button(wrapper, '保存中').trigger('click')
     expect(save).toHaveBeenCalledTimes(1)
     resolve({ changed: true, detail: fixture() }); await flushPromises(); wrapper.unmount()
+    expect(message.success).toHaveBeenLastCalledWith('保存成功')
   })
 })

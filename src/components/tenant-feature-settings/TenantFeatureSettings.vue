@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import { message } from '../../services/message'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmIcon } from '../icon'
@@ -90,11 +91,16 @@ async function save(): Promise<void> {
     const features = Object.fromEntries(featureCodes.value.map(code => [code, draft.value[code]])) as TenantFeatureValues
     const result = await props.save({ site_id: detail.value.site_id, expected_updated_at: detail.value.expected_updated_at,
       ...(props.contentFeatures ? { expected_revision: detail.value.expected_revision } : {}), features })
-    if (!disposed) { accept(result.detail); emit('saved') }
+    if (!disposed) {
+      accept(result.detail)
+      if (props.fullPage) message.success(english.value ? 'Saved successfully' : '保存成功')
+      emit('saved')
+    }
   } catch (error) {
     if (!disposed) {
-      const message = (error as { response?: { data?: { msg?: unknown } } })?.response?.data?.msg
-      saveError.value = typeof message === 'string' ? `${message} ${copy.value.saveError}` : copy.value.saveError
+      const reason = (error as { response?: { data?: { msg?: unknown } } })?.response?.data?.msg
+      saveError.value = typeof reason === 'string' ? `${reason} ${copy.value.saveError}` : copy.value.saveError
+      if (props.fullPage) message.error(english.value ? 'Save failed. Please try again.' : '保存失败，请重试')
     }
   } finally { if (!disposed) saving.value = false }
 }
@@ -147,7 +153,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
       </div>
     </div>
     <footer class="mm-tenant-feature-settings__footer">
-      <span v-if="saveError" class="mm-tenant-feature-settings__feedback is-error" role="alert">{{ saveError }}</span>
+      <span v-if="saveError && !fullPage" class="mm-tenant-feature-settings__feedback is-error" role="alert">{{ saveError }}</span>
       <span v-else-if="detail" class="mm-tenant-feature-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty(changedCount) : copy.saved }}</span>
       <span v-else class="mm-tenant-feature-settings__feedback" />
       <MmButton v-if="saveError" :disabled="busy" @click="load(detail?.site_id)">{{ copy.discardReload }}</MmButton>

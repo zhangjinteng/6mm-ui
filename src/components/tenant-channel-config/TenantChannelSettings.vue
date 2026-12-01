@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import { message } from '../../services/message'
 import { MmButton } from '../button'
 import { MmIcon } from '../icon'
 import { MmLoading } from '../loading'
@@ -66,8 +67,16 @@ async function save(): Promise<void> {
   saving.value = true; saveError.value = ''
   try {
     const result = await props.save({ social_links: normalizeChannelLinks(draft.value), expected_updated_at: detail.value.expected_updated_at })
-    if (!disposed) accept(result.detail)
-  } catch { if (!disposed) saveError.value = copy.value.saveFailed }
+    if (!disposed) {
+      accept(result.detail)
+      message.success(english.value ? 'Saved successfully' : '保存成功')
+    }
+  } catch {
+    if (!disposed) {
+      saveError.value = copy.value.saveFailed
+      message.error(english.value ? 'Save failed. Please try again.' : '保存失败，请重试')
+    }
+  }
   finally { if (!disposed) saving.value = false }
 }
 function beforeUnload(event: BeforeUnloadEvent): void {
@@ -96,8 +105,7 @@ defineExpose({ hasUnsavedChanges: dirty })
     </div>
     <footer class="mm-tenant-channel-settings__footer">
       <div class="mm-tenant-channel-settings__feedback">
-        <span v-if="saveError" class="mm-social-channels__error" role="alert">{{ saveError }}</span>
-        <span v-else-if="detail" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />
+        <span v-if="detail" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />
           {{ !editable ? copy.readonly : dirty ? copy.dirty : copy.saved }}</span>
       </div>
       <MmButton v-if="saveError" :disabled="busy" @click="load">{{ copy.reload }}</MmButton>

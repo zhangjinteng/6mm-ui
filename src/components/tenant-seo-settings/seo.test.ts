@@ -1,6 +1,8 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
+import { message } from '../../services/message'
+vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { MmSelect } from '../select'
 import Seo from './TenantSeoSettings.vue'
 import SeoTranslations from './TenantSeoTranslations.vue'
@@ -110,6 +112,7 @@ describe('shared SEO page behavior', () => {
     await w.get('input[aria-label="首页标题"]').setValue('Again')
     await button(w, '保存配置').trigger('click'); await flushPromises()
     expect(save.mock.calls[1][0].expected_version).toBe(1); w.unmount()
+    expect(message.success).toHaveBeenLastCalledWith('保存成功')
   })
   it('keeps failed drafts and suppresses concurrent saves', async () => {
     let reject!: (e: Error) => void
@@ -120,7 +123,8 @@ describe('shared SEO page behavior', () => {
     expect(save).toHaveBeenCalledTimes(1)
     expect(w.get('input[aria-label="首页标题"]').attributes('disabled')).toBeDefined()
     reject(new Error('conflict')); await flushPromises()
-    expect(w.text()).toContain('保存失败，修改已保留')
+    expect(w.text()).not.toContain('保存失败，修改已保留')
+    expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
     expect(w.get<HTMLInputElement>('input[aria-label="首页标题"]').element.value).toBe('Keep'); w.unmount()
   })
   it('enforces both host and server read-only permissions', async () => {

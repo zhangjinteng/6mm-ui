@@ -1,6 +1,8 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
+import { message } from '../../services/message'
+vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { MmSelect } from '../select'
 import { MmDatePicker } from '../date-picker'
 import Settings from './TenantComplianceSettings.vue'
@@ -114,6 +116,7 @@ describe('shared compliance editor', () => {
         await button(w, '保存配置').trigger('click'); await flushPromises()
         expect(save.mock.calls[0][0]).toEqual({ site_id: '10', expected_revision: 'a'.repeat(64), profile: { ...detail().profile, legal_entity_name: 'Updated' }, agreements: detail().agreements.map(({ agreement_type, mode, is_enabled, url }) => ({ agreement_type, mode, is_enabled, url })) })
         expect(w.emitted('saved')).toHaveLength(1)
+        expect(message.success).toHaveBeenLastCalledWith('保存成功')
         await w.get('input[aria-label="公司主体名称"]').setValue('Again')
         await button(w, '保存配置').trigger('click'); await flushPromises()
         expect(save.mock.calls[1][0].expected_revision).toBe('b'.repeat(64)); w.unmount()
@@ -152,7 +155,8 @@ describe('shared compliance editor', () => {
         expect(save).toHaveBeenCalledTimes(1)
         expect(w.get('input[aria-label="公司主体名称"]').attributes('disabled')).toBeDefined()
         fail(new Error('network')); await flushPromises()
-        expect(w.text()).toContain('保存未确认')
+        expect(w.text()).not.toContain('保存未确认')
+        expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
         expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
         expect(w.get<HTMLInputElement>('input[aria-label="公司主体名称"]').element.value).toBe('Keep')
         await button(w, '重新加载核验').trigger('click'); await nextTick()
@@ -165,7 +169,8 @@ describe('shared compliance editor', () => {
             await w.get('input[aria-label="公司主体名称"]').setValue('Keep')
             await button(w, '保存配置').trigger('click'); await flushPromises()
             await w.get('input[aria-label="公司主体名称"]').setValue('Still keep')
-            expect(w.text()).toContain('配置已改变')
+            expect(w.text()).not.toContain('配置已改变')
+            expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
             expect(button(w, '保存配置').attributes('disabled')).toBeDefined(); w.unmount()
         }
     })

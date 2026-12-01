@@ -1,6 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
+import { message } from '../../services/message'
+vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { MmSelect } from '../select'
 import TenantBrandSettings from './TenantBrandSettings.vue'
 import { brandDomainError, brandDomainsEqual, normalizeBrandDomains, type TenantBrandDetail } from './model'
@@ -194,6 +196,7 @@ describe('shared tenant brand settings', () => {
       { domain: 'one.example', is_primary: true }, { domain: 'backup.example', is_primary: false },
     ] })
     expect(wrapper.emitted('saved')).toHaveLength(1)
+    expect(message.success).toHaveBeenLastCalledWith('保存成功')
     expect(button(wrapper, '保存配置').attributes('disabled')).toBeDefined()
     wrapper.unmount()
   })
@@ -263,7 +266,8 @@ describe('shared tenant brand settings', () => {
     await button(wrapper, '重新加载').trigger('click'); await flushPromises()
     await button(wrapper, '添加域名').trigger('click'); await wrapper.get('input[aria-label="访问域名 2"]').setValue('draft.example')
     await button(wrapper, '保存配置').trigger('click'); await button(wrapper, '确认保存').trigger('click'); await flushPromises()
-    expect(wrapper.text()).toContain('保存失败')
+    expect(wrapper.text()).not.toContain('保存失败')
+    expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
     expect((wrapper.get('input[aria-label="访问域名 2"]').element as HTMLInputElement).value).toBe('draft.example')
     await button(wrapper, '放弃并重新加载').trigger('click'); await flushPromises()
     expect(wrapper.findAll('input[aria-label^="访问域名 "]')).toHaveLength(1)

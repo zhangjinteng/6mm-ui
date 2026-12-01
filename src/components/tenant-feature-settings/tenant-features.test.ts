@@ -1,6 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
+import { message } from '../../services/message'
+vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { MmSelect } from '../select'
 import TenantFeatureSettings from './TenantFeatureSettings.vue'
 import { tenantFeatureCatalogue, type TenantFeatureSettingsDetail, type TenantFeatureSaveInput } from './model'
@@ -106,6 +108,7 @@ describe('tenant frontend-entry switches', () => {
     expect(button(wrapper, '保存配置').attributes('disabled')).toBeDefined()
     await wrapper.get('[role="switch"]').trigger('click'); await button(wrapper, '保存配置').trigger('click'); await flushPromises()
     expect(save.mock.calls[1][0].expected_updated_at).toBe('2026-11-03T10:00:00Z')
+    expect(message.success).toHaveBeenLastCalledWith('保存成功')
     wrapper.unmount()
   })
 
@@ -130,7 +133,8 @@ describe('tenant frontend-entry switches', () => {
   it('preserves drafts after save failure and supports explicit reload', async () => {
     const wrapper = mount(TenantFeatureSettings, { ...options, props: { load: async () => fixture(), save: vi.fn().mockRejectedValue(new Error('conflict')) } })
     await flushPromises(); await wrapper.get('[role="switch"]').trigger('click'); await button(wrapper, '保存配置').trigger('click'); await flushPromises()
-    expect(wrapper.text()).toContain('保存失败')
+    expect(wrapper.text()).not.toContain('保存失败')
+    expect(message.error).toHaveBeenLastCalledWith('保存失败，请重试')
     expect(wrapper.get('[role="switch"]').attributes('aria-checked')).toBe('false')
     await button(wrapper, '放弃并重新加载').trigger('click'); await flushPromises()
     expect(wrapper.get('[role="switch"]').attributes('aria-checked')).toBe('true'); wrapper.unmount()

@@ -1,4 +1,4 @@
-import { _a as e, sa as t } from "./src-BnxTKV3Q.js";
+import { aa as e, ha as t } from "./src-0k103kvp.js";
 import { i as n, u as r } from "./Loading-DsPriS-4.js";
 import { i as ee, n as te, r as ne } from "./finance-view-DzlB4FNp.js";
 import { t as re } from "./data-Czci7yd1.js";
@@ -208,8 +208,8 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				type: "date-range"
 			})), n;
 		}), vt = a(() => _t.value.map((e) => e.key)), yt = a(() => {
-			let n = e();
-			return P.value.period === "custom" ? P.value.date : [t(n, 1 - Number(P.value.period || 30)), n];
+			let n = t();
+			return P.value.period === "custom" ? P.value.date : [e(n, 1 - Number(P.value.period || 30)), n];
 		}), bt = a(() => {
 			if (!D.value) {
 				let e = se(A.value, P.value);
@@ -847,4 +847,4 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 //#endregion
 export { x as default };
 
-//# sourceMappingURL=OperationsPreview-CS1XnDUn.js.map
+//# sourceMappingURL=OperationsPreview-DZ8WU4e5.js.map

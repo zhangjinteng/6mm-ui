@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { MmButton } from '../button'
+import { message } from '../../services/message'
 import { MmDatePicker } from '../date-picker'
 import type { DatePickerValue } from '../date-picker-panel'
 import { MmDialog } from '../dialog'
@@ -184,6 +185,7 @@ async function save() {
         if (current !== generation) return
         applyDetail(r.detail)
         saveState.value = 'saved'
+        if (props.fullPage) message.success('保存成功')
         emit('saved')
     } catch (e: unknown) {
         if (current !== generation) return
@@ -195,6 +197,7 @@ async function save() {
             )
             saveState.value = 'failed'
         } else saveState.value = 'uncertain'
+        if (props.fullPage) message.error('保存失败，请重试')
         await locateError()
     } finally {
         saving.value = false
@@ -480,8 +483,8 @@ onBeforeUnmount(() => {
                     role="status"
                     aria-live="polite"
                     class="save-status"
-                    :class="{ invalid: Object.keys(errors).length || saveState === 'uncertain' }"
-                    >{{ statusText }}</span
+                    :class="{ invalid: (!fullPage || !saveState) && (Object.keys(errors).length || saveState === 'uncertain') }"
+                    >{{ fullPage && (saveState === 'failed' || saveState === 'uncertain' || errors.expected_revision) ? '有未保存的修改' : statusText }}</span
                 ><mm-button :disabled="saving || (fullPage && (!dirty || saveState === 'uncertain' || Boolean(errors.expected_revision)))" @click="fullPage ? discardDraft() : closeEditor()">{{
                     fullPage ? '放弃修改' : canSave ? '取消' : '关闭'
                 }}</mm-button

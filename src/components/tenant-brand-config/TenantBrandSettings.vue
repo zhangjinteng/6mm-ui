@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import { message } from '../../services/message'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmIcon } from '../icon'
@@ -47,6 +48,7 @@ const copy = computed(() => english.value ? {
 const id = useId()
 const detail = ref<TenantBrandDetail | null>(null)
 const loading = ref(false), saving = ref(false), loadFailed = ref(false), saveError = ref('')
+const uploadFailed = ref(false)
 const selectedSiteId = ref(''), pendingSiteId = ref('')
 const confirmVisible = ref(false), switchVisible = ref(false)
 const draft = ref<BrandDomainDraft[]>([])
@@ -142,7 +144,7 @@ function confirmSave(): void {
 }
 async function submit(): Promise<void> {
   if (busy.value || !editable.value || !brandDraftDirty.value || validationError.value || !selectedSite.value || loadFailed.value) return
-  saving.value = true; saveError.value = ''
+  saving.value = true; saveError.value = ''; uploadFailed.value = false
   const site = selectedSite.value
   const domains = normalizeBrandDomains(draft.value)
   const brand = site.brand_revision ? { expected_brand_revision: site.brand_revision, template_id: templateId.value,
@@ -158,12 +160,15 @@ async function submit(): Promise<void> {
     site.color_primary = colorOverride.value
     Object.assign(site, { template_id: templateId.value, logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null })
     if (result.changed) site.updated_at = result.updated_at ?? new Date().toISOString()
-    useSite(site); confirmVisible.value = false; emit('saved')
+    useSite(site); confirmVisible.value = false
+    if (props.fullPage) message.success(english.value ? 'Saved successfully' : '保存成功')
+    emit('saved')
   } catch (error) {
     if (!disposed) {
       const response = error as { response?: { data?: { msg?: unknown } } }
-      const message = response?.response?.data?.msg
-      saveError.value = typeof message === 'string' ? `${message} ${copy.value.saveFailed}` : copy.value.saveFailed
+      const reason = response?.response?.data?.msg
+      saveError.value = typeof reason === 'string' ? `${reason} ${copy.value.saveFailed}` : copy.value.saveFailed
+      if (props.fullPage) message.error(english.value ? 'Save failed. Please try again.' : '保存失败，请重试')
       confirmVisible.value = false
     }
   } finally { if (!disposed) saving.value = false }
@@ -190,6 +195,7 @@ function emailSaved(detail: TenantEmailConfig): void {
 }
 function uploadError(error: unknown): void {
   const failure = error as { message?: string; response?: { data?: { msg?: string } } }
+  uploadFailed.value = true
   saveError.value = failure?.response?.data?.msg || failure?.message || '图片上传失败，请重试'
 }
 function beforeUnload(event: BeforeUnloadEvent): void { if (dirty.value || uploading.value) { event.preventDefault(); event.returnValue = '' } }
@@ -292,7 +298,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       </div>
     </div>
     <footer v-if="activeTab !== 'email'" class="mm-tenant-brand-settings__footer">
-      <span v-if="saveError" class="mm-tenant-brand-settings__feedback is-error" role="alert">{{ saveError }}</span>
+      <span v-if="saveError && (!fullPage || uploadFailed)" class="mm-tenant-brand-settings__feedback is-error" role="alert">{{ saveError }}</span>
       <span v-else class="mm-tenant-brand-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty : copy.saved }}</span>
       <MmButton v-if="saveError" :disabled="busy" @click="load">{{ copy.discardReload }}</MmButton>
       <MmButton v-if="fullPage" :disabled="busy || !brandDraftDirty || !editable" @click="discard">{{ copy.discard }}</MmButton>

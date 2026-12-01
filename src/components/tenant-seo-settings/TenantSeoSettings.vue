@@ -283,10 +283,13 @@ async function save() {
         }
         else detail.value = { ...detail.value, ...JSON.parse(JSON.stringify(draft.value)), version: result.version }
         baseline.value = JSON.stringify(draft.value)
-        message.success('SEO 配置已保存')
+        message.success(props.fullPage ? '保存成功' : 'SEO 配置已保存')
         emit('saved')
     } catch {
-        if (current === generation) saveFailed.value = true
+        if (current === generation) {
+            saveFailed.value = true
+            if (props.fullPage) message.error('保存失败，请重试')
+        }
     } finally {
         savingConfig.value = false
     }
@@ -494,7 +497,7 @@ onBeforeUnmount(() => {
                         </div>
                     </section>
                     <mm-alert
-                        v-if="saveFailed"
+                        v-if="saveFailed && !fullPage"
                         type="error"
                         :closable="false"
                         description="保存失败，修改已保留。若提示版本冲突，请重新打开配置后再编辑。"

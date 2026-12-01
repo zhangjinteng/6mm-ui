@@ -5,3 +5,6 @@
 .cw-dl { display:grid; grid-template-columns:minmax(8rem,1fr) 2fr; gap:8px 16px; margin:12px 0 22px }
 .cw-dl dt { color:var(--mm-color-text-muted) }
 .cw-dl dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.cw-fin .copy-full-list .mm-table tbody td { box-sizing:border-box; height:44px; padding:6px 10px }
+.cw-fin .copy-full-list .mm-table .is-fixed-right { min-width:46px; padding-inline:6px; text-align:center }
+.cw-hint { display:inline-flex; vertical-align:middle; margin-inline-start:3px }

@@ -8,7 +8,7 @@ export type Leader = Owner & {
   key: string; id: string; uid: string; executionUid: string; account: string; nickname: string
   business: Business; grade: string; locked: boolean; service: string; needsConsent: boolean
   restrictions: Restriction[]; roi: string; pnl: string; equity: string; drawdown: string
-  winRate: string; applied: string; lastOrder: string
+  winRate: string; applied: string; lastOrder: string; description?: string
 }
 export type Follow = Owner & {
   id: string; uid: string; executionUid: string; nickname: string; follower: string; leaderId: string; leaderKey: string
@@ -16,7 +16,7 @@ export type Follow = Owner & {
   pnl: string; equity: string; fee: string; reserve: string; started: string; ended: string
 }
 export type Trial = Pick<Follow,'ownerId'|'ownerType'|'ownerName'|'uid'|'leaderKey'|'leaderId'|'nickname'|'business'|'product'|'started'> & {
-  id: string; account: string; status: string; budget: string; equity: string; pnl: string; roi: string; counts: string; ended: string
+  id: string; account: string; status: string; budget: string; equity: string; pnl: string; roi: string; counts: string; ended: string; endRequested?: string; seatStatus?: string; progress?: string; balance?: string; available?: string; occupied?: string
 }
 export type Change = Owner & {
   id: string; leaderKey: string; leaderId: string; nickname: string; uid: string; business: Business

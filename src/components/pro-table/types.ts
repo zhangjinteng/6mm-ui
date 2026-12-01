@@ -59,6 +59,7 @@ export interface ProTableProps<Row extends TableRow = TableRow> {
   filterDrawerTitle?: string;
   filters?: QueryBarValue;
   inlineQueryFieldKeys?: string[];
+  keepEmptyHeader?: boolean;
   lastUpdatedAt?: Date | string;
   loading?: boolean;
   maxHeight?: number | string;

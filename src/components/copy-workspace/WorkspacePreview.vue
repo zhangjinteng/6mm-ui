@@ -35,4 +35,9 @@ function navigate(id:string, reference?:string) {
     <p v-if="!current" role="status">{{locale === 'en-US' ? 'Page unavailable for this account.' : '当前身份无法访问此页面。'}}</p>
   </div>
 </template>
-<style scoped>.copy-workspace{min-width:0;color:var(--mm-color-text)}</style>
+<style scoped>.copy-workspace{min-width:0;color:var(--mm-color-text);container-type:inline-size}
+.copy-workspace:has(.copy-full-list),.copy-workspace>:has(>.copy-full-list){height:100%;min-height:340px}
+.copy-workspace :deep(.mm-query-bar__field--segmented){display:flex;align-items:center;gap:3px;flex-basis:auto;width:max-content;min-width:max-content;padding-inline-start:6px;background:var(--mm-color-panel);border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-sm)}
+.copy-workspace :deep(.mm-query-bar__field--segmented>.mm-query-bar__label){position:static;width:auto;height:auto;clip:auto;clip-path:none;margin:0;color:var(--mm-color-text-muted);font-size:11px}
+.copy-workspace :deep(.mm-query-bar__field--segmented>.mm-segmented){width:auto;border:0}
+</style>

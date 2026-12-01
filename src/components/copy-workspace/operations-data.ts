@@ -18,7 +18,7 @@ export function selectOperationRows(rows:OperationRow[],filters:QueryBarValue) {
   return rows.filter(row=>Object.entries(filters).every(([k,v])=>{
     if(v===undefined||v===null||v==='') return true
     const text=String(v).trim().toLowerCase()
-    if(k==='keyword') return ['id','uid','leaderUid','nickname','leaderId','relation','account','sourceOrder','followOrder','execution','settlement','transfer','symbol','basis'].some(key=>contains(row[key],text))
+    if(k==='keyword') return ['id','uid','leaderUid','nickname','leaderId','relation','account','sourceOrder','followOrder','execution','settlement','transfer','symbol','basis','executionUid','relatedId'].some(key=>contains(row[key],text))
     if(k==='leader') return ['nickname','leaderId','leaderUid'].some(key=>contains(row[key],text))
     if(k==='date' && Array.isArray(v)) return (!v[0]||row.time.slice(0,10)>=v[0])&&(!v[1]||row.time.slice(0,10)<=v[1])
     return k==='account'?contains(row.account,text):row[k]===v

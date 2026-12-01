@@ -26,6 +26,11 @@
 .mm-pro-table.is-fill-height .mm-pro-table__body > .mm-table { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
 .mm-pro-table.is-fill-height .mm-pro-table__body > .mm-table .mm-table__viewport { min-height: 0; flex: 1 1 auto; }
 .mm-pro-table.is-fill-height .mm-pro-table__body > .mm-table .mm-table__scroll { min-height: 0; flex: 1 1 auto; }
+/* Keep the existing empty state below the regular scrollable column header. */
+.mm-pro-table__body.has-empty-header { flex-direction: column; }
+.mm-pro-table .mm-pro-table__body.has-empty-header > .mm-table { height: auto; flex: 0 0 auto; }
+.mm-pro-table__body.has-empty-header .mm-table__scroll { display: none; }
+.mm-pro-table__body.has-empty-header .mm-table__header-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 .mm-pro-table.is-fill-height .mm-pro-table__body > .mm-pro-table__state { width: 100%; min-height: 0; flex: 1 1 auto; }
 .mm-pro-table__state { min-height: 284px; display: grid; place-items: center; align-content: center; gap: 8px; padding: 32px; text-align: center; }
 .mm-pro-table__state.is-overlay { position: absolute; z-index: 4; inset: 0; min-height: 100%; background: color-mix(in srgb, var(--mm-color-panel) 96%, transparent); }

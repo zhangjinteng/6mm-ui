@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<ProTableProps<Row>>(), {
   filterDrawerSubtitle: undefined,
   filters: undefined,
   inlineQueryFieldKeys: undefined,
+  keepEmptyHeader: false,
   lastUpdatedAt: undefined,
   loading: false,
   maxHeight: 520,
@@ -179,6 +180,7 @@ const stateType = computed<"empty" | "error" | "loading" | undefined>(() => {
   if (!hasRows.value) return "empty";
   return undefined;
 });
+const showEmptyHeader = computed(() => props.keepEmptyHeader && stateType.value === "empty" && visibleColumns.value.length > 0);
 const tableSlotNames = computed(() =>
   Object.keys(slots).filter(
     (name) =>
@@ -432,9 +434,9 @@ function stateCopy(): {
       </button>
     </div>
 
-    <div class="mm-pro-table__body">
+    <div class="mm-pro-table__body" :class="{ 'has-empty-header': showEmptyHeader }">
       <MmTable
-        v-if="hasRows"
+        v-if="hasRows || showEmptyHeader"
         :bordered="bordered"
         :columns="visibleColumns"
         :data="data"

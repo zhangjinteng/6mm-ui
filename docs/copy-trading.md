@@ -29,3 +29,7 @@ const emit = defineEmits<{ navigate: [page: string, reference?: string] }>()
 | `navigate(page, reference?)` | 宿主在已授权的菜单中解析目标并跳转。 |
 
 仅嵌入审核列表时使用 `MmCopyApplicationsPreview`，传入同样的 `host`、`data`。宿主提供 `applications` 即可查看记录，实现 `decideApplication` 后可以提交审核。设置保存、资格变更和核查操作也由宿主接收，成功后由宿主刷新对应数据。服务端负责权限和归属校验。完整字段见[数据接口](../src/components/copy-workspace/data.ts)。
+
+币种配置按玩法调用 `settings.symbolsFor(product)` 取得可见交易对，`coinFields(product, symbol)` 提供该币种的取值范围和可选周期。合约编辑使用 `on`、`maxLeverage`、`maxOrder`、`symbolCap`。最后一项允许传空字符串，表示本级未加限额。实际执行仍受原合约和上级限制。预测使用 `on`、`maxOrder`、`symbolCap`，支持周期的玩法还传入对应的 `period…` 开关。
+
+管理端演示数据由各宿主在测试构建中加载。总后台前端演示页通过 `frontendGroups` 接收分组字段，`settings.demo` 只用于该页的演示操作。交易、划转和正式开户走各自业务接口。

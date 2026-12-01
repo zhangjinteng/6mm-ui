@@ -1,4 +1,11 @@
 const english: Record<string, string> = {
+  全部:'All',全部符合:'All checks passed',不符合:'Failed checks',检查结果:'Check result',提交时间:'Submitted at',
+  基本信息:'Basic information',历史审核:'Review history',申请状态:'Application status',来源:'Source',用户UID:'User UID',
+  申请业务:'Product applied for',申请检查:'Application checks',检查项:'Check',条件:'Condition',方式:'Method',时间:'Time',说明:'Description',管理操作:'Management actions',暂无记录:'No records',
+  审核申请:'Review application',查看详情:'View details',搜索或选择归属名称:'Search or select an owner',
+  审核说明:'Review guidance',审核意见:'Review comments',
+  '驳回原因向申请人展示，内部备注仅供管理人员查看。':'The applicant can see the rejection reason. Only administrators can see internal notes.',
+  '按本申请留存门槛复核；通过开通对应业务资格及持续配置，不划转资金。':'Check the criteria saved with this application. Approval enables the product qualification and its settings without transferring funds.',
   申请审核:'Application review', 申请编号:'Application ID',
   带单昵称:'Leader nickname', 归属类型:'Owner type', 归属名称:'Owner name', 申请次数:'Attempt',
   申请产品:'Product', 自动检查结果:'Automatic check', 审核方式:'Review method', 审核状态:'Status',

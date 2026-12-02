@@ -14,8 +14,8 @@ import TenantEmailSettings from './TenantEmailSettings.vue'
 import DomainBindingPanel from './DomainBindingPanel.vue'
 const managedDomains = ref<string[]>([])
 import type { TenantEmailConfig } from './model'
-import themeOnePreview from './previews/template-1-light.svg'
-import themeTwoPreview from './previews/template-2-light.svg'
+import themeOnePreview from './previews/template-1-light.png'
+import themeTwoPreview from './previews/template-2-light.png'
 import { brandDomainError, brandDomainsEqual, normalizeBrandDomains, type BrandDomainDraft, type BrandDomainSite,
   type TenantBrandDetail, type TenantBrandSettingsProps } from './model'
 
@@ -258,7 +258,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
               <legend>{{ english ? 'Website template' : '网站模板' }}</legend>
               <div class="mm-tenant-brand-settings__theme-grid">
                 <label v-for="theme in themes" :key="theme.id" class="mm-tenant-brand-settings__theme" :class="{ 'is-selected': templateId === theme.id }">
-                  <img :src="theme.preview" :alt="english ? theme.english : theme.name" width="640" height="400" />
+                  <img :src="theme.preview" :alt="english ? theme.english : theme.name" width="1536" height="736" />
                   <span><input v-model="templateId" type="radio" :name="`${id}-theme`" :value="theme.id" /><strong>{{ english ? theme.english : theme.name }}</strong><MmIcon v-if="templateId === theme.id" name="circle-check" :size="16" /></span>
                 </label>
               </div>

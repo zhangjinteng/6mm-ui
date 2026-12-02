@@ -42,13 +42,15 @@
 .mm-tenant-brand-settings__themes { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mm-tenant-brand-settings__themes legend, .mm-tenant-brand-settings__asset h3 { font-size: 14px; font-weight: 650; margin: 0 0 10px; padding: 0; }
 .mm-tenant-brand-settings__hint { color: var(--mm-color-text-muted); font-size: 12px; line-height: 1.7; margin: 0 0 12px; }
-.mm-tenant-brand-settings__theme-grid, .mm-tenant-brand-settings__image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mm-tenant-brand-settings__theme-grid, .mm-tenant-brand-settings__image-grid { display: grid; gap: 16px; }
+.mm-tenant-brand-settings__theme-grid { grid-template-columns: repeat(auto-fill, min(370px, 100%)); }
+.mm-tenant-brand-settings__image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mm-tenant-brand-settings__theme { overflow: hidden; border: 1px solid var(--mm-color-line); border-radius: 10px; cursor: pointer; transition: border-color .15s; }
 .mm-tenant-brand-settings__theme.is-selected { border-color: var(--mm-color-primary); }
 .mm-tenant-brand-settings__theme:has(input:focus-visible) { outline: 2px solid var(--mm-color-primary); outline-offset: -2px; }
 .mm-tenant-brand-settings__theme:has(input:focus-visible) input:focus-visible { outline: none; }
 .mm-tenant-brand-settings__themes:disabled .mm-tenant-brand-settings__theme { cursor: default; opacity: .7; }
-.mm-tenant-brand-settings__theme > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; background: #fff; }
+.mm-tenant-brand-settings__theme > img { display: block; width: 100%; height: auto; }
 .mm-tenant-brand-settings__theme > span { display: flex; align-items: center; gap: 8px; padding: 12px; border-top: 1px solid var(--mm-color-line); }
 .mm-tenant-brand-settings__theme input { accent-color: var(--mm-color-primary); }
 .mm-tenant-brand-settings__theme .mm-icon { margin-left: auto; color: var(--mm-color-primary); }
@@ -58,7 +60,7 @@
 @media (max-width: 600px) {
   .mm-tenant-brand-settings__tabs { gap: 12px; padding: 0 12px; flex-wrap: wrap; }
   .mm-tenant-brand-settings__tabs > button { gap: 5px; font-size: 12px; white-space: nowrap; }
-  .mm-tenant-brand-settings__theme-grid, .mm-tenant-brand-settings__image-grid { grid-template-columns: minmax(0, 1fr); }
+  .mm-tenant-brand-settings__image-grid { grid-template-columns: minmax(0, 1fr); }
   .mm-tenant-brand-settings__header { flex-wrap: wrap; }
   .mm-tenant-brand-settings__updated { margin-left: 58px; align-items: flex-start; }
   .mm-tenant-brand-settings__row { flex-wrap: wrap; gap: 10px; }

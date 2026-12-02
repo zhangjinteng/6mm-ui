@@ -1,6 +1,6 @@
 {
   "name": "@work-gpt/6mm-ui",
-  "version": "1.2.73",
+  "version": "1.2.74",
   "description": "Vue 3 component library for 6MM products",
   "type": "module",
   "main": "./dist/index.js",
@@ -94,6 +94,7 @@
     "@tiptap/extension-text-style": "^3.32.0",
     "@tiptap/pm": "^3.32.0",
     "@tiptap/starter-kit": "^3.32.0",
-    "@tiptap/vue-3": "^3.32.0"
+    "@tiptap/vue-3": "^3.32.0",
+    "tldts": "7.4.8"
   }
 }

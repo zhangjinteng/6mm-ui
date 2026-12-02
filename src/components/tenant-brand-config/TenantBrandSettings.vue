@@ -73,6 +73,8 @@ let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
 const manualDomains = computed(() => detail.value?.domain_mode === 'manual')
+const showDomainRoles = ref(false)
+const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
 const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
 const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== (selectedSite.value.template_id ?? 'template-1')
@@ -95,7 +97,7 @@ const updatedAt = computed(() => {
   }).format(date)
 })
 function useSite(site: BrandDomainSite): void {
-  if (selectedSiteId.value !== site.site_id) managedDomains.value = []
+  if (selectedSiteId.value !== site.site_id) { managedDomains.value = []; showDomainRoles.value = false }
   selectedSiteId.value = site.site_id
   colorOverride.value = site.color_primary ?? null
   logoText.value = site.logo_text ?? ''
@@ -237,25 +239,28 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
         <template v-else>
           <DomainBindingPanel v-if="!manualDomains && bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
             :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
-            :save-quota="saveDomainQuota"
+            :save-quota="saveDomainQuota" :published="selectedSite.domains.map(row=>row.domain)"
             @updated="managedDomains=$event" @publication="load" />
           <p v-if="validationError && activeTab === 'domains'" class="mm-tenant-brand-settings__validation" role="alert">{{ validationError }}</p>
-          <p v-if="!draft.length && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ copy.empty }}</p>
-          <fieldset v-show="activeTab === 'domains' && draft.length" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
+          <p v-if="!draft.length && !managedDomains.length && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ copy.empty }}</p>
+          <MmButton v-if="hasRoleToggle && draft.length && editable && activeTab==='domains'" size="sm" :aria-expanded="showDomainRoles" @click="showDomainRoles=!showDomainRoles">{{english?'Primary domain settings':'主域名设置'}}</MmButton>
+          <fieldset v-show="activeTab === 'domains' && draft.length && (!hasRoleToggle || showDomainRoles)" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
             <legend class="mm-tenant-brand-settings__sr-only">{{ copy.titleDomains }}</legend>
-            <div v-for="(row, index) in draft" :key="row.key" class="mm-tenant-brand-settings__row">
-              <label class="mm-tenant-brand-settings__address"><span>{{ copy.address }}</span>
+            <div class="brand-domain-frame"><table class="brand-domain-table" :aria-label="copy.titleDomains">
+            <thead><tr><th>{{copy.tab}}</th><th>{{english?'Role':'域名角色'}}</th><th v-if="canEditDomains">{{english?'Actions':'操作'}}</th></tr></thead>
+            <tbody><tr v-for="(row, index) in draft" :key="row.key" class="mm-tenant-brand-settings__row">
+              <td><label class="mm-tenant-brand-settings__address">
                 <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" placeholder="trade.example.com" :maxlength="254" :readonly="!editable || !manualDomains" :disabled="busy || !editable">
                   <template #prefix><MmIcon name="globe" :size="15" /></template>
                 </MmInput>
-              </label>
-              <div class="mm-tenant-brand-settings__role"><span>{{ copy.type }}</span>
+              </label></td>
+              <td><div class="mm-tenant-brand-settings__role">
                 <MmRadio button size="sm" :name="`${id}-primary-domain`" :model-value="primaryKey" :value="row.key" :disabled="busy || !canEditDomains" :aria-label="`${copy.setPrimary} ${row.domain || index + 1}`" @update:model-value="setPrimary(row.key)">
                   {{ row.is_primary ? copy.primary : copy.backup }}
                 </MmRadio>
-              </div>
+              </div></td><td v-if="canEditDomains">
               <MmButton v-if="canEditDomains && (manualDomains || !managedDomains.includes(row.domain))" class="mm-tenant-brand-settings__delete" icon-only :aria-label="`${copy.remove} ${row.domain || index + 1}`" :title="copy.remove" :disabled="busy" @click="removeDomain(row.key)"><MmIcon name="trash-2" :size="15" /></MmButton>
-            </div>
+              </td></tr></tbody></table></div>
           </fieldset>
           <div v-show="activeTab === 'templates'">
             <fieldset class="mm-tenant-brand-settings__themes" :disabled="busy || !editable || !selectedSite?.brand_revision">

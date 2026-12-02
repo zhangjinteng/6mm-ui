@@ -13,8 +13,8 @@ describe('shared domain onboarding', () => {
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     try {
       await flushPromises()
-      expect(w.get('article').text()).toContain('解绑清理已暂停，请联系运维核查')
-      expect(w.get('article').find('button').exists()).toBe(false)
+      expect(w.get('tbody').text()).toContain('解绑清理已暂停，请联系运维核查')
+      expect(w.get('tbody').find('button').exists()).toBe(false)
       await vi.advanceTimersByTimeAsync(15000)
       expect(request).toHaveBeenCalledTimes(2)
       await vi.advanceTimersByTimeAsync(60000)
@@ -28,10 +28,26 @@ describe('shared domain onboarding', () => {
     }))}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
-    const cards=w.findAll('article')
-    expect(cards.filter(card=>card.text().includes('取消接入 / 解绑')).map(card=>card.get('strong').text()))
-      .toEqual(['waiting_for_dns.example.com','active.example.com'])
-    expect(cards.find(card=>card.get('strong').text()==='deploying.example.com')!.get('button').text()).toBe('重试原操作')
+    const unlink=[]
+    for(const row of w.findAll('tbody')){
+      const manage=row.find('button')
+      if(manage.exists())await manage.trigger('click')
+      if(row.text().includes('取消接入 / 解绑'))unlink.push(row.get('strong').text())
+      if(row.get('strong').text()==='deploying.example.com')expect(row.text()).toContain('重试原操作')
+    }
+    expect(unlink).toEqual(['waiting_for_dns.example.com','active.example.com'])
+    w.unmount()
+  })
+  it('includes published-only domains once without inventing a binding or unlink action', async()=>{
+    const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'shop.example.co.uk',status:'active',dnsRecords:[]}]}))
+    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,disabled:false,english:false,published:['shop.example.co.uk','example.co.uk']}})
+    await flushPromises()
+    const rows=w.findAll('tbody')
+    expect(rows).toHaveLength(2)
+    expect(rows[0].text()).toContain('子域名')
+    expect(rows[1].text()).toContain('根域名')
+    expect(rows[1].text()).toContain('已配置')
+    expect(rows[1].find('button').exists()).toBe(false)
     w.unmount()
   })
   it('shows tenant usage and blocks new requests when over quota, without offering tenant-side edits',async()=>{

@@ -146,9 +146,10 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
         <p v-if="error" role="alert">{{error}}</p>
         <template v-if="step<3">
           <p v-if="records.length">{{step===1?(records[0].ownershipZone?t(`请在 ${records[0].ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加。`,`Keep this TXT in ${records[0].ownershipZone}. An existing matching record can be reused.`):t('在域名的 DNS 中添加以下 TXT 记录。','Add this TXT record in DNS.')):t('在 DNS 中添加以下网站解析记录。','Add these routing records in DNS.')}}</p>
-          <div v-if="records.length" class="brand-domain-frame"><table class="wl-records"><thead><tr><th>{{t('类型','Type')}}</th><th>{{t('主机记录','Host')}}</th><th>{{t('记录值','Value')}}</th></tr></thead>
+          <small v-if="step===1 && records[0]?.ownershipZone">{{t(`若 DNS 面板自动补全区域后缀，主机记录只填 ${records[0].name}。`,`If your DNS provider appends the zone, enter only ${records[0].name} as the host.`)}}</small>
+          <div v-if="records.length" class="brand-domain-frame"><table class="wl-records"><thead><tr><th>{{t('类型','Type')}}</th><th>{{step===1 && records[0].ownershipZone?t('完整主机名','Full hostname'):t('主机记录','Host')}}</th><th>{{t('记录值','Value')}}</th></tr></thead>
             <tbody v-for="rec in records" :key="rec.type+rec.name"><tr v-for="v in rec.values" :key="v"><td>{{rec.type}}</td>
-              <td v-for="(value,j) in [rec.name,v]" :key="j"><code>{{value}}</code>
+              <td v-for="(value,j) in [rec.type==='TXT' && rec.ownershipZone ? rec.name+'.'+rec.ownershipZone : rec.name,v]" :key="j"><code>{{value}}</code>
                 <MmButton size="sm" icon-only :aria-label="t('复制 ','Copy ')+value" @click="copy(value)"><MmIcon :name="copied===value?'check':'copy'" :size="14"/></MmButton></td>
             </tr></tbody></table></div>
           <p v-else>{{selected.status==='waiting_for_platform_ips'?title(selected.status):t('暂无 DNS 记录','No DNS records available')}}</p>

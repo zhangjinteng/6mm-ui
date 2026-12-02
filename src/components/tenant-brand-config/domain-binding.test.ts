@@ -101,6 +101,14 @@ describe('shared domain onboarding', () => {
     expect(w.get('table').text()).not.toContain('unique-proof')
     expect(w.text()).toContain('请在 example.com 配置并保留此 TXT')
     expect(w.text()).toContain('无需重复添加')
+    const host=w.get('[role="dialog"] table td:nth-child(2)')
+    expect(host.get('code').text()).toBe('_6mm-verify.example.com')
+    const writeText=vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    try {
+      await host.get('button').trigger('click')
+      expect(writeText).toHaveBeenCalledWith('_6mm-verify.example.com')
+    } finally { vi.unstubAllGlobals() }
     await w.findAll('button').find(b=>b.text()==='验证域名归属')!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(3,'10','verifyOwnership','shop.example.com')

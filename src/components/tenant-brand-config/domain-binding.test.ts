@@ -26,14 +26,19 @@ describe('shared domain onboarding', () => {
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:statuses.map(status=>({
       domain:status+'.example.com',status,dnsRecords:[],retryable:status==='deploying'
     }))}))
-    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
     const unlink=[]
     for(const row of w.findAll('tbody')){
       const manage=row.find('button')
-      if(manage.exists())await manage.trigger('click')
-      if(row.text().includes('取消接入 / 解绑'))unlink.push(row.get('strong').text())
-      if(row.get('strong').text()==='deploying.example.com')expect(row.text()).toContain('重试原操作')
+      if(!manage.exists())continue
+      await manage.trigger('click')
+      const dialog=w.get('[role="dialog"]')
+      expect(dialog.text()).toContain(row.get('strong').text())
+      if(dialog.text().includes('取消接入 / 解绑'))unlink.push(row.get('strong').text())
+      if(row.get('strong').text()==='deploying.example.com')expect(dialog.text()).toContain('重试原操作')
+      await dialog.get('footer').findAll('button').find(b=>b.text()==='关闭')!.trigger('click')
+      expect(w.find('[role="dialog"]').exists()).toBe(false)
     }
     expect(unlink).toEqual(['waiting_for_dns.example.com','active.example.com'])
     w.unmount()
@@ -86,13 +91,14 @@ describe('shared domain onboarding', () => {
       domain:'shop.example.com',status:action==='prepare'?'waiting_for_dns':'creating',
       dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'}]
     }]}))
-    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
     await w.get('input').setValue('shop.example.com')
     await w.get('form').trigger('submit')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(2,'10','prepare','shop.example.com')
-    expect(w.text()).toContain('unique-proof')
+    expect(w.get('[role="dialog"]').text()).toContain('unique-proof')
+    expect(w.get('table').text()).not.toContain('unique-proof')
     expect(w.text()).toContain('请在 example.com 配置并保留此 TXT')
     expect(w.text()).toContain('无需重复添加')
     await w.findAll('button').find(b=>b.text().includes('开始验证'))!.trigger('click')

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { MmButton } from '../button'
+import { MmDialog } from '../dialog'
 import { MmInput } from '../input'
 import { MmIcon } from '../icon'
 import { getDomain } from 'tldts'
@@ -15,7 +16,9 @@ const canSaveLimit=computed(()=>validLimit.value && !!quota.value && Number(limi
 const full=computed(()=>!!quota.value && quota.value.used>=quota.value.limit)
 let disposed=false, timer:ReturnType<typeof setTimeout>, loaded=false
 const t=(zh:string,en:string)=>p.english?en:zh
-const expanded=ref('')
+const selectedDomain=ref('')
+const selected=computed(()=>rows.value.find(r=>r.domain===selectedDomain.value))
+function selectDomain(domain:string){selectedDomain.value=domain;copied.value='';error.value=''}
 const displayRows=computed<DomainBindingRow[]>(()=>{
   const managed=new Set(rows.value.map(row=>row.domain))
   return [...rows.value,...(p.published??[]).filter(domain=>!managed.has(domain)).map(domain=>({domain,status:'published',dnsRecords:[]}))]
@@ -60,7 +63,12 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     rows.value=result.bindings; loaded=true
     emit('updated',rows.value.map(r=>r.domain))
     if(changed&&!p.disabled)emit('publication')
-    if(action==='prepare'){input.value=''; expanded.value=domain?.toLowerCase().replace(/\.$/,'')??''}
+    if(action==='prepare' && domain){
+      // The API returns canonical ASCII hostnames, including for IDN input.
+      const hostname=new URL('https://'+domain).hostname.toLowerCase().replace(/\.$/,'')
+      selectDomain(hostname); input.value=''
+    }
+    if(selectedDomain.value && !selected.value)selectDomain('')
   }catch(e){
     if(!disposed)error.value=(e as {response?:{data?:{msg?:string}}})?.response?.data?.msg || (typeof e==='string'?e:(e as Error)?.message) || t('操作失败，请刷新重试','Request failed; please refresh')
   }finally{
@@ -91,7 +99,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       <MmButton native-type="submit" :disabled="full||busy||disabled||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
     </form>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
-    <p v-if="error" role="alert">{{error}}</p>
+    <p v-if="error && !selected" role="alert">{{error}}</p>
     <div v-if="displayRows.length" class="brand-domain-frame">
       <table class="brand-domain-table" :aria-label="t('已配置及接入中的域名','Configured and onboarding domains')">
         <thead><tr><th>{{t('域名','Domain')}}</th><th>{{t('类型','Type')}}</th><th>{{t('状态','Status')}}</th><th>{{t('操作','Actions')}}</th></tr></thead>
@@ -99,31 +107,44 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           <tr><td><span class="brand-domain-name"><MmIcon name="globe" :size="16"/><strong>{{r.domain}}</strong></span></td>
             <td>{{domainType(r.domain)}}</td>
             <td><span class="brand-domain-badge" :class="{'is-active':r.status==='active','is-waiting':r.status==='waiting_for_dns','is-error':r.error||r.retryable}">{{title(r.status)}}</span></td>
-            <td><button v-if="hasDetails(r)" type="button" class="brand-domain-manage" :aria-expanded="expanded===r.domain" @click="expanded=expanded===r.domain?'':r.domain">
-              {{expanded===r.domain?t('收起','Collapse'):editable?t('管理','Manage'):t('查看','View')}}<MmIcon :name="expanded===r.domain?'chevron-down':'chevron-right'" :size="14"/>
+            <td><button v-if="hasDetails(r)" type="button" class="brand-domain-manage" aria-haspopup="dialog" @click="selectDomain(r.domain)">
+              {{editable?t('管理','Manage'):t('查看','View')}}<MmIcon name="chevron-right" :size="14"/>
             </button><span v-else>—</span></td>
           </tr>
-          <tr v-if="expanded===r.domain && hasDetails(r)"><td colspan="4"><div class="wl-bindings__details">
-      <p v-if="r.error" role="status">{{r.error}}</p>
-      <div v-for="rec in r.dnsRecords" :key="rec.type"><span>{{rec.type}} · {{rec.name}}</span>
-        <p v-if="rec.ownershipZone"><small>{{t(
+        </tbody>
+      </table>
+    </div>
+    <MmDialog :model-value="!!selected" :title="t('配置域名','Configure domain')" :width="680"
+      :subtitle="selected ? selected.domain+' · '+domainType(selected.domain) : undefined"
+      @update:model-value="open=>{if(!open)selectDomain('')}">
+      <div v-if="selected" class="wl-bindings__details">
+        <div class="wl-bindings__line"><strong>{{t('接入状态','Onboarding status')}}</strong>
+          <span class="brand-domain-badge" role="status">{{title(selected.status)}}</span></div>
+        <p v-if="selected.error" role="status">{{selected.error}}</p>
+        <p v-if="error" role="alert">{{error}}</p>
+        <div v-for="rec in selected.dnsRecords" :key="rec.type" class="wl-bindings__record"><strong>{{rec.type}} · {{rec.name}}</strong>
+          <p v-if="rec.ownershipZone"><small>{{t(
           `请在 ${rec.ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加；确认当前域名的解析后即可验证。`,
           `Keep this TXT record in ${rec.ownershipZone}. If the value already matches, just check this hostname’s routing record and verify.`
         )}}</small></p>
         <div v-for="v in rec.values" :key="v" class="wl-bindings__line"><code>{{v}}</code>
           <MmButton size="sm" @click="copy(v)">{{copied===v?t('已复制','Copied'):t('复制','Copy')}}</MmButton></div></div>
-      <div v-if="editable && r.status!=='cleanup_paused' && (r.retryable || !inProgress(r.status))" class="wl-bindings__actions">
-        <MmButton v-if="r.retryable" size="sm" :disabled="busy||disabled" @click="run('retry',r.domain)">{{t('重试原操作','Retry operation')}}</MmButton>
-        <MmButton v-if="r.status==='waiting_for_dns'" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',r.domain)">{{t('我已配置，开始验证','Verify DNS')}}</MmButton>
-        <MmButton v-if="!inProgress(r.status)" size="sm" :disabled="busy||disabled" @click="run('remove',r.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
       </div>
-          </div></td></tr>
-        </tbody>
-      </table>
-    </div>
+      <template #footer>
+        <div v-if="selected && editable && selected.status!=='cleanup_paused'" class="wl-bindings__actions">
+          <MmButton v-if="!inProgress(selected.status)" size="sm" :disabled="busy||disabled" @click="run('remove',selected.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
+          <MmButton v-if="selected.retryable" size="sm" :disabled="busy||disabled" @click="run('retry',selected.domain)">{{t('重试原操作','Retry operation')}}</MmButton>
+          <MmButton v-if="selected.status==='waiting_for_dns'" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('我已配置，开始验证','Verify DNS')}}</MmButton>
+        </div>
+        <MmButton size="sm" @click="selectDomain('')">{{t('关闭','Close')}}</MmButton>
+      </template>
+    </MmDialog>
   </section>
 </template>
 <style scoped>
 .wl-bindings__quota{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.wl-bindings__quota .mm-input{width:5rem}
 .wl-bindings{display:grid;min-width:0;gap:.65rem;margin-block:1rem}.wl-bindings__details{display:grid;gap:.5rem;text-align:start}.wl-bindings__line,.wl-bindings__actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.wl-bindings__actions{justify-content:flex-end}.wl-bindings code{overflow-wrap:anywhere}.wl-bindings small{opacity:.78}.wl-bindings [role=alert]{color:var(--mm-danger,#bd3838)}
+</style>
+<style scoped>
+.wl-bindings__details{gap:1rem}.wl-bindings__record{border:1px solid var(--mm-color-line);border-radius:var(--mm-radius-sm);padding:12px}.wl-bindings__record code{min-width:0;overflow-wrap:anywhere}.wl-bindings__record .wl-bindings__line{margin-top:6px}.wl-bindings__details [role=alert]{color:var(--mm-color-danger)}.wl-bindings__actions{flex-wrap:wrap}
 </style>

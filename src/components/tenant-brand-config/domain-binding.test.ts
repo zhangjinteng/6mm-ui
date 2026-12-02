@@ -68,7 +68,7 @@ describe('shared domain onboarding', () => {
   it('obtains DNS records, then verifies the saved hostname as a separate action', async () => {
     const request=vi.fn<DomainBindingRequest>(async (_,action)=>({bindings:action==='list'?[]:[{
       domain:'shop.example.com',status:action==='prepare'?'waiting_for_dns':'creating',
-      dnsRecords:[{type:'TXT',name:'_6mm-verify.shop',values:['unique-proof']}]
+      dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'}]
     }]}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
@@ -77,6 +77,8 @@ describe('shared domain onboarding', () => {
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(2,'10','prepare','shop.example.com')
     expect(w.text()).toContain('unique-proof')
+    expect(w.text()).toContain('请在 example.com 配置并保留此 TXT')
+    expect(w.text()).toContain('无需重复添加')
     await w.findAll('button').find(b=>b.text().includes('开始验证'))!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(3,'10','verify','shop.example.com')

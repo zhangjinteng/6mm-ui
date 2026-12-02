@@ -66,6 +66,7 @@ export interface DomainBindingRow {
         type: string;
         name: string;
         values: string[];
+        ownershipZone?: string;
     }[];
 }
 export interface DomainQuota {

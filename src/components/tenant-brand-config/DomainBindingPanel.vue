@@ -82,6 +82,10 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       <div class="wl-bindings__line"><strong>{{r.domain}}</strong><span>{{title(r.status)}}</span></div>
       <p v-if="r.error" role="status">{{r.error}}</p>
       <div v-for="rec in r.dnsRecords" :key="rec.type"><span>{{rec.type}} · {{rec.name}}</span>
+        <p v-if="rec.ownershipZone"><small>{{t(
+          `请在 ${rec.ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加；确认当前域名的解析后即可验证。`,
+          `Keep this TXT record in ${rec.ownershipZone}. If the value already matches, just check this hostname’s routing record and verify.`
+        )}}</small></p>
         <div v-for="v in rec.values" :key="v" class="wl-bindings__line"><code>{{v}}</code>
           <MmButton size="sm" @click="copy(v)">{{copied===v?t('已复制','Copied'):t('复制','Copy')}}</MmButton></div></div>
       <div v-if="editable && r.status!=='cleanup_paused' && (r.retryable || !inProgress(r.status))" class="wl-bindings__actions">

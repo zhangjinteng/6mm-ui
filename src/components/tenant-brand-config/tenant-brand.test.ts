@@ -36,7 +36,7 @@ describe('shared tenant brand settings', () => {
     await flushPromises()
     expect(!!button(w, '主域名设置')).toBe(flag !== false)
     expect(w.find('fieldset.mm-tenant-brand-settings__domains').exists()).toBe(flag !== false)
-    expect(button(w, '获取解析说明')).toBeDefined()
+    expect(w.get('form button[type="submit"]').text()).toBe('添加域名')
     w.unmount()
   })
   it.each([true, false])('uses the server mode for the domain editor (fullPage=%s)', async fullPage => {
@@ -45,7 +45,7 @@ describe('shared tenant brand settings', () => {
       const wrapper = mount(TenantBrandSettings, { ...options, props: { fullPage, bindingRequest,
         load: async () => ({ ...fixture(), domain_mode: mode }), save: vi.fn() } })
       await flushPromises()
-      expect(!!button(wrapper, '添加域名')).toBe(mode === 'manual')
+      expect(wrapper.findAll('button').some(b => b.text() === '添加域名' && b.attributes('type') !== 'submit')).toBe(mode === 'manual')
       expect(wrapper.get('input[aria-label="访问域名 1"]').attributes('readonly') === undefined).toBe(mode === 'manual')
       expect(bindingRequest.mock.calls.length > 0).toBe(mode !== 'manual')
       wrapper.unmount()

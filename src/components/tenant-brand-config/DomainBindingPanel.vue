@@ -88,7 +88,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
     <small v-if="full">{{t('名额已用完，已有域名不受影响。','No slots available. Existing domains are unaffected.')}}</small>
     <form v-if="editable" class="wl-bindings__line" @submit.prevent="run('prepare',input.trim())">
       <MmInput v-model="input" :aria-label="t('新域名','New hostname')" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
-      <MmButton native-type="submit" :disabled="full||busy||disabled||!input.trim()">{{t('获取解析说明','Get DNS records')}}</MmButton>
+      <MmButton native-type="submit" :disabled="full||busy||disabled||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
     </form>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
     <p v-if="error" role="alert">{{error}}</p>

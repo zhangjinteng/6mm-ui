@@ -58,6 +58,7 @@ const activeTab = ref<BrandTab>('domains')
 const emailVisited = ref(false), emailDirty = ref(false), emailBusy = ref(false)
 const templateId = ref<'template-1' | 'template-2'>('template-1'), logoUrl = ref(''), faviconUrl = ref('')
 const logoUploading = ref(false), faviconUploading = ref(false)
+const logoText = ref('')
 const colorOverride = ref<string | null>(null)
 const templateColor = computed(() => templateId.value === 'template-2' ? '#B7F214' : '#FFB13F')
 const color = computed(() => colorOverride.value ?? templateColor.value)
@@ -76,6 +77,7 @@ const canEditDomains = computed(() => editable.value && (manualDomains.value || 
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
 const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== (selectedSite.value.template_id ?? 'template-1')
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
+  || logoText.value.trim() !== (selectedSite.value.logo_text ?? '')
   || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
 const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqual(draft.value, selectedSite.value.domains) || brandDirty.value))
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
@@ -96,6 +98,7 @@ function useSite(site: BrandDomainSite): void {
   if (selectedSiteId.value !== site.site_id) managedDomains.value = []
   selectedSiteId.value = site.site_id
   colorOverride.value = site.color_primary ?? null
+  logoText.value = site.logo_text ?? ''
   draft.value = site.domains.map(row => ({ ...row, key: ++nextKey, existing: true }))
   templateId.value = site.template_id ?? 'template-1'; logoUrl.value = site.logo_url ?? ''; faviconUrl.value = site.favicon_url ?? ''
   saveError.value = ''
@@ -148,7 +151,7 @@ async function submit(): Promise<void> {
   const site = selectedSite.value
   const domains = normalizeBrandDomains(draft.value)
   const brand = site.brand_revision ? { expected_brand_revision: site.brand_revision, template_id: templateId.value,
-    logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
+    logo_url: logoUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
     const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains, ...brand })
     if (disposed) return
@@ -158,6 +161,7 @@ async function submit(): Promise<void> {
     if (result.revision) site.revision = result.revision
     if (result.brand_revision) site.brand_revision = result.brand_revision
     site.color_primary = colorOverride.value
+    site.logo_text = logoText.value.trim() || null
     Object.assign(site, { template_id: templateId.value, logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null })
     if (result.changed) site.updated_at = result.updated_at ?? new Date().toISOString()
     useSite(site); confirmVisible.value = false
@@ -281,6 +285,14 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
                 <ContentCoverUpload :key="`${selectedSiteId}-logo`" v-model="logoUrl" :label="english ? 'Website logo' : '网站 Logo'"
                   :disabled="busy || !editable || !props.uploadImage || !selectedSite?.brand_revision" :upload="uploadImage"
                   @busy-change="logoUploading = $event" @start="saveError = ''" @error="uploadError" />
+                <label class="mm-brand-logo-label">
+                  <span>{{ english ? 'Logo text (optional)' : 'Logo 文字（选填）' }}</span>
+                  <MmInput v-model="logoText" :maxlength="64" :disabled="busy || !editable || !selectedSite?.brand_revision"
+                    :placeholder="english ? 'Leave blank for logo only' : '留空时只显示 Logo'" />
+                </label>
+                <div v-if="logoUrl" class="mm-brand-logo-preview" :aria-label="english ? 'Logo preview' : 'Logo 预览'">
+                  <img :src="logoUrl" alt="Logo" /><span v-if="logoText.trim()">{{ logoText.trim() }}</span>
+                </div>
               </section>
               <section class="mm-tenant-brand-settings__asset"><h3>{{ english ? 'Browser tab icon' : '浏览器标签页图标' }}</h3>
                 <p class="mm-tenant-brand-settings__hint">{{ english ? 'Use a square image for the browser tab.' : '用于浏览器标签页，建议上传正方形图片。' }}</p>

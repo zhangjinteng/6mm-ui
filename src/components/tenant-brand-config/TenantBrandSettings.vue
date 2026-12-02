@@ -269,15 +269,39 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             </fieldset>
           </div>
           <div v-show="activeTab === 'appearance'" class="mm-tenant-brand-settings__identity">
-            <section class="mm-tenant-brand-settings__asset">
-              <h3>{{ english ? 'Primary color' : '主题色' }}</h3>
-              <p class="mm-tenant-brand-settings__hint">{{ english ? 'Template default' : '当前模板默认色' }}：{{ templateColor }}</p>
-              <fieldset class="mm-brand-color" :disabled="busy || !editable || !selectedSite?.brand_revision">
-                <input type="color" :aria-label="english ? 'Pick a color' : '选择主题色'" :value="validColor ? color : templateColor" @input="setColor" />
-                <input type="text" :aria-label="english ? 'Hex color' : '主题色色值'" :value="color" maxlength="7" :aria-invalid="!validColor" @input="setColor" />
-                <MmButton :disabled="colorOverride === null || busy || !editable" @click="colorOverride = null">{{ english ? 'Use template default' : '恢复模板默认色' }}</MmButton>
-              </fieldset>
-              <p v-if="!validColor" class="mm-tenant-brand-settings__validation" role="alert">{{ english ? 'Use #RRGGBB, for example #2457D6.' : '请输入六位十六进制色值，例如 #2457D6。' }}</p>
+            <section class="mm-tenant-brand-settings__asset mm-brand-theme" :style="{ '--brand-preview-color': validColor ? color : templateColor }">
+              <div class="mm-brand-theme__controls">
+                <h3>{{ english ? 'Primary color' : '主题色' }}</h3>
+                <p class="mm-tenant-brand-settings__hint">{{ english ? 'Template default' : '当前模板默认色' }} · <code>{{ templateColor }}</code></p>
+                <fieldset class="mm-brand-color" :disabled="busy || !editable || !selectedSite?.brand_revision">
+                  <div class="mm-brand-color__input">
+                    <input type="color" :aria-label="english ? 'Pick a color' : '选择主题色'" :value="validColor ? color : templateColor" @input="setColor" />
+                    <input type="text" :aria-label="english ? 'Hex color' : '主题色色值'" :value="color" maxlength="7" :aria-invalid="!validColor" @input="setColor" />
+                  </div>
+                  <MmButton size="sm" :disabled="colorOverride === null || busy || !editable" @click="colorOverride = null">{{ english ? 'Use template default' : '恢复模板默认色' }}</MmButton>
+                </fieldset>
+                <p v-if="!validColor" class="mm-tenant-brand-settings__validation" role="alert">{{ english ? 'Use #RRGGBB, for example #2457D6.' : '请输入六位十六进制色值，例如 #2457D6。' }}</p>
+              </div>
+              <figure class="mm-brand-preview">
+                <figcaption>{{ english ? 'Site preview' : '站点预览' }}</figcaption>
+                <div class="mm-brand-preview__window">
+                  <div class="mm-brand-preview__bar">
+                    <i class="mm-brand-preview__dots" aria-hidden="true"></i>
+                    <div class="mm-brand-preview__tab">
+                      <img v-if="faviconUrl" :src="faviconUrl" alt="" />
+                      <MmIcon v-else name="globe" :size="13" />
+                      <span>{{ selectedSite?.site_name }}</span>
+                    </div>
+                  </div>
+                  <div class="mm-brand-preview__header">
+                    <div v-if="logoUrl" class="mm-brand-logo-preview">
+                      <img :src="logoUrl" alt="Logo" /><span v-if="logoText.trim()" :title="logoText.trim()">{{ logoText.trim() }}</span>
+                    </div>
+                    <i v-else class="mm-brand-preview__placeholder" aria-hidden="true"></i>
+                    <i class="mm-brand-preview__accent" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </figure>
             </section>
             <div class="mm-tenant-brand-settings__image-grid">
               <section class="mm-tenant-brand-settings__asset"><h3>{{ english ? 'Website logo' : '网站 Logo' }}</h3>
@@ -290,18 +314,15 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
                   <MmInput v-model="logoText" :maxlength="64" :disabled="busy || !editable || !selectedSite?.brand_revision"
                     :placeholder="english ? 'Leave blank for logo only' : '留空时只显示 Logo'" />
                 </label>
-                <div v-if="logoUrl" class="mm-brand-logo-preview" :aria-label="english ? 'Logo preview' : 'Logo 预览'">
-                  <img :src="logoUrl" alt="Logo" /><span v-if="logoText.trim()">{{ logoText.trim() }}</span>
-                </div>
               </section>
-              <section class="mm-tenant-brand-settings__asset"><h3>{{ english ? 'Browser tab icon' : '浏览器标签页图标' }}</h3>
+              <section class="mm-tenant-brand-settings__asset mm-brand-favicon"><h3>{{ english ? 'Browser tab icon' : '浏览器标签页图标' }}</h3>
                 <p class="mm-tenant-brand-settings__hint">{{ english ? 'Use a square image for the browser tab.' : '用于浏览器标签页，建议上传正方形图片。' }}</p>
                 <ContentCoverUpload :key="`${selectedSiteId}-favicon`" v-model="faviconUrl" :label="english ? 'Browser tab icon' : '浏览器标签页图标'"
                   :disabled="busy || !editable || !props.uploadImage || !selectedSite?.brand_revision" :upload="uploadImage"
                   @busy-change="faviconUploading = $event" @start="saveError = ''" @error="uploadError" />
               </section>
             </div>
-            <p class="mm-tenant-brand-settings__hint">JPG / PNG / WebP / SVG / ICO，最大 5 MB · {{ english ? 'Changes take effect after saving and apply to all domains of this site.' : '保存配置后生效，同一站点的所有域名共用。' }}</p>
+            <p class="mm-tenant-brand-settings__hint mm-brand-note"><MmIcon name="globe" :size="14" />{{ english ? 'Changes take effect after saving and apply to all domains of this site.' : '保存配置后生效，同一站点的所有域名共用。' }}</p>
           </div>
           <TenantEmailSettings v-if="props.email && emailVisited && selectedSite" v-show="activeTab === 'email'"
             :site-id="selectedSite.site_id" :adapter="props.email" :can-edit="editable"

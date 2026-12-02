@@ -19,7 +19,7 @@ var h = { class: "copy-workspace" }, g = {
 	},
 	emits: ["navigate"],
 	setup(t, { emit: u }) {
-		let v = l(() => import("./PeoplePreview-7rQ9Ur_z.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-B2pWpP6G.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-CsPeSUhr.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-CUm6r1Bf.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-ouM_bwPz.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
+		let v = l(() => import("./PeoplePreview-7rQ9Ur_z.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-Dfpr-EmE.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-CsPeSUhr.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-CUm6r1Bf.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-ouM_bwPz.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
 			applications: e,
 			people: v,
 			operations: y,
@@ -53,4 +53,4 @@ var h = { class: "copy-workspace" }, g = {
 //#endregion
 export { v as default };
 
-//# sourceMappingURL=WorkspacePreview-fMVcap69.js.map
+//# sourceMappingURL=WorkspacePreview-y1pgDgPf.js.map

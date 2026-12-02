@@ -28,6 +28,17 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it.each([false, true, undefined])('respects the primary settings visibility flag (%s) without hiding managed bindings', async flag => {
+    const w = mount(TenantBrandSettings, { ...options, props: {
+      bindingRequest: vi.fn().mockResolvedValue({ bindings: [] }), save: vi.fn(),
+      load: async () => ({ ...fixture(), domain_mode: 'managed', show_primary_domain_settings: flag }),
+    } })
+    await flushPromises()
+    expect(!!button(w, '主域名设置')).toBe(flag !== false)
+    expect(w.find('fieldset.mm-tenant-brand-settings__domains').exists()).toBe(flag !== false)
+    expect(button(w, '获取解析说明')).toBeDefined()
+    w.unmount()
+  })
   it.each([true, false])('uses the server mode for the domain editor (fullPage=%s)', async fullPage => {
     for (const mode of ['manual', 'managed', undefined] as const) {
       const bindingRequest = vi.fn().mockResolvedValue({ bindings: [] })

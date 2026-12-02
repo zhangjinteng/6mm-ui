@@ -74,6 +74,7 @@ const selectedSite = computed(() => detail.value?.sites.find(site => site.site_i
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
 const manualDomains = computed(() => detail.value?.domain_mode === 'manual')
 const showDomainRoles = ref(false)
+const showDomainRoleSettings = computed(() => detail.value?.show_primary_domain_settings !== false)
 const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
 const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
@@ -243,8 +244,8 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             @updated="managedDomains=$event" @publication="load" />
           <p v-if="validationError && activeTab === 'domains'" class="mm-tenant-brand-settings__validation" role="alert">{{ validationError }}</p>
           <p v-if="!draft.length && !managedDomains.length && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ copy.empty }}</p>
-          <MmButton v-if="hasRoleToggle && draft.length && editable && activeTab==='domains'" size="sm" :aria-expanded="showDomainRoles" @click="showDomainRoles=!showDomainRoles">{{english?'Primary domain settings':'主域名设置'}}</MmButton>
-          <fieldset v-show="activeTab === 'domains' && draft.length && (!hasRoleToggle || showDomainRoles)" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
+          <MmButton v-if="showDomainRoleSettings && hasRoleToggle && draft.length && editable && activeTab==='domains'" size="sm" :aria-expanded="showDomainRoles" @click="showDomainRoles=!showDomainRoles">{{english?'Primary domain settings':'主域名设置'}}</MmButton>
+          <fieldset v-if="showDomainRoleSettings" v-show="activeTab === 'domains' && draft.length && (!hasRoleToggle || showDomainRoles)" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
             <legend class="mm-tenant-brand-settings__sr-only">{{ copy.titleDomains }}</legend>
             <div class="brand-domain-frame"><table class="brand-domain-table" :aria-label="copy.titleDomains">
             <thead><tr><th>{{copy.tab}}</th><th>{{english?'Role':'域名角色'}}</th><th v-if="canEditDomains">{{english?'Actions':'操作'}}</th></tr></thead>

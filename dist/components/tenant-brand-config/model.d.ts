@@ -59,6 +59,12 @@ export interface TenantBrandSettingsProps {
     email?: TenantEmailAdapter;
 }
 export interface DomainBindingRow {
+    ownershipVerified?: boolean;
+    progress?: {
+        certificateStatus?: string;
+        deploymentStatus?: string;
+        domainStatus?: string;
+    };
     domain: string;
     status: string;
     error?: string | null;
@@ -74,7 +80,7 @@ export interface DomainQuota {
     used: number;
     limit: number;
 }
-export type DomainBindingRequest = (siteId: string, action: 'list' | 'prepare' | 'verify' | 'remove' | 'retry', domain?: string) => Promise<{
+export type DomainBindingRequest = (siteId: string, action: 'list' | 'prepare' | 'verifyOwnership' | 'verify' | 'remove' | 'retry', domain?: string) => Promise<{
     bindings: DomainBindingRow[];
     quota?: DomainQuota;
 }>;

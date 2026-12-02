@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmInput } from '../input'
@@ -18,7 +18,22 @@ let disposed=false, timer:ReturnType<typeof setTimeout>, loaded=false
 const t=(zh:string,en:string)=>p.english?en:zh
 const selectedDomain=ref('')
 const selected=computed(()=>rows.value.find(r=>r.domain===selectedDomain.value))
-function selectDomain(domain:string){selectedDomain.value=domain;copied.value='';error.value=''}
+const stage=computed(()=>{
+  const row=selected.value
+  if(!row)return 1
+  if(!['waiting_for_dns','waiting_for_platform_ips'].includes(row.status))return 3
+  return row.ownershipVerified?2:1
+})
+const step=ref(1)
+watch(stage,n=>{step.value=n})
+let pendingPublication=false
+function selectDomain(domain:string){
+  selectedDomain.value=domain;step.value=stage.value;copied.value='';error.value=''
+  if(!domain && pendingPublication){pendingPublication=false;emit('publication')}
+}
+const steps=computed(()=>[t('验证域名','Verify domain'),t('配置 DNS','Configure DNS'),t('HTTPS 与启用','HTTPS and activation')])
+const records=computed(()=>selected.value?.dnsRecords.filter(r=>step.value===1?r.type==='TXT':r.type!=='TXT')??[])
+const routingVerified=computed(()=>['creating','provisioning','pending_validation','deploying','publishing','active','certificate_error'].includes(selected.value?.status??''))
 const displayRows=computed<DomainBindingRow[]>(()=>{
   const managed=new Set(rows.value.map(row=>row.domain))
   return [...rows.value,...(p.published??[]).filter(domain=>!managed.has(domain)).map(domain=>({domain,status:'published',dnsRecords:[]}))]
@@ -27,8 +42,7 @@ function domainType(name:string){
   const root=getDomain(name,{allowPrivateDomains:true})
   return !root?'—':root===name?t('根域名','Root domain'):t('子域名','Subdomain')
 }
-const hasDetails=(r:DomainBindingRow)=>r.status!=='published' && (!!r.error || r.dnsRecords.length>0 ||
-  (p.editable && r.status!=='cleanup_paused' && (r.retryable || !inProgress(r.status))))
+const hasDetails=(r:DomainBindingRow)=>r.status!=='published'
 const labels:Record<string,[string,string]>={
   published:['已配置','Configured'],
   waiting_for_platform_ips:['等待平台固定 IP','Waiting for platform IPs'],waiting_for_dns:['等待 DNS 验证','Waiting for DNS'],
@@ -62,7 +76,10 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     const changed=loaded&&active(rows.value)!==active(result.bindings)
     rows.value=result.bindings; loaded=true
     emit('updated',rows.value.map(r=>r.domain))
-    if(changed&&!p.disabled)emit('publication')
+    if(changed&&!p.disabled){
+      if(selectedDomain.value)pendingPublication=true
+      else emit('publication')
+    }
     if(action==='prepare' && domain){
       // The API returns canonical ASCII hostnames, including for IDN input.
       const hostname=new URL('https://'+domain).hostname.toLowerCase().replace(/\.$/,'')
@@ -118,23 +135,38 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       :subtitle="selected ? selected.domain+' · '+domainType(selected.domain) : undefined"
       @update:model-value="open=>{if(!open)selectDomain('')}">
       <div v-if="selected" class="wl-bindings__details">
-        <div class="wl-bindings__line"><strong>{{t('接入状态','Onboarding status')}}</strong>
-          <span class="brand-domain-badge" role="status">{{title(selected.status)}}</span></div>
+        <nav class="wl-steps" :aria-label="t('域名接入步骤','Domain setup steps')">
+          <button v-for="(name,i) in steps" :key="i" type="button" :disabled="i+1>stage" :aria-current="step===i+1?'step':undefined" @click="step=i+1"><b>{{i+1}}</b>{{name}}</button>
+        </nav>
+        <div class="wl-bindings__line"><strong>{{step===1?t('验证域名归属','Verify ownership'):step===2?t('配置网站解析','Configure routing'):steps[2]}}</strong>
+          <span class="brand-domain-badge" role="status" :class="{'is-active':step===1?selected.ownershipVerified:step===2?routingVerified:selected.status==='active'}">
+            {{step===1?(selected.ownershipVerified?t('已验证','Verified'):t('待验证','Not verified')):step===2?(routingVerified?t('已生效','Verified'):t('待验证','Not verified')):title(selected.status)}}
+          </span></div>
         <p v-if="selected.error" role="status">{{selected.error}}</p>
         <p v-if="error" role="alert">{{error}}</p>
-        <div v-for="rec in selected.dnsRecords" :key="rec.type" class="wl-bindings__record"><strong>{{rec.type}} · {{rec.name}}</strong>
-          <p v-if="rec.ownershipZone"><small>{{t(
-          `请在 ${rec.ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加；确认当前域名的解析后即可验证。`,
-          `Keep this TXT record in ${rec.ownershipZone}. If the value already matches, just check this hostname’s routing record and verify.`
-        )}}</small></p>
-        <div v-for="v in rec.values" :key="v" class="wl-bindings__line"><code>{{v}}</code>
-          <MmButton size="sm" @click="copy(v)">{{copied===v?t('已复制','Copied'):t('复制','Copy')}}</MmButton></div></div>
+        <template v-if="step<3">
+          <p v-if="records.length">{{step===1?(records[0].ownershipZone?t(`请在 ${records[0].ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加。`,`Keep this TXT in ${records[0].ownershipZone}. An existing matching record can be reused.`):t('在域名的 DNS 中添加以下 TXT 记录。','Add this TXT record in DNS.')):t('在 DNS 中添加以下网站解析记录。','Add these routing records in DNS.')}}</p>
+          <div v-if="records.length" class="brand-domain-frame"><table class="wl-records"><thead><tr><th>{{t('类型','Type')}}</th><th>{{t('主机记录','Host')}}</th><th>{{t('记录值','Value')}}</th></tr></thead>
+            <tbody v-for="rec in records" :key="rec.type+rec.name"><tr v-for="v in rec.values" :key="v"><td>{{rec.type}}</td>
+              <td v-for="(value,j) in [rec.name,v]" :key="j"><code>{{value}}</code>
+                <MmButton size="sm" icon-only :aria-label="t('复制 ','Copy ')+value" @click="copy(value)"><MmIcon :name="copied===value?'check':'copy'" :size="14"/></MmButton></td>
+            </tr></tbody></table></div>
+          <p v-else>{{selected.status==='waiting_for_platform_ips'?title(selected.status):t('暂无 DNS 记录','No DNS records available')}}</p>
+        </template>
+        <template v-else>
+          <dl class="wl-progress" aria-live="polite"><div><dt>Lambda {{t('开通进度','provisioning')}}</dt><dd>{{title(selected.status)}}</dd></div>
+            <div><dt>{{t('HTTPS 证书','HTTPS certificate')}}</dt><dd>{{selected.progress?.certificateStatus || (selected.status==='active'?t('已签发','Issued'):t('等待上游状态','Awaiting status'))}}</dd></div>
+            <div><dt>{{t('CDN 接入','CDN deployment')}}</dt><dd>{{selected.progress?.deploymentStatus || selected.progress?.domainStatus || (selected.status==='active'?t('已就绪','Ready'):t('等待上游状态','Awaiting status'))}}</dd></div>
+          </dl>
+          <p v-if="selected.status==='active'" class="wl-complete">https://{{selected.domain}} {{t('已完成接入。','is active.')}}</p>
+        </template>
       </div>
       <template #footer>
         <div v-if="selected && editable && selected.status!=='cleanup_paused'" class="wl-bindings__actions">
           <MmButton v-if="!inProgress(selected.status)" size="sm" :disabled="busy||disabled" @click="run('remove',selected.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
           <MmButton v-if="selected.retryable" size="sm" :disabled="busy||disabled" @click="run('retry',selected.domain)">{{t('重试原操作','Retry operation')}}</MmButton>
-          <MmButton v-if="selected.status==='waiting_for_dns'" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('我已配置，开始验证','Verify DNS')}}</MmButton>
+          <MmButton v-if="step===1 && selected.status==='waiting_for_dns' && !selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verifyOwnership',selected.domain)">{{t('验证域名归属','Verify ownership')}}</MmButton>
+          <MmButton v-if="step===2 && selected.status==='waiting_for_dns' && selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('验证 DNS 并开通','Verify DNS and activate')}}</MmButton>
         </div>
         <MmButton size="sm" @click="selectDomain('')">{{t('关闭','Close')}}</MmButton>
       </template>
@@ -142,6 +174,9 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
   </section>
 </template>
 <style scoped>
+.wl-steps{display:flex;gap:4px;border-bottom:1px solid var(--mm-color-line)}.wl-steps button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;color:var(--mm-color-text-muted);font:inherit;cursor:pointer}.wl-steps button:disabled{opacity:.55;cursor:default}.wl-steps [aria-current=step]{color:var(--mm-color-primary);border-color:currentColor}.wl-steps b{border:1px solid currentColor;border-radius:50%;width:1.4em;line-height:1.4;text-align:center}
+.wl-records{border-collapse:collapse;width:100%;font-size:13px}.wl-records th,.wl-records td{text-align:start;padding:8px;overflow-wrap:anywhere}.wl-records th{background:var(--mm-color-bg);color:var(--mm-color-text-muted)}.wl-records td{border-top:1px solid var(--mm-color-line)}.wl-records code{overflow-wrap:anywhere;margin-inline-end:5px}
+.wl-progress{margin:0}.wl-progress>div{display:flex;justify-content:space-between;gap:12px;border-block-start:1px solid var(--mm-color-line);padding:12px 0}.wl-progress dd{margin:0;overflow-wrap:anywhere}.wl-complete{color:var(--mm-color-success);background:color-mix(in srgb,currentColor 10%,transparent);padding:12px;border-radius:4px;overflow-wrap:anywhere}
 .wl-bindings__quota{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.wl-bindings__quota .mm-input{width:5rem}
 .wl-bindings{display:grid;min-width:0;gap:.65rem;margin-block:1rem}.wl-bindings__details{display:grid;gap:.5rem;text-align:start}.wl-bindings__line,.wl-bindings__actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.wl-bindings__actions{justify-content:flex-end}.wl-bindings code{overflow-wrap:anywhere}.wl-bindings small{opacity:.78}.wl-bindings [role=alert]{color:var(--mm-danger,#bd3838)}
 </style>

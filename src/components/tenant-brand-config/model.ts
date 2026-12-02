@@ -31,11 +31,13 @@ export interface TenantBrandSettingsProps {
   email?: TenantEmailAdapter
 }
 export interface DomainBindingRow {
+  ownershipVerified?: boolean
+  progress?: {certificateStatus?:string; deploymentStatus?:string; domainStatus?:string}
   domain: string; status: string; error?: string | null; retryable?: boolean
   dnsRecords: {type: string; name: string; values: string[]; ownershipZone?: string}[]
 }
 export interface DomainQuota { used: number; limit: number }
-export type DomainBindingRequest = (siteId: string, action: 'list'|'prepare'|'verify'|'remove'|'retry', domain?: string) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
+export type DomainBindingRequest = (siteId: string, action: 'list'|'prepare'|'verifyOwnership'|'verify'|'remove'|'retry', domain?: string) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
 
 export interface TenantEmailConfig {
   site_id: string

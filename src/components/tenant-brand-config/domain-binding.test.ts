@@ -14,7 +14,7 @@ describe('shared domain onboarding', () => {
     try {
       await flushPromises()
       expect(w.get('tbody').text()).toContain('解绑清理已暂停，请联系运维核查')
-      expect(w.get('tbody').find('button').exists()).toBe(false)
+      expect(w.get('tbody').get('button').attributes('aria-haspopup')).toBe('dialog')
       await vi.advanceTimersByTimeAsync(15000)
       expect(request).toHaveBeenCalledTimes(2)
       await vi.advanceTimersByTimeAsync(60000)
@@ -88,8 +88,8 @@ describe('shared domain onboarding', () => {
   })
   it('obtains DNS records, then verifies the saved hostname as a separate action', async () => {
     const request=vi.fn<DomainBindingRequest>(async (_,action)=>({bindings:action==='list'?[]:[{
-      domain:'shop.example.com',status:action==='prepare'?'waiting_for_dns':'creating',
-      dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'}]
+      domain:'shop.example.com',status:action==='verify'?'creating':'waiting_for_dns',ownershipVerified:action!=='prepare',
+      dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'},{type:'CNAME',name:'shop',values:['target.example.net']}]
     }]}))
     const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
@@ -101,9 +101,14 @@ describe('shared domain onboarding', () => {
     expect(w.get('table').text()).not.toContain('unique-proof')
     expect(w.text()).toContain('请在 example.com 配置并保留此 TXT')
     expect(w.text()).toContain('无需重复添加')
-    await w.findAll('button').find(b=>b.text().includes('开始验证'))!.trigger('click')
+    await w.findAll('button').find(b=>b.text()==='验证域名归属')!.trigger('click')
     await flushPromises()
-    expect(request).toHaveBeenNthCalledWith(3,'10','verify','shop.example.com')
+    expect(request).toHaveBeenNthCalledWith(3,'10','verifyOwnership','shop.example.com')
+    expect(w.get('[role="dialog"]').text()).toContain('target.example.net')
+    await w.findAll('button').find(b=>b.text()==='验证 DNS 并开通')!.trigger('click')
+    await flushPromises()
+    expect(request).toHaveBeenNthCalledWith(4,'10','verify','shop.example.com')
+    expect(w.get('[role="dialog"]').text()).toContain('Lambda 开通进度')
     w.unmount()
   })
   it('does not offer write actions to read-only operators', async () => {
@@ -111,7 +116,7 @@ describe('shared domain onboarding', () => {
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:false,english:false,disabled:false}})
     await flushPromises()
     expect(w.find('form').exists()).toBe(false)
-    expect(w.findAll('button').map(b=>b.text())).toEqual(['刷新状态'])
+    expect(w.findAll('button').map(b=>b.text())).toEqual(['刷新状态','查看'])
     w.unmount()
   })
 })

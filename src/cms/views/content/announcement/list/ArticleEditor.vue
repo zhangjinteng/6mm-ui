@@ -5,7 +5,7 @@
                 icon-only
                 title="返回公告列表"
                 aria-label="返回公告列表"
-                :disabled="saving || uploading"
+                :disabled="saving"
                 @click="close"
                 ><MmIcon name="arrow-left" :size="16"
             /></MmButton>
@@ -17,7 +17,7 @@
                 <MmButton
                     v-if="articleId && canDelete"
                     size="sm"
-                    :disabled="loading || loadFailed || saving || uploading"
+                    :disabled="loading || loadFailed || saving"
                     @click="deleteOpen = true"
                     >删除公告</MmButton
                 >
@@ -28,7 +28,7 @@
                 <MmButton
                     v-if="!readonly"
                     size="sm"
-                    :disabled="loading || loadFailed || saving || uploading"
+                    :disabled="loading || loadFailed || saving"
                     @click="draft"
                     ><template #icon><MmIcon name="save" :size="14" /></template>保存草稿</MmButton
                 >
@@ -46,7 +46,7 @@
                     v-if="!readonly && canPublish"
                     variant="primary"
                     size="sm"
-                    :disabled="loading || loadFailed || uploading"
+                    :disabled="loading || loadFailed"
                     :loading="saving"
                     @click="save(form.scheduled_local ? 'scheduled' : 'published')"
                     ><template #icon><MmIcon name="arrow-up-to-line" :size="14" /></template
@@ -85,21 +85,6 @@
                                 aria-label="公告分类"
                         /></MmFormItem>
                         <h3>公告设置</h3>
-                        <MmFormItem
-                            label="公告封面"
-                            prop="cover_url"
-                            :error="fieldErrors.cover_url"
-                        >
-                            <ContentCoverUpload
-                                v-model="form.cover_url"
-                                label="公告封面"
-                                :disabled="locked"
-                                :upload="uploadAnnouncementCover"
-                                @busy-change="uploading = $event"
-                                @start="error = ''"
-                                @error="uploadError"
-                            />
-                        </MmFormItem>
                         <MmFormItem
                             label="内容来源"
                             prop="content_source"
@@ -314,7 +299,6 @@ const loading = ref(true),
 const editorSourceName = ref(useCmsRuntime().mode === 'white_label' ? '当前站点内容' : '平台默认内容模板')
 const metadata = ref<AnnouncementMetadata>(),
     currentStatus = ref('draft')
-const uploading = ref(false)
 const canPublish = computed(() => hasPermission(['cms_announcement:publish']))
 const readonly = computed(
     () =>
@@ -454,7 +438,7 @@ function confirmDraft() {
     void save('draft')
 }
 async function save(status: AnnouncementArticle['publish_status']) {
-    if (locked.value || loading.value || loadFailed.value || uploading.value) return
+    if (locked.value || loading.value || loadFailed.value) return
     error.value = ''
     if (!(await validateSave(status))) return
     const scheduled = form.scheduled_local ? new Date(form.scheduled_local) : null
@@ -497,7 +481,6 @@ const beforeUnload = (e: BeforeUnloadEvent) => {
 onBeforeRouteLeave(
     () =>
         !saving.value &&
-        !uploading.value &&
         (!dirty() || window.confirm('公告有未保存的修改，确定离开？'))
 )
 onMounted(() => {

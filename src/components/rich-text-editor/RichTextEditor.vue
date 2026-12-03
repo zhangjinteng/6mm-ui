@@ -20,6 +20,7 @@ import { useLocale } from '../../composables/use-locale'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmInput } from '../input'
+import { MmSelect, type SelectValue } from '../select'
 import { MmTooltip } from '../tooltip'
 import type { RichTextEditorExpose, RichTextEditorProps, RichTextEditorValue } from './types'
 
@@ -211,6 +212,11 @@ const tableTools = computed(() => {
 })
 
 const inTable = computed(() => { void revision.value; return editor.value?.isActive('table') ?? false })
+const blockSelectId = useId('mm-editor-block')
+const blockOptions = computed(() => [
+  { value: 'paragraph', label: labels.value.paragraph },
+  ...[1, 2, 3].map(level => ({ value: String(level), label: labels.value.heading(level) })),
+])
 const blockType = computed(() => { void revision.value; return editor.value?.isActive('heading') ? String(editor.value.getAttributes('heading').level) : 'paragraph' })
 const textColor = computed(() => { void revision.value; return editor.value?.getAttributes('textStyle').color || '#172033' })
 const characterCount = computed(() => { void revision.value; return Array.from(editor.value?.getText() ?? '').length })
@@ -224,9 +230,8 @@ function dimension(value: number | string | undefined): string | undefined {
   return typeof value === 'number' ? `${value}px` : value
 }
 
-function setBlock(event: Event): void {
+function setBlock(value: SelectValue | SelectValue[]): void {
   if (locked.value) return
-  const value = (event.target as HTMLSelectElement).value
   if (value === 'paragraph') editor.value?.chain().focus().setParagraph().run()
   else editor.value?.chain().focus().setHeading({ level: Number(value) as 1 | 2 | 3 }).run()
 }
@@ -282,10 +287,9 @@ defineExpose<RichTextEditorExpose>({
     :style="contentStyle"
   >
     <div v-if="toolbar" class="mm-rich-text-editor__toolbar" role="toolbar" :aria-label="labels.toolbar">
-      <select class="mm-rich-text-editor__block" :aria-label="labels.blockType" :value="blockType" :disabled="locked" @change="setBlock">
-        <option value="paragraph">{{ labels.paragraph }}</option>
-        <option v-for="level in [1, 2, 3]" :key="level" :value="String(level)">{{ labels.heading(level) }}</option>
-      </select>
+      <MmSelect :id="blockSelectId" class="mm-rich-text-editor__block" size="sm" :aria-label="labels.blockType"
+        :aria-labelledby="undefined" :model-value="blockType" :options="blockOptions" :dropdown-width="128"
+        :disabled="locked || !editor" @update:model-value="setBlock" />
       <div v-for="(group, index) in tools" :key="index" class="mm-rich-text-editor__group">
         <MmTooltip v-for="tool in group" :key="tool.key" :content="tool.label">
           <template #default="{ triggerAttrs }">

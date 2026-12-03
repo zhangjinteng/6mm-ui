@@ -89,18 +89,16 @@
                             </p>
                         </div>
                     </MmFormItem>
-                    <MmFormItem label="分类图片">
-                        <MmMediaUpload
-                            class="taxonomy-editor__image"
-                            v-model="form.image_url"
-                            label="分类图片"
-                            :upload="uploadAnnouncementCategoryImage"
-                            :disabled="readonly || busy"
-                            @update:media-id="form.image_media_id = $event"
-                            @busy-change="uploading = $event"
-                            @start="error = ''"
-                            @error="error = announcementError($event)"
-                        />
+                    <MmFormItem v-if="!form.parent_id" label="分类图片">
+                        <div class="taxonomy-editor__images" role="radiogroup" aria-label="分类图片">
+                            <label v-for="image in imageOptions" :key="image.media_id">
+                                <input v-model="form.image_media_id" type="radio" name="announcement-category-image"
+                                    :value="image.media_id" :disabled="readonly || busy" />
+                                <img :src="image.url" alt="" />
+                                <span>{{ image.name }}</span>
+                            </label>
+                            <span v-if="!imageOptions.length" class="announcement-hint">暂无可选图片</span>
+                        </div>
                     </MmFormItem>
                     <div class="taxonomy-editor__row">
                         <MmFormItem label="前端排序" required
@@ -135,7 +133,7 @@
                     v-if="!readonly"
                     variant="primary"
                     :loading="saving"
-                    :disabled="loading || loadFailed || deleting || uploading"
+                    :disabled="loading || loadFailed || deleting"
                     @click="save"
                     >保存{{ noun }}</MmButton
                 ></template
@@ -193,8 +191,7 @@ import {
     type QueryBarField
 } from "../../../../../index"
 import { useAnnouncementApi, type AnnouncementMetadata, type AnnouncementRow } from "../../../../api/content/announcement"
-const { announcementError, deleteAnnouncement, getAnnouncementMetadata, getAnnouncementList, getAnnouncementDetail, saveAnnouncement, uploadAnnouncementCategoryImage } = useAnnouncementApi()
-import MmMediaUpload from '../../components/ContentCoverUpload.vue'
+const { announcementError, deleteAnnouncement, getAnnouncementMetadata, getAnnouncementList, getAnnouncementDetail, saveAnnouncement } = useAnnouncementApi()
 import EnabledToggle from '../../news/EnabledToggle.vue'
 
 
@@ -285,12 +282,19 @@ const initial = () => ({
     name: '',
     code: '',
     parent_id: '',
-    image_url: '',
-    image_media_id: null as string | null,
+    image_media_id: '',
     sort_order: 10 as number | null,
     is_enabled: true
 })
 const form = reactive(initial())
+const existingImage = ref<{ media_id: string; url: string; name: string }>()
+const imageOptions = computed(() => {
+    const presets = editorMetadata.value?.category_image_presets || []
+    const current = existingImage.value
+    return current && !presets.some(image => image.media_id === current.media_id)
+        ? [current, ...presets]
+        : presets
+})
 const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
@@ -301,14 +305,14 @@ const visible = ref(false),
     error = ref(''),
     discard = ref(false)
 const readonly = computed(() => !can(form.id ? 'edit' : 'add'))
-const uploading = ref(false)
-const busy = computed(() => saving.value || deleting.value || uploading.value)
+const busy = computed(() => saving.value || deleting.value)
 let original = '',
     controller: AbortController | undefined
 async function open(id?: string) {
     controller?.abort()
     controller = new AbortController()
     const current = controller
+    existingImage.value = undefined
     Object.assign(form, initial(), { id: id || '' })
     error.value = ''
     deleteVisible.value = false
@@ -323,14 +327,16 @@ async function open(id?: string) {
         const data = await getAnnouncementDetail('categories', id, current.signal)
         editorMetadata.value = await getAnnouncementMetadata(current.signal, { space_id: String(data.space_id) })
         if (current.signal.aborted) return
+        if (data.image_media_id && data.image_url) {
+            existingImage.value = { media_id: data.image_media_id, url: data.image_url, name: '当前图片' }
+        }
         Object.assign(form, {
+            image_media_id: data.image_media_id || '',
             id: data.id,
             row_version: data.row_version,
             name: data.name,
             code: data.code,
             parent_id: data.parent_id || '',
-            image_url: data.image_url || '',
-            image_media_id: data.image_media_id || null,
             sort_order: data.sort_order,
             is_enabled: data.is_enabled
         })
@@ -373,7 +379,9 @@ async function save() {
         await saveAnnouncement('categories', {
             name: form.name,
             parent_id: form.parent_id || null,
-            image_media_id: form.image_media_id,
+            ...(!form.parent_id && form.image_media_id && form.image_media_id !== existingImage.value?.media_id
+                ? { image_media_id: form.image_media_id }
+                : {}),
             sort_order: form.sort_order,
             is_enabled: form.is_enabled,
             id: form.id || undefined,
@@ -450,7 +458,21 @@ onBeforeUnmount(() => {
     flex-direction: column;
     gap: 14px;
 }
-.taxonomy-editor__image { max-width: 240px; }
+.taxonomy-editor__images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.taxonomy-editor__images label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.taxonomy-editor__images img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
 .taxonomy-editor__row {
     display: grid;
     grid-template-columns: 1fr 1fr;

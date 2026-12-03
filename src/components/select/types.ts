@@ -16,6 +16,7 @@ export type SelectRemoteMethod = (
 export interface SelectProps {
   clearable?: boolean;
   disabled?: boolean;
+  dropdownWidth?: number;
   filterable?: boolean;
   id?: string;
   loading?: boolean;

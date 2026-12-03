@@ -19,6 +19,22 @@ async function render(props: RichTextEditorProps = {}) {
 afterEach(() => { mounted.splice(0).forEach(wrapper => wrapper.unmount()) })
 
 describe('MmRichTextEditor', () => {
+  it('changes the selected block using the themed format menu', async () => {
+    const { wrapper, api } = await render({ modelValue: '<p>第一行</p><p>第二行</p>' })
+    api.editor!.setOptions({ editorProps: { handleScrollToSelection: () => true } })
+    api.editor!.commands.setTextSelection(6)
+    const control = wrapper.get('[role="combobox"][aria-label="段落格式"]')
+    await control.trigger('click')
+    await flushPromises()
+    const option = Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'))
+      .find(row => row.textContent?.trim() === '标题 2')
+    expect(option).toBeTruthy()
+    option!.click()
+    await flushPromises()
+    expect(api.getHTML()).toContain('<p>第一行</p><h2>第二行</h2>')
+    expect(control.text()).toContain('标题 2')
+  })
+
   it('inserts the public uploader result only when the image dialog is confirmed', async () => {
     const url = 'https://cdn.test/media/upload_files/test.png'
     const wrapper = mount(RichTextEditor, { attachTo: document.body, slots: {

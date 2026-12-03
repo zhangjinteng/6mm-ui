@@ -272,7 +272,7 @@ onBeforeUnmount(() => controller?.abort());
       placement="bottom-start"
       :offset="5"
       :show-arrow="false"
-      :width="280"
+      :width="dropdownWidth ?? 280"
       role="presentation"
     >
       <div

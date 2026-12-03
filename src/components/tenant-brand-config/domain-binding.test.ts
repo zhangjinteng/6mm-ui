@@ -4,6 +4,22 @@ import DomainBindingPanel from './DomainBindingPanel.vue'
 import type { DomainBindingRequest } from './model'
 
 describe('shared domain onboarding', () => {
+  it.each([0,3])('rejects root domain input without consuming quota (used: %i)',async used=>{
+    const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[],quota:{used,limit:3}}))
+    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    await flushPromises()
+    for(const root of [' IRUN.TOP. ','example.co.uk','例子。中国']){
+      await w.get('input').setValue(root)
+      expect(w.get('[role=alert]').text()).toBe('暂不支持根域名的添加')
+      expect(w.get('button[type=submit]').element).toHaveProperty('disabled',true)
+      await w.get('form').trigger('submit')
+      expect(request).toHaveBeenCalledTimes(1)
+    }
+    await w.get('input').setValue('shop.example.co.uk')
+    expect(w.find('[role=alert]').exists()).toBe(false)
+    expect(w.get('button[type=submit]').element).toHaveProperty('disabled',used===3)
+    w.unmount()
+  })
   it('leaves paused cleanup read-only and polls only while another domain is pending',async()=>{
     vi.useFakeTimers()
     const paused={domain:'paused.example.com',status:'cleanup_paused',dnsRecords:[]}

@@ -38,10 +38,19 @@ const displayRows=computed<DomainBindingRow[]>(()=>{
   const managed=new Set(rows.value.map(row=>row.domain))
   return [...rows.value,...(p.published??[]).filter(domain=>!managed.has(domain)).map(domain=>({domain,status:'published',dnsRecords:[]}))]
 })
-function domainType(name:string){
-  const root=getDomain(name,{allowPrivateDomains:true})
-  return !root?'—':root===name?t('根域名','Root domain'):t('子域名','Subdomain')
+function hostnameKind(name:string){
+  if(!name || /[\s/:@?#%\\]/u.test(name))return
+  try {
+    const host=new URL('https://'+name).hostname.replace(/\.$/,'')
+    const root=getDomain(host,{allowPrivateDomains:true})
+    if(root)return root===host?'root':'subdomain'
+  } catch { /* Other invalid input is handled by the existing form validation. */ }
 }
+function domainType(name:string){
+  const kind=hostnameKind(name)
+  return !kind?'—':kind==='root'?t('根域名','Root domain'):t('子域名','Subdomain')
+}
+const rootInput=computed(()=>hostnameKind(input.value.trim())==='root')
 const hasDetails=(r:DomainBindingRow)=>r.status!=='published'
 const labels:Record<string,[string,string]>={
   published:['已配置','Configured'],
@@ -56,7 +65,7 @@ const title=(s:string)=>labels[s]?.[p.english?1:0]??s
 const inProgress=(status:string)=>['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(status)
 async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
-  if(action==='prepare'&&full.value)return
+  if(action==='prepare'&&(full.value||rootInput.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
   if(action==='remove'&&!window.confirm(t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
   clearTimeout(timer); busy.value=true; error.value=''
@@ -112,9 +121,10 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
     </div>
     <small v-if="full">{{t('名额已用完，已有域名不受影响。','No slots available. Existing domains are unaffected.')}}</small>
     <form v-if="editable" class="wl-bindings__line" @submit.prevent="run('prepare',input.trim())">
-      <MmInput v-model="input" :aria-label="t('新域名','New hostname')" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
-      <MmButton native-type="submit" :disabled="full||busy||disabled||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
+      <MmInput v-model="input" :aria-label="t('新域名','New hostname')" :aria-invalid="rootInput" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
+      <MmButton native-type="submit" :disabled="full||busy||disabled||rootInput||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
     </form>
+    <p v-if="editable && rootInput" role="alert">{{t('暂不支持根域名的添加','Adding root domains is not supported yet.')}}</p>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
     <p v-if="error && !selected" role="alert">{{error}}</p>
     <div v-if="displayRows.length" class="brand-domain-frame">

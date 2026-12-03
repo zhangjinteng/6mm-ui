@@ -135,6 +135,26 @@ describe('shared domain onboarding', () => {
     expect(w.get('[role="dialog"]').text()).toContain('Lambda 开通进度')
     w.unmount()
   })
+  it('requires explicit confirmation and sends the displayed version for the last domain', async () => {
+    const domain='shop.example.com'
+    const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain,status:'active',dnsRecords:[]}]}))
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,
+      english:false,disabled:false,published:[domain],configVersion:'23'}})
+    const confirm=vi.spyOn(window,'confirm').mockReturnValue(false)
+    try {
+      await flushPromises()
+      await w.get('tbody button').trigger('click')
+      const unlink=w.get('[role="dialog"] footer').findAll('button').find(b=>b.text()==='取消接入 / 解绑')!
+      await unlink.trigger('click')
+      expect(confirm).toHaveBeenCalledWith(expect.stringContaining('最后一个域名'))
+      expect(request).toHaveBeenCalledTimes(1)
+      confirm.mockReturnValue(true)
+      await unlink.trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10','removeLast',domain,'23')
+      expect(w.emitted('publication')).toBeTruthy()
+    } finally {confirm.mockRestore();w.unmount()}
+  })
   it('does not offer write actions to read-only operators', async () => {
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'demo.test',status:'active',dnsRecords:[]}]}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:false,english:false,disabled:false}})

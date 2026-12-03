@@ -7,7 +7,7 @@ import { MmIcon } from '../icon'
 import { getDomain } from 'tldts'
 import type { DomainBindingRow, DomainBindingRequest, DomainQuota, TenantBrandSettingsProps } from './model'
 
-const p=defineProps<{siteId:string; published?:string[]; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']}>()
+const p=defineProps<{siteId:string; configVersion?:string; published?:string[]; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']}>()
 const emit=defineEmits<{ updated:[names:string[]]; publication:[] }>()
 const rows=ref<DomainBindingRow[]>([]), input=ref(''), busy=ref(false), error=ref(''), copied=ref('')
 const quota=ref<DomainQuota>(), limitDraft=ref('')
@@ -67,7 +67,10 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
   if(action==='prepare'&&(full.value||rootInput.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
-  if(action==='remove'&&!window.confirm(t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
+  const last = action==='remove' && p.published?.length===1 && p.published[0]===domain
+  if(action==='remove'&&!window.confirm(last
+    ? t(`确认解绑最后一个域名 ${domain}？解绑后站点会保留，但用户将无法通过该域名访问。`,`Remove the last domain ${domain}? The site will be kept but will no longer be accessible via this domain.`)
+    : t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
   clearTimeout(timer); busy.value=true; error.value=''
   try{
     if(action==='quota'){
@@ -75,7 +78,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
       if(!disposed){ quota.value=result.quota; limitDraft.value=String(result.quota.limit) }
       return
     }
-    const result=await p.request(p.siteId,action,domain)
+    const result=last ? await p.request(p.siteId,'removeLast',domain,p.configVersion) : await p.request(p.siteId,action,domain)
     if(disposed)return
     if(result.quota){
       if(!quota.value || limitDraft.value===String(quota.value.limit)) limitDraft.value=String(result.quota.limit)
@@ -85,7 +88,8 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     const changed=loaded&&active(rows.value)!==active(result.bindings)
     rows.value=result.bindings; loaded=true
     emit('updated',rows.value.map(r=>r.domain))
-    if(changed&&!p.disabled){
+    if(last){ selectDomain(''); emit('publication') }
+    else if(changed&&!p.disabled){
       if(selectedDomain.value)pendingPublication=true
       else emit('publication')
     }

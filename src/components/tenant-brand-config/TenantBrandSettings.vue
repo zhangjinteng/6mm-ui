@@ -84,7 +84,8 @@ const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== 
   || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
 const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqual(draft.value, selectedSite.value.domains) || brandDirty.value))
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
-const validationError = computed(() => brandDomainError(draft.value, english.value) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。'))
+const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
+const validationError = computed(() => (!(publishedWithoutDomains.value && !draft.value.length) && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。'))
 const primaryKey = computed(() => draft.value.find(row => row.is_primary)?.key)
 const siteOptions = computed(() => detail.value?.sites.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const removedDomains = computed(() => selectedSite.value?.domains.filter(row => !normalizeBrandDomains(draft.value).some(next => next.domain === row.domain)).map(row => row.domain) ?? [])
@@ -240,10 +241,10 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
         <template v-else>
           <DomainBindingPanel v-if="!manualDomains && bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
             :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
-            :save-quota="saveDomainQuota" :published="selectedSite.domains.map(row=>row.domain)"
+            :save-quota="saveDomainQuota" :published="selectedSite.domains.map(row=>row.domain)" :config-version="selectedSite.config_version"
             @updated="managedDomains=$event" @publication="load" />
           <p v-if="validationError && activeTab === 'domains'" class="mm-tenant-brand-settings__validation" role="alert">{{ validationError }}</p>
-          <p v-if="!draft.length && !managedDomains.length && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ copy.empty }}</p>
+          <p v-if="!draft.length && (publishedWithoutDomains || !managedDomains.length) && activeTab === 'domains'" class="mm-tenant-brand-settings__empty">{{ publishedWithoutDomains ? (english ? 'No domain bound' : '未绑定域名') : copy.empty }}</p>
           <MmButton v-if="showDomainRoleSettings && hasRoleToggle && draft.length && editable && activeTab==='domains'" size="sm" :aria-expanded="showDomainRoles" @click="showDomainRoles=!showDomainRoles">{{english?'Primary domain settings':'主域名设置'}}</MmButton>
           <fieldset v-if="showDomainRoleSettings" v-show="activeTab === 'domains' && draft.length && (!hasRoleToggle || showDomainRoles)" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
             <legend class="mm-tenant-brand-settings__sr-only">{{ copy.titleDomains }}</legend>

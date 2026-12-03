@@ -260,7 +260,7 @@ describe('shared tenant brand settings', () => {
     expect(wrapper.text()).toContain('放弃未保存的域名修改？')
     expect(wrapper.findAll('input[aria-label^="访问域名 "]')).toHaveLength(2)
     await button(wrapper, '切换站点').trigger('click')
-    expect(wrapper.text()).toContain('暂无访问域名')
+    expect(wrapper.text()).toContain('未绑定域名')
     wrapper.unmount()
   })
 

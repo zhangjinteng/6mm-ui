@@ -1,6 +1,7 @@
 import { DomainBindingRequest, TenantBrandSettingsProps } from './model';
 type __VLS_Props = {
     siteId: string;
+    configVersion?: string;
     published?: string[];
     request: DomainBindingRequest;
     editable: boolean;

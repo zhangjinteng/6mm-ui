@@ -87,6 +87,7 @@
                         /></MmFormItem>
                         <h3>课程设置</h3>
                         <MmFormItem
+                            class="course-editor__cover"
                             label="课程封面"
                             prop="cover_url"
                             :error="fieldErrors.cover_url"
@@ -101,6 +102,7 @@
                                 @error="uploadError"
                                 @success="clearCoverError"
                             />
+                            <small class="course-editor__cover-hint">照片尺寸为864px*432px</small>
                         </MmFormItem>
                         <MmFormItem
                             label="课程难度"
@@ -685,6 +687,14 @@ onBeforeUnmount(() => {
     min-width: 0;
     border-right: 1px solid var(--mm-color-line);
     padding: 18px;
+}
+.course-editor__cover :deep(.mm-form-item__control) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+.course-editor__cover-hint {
+    color: var(--mm-color-text-muted);
 }
 .course-editor__settings h3 {
     font-size: 13px;

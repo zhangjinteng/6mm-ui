@@ -92,19 +92,6 @@
                     <MmFormItem v-if="!form.parent_id" label="展示在 VIP 页">
                         <EnabledToggle v-model="form.show_on_vip_page" :disabled="readonly || busy" aria-label="展示在 VIP 页" />
                     </MmFormItem>
-                    <MmFormItem label="分类图片">
-                        <MmMediaUpload
-                            class="taxonomy-editor__image"
-                            v-model="form.image_url"
-                            label="分类图片"
-                            :upload="uploadHelpCategoryImage"
-                            :disabled="readonly || busy"
-                            @update:media-id="form.image_media_id = $event"
-                            @busy-change="uploading = $event"
-                            @start="error = ''"
-                            @error="error = helpError($event)"
-                        />
-                    </MmFormItem>
                     <div class="taxonomy-editor__row">
                         <MmFormItem label="前端排序" required
                             ><MmInputNumber
@@ -138,7 +125,7 @@
                     v-if="!readonly"
                     variant="primary"
                     :loading="saving"
-                    :disabled="loading || loadFailed || deleting || uploading"
+                    :disabled="loading || loadFailed || deleting"
                     @click="save"
                     >保存{{ noun }}</MmButton
                 ></template
@@ -164,7 +151,7 @@
 </template>
 <script setup lang="ts">
 import { useCmsRuntime } from "../../../../runtime"
-const { helpError, deleteHelp, getHelpMetadata, getHelpList, getHelpDetail, saveHelp, uploadHelpCategoryImage } = useHelpApi()
+const { helpError, deleteHelp, getHelpMetadata, getHelpList, getHelpDetail, saveHelp } = useHelpApi()
 const { hasPermission } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
@@ -191,7 +178,6 @@ import {
     type QueryBarField
 } from "../../../../../index"
 import { useHelpApi, type HelpMetadata, type HelpRow } from "../../../../api/content/help"
-import MmMediaUpload from '../../components/ContentCoverUpload.vue'
 import EnabledToggle from '../EnabledToggle.vue'
 
 
@@ -296,13 +282,10 @@ const initial = () => ({
     code: '',
     parent_id: '',
     show_on_vip_page: false,
-    image_url: '',
-    image_media_id: null as string | null,
     sort_order: 10 as number | null,
     is_enabled: true
 })
 const form = reactive(initial())
-const uploading = ref(false)
 const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
@@ -312,7 +295,7 @@ const visible = ref(false),
     loadFailed = ref(false),
     error = ref('')
 const readonly = computed(() => !can(form.id ? 'edit' : 'add'))
-const busy = computed(() => saving.value || deleting.value || uploading.value)
+const busy = computed(() => saving.value || deleting.value)
 let controller: AbortController | undefined
 async function open(id?: string) {
     controller?.abort()
@@ -338,8 +321,6 @@ async function open(id?: string) {
             code: data.code,
             parent_id: data.parent_id || '',
             show_on_vip_page: data.show_on_vip_page ?? false,
-            image_url: data.image_url || '',
-            image_media_id: data.image_media_id || null,
             sort_order: data.sort_order,
             is_enabled: data.is_enabled
         })
@@ -373,7 +354,6 @@ async function save() {
             name: form.name,
             parent_id: form.parent_id || null,
             show_on_vip_page: !form.parent_id && form.show_on_vip_page,
-            image_media_id: form.image_media_id,
             sort_order: form.sort_order,
             is_enabled: form.is_enabled,
             id: form.id || undefined,
@@ -459,7 +439,6 @@ onBeforeUnmount(() => {
     width: 100%;
     min-width: 0;
 }
-.taxonomy-editor__image { max-width: 240px; }
 .taxonomy-editor__loading {
     min-height: 300px;
     display: flex;

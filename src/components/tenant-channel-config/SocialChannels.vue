@@ -2,6 +2,7 @@
 import { computed, useId } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { MmInput } from '../input'
+import { socialChannelIcons } from './channel-icons'
 import { channelLinkError, tenantSocialChannels, type ChannelLinks } from './model'
 
 defineOptions({ name: 'MmSocialChannels' })
@@ -37,7 +38,8 @@ function update(key: string, next: string): void {
     <div class="mm-social-channels__grid">
       <div v-for="item in tenantSocialChannels" :key="item.key" class="mm-social-channels__field">
         <label :for="`${id}-${item.key}`" class="mm-social-channels__label">
-          <span class="mm-social-channels__mark" :style="{ background: item.color }" aria-hidden="true">{{ item.mark }}</span>
+          <img class="mm-social-channels__mark" :src="socialChannelIcons[item.key]" width="28" height="28"
+            alt="" aria-hidden="true" />
           <span>{{ item.label }}</span>
           <span class="mm-social-channels__status" :class="{ 'is-configured': configured(item.key) }">
             {{ configured(item.key) ? (displayStatus ? copy.visible : copy.configured) : (displayStatus ? copy.hidden : copy.empty) }}

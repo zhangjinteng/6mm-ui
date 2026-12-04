@@ -21,6 +21,8 @@ No autosave, polling, URL navigation or business API is built into the component
 Blank links are hidden. Invalid HTTPS links are not counted as configured and disable saving.
 Configuration conflicts preserve the draft and offer explicit discard/reload.
 
+The form uses [official PNG channel icons](./icons/README.md) bundled with 6mm-ui.
+
 Run `npm run typecheck` and `npx vitest run src/components/tenant-channel-config/tenant-channels.test.ts`.
 The in-memory preview is available at `/tenant-channels` after `npm run dev`;
 `?readonly` exercises server-side read-only state. Preview saves never call business APIs.

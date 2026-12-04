@@ -5,6 +5,7 @@ vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: v
 import { nextTick } from 'vue'
 import SocialChannels from './SocialChannels.vue'
 import TenantChannelSettings from './TenantChannelSettings.vue'
+import { socialChannelIcons } from './channel-icons'
 import { channelLinkError, createChannelLinkDraft, normalizeChannelLinks, tenantSocialChannels, type TenantChannelDetail } from './model'
 
 const fixture = (): TenantChannelDetail => ({ tenant_id: '101', tenant_name: 'Alpha', social_links: { x: 'https://x.com/alpha' }, expected_updated_at: null, can_edit: true })
@@ -28,6 +29,25 @@ describe('shared social channels', () => {
     for (const label of wrapper.findAll('label')) expect(wrapper.find(`input[id="${label.attributes('for')}"]`).exists()).toBe(true)
     await wrapper.find('input').setValue('https://x.com/b')
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual({ x: 'https://x.com/b', telegram: 'http://bad.test' })
+    wrapper.unmount()
+  })
+
+  it('renders one distinct, locally bundled PNG next to each platform label', () => {
+    const wrapper = mount(SocialChannels, { props: { modelValue: {} } })
+    const rows = wrapper.findAll('.mm-social-channels__field')
+    expect(rows).toHaveLength(12)
+    const sources = rows.map((row, index) => {
+      const { key, label } = tenantSocialChannels[index]
+      const image = row.get('label img.mm-social-channels__mark')
+      expect(row.get('label').text()).toContain(label)
+      expect(image.attributes('alt')).toBe('')
+      expect(image.attributes('aria-hidden')).toBe('true')
+      const src = image.attributes('src')
+      expect(src).toBe(socialChannelIcons[key])
+      expect(src).toMatch(/^(?:data:image\/png;base64,|\/[^/].*\.png$)/)
+      return src
+    })
+    expect(new Set(sources).size).toBe(12)
     wrapper.unmount()
   })
 })

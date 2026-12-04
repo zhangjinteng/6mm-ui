@@ -8,7 +8,7 @@ export interface BrandDomainDraft extends BrandDomain {
 }
 export interface SiteBrandAssets {
     color_primary?: string | null;
-    template_id?: 'template-1' | 'template-2' | null;
+    template_id?: 'template-1' | 'template-2' | '6mm' | null;
     logo_url?: string | null;
     logo_text?: string | null;
     favicon_url?: string | null;

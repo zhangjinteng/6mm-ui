@@ -16,6 +16,7 @@ const managedDomains = ref<string[]>([])
 import type { TenantEmailConfig } from './model'
 import themeOnePreview from './previews/template-1-light.png'
 import themeTwoPreview from './previews/template-2-light.png'
+import sixMmPreview from './previews/6mm.jpg'
 import { brandDomainError, brandDomainsEqual, normalizeBrandDomains, type BrandDomainDraft, type BrandDomainSite,
   type TenantBrandDetail, type TenantBrandSettingsProps } from './model'
 
@@ -56,18 +57,19 @@ type BrandTab = 'domains' | 'templates' | 'appearance' | 'email'
 const tabs = computed<BrandTab[]>(() => props.email ? ['domains', 'templates', 'appearance', 'email'] : ['domains', 'templates', 'appearance'])
 const activeTab = ref<BrandTab>('domains')
 const emailVisited = ref(false), emailDirty = ref(false), emailBusy = ref(false)
-const templateId = ref<'template-1' | 'template-2'>('template-1'), logoUrl = ref(''), faviconUrl = ref('')
+const templateId = ref<NonNullable<BrandDomainSite['template_id']>>('template-1'), logoUrl = ref(''), faviconUrl = ref('')
 const logoUploading = ref(false), faviconUploading = ref(false)
 const logoText = ref('')
 const colorOverride = ref<string | null>(null)
-const templateColor = computed(() => templateId.value === 'template-2' ? '#B7F214' : '#FFB13F')
+const templateColor = computed(() => (themes.find(theme => theme.id === templateId.value) ?? themes[0]).color)
 const color = computed(() => colorOverride.value ?? templateColor.value)
 const validColor = computed(() => /^#[0-9A-F]{6}$/.test(color.value))
 function setColor(event: Event) { colorOverride.value = (event.target as HTMLInputElement).value.toUpperCase() }
 const uploading = computed(() => logoUploading.value || faviconUploading.value)
 const themes = [
-  { id: 'template-1' as const, name: '模板1', english: 'Template 1', preview: themeOnePreview },
-  { id: 'template-2' as const, name: '模板2', english: 'Template 2', preview: themeTwoPreview },
+  { id: 'template-1' as const, name: '模板1', english: 'Template 1', preview: themeOnePreview, color: '#FFB13F' },
+  { id: 'template-2' as const, name: '模板2', english: 'Template 2', preview: themeTwoPreview, color: '#B7F214' },
+  { id: '6mm' as const, name: '6MM', english: '6MM', preview: sixMmPreview, color: '#0ACCAA' },
 ]
 let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))

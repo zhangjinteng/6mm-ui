@@ -1,22 +1,22 @@
 import { RichTextEditorExpose, RichTextEditorProps, RichTextEditorValue } from './types';
 declare function setImageUrl(url: string): void;
-declare var __VLS_13: {
+declare var __VLS_20: {
     editor: import('@tiptap/vue-3').Editor | undefined;
     disabled: boolean;
-}, __VLS_25: {
+}, __VLS_32: {
     editor: import('@tiptap/vue-3').Editor | undefined;
     characters: number;
-}, __VLS_35: {
+}, __VLS_42: {
     url: string;
     setUrl: typeof setImageUrl;
     setBusy: (busy: boolean) => boolean;
 };
 type __VLS_Slots = {} & {
-    'toolbar-end'?: (props: typeof __VLS_13) => any;
+    'toolbar-end'?: (props: typeof __VLS_20) => any;
 } & {
-    footer?: (props: typeof __VLS_25) => any;
+    footer?: (props: typeof __VLS_32) => any;
 } & {
-    'image-upload'?: (props: typeof __VLS_35) => any;
+    'image-upload'?: (props: typeof __VLS_42) => any;
 };
 declare const __VLS_base: import('vue').DefineComponent<RichTextEditorProps, RichTextEditorExpose, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     blur: (event: FocusEvent) => any;

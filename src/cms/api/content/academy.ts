@@ -63,9 +63,9 @@ const deleteAcademyCategory = (params: Pick<AcademyRow, 'id' | 'row_version'>) =
         { isOpenRetry: false }
     )
 const academyDifficulties = [
-    { label: '入门', value: 1 },
-    { label: '进阶', value: 2 },
-    { label: '专业', value: 3 }
+    { label: '新手', value: 1 },
+    { label: '中级', value: 2 },
+    { label: '进阶', value: 3 }
 ]
 const academyPublishStates = [
     { label: '草稿', value: 'draft' },

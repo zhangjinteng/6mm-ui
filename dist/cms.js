@@ -5584,7 +5584,7 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 			}, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-db5607b0"]]), wn = ["aria-busy"], Tn = { class: "article-editor__header" }, En = { class: "article-editor__heading" }, Dn = { class: "article-editor__commands" }, On = {
+}), [["__scopeId", "data-v-b01b7652"]]), wn = ["aria-busy"], Tn = { class: "article-editor__header" }, En = { class: "article-editor__heading" }, Dn = { class: "article-editor__commands" }, On = {
 	key: 2,
 	class: "article-editor__save-error",
 	role: "alert"

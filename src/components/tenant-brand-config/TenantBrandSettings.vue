@@ -101,7 +101,8 @@ const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== 
 const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqual(draft.value, selectedSite.value.domains) || brandDirty.value))
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
 const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
-const validationError = computed(() => (!(publishedWithoutDomains.value && !draft.value.length) && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。'))
+const emptyDomainDraft = computed(() => selectedSite.value?.domains.length === 0 && draft.value.length === 0)
+const validationError = computed(() => (!emptyDomainDraft.value && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。'))
 const primaryKey = computed(() => draft.value.find(row => row.is_primary)?.key)
 const siteOptions = computed(() => detail.value?.sites.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const removedDomains = computed(() => selectedSite.value?.domains.filter(row => !normalizeBrandDomains(draft.value).some(next => next.domain === row.domain)).map(row => row.domain) ?? [])
@@ -352,7 +353,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
                   @busy-change="faviconUploading = $event" @start="saveError = ''" @error="uploadError" />
               </section>
             </div>
-            <p class="mm-tenant-brand-settings__hint mm-brand-note"><MmIcon name="globe" :size="14" />{{ english ? 'Changes take effect after saving and apply to all domains of this site.' : '保存配置后生效，同一站点的所有域名共用。' }}</p>
+            <p class="mm-tenant-brand-settings__hint mm-brand-note"><MmIcon name="globe" :size="14" />{{ emptyDomainDraft && selectedSite?.config_version === '0' ? (english ? 'Saved as a draft until the first domain is connected.' : '可先保存草稿，接入首个域名后生效。') : (english ? 'Changes take effect after saving and apply to all domains of this site.' : '保存配置后生效，同一站点的所有域名共用。') }}</p>
           </div>
           <TenantEmailSettings v-if="props.email && emailVisited && selectedSite" v-show="activeTab === 'email'"
             :site-id="selectedSite.site_id" :adapter="props.email" :can-edit="editable"

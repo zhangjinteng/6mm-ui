@@ -28,6 +28,18 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it('saves an unpublished template without inventing a domain', async () => {
+    const detail = fixture()
+    Object.assign(detail.sites[0], { domains: [], config_version: '0', brand_revision: 'd'.repeat(64) })
+    const save = vi.fn(async () => ({ changed: true, config_version: '0' }))
+    const w = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
+    await flushPromises()
+    await w.get('input[value="template-2"]').setValue(true)
+    await button(w, '保存配置').trigger('click')
+    await button(w, '确认保存').trigger('click'); await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ domains: [], template_id: 'template-2', expected_config_version: '0' }))
+    w.unmount()
+  })
   it.each([false, true, undefined])('respects the primary settings visibility flag (%s) without hiding managed bindings', async flag => {
     const w = mount(TenantBrandSettings, { ...options, props: {
       bindingRequest: vi.fn().mockResolvedValue({ bindings: [] }), save: vi.fn(),

@@ -23,6 +23,16 @@ function setup(extra: Partial<TenantSeoSettingsProps> = {}) {
   return { w, save, load }
 }
 describe('shared SEO page behavior', () => {
+  it('saves a verification token with the intended hostname before binding', async () => {
+    const { w, save } = setup({ load: async () => ({ ...detail(), primary_domain: null }) })
+    await flushPromises()
+    await w.get('button[aria-expanded="false"][aria-controls*="verification"]').trigger('click')
+    await w.get('input[placeholder="www.example.com"]').setValue(' SHOP.Example.COM ')
+    await w.get('input[placeholder="只填写 content 中的验证码"]').setValue('sample_token')
+    await button(w, '保存配置').trigger('click'); await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ verification_domain: 'shop.example.com', google_verification_token: 'sample_token' }))
+    w.unmount()
+  })
   it('previews and clears the same site image in both layouts', async () => {
     const url = 'https://cdn.example.test/share.png'
     for (const fullPage of [true, false]) {

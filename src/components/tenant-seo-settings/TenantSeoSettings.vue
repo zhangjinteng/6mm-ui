@@ -92,8 +92,7 @@ const translationCountLabel = computed(() =>
 const domainMismatch = computed(
     () =>
         !!draft.value?.google_verification_token &&
-        (!detail.value?.primary_domain ||
-            draft.value.verification_domain !== detail.value.primary_domain)
+        !!detail.value?.primary_domain && draft.value.verification_domain !== detail.value.primary_domain
 )
 function editingLocaleKey(site: Pick<TenantSeoDetail, 'tenant_id' | 'site_id'>) {
     return `tenant_seo_editing_locale:${site.tenant_id}:${site.site_id}`
@@ -123,7 +122,7 @@ function setToken(value: string | number) {
     if (!draft.value) return
     draft.value.google_verification_token = String(value).trim() || null
     draft.value.verification_domain = draft.value.google_verification_token
-        ? detail.value?.primary_domain || null
+        ? detail.value?.primary_domain || draft.value.verification_domain || null
         : null
 }
 function applyTranslations(value: { translations: TenantSeoDraft['translations'] }) {
@@ -252,6 +251,14 @@ async function save() {
     }
     if (domainMismatch.value) {
         message.error('请清除旧令牌或重新配置当前主域名的令牌')
+        return
+    }
+    if (!draft.value.google_verification_token && !detail.value.primary_domain && draft.value.verification_domain) {
+        message.error('请同时填写 Google 验证令牌和预期验证域名，或将两项都留空')
+        return
+    }
+    if (draft.value.google_verification_token && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(draft.value.verification_domain || '')) {
+        message.error('请填写预期验证域名，不包含协议、端口或路径')
         return
     }
     if (
@@ -471,7 +478,13 @@ onBeforeUnmount(() => {
                             <p id="seo-verification-help" class="seo-verification-hint">
                                 在 Search Console 的 HTML 标记中复制 content 内容
                             </p>
-                            <dl class="seo-domain">
+                            <label v-if="!detail.primary_domain" class="seo-field">预期验证域名
+                                <mm-input :model-value="draft.verification_domain || ''" :disabled="!canSave || saving"
+                                    :maxlength="253" placeholder="www.example.com"
+                                    @update:model-value="draft.verification_domain = String($event).trim().toLowerCase() || null" />
+                                <small>主域名接入且匹配后，网站才会输出此令牌。</small>
+                            </label>
+                            <dl v-else class="seo-domain">
                                 <dt>绑定域名</dt>
                                 <dd>
                                     {{

@@ -31,6 +31,11 @@ export interface AnnouncementArticle extends AnnouncementRow {
     published_at: string | null;
 }
 export interface AnnouncementMetadata {
+    category_image_presets?: {
+        media_id: string;
+        url: string;
+        name: string;
+    }[];
     cms_source_options?: {
         value: string;
         label: string;

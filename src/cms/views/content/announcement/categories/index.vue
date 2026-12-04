@@ -287,14 +287,8 @@ const initial = () => ({
     is_enabled: true
 })
 const form = reactive(initial())
-const existingImage = ref<{ media_id: string; url: string; name: string }>()
-const imageOptions = computed(() => {
-    const presets = editorMetadata.value?.category_image_presets || []
-    const current = existingImage.value
-    return current && !presets.some(image => image.media_id === current.media_id)
-        ? [current, ...presets]
-        : presets
-})
+const imageOptions = computed(() => editorMetadata.value?.category_image_presets || [])
+let originalImageId = ''
 const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
@@ -312,7 +306,7 @@ async function open(id?: string) {
     controller?.abort()
     controller = new AbortController()
     const current = controller
-    existingImage.value = undefined
+    originalImageId = ''
     Object.assign(form, initial(), { id: id || '' })
     error.value = ''
     deleteVisible.value = false
@@ -327,11 +321,9 @@ async function open(id?: string) {
         const data = await getAnnouncementDetail('categories', id, current.signal)
         editorMetadata.value = await getAnnouncementMetadata(current.signal, { space_id: String(data.space_id) })
         if (current.signal.aborted) return
-        if (data.image_media_id && data.image_url) {
-            existingImage.value = { media_id: data.image_media_id, url: data.image_url, name: '当前图片' }
-        }
+        originalImageId = data.image_media_id || ''
         Object.assign(form, {
-            image_media_id: data.image_media_id || '',
+            image_media_id: originalImageId,
             id: data.id,
             row_version: data.row_version,
             name: data.name,
@@ -379,7 +371,7 @@ async function save() {
         await saveAnnouncement('categories', {
             name: form.name,
             parent_id: form.parent_id || null,
-            ...(!form.parent_id && form.image_media_id && form.image_media_id !== existingImage.value?.media_id
+            ...(!form.parent_id && form.image_media_id && form.image_media_id !== originalImageId
                 ? { image_media_id: form.image_media_id }
                 : {}),
             sort_order: form.sort_order,

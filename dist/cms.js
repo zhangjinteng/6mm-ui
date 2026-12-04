@@ -1807,15 +1807,15 @@ function qe() {
 		}, { isOpenRetry: !1 }),
 		academyDifficulties: [
 			{
-				label: "入门",
+				label: "新手",
 				value: 1
 			},
 			{
-				label: "进阶",
+				label: "中级",
 				value: 2
 			},
 			{
-				label: "专业",
+				label: "进阶",
 				value: 3
 			}
 		],

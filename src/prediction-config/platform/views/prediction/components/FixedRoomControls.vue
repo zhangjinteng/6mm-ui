@@ -1,29 +1,29 @@
 <template>
     <div class="fixed-room-controls">
-        <div class="room-tabs" role="group" aria-label="选择房间或周期">
+        <div class="room-tabs" role="group" :aria-label="t('predictionPages.siteConfig.roomChoose')">
             <span v-for="room in presentRooms" :key="room.key" class="room-tag" :class="{ active: selected === room.key }">
                 <button type="button" :data-room-choice="room.key" :aria-pressed="selected === room.key" @click="emit('select', room.key)">{{ room.label }}</button>
-                <button type="button" class="room-remove" :data-room-remove="room.key" :aria-label="`删除${room.label}房间`" :disabled="disabled" @click="openRemove(room)">×</button>
+                <button type="button" class="room-remove" :data-room-remove="room.key" :aria-label="t('predictionPages.siteConfig.removeRoomLabel', { room: room.label })" :disabled="disabled" @click="openRemove(room)">×</button>
             </span>
-            <el-button class="room-add" :data-room-add="true" :disabled="disabled || !addableRooms.length" @click="openAdd">＋ 新增周期</el-button>
+            <el-button class="room-add" :data-room-add="true" :disabled="disabled || !addableRooms.length" @click="openAdd">＋ {{ t('predictionPages.siteConfig.roomAdd') }}</el-button>
         </div>
-        <p v-if="!presentRooms.length" class="room-empty">暂无房间，可从固定周期中新增。保存后生效。</p>
-        <el-dialog v-if="dialog" :model-value="true" :title="dialog === 'remove' ? '确认删除周期？' : '新增周期'" width="460px" append-to-body class="prediction-room-dialog mm-ui" :close-on-click-modal="false" @update:model-value="close">
+        <p v-if="!presentRooms.length" class="room-empty">{{ t('predictionPages.siteConfig.roomEmpty') }}</p>
+        <el-dialog v-if="dialog" :model-value="true" :title="dialog === 'remove' ? t('predictionPages.siteConfig.roomRemoveTitle') : t('predictionPages.siteConfig.roomAdd')" width="460px" append-to-body class="prediction-room-dialog mm-ui" :close-on-click-modal="false" @update:model-value="close">
             <template v-if="dialog === 'remove'">
-                <p class="dialog-context">{{ description }} · {{ candidate?.label }}</p>
-                <p class="dialog-description">删除后该房间将从当前配置中移除，点击保存配置后停止生效。</p>
-                <p class="dialog-note">该操作不会影响已创建订单，历史订单仍保留原配置快照。后续可从固定周期中重新添加。</p>
+                <p class="dialog-context">{{ description }} · {{ presentRooms.find(room => room.key === candidate?.key)?.label }}</p>
+                <p class="dialog-description">{{ t('predictionPages.siteConfig.roomRemoveDescription') }}</p>
+                <p class="dialog-note">{{ t('predictionPages.siteConfig.roomRemoveNote') }}</p>
             </template>
             <template v-else>
-                <label class="dialog-label">预测周期</label>
-                <el-select v-model="addKey" placeholder="请选择周期" style="width:100%" :disabled="disabled">
+                <label class="dialog-label">{{ t('predictionPages.siteConfig.roomPeriod') }}</label>
+                <el-select v-model="addKey" :placeholder="t('predictionPages.siteConfig.roomPlaceholder')" style="width:100%" :disabled="disabled">
                     <el-option v-for="room in addableRooms" :key="room.key" :value="room.key" :label="room.label" />
                 </el-select>
             </template>
             <template #footer>
-                <el-button :data-room-cancel="true" @click="close">取消</el-button>
-                <el-button v-if="dialog === 'remove'" type="danger" :data-room-confirm="true" :disabled="disabled" @click="confirmRemove">确认删除</el-button>
-                <el-button v-else type="primary" :data-room-add-confirm="true" :disabled="disabled || !addKey" @click="confirmAdd">确认新增</el-button>
+                <el-button :data-room-cancel="true" @click="close">{{ t('predictionPages.cancel') }}</el-button>
+                <el-button v-if="dialog === 'remove'" type="danger" :data-room-confirm="true" :disabled="disabled" @click="confirmRemove">{{ t('predictionPages.siteConfig.roomRemove') }}</el-button>
+                <el-button v-else type="primary" :data-room-add-confirm="true" :disabled="disabled || !addKey" @click="confirmAdd">{{ t('predictionPages.siteConfig.roomConfirmAdd') }}</el-button>
             </template>
         </el-dialog>
     </div>
@@ -32,8 +32,10 @@
 import { ElButton, ElDialog, ElSelect, ElOption } from 'element-plus'
 
 import { computed, ref, watch } from 'vue'
+import { configText, type PredictionConfigTranslate } from '../../../../runtime'
 type Room = { key: string; label: string; present: boolean; allowed: boolean }
-const props = defineProps<{ rooms: Room[]; selected: string; disabled: boolean; context: string; description?: string }>()
+const props = defineProps<{ rooms: Room[]; selected: string; disabled: boolean; context: string; description?: string; translate?: PredictionConfigTranslate }>()
+const t: PredictionConfigTranslate = (key, values) => configText(props.translate, key, values)
 const emit = defineEmits<{ select: [key: string]; change: [key: string, present: boolean] }>()
 const presentRooms = computed(() => props.rooms.filter(room => room.present))
 const addableRooms = computed(() => props.rooms.filter(room => !room.present && room.allowed))

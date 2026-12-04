@@ -2,7 +2,7 @@
     <el-popover v-if="description" v-model:visible="visible" trigger="click" placement="top" :width="300" :title="label">
         <p class="prediction-help-copy">{{ description }}</p>
         <template #reference>
-            <button type="button" class="prediction-help-button" :aria-label="`${label}说明`" :aria-expanded="visible" @click.stop @keydown.esc.prevent="visible = false">
+            <button type="button" class="prediction-help-button" :aria-label="helpLabel ?? `${label}说明`" :aria-expanded="visible" @click.stop @keydown.esc.prevent="visible = false">
                 <el-icon><QuestionFilled /></el-icon>
             </button>
         </template>
@@ -13,7 +13,7 @@ import { ElPopover, ElIcon } from 'element-plus'
 
 import { computed, ref } from 'vue'
 import { QuestionFilled } from '@element-plus/icons-vue'
-const props = defineProps<{ label: string; content?: string }>()
+const props = defineProps<{ label: string; content?: string; helpLabel?: string }>()
 const visible = ref(false)
 const descriptions: Record<string, string> = {
     '下注开放时长': '场次开放后保持可下注的时间；倒计时结束立即封盘，不再接受新订单。本版固定为 30 秒。',

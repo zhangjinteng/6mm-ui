@@ -1,3 +1,4 @@
+import { PredictionConfigTranslate } from '../../../../runtime';
 type Room = {
     key: string;
     label: string;
@@ -10,6 +11,7 @@ type __VLS_Props = {
     disabled: boolean;
     context: string;
     description?: string;
+    translate?: PredictionConfigTranslate;
 };
 declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     change: (key: string, present: boolean) => any;

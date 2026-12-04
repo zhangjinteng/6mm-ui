@@ -2,8 +2,8 @@
     <component :is="inputComponent || elementInput" class="prediction-decimal-input" v-bind="$attrs" :modelValue="displayValue" :disabled="isDisabled" :inputmode="$attrs.inputmode || 'decimal'" @update:model-value="update" @keydown.up.prevent="adjust(1)" @keydown.down.prevent="adjust(-1)">
         <template #suffix>
             <span class="decimal-step-controls">
-                <button type="button" tabindex="-1" aria-label="增加数值" :disabled="isDisabled || nextUp === null || nextUp === displayValue" @mousedown.prevent @click="adjust(1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 7 3-3 3 3" /></svg></button>
-                <button type="button" tabindex="-1" aria-label="减少数值" :disabled="isDisabled || nextDown === null || nextDown === displayValue" @mousedown.prevent @click="adjust(-1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 5 3 3 3-3" /></svg></button>
+                <button type="button" tabindex="-1" :aria-label="messages.input.increase" :disabled="isDisabled || nextUp === null || nextUp === displayValue" @mousedown.prevent @click="adjust(1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 7 3-3 3 3" /></svg></button>
+                <button type="button" tabindex="-1" :aria-label="messages.input.decrease" :disabled="isDisabled || nextDown === null || nextDown === displayValue" @mousedown.prevent @click="adjust(-1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 5 3 3 3-3" /></svg></button>
             </span>
         </template>
         <template v-if="unit || $slots.append" #append><slot name="append">{{ unit }}</slot></template>
@@ -12,9 +12,11 @@
 <script setup lang="ts">
 import { computed, ref, watch, type Component } from 'vue'
 import { ElInput, useFormDisabled } from 'element-plus'
+import { useLocale } from '../../../../../composables/use-locale'
 import { stepDecimal, shiftDecimalText } from './decimal-step'
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{ modelValue: string; step?: string; min?: string; max?: string; unit?: string; disabled?: boolean; percentage?: boolean; inputComponent?: Component }>(), { step:'1', min:'0', disabled:undefined, percentage:false })
+const { messages } = useLocale()
 const elementInput = ElInput
 const emit = defineEmits<{ 'update:modelValue': [value: string]; input: [value: string] }>()
 const isDisabled = useFormDisabled()

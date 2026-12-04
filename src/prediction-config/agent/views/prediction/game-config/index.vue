@@ -1,17 +1,17 @@
 <template>
-    <p v-if="!allowed" role="alert">当前账号无权管理预测配置。商户端仅代理商主账号可管理；白标账号需有所属站点的玩法配置权限。</p>
-    <p v-else-if="loading" role="status">正在读取配置…</p>
-    <div v-else-if="error" role="alert">{{ error }} <el-button @click="load()">重试</el-button></div>
+    <p v-if="!allowed" role="alert">{{ t('predictionPages.siteConfig.accountPermission') }}</p>
+    <p v-else-if="loading" role="status">{{ t('predictionPages.siteConfig.reading') }}</p>
+    <div v-else-if="error" role="alert">{{ t('predictionPages.siteConfig.accountLoadFailed') }} <el-button @click="load()">{{ t('predictionPages.retry') }}</el-button></div>
     <template v-else-if="model?.config_model === 'OWNER_V1' || model?.config_model === 'SCOPED_OWNER_V1'">
         <OwnerConfig :key="`${session}:${model.actor.config_site_id ?? ''}`" :actor="model.actor" />
     </template>
     <SiteConfig v-else-if="model?.config_model === 'SITE_V1'" :key="session" />
-    <p v-else role="alert">当前配置模式尚未接入此页面，请联系管理员确认切换；原有未确认请求保持原样。</p>
+    <p v-else role="alert">{{ t('predictionPages.siteConfig.unsupportedMode') }}</p>
 </template>
 <script setup lang="ts">
 import { ElButton } from 'element-plus'
 import { computed, ref, shallowRef, watch, onBeforeUnmount } from 'vue'
-import { useAgentConfigRuntime, useConfigUser } from '../../../../runtime'
+import { useAgentConfigRuntime, useConfigLocale, useConfigUser } from '../../../../runtime'
 import type { OwnerModel } from '../../../api/prediction/owner-types'
 import { identity, integer } from '../shared/format'
 import { canManageOwnerConfig, scopedOwnerActor } from './owner-model'
@@ -21,15 +21,16 @@ import { gridPendingStorage } from '../../grid/config/pending-scope'
 import OwnerConfig from './OwnerConfig.vue'
 import SiteConfig from './SiteConfig.vue'
 
+const { t } = useConfigLocale()
 const api = useAgentConfigRuntime().api, user = useConfigUser()
-const model = shallowRef<OwnerModel | null>(null), loading = ref(false), error = ref('')
+const model = shallowRef<OwnerModel | null>(null), loading = ref(false), error = ref(false)
 const allowed = computed(() => user.userInfo.can_manage_prediction_config === true && (user.perms.includes('*') || user.perms.includes('prediction_config:lists')) && identity(user.userInfo.id) !== null)
 const session = computed(() => `${user.userInfo.id}:${user.token}`)
 let generation = 0, controller: AbortController | undefined
 
 async function load() {
     const ticket = ++generation, binding = session.value
-    controller?.abort(); model.value = null; error.value = ''; loading.value = false
+    controller?.abort(); model.value = null; error.value = false; loading.value = false
     if (!allowed.value) return
     controller = new AbortController(); loading.value = true
     const active = () => ticket === generation && binding === session.value && allowed.value
@@ -63,7 +64,7 @@ async function load() {
             if (!Number.isSafeInteger(initialized.created) || initialized.created < 0) throw Error('INVALID_INITIALIZATION')
         }
         model.value = value
-    } catch { if (active()) error.value = '无法加载当前账号的配置，请重试。' }
+    } catch { if (active()) error.value = true }
     finally { if (ticket === generation) loading.value = false }
 }
 watch(() => [session.value, allowed.value], () => { void load() }, { immediate: true, flush: 'sync' })

@@ -25,10 +25,10 @@ export function compareDecimal(a: string, b: string): number {
     const av = BigInt(ai + af.padEnd(width, '0')), bv = BigInt(bi + bf.padEnd(width, '0'))
     return av === bv ? 0 : av > bv ? 1 : -1
 }
-export function timestamp(value: unknown): string {
+export function timestamp(value: unknown, locale?: string): string {
     if (!integer(value) || BigInt(value) > 8640000000000000n) return value == null ? '—' : exact(value)
     const date = new Date(Number(value))
-    return Number.isNaN(date.getTime()) ? exact(value) : date.toLocaleString()
+    return Number.isNaN(date.getTime()) ? exact(value) : date.toLocaleString(locale)
 }
 export function text(value: unknown, maximum = 64, symbol = false): value is string {
     return typeof value === 'string' && value.length > 0 && [...value].length <= maximum

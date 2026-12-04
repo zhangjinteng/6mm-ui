@@ -1,11 +1,11 @@
 import { Component } from 'vue';
-import { PredictionConfigAdapter, PredictionConfigContext } from './runtime';
+import { PredictionConfigTranslate, PredictionConfigAdapter, PredictionConfigContext } from './runtime';
 type __VLS_Props = {
     adapter: PredictionConfigAdapter;
     context: PredictionConfigContext;
     symbolComponent: Component;
     locale?: string;
-    translate?: (key: string) => string;
+    translate?: PredictionConfigTranslate;
     hasTranslation?: (key: string) => boolean;
     registerBeforeLeave?: (guard: () => boolean | Promise<boolean>) => void;
 };

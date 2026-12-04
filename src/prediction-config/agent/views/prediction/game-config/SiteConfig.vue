@@ -1,27 +1,27 @@
 <template>
     <el-config-provider :locale="elementLocale">
         <section class="prediction-config prediction-table-page" data-prediction-page="GAME_CONFIG">
-            <nav class="game-tabs" aria-label="选择预测玩法">
-                <el-button :type="mode === 'UP_DOWN' ? 'primary' : undefined" :aria-pressed="mode === 'UP_DOWN'" @click="selectMode('UP_DOWN')">涨跌预测<small>按系统场次预测结算价格相对开盘价格上涨或下跌</small></el-button>
-                <el-button :type="mode === 'HIGH_LOW' ? 'primary' : undefined" :aria-pressed="mode === 'HIGH_LOW'" @click="selectMode('HIGH_LOW')">自选预测<small>用户自主选择方向和预测周期，生成独立预测订单</small></el-button>
-                <el-button :type="mode === 'GRID' ? 'primary' : undefined" :aria-pressed="mode === 'GRID'" @click="selectMode('GRID')">预测网格<small>按时间格与价格区间展示网格预测规则</small></el-button>
+            <nav class="game-tabs" :aria-label="t('predictionPages.ownerConfig.chooseGame')">
+                <el-button :type="mode === 'UP_DOWN' ? 'primary' : undefined" :aria-pressed="mode === 'UP_DOWN'" @click="selectMode('UP_DOWN')">{{ t('predictionPages.games.UP_DOWN') }}<small>{{ t('predictionPages.ownerConfig.upDescription') }}</small></el-button>
+                <el-button :type="mode === 'HIGH_LOW' ? 'primary' : undefined" :aria-pressed="mode === 'HIGH_LOW'" @click="selectMode('HIGH_LOW')">{{ t('predictionPages.games.HIGH_LOW') }}<small>{{ t('predictionPages.ownerConfig.selfDescription') }}</small></el-button>
+                <el-button :type="mode === 'GRID' ? 'primary' : undefined" :aria-pressed="mode === 'GRID'" @click="selectMode('GRID')">{{ t('predictionPages.ownerConfig.grid') }}<small>{{ t('predictionPages.ownerConfig.gridDescription') }}</small></el-button>
             </nav>
             <template v-if="mode !== 'GRID'">
-            <el-select v-if="targets.length > 1" v-model="siteId" placeholder="请选择配置站点" aria-label="配置站点" :disabled="busy || dirty || !!pending || !!legacyPending"><el-option v-for="(site, index) in targets" :key="site.site_id" :label="`站点配置 ${index + 1}`" :value="site.site_id" /></el-select>
+            <el-select v-if="targets.length > 1" v-model="siteId" :placeholder="t('predictionPages.siteConfig.chooseSite')" :aria-label="t('predictionPages.siteConfig.site')" :disabled="busy || dirty || !!pending || !!legacyPending"><el-option v-for="(site, index) in targets" :key="site.site_id" :label="t('predictionPages.siteConfig.siteNumber', { n: index + 1 })" :value="site.site_id" /></el-select>
             <p v-if="!canRead" role="alert">{{ t('predictionPages.noPermission') }}</p>
             <div v-else class="config-layout">
                 <aside class="symbol-directory" :aria-label="t('predictionPages.symbolDirectory')">
-                    <h3>交易对配置 <small>{{ directory.length }} 条</small></h3>
+                    <h3>{{ t('predictionPages.ownerConfig.pairs') }} <small>{{ t('predictionPages.ownerConfig.pairCount', { count: directory.length }) }}</small></h3>
                     <el-input v-model="symbolSearch" clearable :aria-label="t('predictionPages.searchSymbol')" :placeholder="t('predictionPages.searchSymbol')" />
-                    <p v-if="directoryError" class="catalog-error" role="alert">{{ directoryError }}<el-button size="small" :disabled="dirty || busy || !!pending || listLoading" @click="loadSite">重试币种目录</el-button></p>
+                    <p v-if="directoryError" class="catalog-error" role="alert">{{ t(directoryError) }}<el-button size="small" :disabled="dirty || busy || !!pending || listLoading" @click="loadSite">{{ t('predictionPages.siteConfig.retryDirectory') }}</el-button></p>
                     <p v-if="catalogLoading || listLoading" role="status">{{ t('predictionPages.loading') }}</p>
-                    <div v-if="catalogError" class="catalog-error" role="alert"><p>{{ catalogError }}</p><el-button data-action="retry-catalog" size="small" :disabled="catalogLoading" @click="loadCatalog">{{ t('predictionPages.retry') }}</el-button></div>
-                    <p v-if="!catalogLoading && !catalogError && !visibleSymbols.length" role="status">{{ !targets.length ? '当前账号暂无预测配置站点授权，请联系管理员配置后刷新。' : !siteId ? '请选择配置站点。' : !symbols.length ? '当前站点尚未开放此玩法的交易对配置。' : '没有匹配的交易对。' }}</p>
+                    <div v-if="catalogError" class="catalog-error" role="alert"><p>{{ t(catalogError) }}</p><el-button data-action="retry-catalog" size="small" :disabled="catalogLoading" @click="loadCatalog">{{ t('predictionPages.retry') }}</el-button></div>
+                    <p v-if="!catalogLoading && !catalogError && !visibleSymbols.length" role="status">{{ !targets.length ? t('predictionPages.siteConfig.noSites') : !siteId ? t('predictionPages.siteConfig.chooseSiteHint') : !symbols.length ? t('predictionPages.siteConfig.noPairs') : t('predictionPages.siteConfig.noMatch') }}</p>
                     <div class="symbol-list">
                         <div v-for="item in visibleSymbols" :key="item" class="symbol-entry" :class="{ selected: item === symbol }">
                         <button type="button" class="symbol-option" :data-symbol="item" :aria-pressed="item === symbol" :disabled="!symbols.includes(item)" @click="selectSymbol(item)">
                             <SymbolCell :symbol="item" />
-                            <span v-if="!symbols.includes(item)" class="symbol-status">{{ templateSymbols.includes(item) ? '未开放配置' : '未配置' }}</span>
+                            <span v-if="!symbols.includes(item)" class="symbol-status">{{ templateSymbols.includes(item) ? t('predictionPages.siteConfig.notAvailable') : t('predictionPages.unconfigured') }}</span>
                             <span v-else-if="states[item] === 'loading'" class="symbol-status">{{ t('predictionPages.loading') }}</span>
                             <span v-else-if="states[item] === 'unconfigured'" class="symbol-status">{{ t('predictionPages.unconfigured') }}</span>
                             <span v-else-if="enabledRooms(item) === null" class="symbol-status">{{ t('predictionPages.unavailableConfig') }}</span>
@@ -30,42 +30,42 @@
                         </button>
                         <div v-if="states[item] === 'configured'" class="symbol-all-control">
 
-                            <el-switch inline-prompt active-text="开放" inactive-text="停用" :data-symbol-enabled="item" :aria-label="`${item} ${symbolEnabledLabel}`" :model-value="symbolEnabled(item)" :disabled="allSwitchDisabled(item)" @change="changeAllRooms(item, $event)" />
+                            <el-switch inline-prompt :active-text="t('predictionPages.siteConfig.open')" :inactive-text="t('predictionPages.off')" :data-symbol-enabled="item" :aria-label="`${item} ${symbolEnabledLabel}`" :model-value="symbolEnabled(item)" :disabled="allSwitchDisabled(item)" @change="changeAllRooms(item, $event)" />
 
                         </div>
                         </div>
                     </div>
                 </aside>
                 <main class="config-content">
-                    <header class="config-title"><div><h3>{{ symbol || t('predictionPages.selectSymbol') }} · {{ t('predictionPages.games.' + game) }}</h3><p>当前商户生效</p></div><div class="config-title-actions"><span v-if="dirty" class="draft-label" data-dirty="true">{{ t('predictionPages.unsaved') }}</span><el-button v-if="canEdit" data-action="save" type="primary" :loading="busy" :disabled="!editable" @click="save">保存配置</el-button></div></header>
+                    <header class="config-title"><div><h3>{{ symbol || t('predictionPages.selectSymbol') }} · {{ t('predictionPages.games.' + game) }}</h3><p>{{ t('predictionPages.ownerConfig.merchantScope') }}</p></div><div class="config-title-actions"><span v-if="dirty" class="draft-label" data-dirty="true">{{ t('predictionPages.unsaved') }}</span><el-button v-if="canEdit" data-action="save" type="primary" :loading="busy" :disabled="!editable" @click="save">{{ t('predictionPages.ownerConfig.save') }}</el-button></div></header>
                     <p v-if="loading" role="status">{{ t('predictionPages.loading') }}</p>
-                    <p v-if="error" role="alert">{{ error }}<el-button v-if="canRead" :disabled="loading || catalogLoading || busy || dirty || !!pending || !!legacyPending" @click="refresh">重试</el-button></p>
+                    <p v-if="error" role="alert">{{ t(error) }}<el-button v-if="canRead" :disabled="loading || catalogLoading || busy || dirty || !!pending || !!legacyPending" @click="refresh">{{ t('predictionPages.retry') }}</el-button></p>
                     <p v-if="!operator" role="alert">{{ t('predictionPages.identityError') }}</p>
-                    <p v-if="unconfigured">该交易对尚未配置，请联系管理员完成初始配置后刷新。</p>
-                    <el-alert v-if="legacyPending" type="warning" :closable="false" title="存在旧版代理配置待确认请求"><p>旧请求按原协议恢复，不会转换为站点保存。</p><p>{{ legacyPending.body.symbol }} · {{ legacyPending.body.client_request_id }}</p><el-button v-if="legacyBound" :disabled="busy || !canEdit || storageError" @click="replayLegacy">确认旧版原请求</el-button><p v-else>请使用原操作账号恢复该请求。</p></el-alert>
+                    <p v-if="unconfigured">{{ t('predictionPages.siteConfig.unconfiguredHint') }}</p>
+                    <el-alert v-if="legacyPending" type="warning" :closable="false" :title="t('predictionPages.siteConfig.legacyTitle')"><p>{{ t('predictionPages.siteConfig.legacyDescription') }}</p><p>{{ legacyPending.body.symbol }} · {{ legacyPending.body.client_request_id }}</p><el-button v-if="legacyBound" :disabled="busy || !canEdit || storageError" @click="replayLegacy">{{ t('predictionPages.siteConfig.confirmLegacy') }}</el-button><p v-else>{{ t('predictionPages.siteConfig.originalAccount') }}</p></el-alert>
                     <el-alert v-if="storageError" type="error" :closable="false" :title="t('predictionPages.storageError')" />
                     <el-alert v-else-if="pending" type="warning" :closable="false" :title="t('predictionPages.pending')">
                         <template v-if="boundPending">
                             <p>{{ t('predictionPages.fields.client_request_id') }}: <code>{{ boundPending.body.client_request_id }}</code></p>
-                            <p>{{ boundPending.body.symbol }} · 站点 {{ boundPending.body.site_id }} · 公共版本 {{ boundPending.body.based_on_public_version }} / 站点版本 {{ boundPending.body.based_on_site_version }}</p>
-                            <ul><li v-for="row in boundPending.body.overrides" :key="row.duration_seconds">{{ row.duration_seconds }}s · {{ row.enabled === undefined ? '继承原设置' : row.enabled ? t('predictionPages.on') : t('predictionPages.off') }} · {{ row.maximum_stake ?? row.stake_tiers?.[0]?.maximum_stake ?? '继承平台设置' }}<span v-if="row.fixed_odds !== undefined"> · 固定赔率 {{ row.fixed_odds }}x</span><span v-if="row.minimum_stake !== undefined"> · 最小下注金额 {{ row.minimum_stake }} USDT</span></li></ul>
+                            <p>{{ boundPending.body.symbol }} · {{ t('predictionPages.siteConfig.pendingVersions', { site: boundPending.body.site_id, base: boundPending.body.based_on_public_version, version: boundPending.body.based_on_site_version }) }}</p>
+                            <ul><li v-for="row in boundPending.body.overrides" :key="row.duration_seconds">{{ row.duration_seconds }}s · {{ row.enabled === undefined ? t('predictionPages.siteConfig.inheritOriginal') : row.enabled ? t('predictionPages.on') : t('predictionPages.off') }} · {{ row.maximum_stake ?? row.stake_tiers?.[0]?.maximum_stake ?? t('predictionPages.siteConfig.inheritPlatform') }}<span v-if="row.fixed_odds !== undefined"> · {{ t('predictionPages.table.fixed_odds') }} {{ row.fixed_odds }}x</span><span v-if="row.minimum_stake !== undefined"> · {{ t('predictionPages.fields.minimum_stake') }} {{ row.minimum_stake }} USDT</span></li></ul>
                             <el-button v-if="canEdit" :disabled="busy" data-action="replay" @click="replay">{{ t('predictionPages.confirmOriginal') }}</el-button>
                         </template>
                         <p v-else>{{ t('predictionPages.otherPending') }}</p>
                     </el-alert>
-                    <p v-if="message" role="status">{{ message }}</p>
+                    <p v-if="message" role="status">{{ t(message.key) }}<template v-if="message.code"> · {{ message.code }}</template></p>
                     <template v-if="config">
-                        <p v-if="!aggregateEnabled">交易对已关闭；以下房间设置仍会保留。</p><p v-if="config.adjustments.length">部分保存值受当前公共配置调整，编辑框保留原设置；实际生效金额见下方。</p>
+                        <p v-if="!aggregateEnabled">{{ t('predictionPages.ownerConfig.symbolDisabled') }}</p><p v-if="config.adjustments.length">{{ t('predictionPages.siteConfig.adjusted') }}</p>
                         <p v-if="!canEdit">{{ t('predictionPages.readOnlyConfig') }}</p>
-                        <nav class="room-tabs" :aria-label="game === 'UP_DOWN' ? t('predictionPages.observationRoom') : '支持周期'"><button v-for="row in rows" :key="row.duration_seconds" type="button" :data-room="row.duration_seconds" :aria-pressed="selectedRoom === row.duration_seconds" :class="{ active: selectedRoom === row.duration_seconds }" @click="selectedRoom = row.duration_seconds">{{ periodLabel(row) }}</button></nav>
+                        <nav class="room-tabs" :aria-label="game === 'UP_DOWN' ? t('predictionPages.observationRoom') : t('predictionPages.ownerConfig.supportedPeriods')"><button v-for="row in rows" :key="row.duration_seconds" type="button" :data-room="row.duration_seconds" :aria-pressed="selectedRoom === row.duration_seconds" :class="{ active: selectedRoom === row.duration_seconds }" @click="selectedRoom = row.duration_seconds">{{ periodLabel(row) }}</button></nav>
                         <template v-if="activeRow && activeRule">
-                            <div class="room-heading"><div><h3>{{ periodLabel(activeRow) }} · {{ game === 'UP_DOWN' ? t('predictionPages.observationRoom') : '支持周期' }}</h3></div><label class="room-switch">{{ t('predictionPages.roomEnabled') }}<el-switch v-model="activeRow.enabled" data-field="enabled" :aria-label="t('predictionPages.roomEnabled')" :disabled="!editable" @change="invalidate" /></label></div>
-                            <p v-if="activeRow.inherited_enabled">房间开关包含继承设置；未修改时保留继承状态。</p>
+                            <div class="room-heading"><div><h3>{{ periodLabel(activeRow) }} · {{ game === 'UP_DOWN' ? t('predictionPages.observationRoom') : t('predictionPages.ownerConfig.supportedPeriods') }}</h3></div><label class="room-switch">{{ t('predictionPages.roomEnabled') }}<el-switch v-model="activeRow.enabled" data-field="enabled" :aria-label="t('predictionPages.roomEnabled')" :disabled="!editable" @change="invalidate" /></label></div>
+                            <p v-if="activeRow.inherited_enabled">{{ t('predictionPages.siteConfig.inheritedRoom') }}</p>
                             <div class="parameter-cards">
 
-                                <article v-if="game === 'UP_DOWN'" class="parameter-card"><h4>{{ t('predictionPages.oddsSettings') }}</h4><p class="field-description">上涨赔率 = 1 + 目标返奖率 × 下跌池 ÷（上涨池＋本次下注）；下跌赔率反向计算。下注期间为预计倍率，封盘后锁定最终倍率。</p><dl class="parameter-facts"><div v-for="key in ['target_payout_rate', 'maximum_odds']" :key="key"><dt>{{ label(key) }}<ParameterHelp :label="label(key)" /></dt><dd>{{ oddsValue(key, activeRule[key]) }}</dd></div></dl><span class="read-only-label">{{ t('predictionPages.readOnly') }}</span></article>
-                                <article v-if="game === 'HIGH_LOW'" class="parameter-card"><h4>赔率配置 · {{ periodLabel(activeRow) }}</h4><p class="field-description">用户下单时按当前周期固定赔率锁定，订单存储赔率快照；上涨和下跌使用相同赔率。</p><dl class="parameter-facts"><div><dt>当前生效固定赔率<ParameterHelp label="固定赔率" /></dt><dd data-field="fixed_odds">{{ oddsValue('fixed_odds', activeRule.fixed_odds) }}</dd></div></dl><span class="read-only-label">{{ t('predictionPages.readOnly') }}</span></article>
-                                <article class="parameter-card"><h4>{{ t('predictionPages.stakeLimits') }} · {{ periodLabel(activeRow) }}</h4><p class="field-description">不同周期独立保存下注限制，变更不影响已受理订单。</p><div class="limit-fields"><dl v-if="game === 'UP_DOWN'"><dt>{{ t('predictionPages.fields.minimum_stake') }}<ParameterHelp label="单笔最小额" content="用户创建一笔预测订单时允许输入的最低下注金额。本版涨跌预测固定为 1 USDT，由平台统一维护。" /></dt><dd>{{ readonlyValue(activeRule.stake_tiers?.find(tier => tier.stake_tier_id === activeRow?.stake_tier_id)?.minimum_stake) }}</dd></dl><div v-else><label>{{ t('predictionPages.fields.minimum_stake') }}<ParameterHelp label="单笔最小额" /></label><el-input v-model="activeRow.minimum_stake" data-field="minimum_stake" :aria-label="t('predictionPages.fields.minimum_stake')" :disabled="!editable" @input="invalidate"><template #append>USDT</template></el-input></div><div><label>{{ t('predictionPages.fields.maximum_stake') }}<ParameterHelp label="单笔最大额" /></label><el-input v-model="activeRow.maximum_stake" data-field="maximum_stake" :aria-label="t('predictionPages.fields.maximum_stake')" :disabled="!editable || !activeRow.editable" @input="invalidate" /><small>当前生效：{{ activeRow.effective_maximum }}；可填写更高限额，最终由平台范围校验。</small></div></div></article>
+                                <article v-if="game === 'UP_DOWN'" class="parameter-card"><h4>{{ t('predictionPages.oddsSettings') }}</h4><p class="field-description">{{ t('predictionPages.siteConfig.dynamicOdds') }}</p><dl class="parameter-facts"><div v-for="key in ['target_payout_rate', 'maximum_odds']" :key="key"><dt>{{ label(key) }}<ParameterHelp :label="label(key)" :content="t('predictionPages.siteConfig.' + key + 'Help')" :help-label="t('predictionPages.siteConfig.helpLabel', { label: label(key) })" /></dt><dd>{{ oddsValue(key, activeRule[key]) }}</dd></div></dl><span class="read-only-label">{{ t('predictionPages.readOnly') }}</span></article>
+                                <article v-if="game === 'HIGH_LOW'" class="parameter-card"><h4>{{ t('predictionPages.oddsSettings') }} · {{ periodLabel(activeRow) }}</h4><p class="field-description">{{ t('predictionPages.siteConfig.fixedOddsHint') }}</p><dl class="parameter-facts"><div><dt>{{ t('predictionPages.siteConfig.effectiveOdds') }}<ParameterHelp :label="t('predictionPages.table.fixed_odds')" :content="t('predictionPages.siteConfig.fixedOddsHelp')" :help-label="t('predictionPages.siteConfig.helpLabel', { label: t('predictionPages.table.fixed_odds') })" /></dt><dd data-field="fixed_odds">{{ oddsValue('fixed_odds', activeRule.fixed_odds) }}</dd></div></dl><span class="read-only-label">{{ t('predictionPages.readOnly') }}</span></article>
+                                <article class="parameter-card"><h4>{{ t('predictionPages.stakeLimits') }} · {{ periodLabel(activeRow) }}</h4><p class="field-description">{{ t('predictionPages.siteConfig.stakeHint') }}</p><div class="limit-fields"><dl v-if="game === 'UP_DOWN'"><dt>{{ t('predictionPages.fields.minimum_stake') }}<ParameterHelp :label="t('predictionPages.fields.minimum_stake')" :content="t('predictionPages.siteConfig.upDownMinimumHelp')" :help-label="t('predictionPages.siteConfig.helpLabel', { label: t('predictionPages.fields.minimum_stake') })" /></dt><dd>{{ readonlyValue(activeRule.stake_tiers?.find(tier => tier.stake_tier_id === activeRow?.stake_tier_id)?.minimum_stake) }}</dd></dl><div v-else><label>{{ t('predictionPages.fields.minimum_stake') }}<ParameterHelp :label="t('predictionPages.fields.minimum_stake')" :content="t('predictionPages.siteConfig.minimumHelp')" :help-label="t('predictionPages.siteConfig.helpLabel', { label: t('predictionPages.fields.minimum_stake') })" /></label><el-input v-model="activeRow.minimum_stake" data-field="minimum_stake" :aria-label="t('predictionPages.fields.minimum_stake')" :disabled="!editable" @input="invalidate"><template #append>USDT</template></el-input></div><div><label>{{ t('predictionPages.fields.maximum_stake') }}<ParameterHelp :label="t('predictionPages.fields.maximum_stake')" :content="t('predictionPages.siteConfig.maximumHelp')" :help-label="t('predictionPages.siteConfig.helpLabel', { label: t('predictionPages.fields.maximum_stake') })" /></label><el-input v-model="activeRow.maximum_stake" data-field="maximum_stake" :aria-label="t('predictionPages.fields.maximum_stake')" :disabled="!editable || !activeRow.editable" @input="invalidate" /><small>{{ t('predictionPages.siteConfig.effectiveLimit', { amount: activeRow.effective_maximum }) }}</small></div></div></article>
                             </div>
                         </template>
                     </template>
@@ -115,12 +115,13 @@ const directory = computed(() => symbolDirectory(symbols.value, templateSymbols.
 const visibleSymbols = computed(() => directory.value.map(item => item.symbol).filter(s => s.toLowerCase().includes(symbolSearch.value.toLowerCase())))
 const cache = ref<Record<string, SiteConfigRead>>({}), states = ref<Record<string, 'loading' | 'configured' | 'unconfigured' | 'unavailable'>>({})
 const config = ref<SiteConfigRead | null>(null), rows = ref<SiteRow[]>([]), aggregateEnabled = ref(false), selectedRoom = ref('35'), reason = ref('通过商户玩法配置页面保存配置'), baselineDraft = ref('')
-const catalogLoading = ref(false), listLoading = ref(false), catalogError = ref(''), loading = ref(false), busy = ref(false), error = ref(''), message = ref(''), unconfigured = ref(false), storageError = ref(false)
+const catalogLoading = ref(false), listLoading = ref(false), catalogError = ref(''), loading = ref(false), busy = ref(false), error = ref(''), unconfigured = ref(false), storageError = ref(false)
+const message = ref<{ key: string; code?: string } | null>(null)
 const pending = shallowRef<SitePending | null>(null), legacyPending = shallowRef<Pending | null>(null), receipt = shallowRef<OperationReceipt | null>(null)
 let writeController: AbortController | undefined
 let detailBatch: { current: () => boolean; requests: Map<string, Promise<SiteConfigRead>>; read: (name: string) => Promise<SiteConfigRead> } | undefined
 let selectionGeneration = 0
-const symbolEnabledLabel = computed(() => locale.value === 'en-US' ? 'Enabled' : '启用交易对')
+const symbolEnabledLabel = computed(() => t('predictionPages.siteConfig.enablePair'))
 const boundPending = computed(() => pending.value && actor.value && pending.value.operator_id === actor.value.operator_id && pending.value.agent_id === actor.value.agent_id && pending.value.body.site_id === siteId.value && pending.value.body.game_type === game.value && pending.value.body.symbol === symbol.value ? pending.value : null)
 const legacyActor = ref<SiteActor | null>(null)
 const legacyBound = computed(() => legacyPending.value && legacyActor.value && legacyPending.value.operator_id === operator.value && legacyPending.value.operator_id === legacyActor.value.operator_id && legacyPending.value.agent_id === legacyActor.value.agent_id)
@@ -137,7 +138,7 @@ function syncPending() {
     try { pending.value = readSitePending(sessionStorage) } catch { storageError.value = true }
     try { legacyPending.value = readPending(sessionStorage) } catch { storageError.value = true }
 }
-function invalidate() { intent.close(); message.value = ''; receipt.value = null; writeController?.abort(); busy.value = false }
+function invalidate() { intent.close(); message.value = null; receipt.value = null; writeController?.abort(); busy.value = false }
 function resetDetail() { invalidate(); detailGate.close(); config.value = null; rows.value = []; baselineDraft.value = ''; reason.value = '通过商户玩法配置页面保存配置'; error.value = ''; unconfigured.value = false; loading.value = false; syncPending() }
 function apply(value: SiteConfigRead) {
     assertSiteRead(value, siteId.value, symbol.value, game.value)
@@ -146,7 +147,7 @@ function apply(value: SiteConfigRead) {
 }
 function failure(value: unknown) {
     const code = (value as {error_code?: string})?.error_code
-    return code === 'NOT_FOUND' ? '该交易对尚未配置，请联系管理员完成初始配置。' : code === 'UNAVAILABLE' ? '站点配置暂不可用，请稍后刷新。' : code === 'PERMISSION_DENIED' ? '当前账号无权访问该站点配置。' : t('predictionPages.loadFailed')
+    return code === 'NOT_FOUND' ? 'predictionPages.siteConfig.pairMissing' : code === 'UNAVAILABLE' ? 'predictionPages.siteConfig.siteUnavailable' : code === 'PERMISSION_DENIED' ? 'predictionPages.siteConfig.accessDenied' : 'predictionPages.loadFailed'
 }
 async function loadCatalog() {
     resetDetail(); listGate.close(); detailBatch = undefined; listLoading.value = false; const read = catalogGate.next(), op = operator.value, token = user.token
@@ -214,7 +215,7 @@ async function loadSite() {
         })
     ]).then(results => {
         if (!current()) return
-        if (results.some(result => result.status === 'rejected')) directoryError.value = '平台币种目录未完整加载，请重试。'
+        if (results.some(result => result.status === 'rejected')) directoryError.value = 'predictionPages.siteConfig.incompleteCatalog'
     })
     const remaining = names.filter(name => name !== selected)
     const worker = async () => {
@@ -274,7 +275,7 @@ function symbolEnabled(value: string) { return value === symbol.value && config.
 function allSwitchDisabled(value: string) { return !editable.value || states.value[value] !== 'configured' || (value !== symbol.value && dirty.value) }
 function selectSymbol(value: string) {
     if (!symbols.value.includes(value)) return
-    if (value !== symbol.value && (dirty.value || busy.value || pending.value)) { ElMessage.warning('请先处理当前未保存修改或待确认操作'); return }
+    if (value !== symbol.value && (dirty.value || busy.value || pending.value)) { ElMessage.warning(t('predictionPages.siteConfig.resolvePending')); return }
     symbol.value = value
 }
 async function changeAllRooms(value: string, enabled: unknown) {
@@ -293,7 +294,7 @@ function refresh() { if (actor.value && siteId.value && symbol.value) void loadD
 async function selectMode(value: SiteGame | 'GRID') {
     if (mode.value === value) return
     if (mode.value === 'GRID' && gridRef.value && !(await gridRef.value.confirmLeave())) return
-    if (mode.value !== 'GRID' && (dirty.value || pending.value || legacyPending.value)) { ElMessage.warning('请先处理当前未保存修改或待确认操作'); return }
+    if (mode.value !== 'GRID' && (dirty.value || pending.value || legacyPending.value)) { ElMessage.warning(t('predictionPages.siteConfig.resolvePending')); return }
     mode.value = value; symbolSearch.value = ''; resetDetail(); symbol.value = ''; void loadSite()
 }
 async function save() {
@@ -301,7 +302,7 @@ async function save() {
     if (!editable.value || !config.value || !actor.value || !currentBinding) return
     let body
     try { body = makeSiteBody(config.value, rows.value, aggregateEnabled.value, reason.value, siteRequestId()) }
-    catch { message.value = t('predictionPages.invalidSave'); return }
+    catch { message.value = { key: 'predictionPages.invalidSave' }; return }
     const ticket = intent.next(currentBinding)
     if (!ticket.current(binding()) || !canRead.value || !canEdit.value) return
     let original: SitePending
@@ -314,7 +315,7 @@ async function send(original: SitePending) {
     const currentBinding = binding(); if (!currentBinding) return
     const ticket = intent.next(currentBinding), controller = new AbortController(); writeController = controller
     const owns = () => ticket.current(binding()) && canRead.value && canEdit.value
-    busy.value = true; message.value = ''; receipt.value = null
+    busy.value = true; message.value = null; receipt.value = null
     try {
         const result = await dispatchSitePendingWithRefresh(sessionStorage, original,
             body => saveSiteConfiguration(body, controller.signal),
@@ -327,10 +328,15 @@ async function send(original: SitePending) {
         syncPending()
         if (result.status === 'success') {
             receipt.value = result.value.receipt
-            if (result.latest) { apply(result.latest); error.value = ''; message.value = ''; ElMessage.success('保存成功') }
-            else { config.value = null; rows.value = []; baselineDraft.value = ''; error.value = '已保存，刷新失败。请刷新查看当前配置。'; message.value = '已保存，刷新失败' }
-        } else if (result.status !== 'superseded') message.value = t('predictionPages.' + (result.status === 'unknown' ? 'pending' : 'rejected')) + ' · ' + exact((result.error as {error_code?: string})?.error_code)
-    } catch { if (owns()) { syncPending(); message.value = t('predictionPages.pending') } }
+            if (result.latest) { apply(result.latest); error.value = ''; message.value = null; ElMessage.success(t('predictionPages.ownerConfig.saved')) }
+            else { config.value = null; rows.value = []; baselineDraft.value = ''; error.value = 'predictionPages.siteConfig.refreshAfterSave'; message.value = { key: 'predictionPages.siteConfig.refreshFailed' } }
+        } else if (result.status !== 'superseded') {
+            message.value = {
+                key: result.status === 'unknown' ? 'predictionPages.pending' : 'predictionPages.rejected',
+                code: exact((result.error as {error_code?: string})?.error_code),
+            }
+        }
+    } catch { if (owns()) { syncPending(); message.value = { key: 'predictionPages.pending' } } }
     finally { if (writeController === controller) busy.value = false }
 }
 async function replayLegacy() {
@@ -341,13 +347,13 @@ async function replayLegacy() {
     try {
         const result = await dispatchPending(sessionStorage, original, body => saveConfiguration(body, controller.signal))
         if (!owns()) return
-        syncPending(); message.value = result.status === 'success' ? '旧版原请求已确认成功。站点设置请单独查看。' : t('predictionPages.pending')
-    } catch { if (owns()) { syncPending(); message.value = t('predictionPages.pending') } }
+        syncPending(); message.value = { key: result.status === 'success' ? 'predictionPages.siteConfig.legacyConfirmed' : 'predictionPages.pending' }
+    } catch { if (owns()) { syncPending(); message.value = { key: 'predictionPages.pending' } } }
     finally { if (writeController === controller) busy.value = false }
 }
 function periodLabel(row: SiteRow): string {
     const seconds = game.value === 'UP_DOWN' ? BigInt(row.observation_seconds) : BigInt(row.duration_seconds)
-    return game.value === 'HIGH_LOW' && seconds >= 60n && seconds % 60n === 0n ? `${seconds / 60n}分钟` : `${seconds}秒`
+    return game.value === 'HIGH_LOW' && seconds >= 60n && seconds % 60n === 0n ? t('predictionPages.siteConfig.minutesLabel', { count: String(seconds / 60n) }) : t('predictionPages.ownerConfig.secondsShort', { seconds: String(seconds) })
 }
 function symbolPeriods(value: string): string {
     const entry = value === symbol.value ? config.value : cache.value[value]

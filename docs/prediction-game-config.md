@@ -20,7 +20,7 @@ The configuration entry needs `element-plus` and `@element-plus/icons-vue`. It e
 - Pass a reactive context containing the authenticated operator ID, permissions and an opaque identity generation. Never pass an access token as `identityKey`. Change the generation on login/logout or identity changes.
 - Agent also passes `canManagePredictionConfig` from the authenticated profile. Owner/site protocol selection comes from the backend, not a browser-selected merchant ID.
 - Keep route guards, request authentication, permission middleware and server-side merchant/site scope in each host. Frontend visibility is not an authorization boundary.
-- Pass `registerBeforeLeave` to register the shared pending-operation guard with the host router. Agent can pass locale and translation functions.
+- Pass `registerBeforeLeave` to register the shared pending-operation guard with the host router. The agent host uses its existing Vue I18n composer. Import `predictionConfigMessages` from the same entry and merge each locale under `predictionPages` via `mergeLocaleMessage(language, { predictionPages: messages })`. Pass the reactive locale, `te`, and a translation callback that forwards named values (counts, periods, limits). Hosts can omit the language adapter for Chinese labels.
 
 ## Behavior
 

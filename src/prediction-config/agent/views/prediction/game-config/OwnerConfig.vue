@@ -1,61 +1,61 @@
 <template>
 <section class="prediction-config prediction-table-page" data-prediction-page="OWNER_CONFIG">
-    <nav class="game-tabs" aria-label="选择预测玩法">
-        <el-button v-for="tab in tabs" :key="tab.key" :type="mode===tab.key?'primary':undefined" :aria-pressed="mode===tab.key" :disabled="locked" @click="selectGame(tab.key)"><svg class="game-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><template v-if="tab.key === 'UP_DOWN'"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></template><template v-else-if="tab.key === 'HIGH_LOW'"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/></template><template v-else><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></template></svg><span class="game-choice-content"><strong>{{tab.label}}</strong><small>{{tab.description}}</small></span></el-button>
+    <nav class="game-tabs" :aria-label="t('predictionPages.ownerConfig.chooseGame')">
+        <el-button v-for="tab in tabs" :key="tab.key" :type="mode===tab.key?'primary':undefined" :aria-pressed="mode===tab.key" :disabled="locked" @click="selectGame(tab.key)"><svg class="game-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><template v-if="tab.key === 'UP_DOWN'"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></template><template v-else-if="tab.key === 'HIGH_LOW'"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/></template><template v-else><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></template></svg><span class="game-choice-content"><strong>{{ t(tab.label) }}</strong><small>{{ t(tab.description) }}</small></span></el-button>
     </nav>
-    <p v-if="legacyBlocked" role="alert">发现旧配置模式尚未确认的请求，已保留原请求。请联系管理员核对原操作回执后完成迁移，当前暂停新配置保存。</p>
-    <p v-if="storageError" role="alert">无法读取或保全待确认请求，当前暂停配置保存。</p>
+    <p v-if="legacyBlocked" role="alert">{{ t('predictionPages.ownerConfig.legacyBlocked') }}</p>
+    <p v-if="storageError" role="alert">{{ t('predictionPages.storageError') }}</p>
     <GridConfig v-if="mode==='GRID'" ref="gridRef" :actor="actor" class="grid-mode" />
     <div v-else class="config-layout">
-        <aside class="symbol-directory" aria-label="交易对配置">
-            <h3>交易对配置 <small>{{items.filter(visibleConfig).length}} 条</small></h3>
-            <MmInput v-model="search" placeholder="搜索币种" aria-label="搜索币种" clearable />
-            <p v-if="loading" role="status">正在加载配置…</p>
-            <div v-if="loadError" class="catalog-error" role="alert">{{loadError}} <el-button size="small" :disabled="busy||!!pending||loading" @click="load">读取最新配置（放弃未保存修改）</el-button></div>
+        <aside class="symbol-directory" :aria-label="t('predictionPages.ownerConfig.pairs')">
+            <h3>{{ t('predictionPages.ownerConfig.pairs') }} <small>{{ t('predictionPages.ownerConfig.pairCount', { count: items.filter(visibleConfig).length }) }}</small></h3>
+            <MmInput v-model="search" :placeholder="t('predictionPages.searchSymbol')" :aria-label="t('predictionPages.searchSymbol')" clearable />
+            <p v-if="loading" role="status">{{ t('predictionPages.loading') }}</p>
+            <div v-if="loadError" class="catalog-error" role="alert">{{ t(loadError) }} <el-button size="small" :disabled="busy||!!pending||loading" @click="load">{{ t('predictionPages.ownerConfig.reload') }}</el-button></div>
             <div class="symbol-list">
                 <div v-for="item in visible" :key="item.symbol" class="symbol-entry" :class="{selected:item.symbol===symbol}">
                     <button class="symbol-option" :aria-pressed="item.symbol===symbol" :disabled="locked" @click="selectSymbol(item.symbol)"><SymbolCell :symbol="item.symbol" /><span class="symbol-status" :title="periodSummary(item)">{{periodSummary(item)}}</span></button>
-                    <div class="symbol-all-control"><el-switch :aria-label="item.symbol===symbol?'币种开关':`${item.symbol} 币种开关`" :modelValue="item.symbol===symbol?coinEnabled:item.enabled" :disabled="item.symbol!==symbol||!editable||busy||!!pending||(scoped?!coinEnabled&&!item.can_enable:!item.platform_enabled)" @update:model-value="coinEnabled=Boolean($event)" /></div>
+                    <div class="symbol-all-control"><el-switch :aria-label="item.symbol === symbol ? t('predictionPages.ownerConfig.switchLabel') : t('predictionPages.ownerConfig.namedSwitch', { symbol: item.symbol })" :modelValue="item.symbol===symbol?coinEnabled:item.enabled" :disabled="item.symbol!==symbol||!editable||busy||!!pending||(scoped?!coinEnabled&&!item.can_enable:!item.platform_enabled)" @update:model-value="coinEnabled=Boolean($event)" /></div>
                 </div>
             </div>
-            <p v-if="!loading&&!loadError&&!visible.length">当前没有可用的交易对配置。</p>
+            <p v-if="!loading&&!loadError&&!visible.length">{{ t('predictionPages.ownerConfig.empty') }}</p>
         </aside>
         <main class="config-content">
             <header class="config-title">
-                <div><h3>{{symbol||'请选择交易对'}} · {{mode==='UP_DOWN'?'涨跌预测':'自选预测'}}</h3><p>{{actor.kind==='SITE'?'当前白标生效':'当前商户生效'}}</p></div>
-                <div class="config-title-actions"><span v-if="dirty" class="draft-label">有未保存修改</span><el-button v-if="selected||pending" type="primary" :loading="busy" :disabled="!editable||busy||loading||(!!pending&&!pendingActorMatches)" @click="save">{{pending?'确认原保存结果':'保存配置'}}</el-button></div>
+                <div><h3>{{symbol || t('predictionPages.selectSymbol')}} · {{gameLabel}}</h3><p>{{scopeLabel}}</p></div>
+                <div class="config-title-actions"><span v-if="dirty" class="draft-label">{{ t('predictionPages.unsaved') }}</span><el-button v-if="selected||pending" type="primary" :loading="busy" :disabled="!editable||busy||loading||(!!pending&&!pendingActorMatches)" @click="save">{{pending ? t('predictionPages.confirmOriginal') : t('predictionPages.ownerConfig.save')}}</el-button></div>
             </header>
-            <p v-if="pending" role="alert">存在待确认操作（{{pending.body.symbol}}），请使用原请求确认结果。{{!pendingActorMatches?'该操作属于另一个账号或站点，需切回原范围处理。':''}}</p>
-            <p v-if="message" role="status">{{message}}</p>
+            <p v-if="pending" role="alert">{{ t('predictionPages.ownerConfig.pending', { symbol: pending.body.symbol }) }}<span v-if="!pendingActorMatches"> {{ t('predictionPages.ownerConfig.otherActor') }}</span></p>
+            <p v-if="message" role="status">{{ t(message) }}</p>
             <template v-if="selected">
-                <p v-if="scoped" class="config-note">已保存的开关、限额和赔率保持独立；上级默认值只用于新建配置，当前配置仍受上级启停和限额约束。</p>
-                <p v-if="selected.blocked_reason" class="config-note" role="alert">上级限制已变化，原配置已保留。请调整超出范围的参数后保存；也可以先关闭币种。</p>
-                <p v-if="scoped&&!selected.platform_enabled" class="config-note">上级已关闭此币种或房间；原配置已保留，当前不能交易。</p>
-                <p v-if="!scoped" class="config-note">可关闭自己的币种或房间，并在平台范围内调整{{mode==='UP_DOWN'&&!maximumOddsEditingEnabled?'限额和目标返奖率，最高赔率使用平台配置':'限额和赔率'}}。平台修改对应房间后，限额和赔率恢复平台值，您主动关闭的选择会保留。</p>
-                <p v-if="!coinEnabled" class="config-note">交易对已关闭；以下房间设置仍会保留。</p>
-                <article class="parameter-card room-config"><header class="parameter-heading"><h4>房间配置</h4><p class="field-description">{{symbol}} · {{actor.kind==='SITE'?'当前白标生效':'当前商户生效'}}</p></header><div class="room-config-body"><span class="field-label">支持周期</span>
-                <FixedRoomControls :description="`${symbol} · ${mode==='UP_DOWN'?'涨跌预测':'自选预测'}`" :rooms="roomChoices" :selected="selectedRoom" :disabled="!editable||busy||!!pending||loading" :context="`${actor.operator_id}:${actor.agent_id}:${actor.config_site_id}:${mode}:${symbol}:${roomGeneration}`" @select="selectedRoom=$event" @change="changeRoom" /><p class="config-note">变更只影响新订单，历史订单保留原配置快照。</p></div></article>
+                <p v-if="scoped" class="config-note">{{ t('predictionPages.ownerConfig.inheritance') }}</p>
+                <p v-if="selected.blocked_reason" class="config-note" role="alert">{{ t('predictionPages.ownerConfig.restrictionsChanged') }}</p>
+                <p v-if="scoped&&!selected.platform_enabled" class="config-note">{{ t('predictionPages.ownerConfig.parentDisabled') }}</p>
+                <p v-if="!scoped" class="config-note">{{ t(mode === 'UP_DOWN' && !maximumOddsEditingEnabled ? 'predictionPages.ownerConfig.platformPayoutLimits' : 'predictionPages.ownerConfig.platformOddsLimits') }}</p>
+                <p v-if="!coinEnabled" class="config-note">{{ t('predictionPages.ownerConfig.symbolDisabled') }}</p>
+                <article class="parameter-card room-config"><header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.roomSettings') }}</h4><p class="field-description">{{symbol}} · {{scopeLabel}}</p></header><div class="room-config-body"><span class="field-label">{{ t('predictionPages.ownerConfig.supportedPeriods') }}</span>
+                <FixedRoomControls :translate="t" :description="`${symbol} · ${gameLabel}`" :rooms="roomChoices" :selected="selectedRoom" :disabled="!editable||busy||!!pending||loading" :context="`${actor.operator_id}:${actor.agent_id}:${actor.config_site_id}:${mode}:${symbol}:${roomGeneration}`" @select="selectedRoom=$event" @change="changeRoom" /><p class="config-note">{{ t('predictionPages.ownerConfig.newOrdersOnly') }}</p></div></article>
                 <div class="parameter-cards">
                     <article class="parameter-card" :data-price-precision="true">
-                        <header class="parameter-heading"><h4>价格精度</h4><p class="field-description">由平台统一设置，此处只读</p></header>
+                        <header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.pricePrecision') }}</h4><p class="field-description">{{ t('predictionPages.ownerConfig.precisionReadOnly') }}</p></header>
                         <div class="room-config-body">
-                            <p class="field-label">价格小数位：{{selected.rules[0]?.rule.price_rule?.price_decimals === undefined ? '未设置（沿用原规则）' : `${selected.rules[0].rule.price_rule.price_decimals} 位`}}</p>
-                            <p class="config-note">按所选位数截断，不四舍五入；旧订单保留原规则。</p>
+                            <p class="field-label">{{ selected.rules[0]?.rule.price_rule?.price_decimals === undefined ? t('predictionPages.ownerConfig.precisionUnset') : t('predictionPages.ownerConfig.precisionValue', { digits: selected.rules[0].rule.price_rule.price_decimals }) }}</p>
+                            <p class="config-note">{{ t('predictionPages.ownerConfig.precisionRule') }}</p>
                         </div>
                     </article>
                 <template v-if="activeRow">
 
-                    <p v-if="!activeRow.platform_enabled" class="config-note">平台已关闭此房间，暂不能开启。</p>
-                        <article class="parameter-card"><header class="parameter-heading"><h4>赔率配置 · {{activeRow.observation_seconds}} 秒</h4>
-                            <p class="field-description">{{mode==='UP_DOWN'?'上涨/下跌赔率按资金池动态计算':'下单时锁定当前周期固定赔率，上涨和下跌使用相同赔率。'}}</p></header>
+                    <p v-if="!activeRow.platform_enabled" class="config-note">{{ t('predictionPages.ownerConfig.roomDisabled') }}</p>
+                        <article class="parameter-card"><header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.oddsHeading', { seconds: activeRow.observation_seconds }) }}</h4>
+                            <p class="field-description">{{t(mode === 'UP_DOWN' ? 'predictionPages.ownerConfig.poolOdds' : 'predictionPages.ownerConfig.lockedOdds')}}</p></header>
                             <div v-if="mode==='UP_DOWN'" class="limit-fields odds-fields">
-                                <el-form-item :label="`目标返奖率（平台上限 ${shiftDecimalText(activeRow.platform_target_payout_rate, 2)}%，且必须小于 100%）`"><DecimalInput :input-component="MmInput" v-model="activeRow.target_payout_rate" percentage unit="%" :max="shiftDecimalText(activeRow.platform_target_payout_rate, 2)" :disabled="!editable||busy||!!pending" :aria-label="`${activeRow.observation_seconds}秒目标返奖率`" /></el-form-item>
-                                <el-form-item v-if="maximumOddsEditingEnabled" :label="`最高赔率（上限 ${activeRow.platform_maximum_odds}）`"><DecimalInput :input-component="MmInput" v-model="activeRow.maximum_odds" step="0.01" min="1" :max="activeRow.platform_maximum_odds" unit="x" :disabled="!editable||busy||!!pending" :aria-label="`${activeRow.observation_seconds}秒最高赔率`" /></el-form-item>
+                                <el-form-item :label="t('predictionPages.ownerConfig.payoutLabel', { max: shiftDecimalText(activeRow.platform_target_payout_rate, 2) })"><DecimalInput :input-component="MmInput" v-model="activeRow.target_payout_rate" percentage unit="%" :max="shiftDecimalText(activeRow.platform_target_payout_rate, 2)" :disabled="!editable||busy||!!pending" :aria-label="t('predictionPages.ownerConfig.payoutAria', { seconds: activeRow.observation_seconds })" /></el-form-item>
+                                <el-form-item v-if="maximumOddsEditingEnabled" :label="t('predictionPages.ownerConfig.maxOddsLabel', { max: activeRow.platform_maximum_odds })"><DecimalInput :input-component="MmInput" v-model="activeRow.maximum_odds" step="0.01" min="1" :max="activeRow.platform_maximum_odds" unit="x" :disabled="!editable||busy||!!pending" :aria-label="t('predictionPages.ownerConfig.maxOddsAria', { seconds: activeRow.observation_seconds })" /></el-form-item>
                             </div>
-                            <div v-else class="limit-fields"><el-form-item :label="`固定赔率（平台上限 ${activeRow.platform_fixed_odds}，且必须小于 2，含本金）`"><DecimalInput :input-component="MmInput" v-model="activeRow.fixed_odds" step="0.01" min="1.01" :max="activeRow.platform_fixed_odds" unit="x" :disabled="!editable||busy||!!pending" :aria-label="`${activeRow.observation_seconds}秒固定赔率`" /></el-form-item></div>
+                            <div v-else class="limit-fields"><el-form-item :label="t('predictionPages.ownerConfig.fixedOddsLabel', { max: activeRow.platform_fixed_odds })"><DecimalInput :input-component="MmInput" v-model="activeRow.fixed_odds" step="0.01" min="1.01" :max="activeRow.platform_fixed_odds" unit="x" :disabled="!editable||busy||!!pending" :aria-label="t('predictionPages.ownerConfig.fixedOddsAria', { seconds: activeRow.observation_seconds })" /></el-form-item></div>
                         </article>
-                        <article class="parameter-card"><header class="parameter-heading"><h4>下注限制 · {{activeRow.observation_seconds}} 秒</h4><p class="field-description">平台单笔范围：{{activeRow.platform_minimum}} ~ {{activeRow.platform_maximum}} USDT。变更不影响已受理订单。</p></header>
-                            <div class="limit-fields"><el-form-item label="单笔最小额"><DecimalInput :input-component="MmInput" v-model="activeRow.minimum_stake" :min="activeRow.platform_minimum" :max="activeRow.maximum_stake" :disabled="!editable||busy||!!pending" :aria-label="`${activeRow.observation_seconds}秒单笔最小额`"><template #append>USDT</template></DecimalInput></el-form-item><el-form-item label="单笔最大额"><DecimalInput :input-component="MmInput" v-model="activeRow.maximum_stake" :min="activeRow.minimum_stake" :max="activeRow.platform_maximum" :disabled="!editable||busy||!!pending" :aria-label="`${activeRow.observation_seconds}秒单笔最大额`"><template #append>USDT</template></DecimalInput></el-form-item></div>
+                        <article class="parameter-card"><header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.stakeHeading', { seconds: activeRow.observation_seconds }) }}</h4><p class="field-description">{{ t('predictionPages.ownerConfig.stakeRange', { min: activeRow.platform_minimum, max: activeRow.platform_maximum }) }}</p></header>
+                            <div class="limit-fields"><el-form-item :label="t('predictionPages.ownerConfig.minStake')"><DecimalInput :input-component="MmInput" v-model="activeRow.minimum_stake" :min="activeRow.platform_minimum" :max="activeRow.maximum_stake" :disabled="!editable||busy||!!pending" :aria-label="t('predictionPages.ownerConfig.minStakeAria', { seconds: activeRow.observation_seconds })"><template #append>USDT</template></DecimalInput></el-form-item><el-form-item :label="t('predictionPages.ownerConfig.maxStake')"><DecimalInput :input-component="MmInput" v-model="activeRow.maximum_stake" :min="activeRow.minimum_stake" :max="activeRow.platform_maximum" :disabled="!editable||busy||!!pending" :aria-label="t('predictionPages.ownerConfig.maxStakeAria', { seconds: activeRow.observation_seconds })"><template #append>USDT</template></DecimalInput></el-form-item></div>
                         </article>
                 </template>
                 </div>
@@ -68,8 +68,9 @@
 import { ElButton, ElSwitch, ElFormItem, ElMessage } from 'element-plus'
 import { MmInput } from '../../../../ui'
 
-import { useAgentConfigRuntime } from '../../../../runtime'
+import { useAgentConfigRuntime, useConfigLocale } from '../../../../runtime'
 const api = useAgentConfigRuntime().api
+const { t } = useConfigLocale()
 const { siteDirectorySymbols } = api
 
 import {computed,onBeforeUnmount,ref,shallowRef,watch} from 'vue'
@@ -95,9 +96,14 @@ const maximumOddsEditingEnabled=false
 const scoped=computed(()=>scopedOwnerActor(props.actor))
 const pendingActorMatches=computed(()=>!pending.value||(pending.value.operator_id===props.actor.operator_id&&pending.value.agent_id===props.actor.agent_id&&pending.value.config_site_id===props.actor.config_site_id&&pending.value.kind===props.actor.kind))
 function visibleConfig(item:OwnerConfig){return item.symbol_available ?? (item.platform_enabled || (props.actor.kind!=='SITE' && scoped.value && (item.enabled || !!item.blocked_reason)))}
-const allTabs=[{key:'UP_DOWN',label:'涨跌预测',description:'按系统场次预测结算价格相对开盘价格上涨或下跌'},{key:'HIGH_LOW',label:'自选预测',description:'用户自主选择方向和预测周期，生成独立预测订单'},{key:'GRID',label:'预测网格',description:'按时间格与价格区间展示网格预测规则'}] as const
-const tabs=allTabs
+const tabs = [
+    { key: 'UP_DOWN', label: 'predictionPages.games.UP_DOWN', description: 'predictionPages.ownerConfig.upDescription' },
+    { key: 'HIGH_LOW', label: 'predictionPages.games.HIGH_LOW', description: 'predictionPages.ownerConfig.selfDescription' },
+    { key: 'GRID', label: 'predictionPages.ownerConfig.grid', description: 'predictionPages.ownerConfig.gridDescription' },
+] as const
 const mode=ref<SiteGame|'GRID'>('UP_DOWN'),items=shallowRef<OwnerConfig[]>([]),symbol=ref(''),search=ref(''),rows=ref<OwnerRow[]>([]),loading=ref(false),busy=ref(false),loadError=ref(''),message=ref(''),pending=shallowRef<OwnerPending|null>(null),legacyBlocked=ref(false),storageError=ref(false)
+const gameLabel = computed(() => t(mode.value === 'UP_DOWN' ? 'predictionPages.games.UP_DOWN' : 'predictionPages.games.HIGH_LOW'))
+const scopeLabel = computed(() => t(props.actor.kind === 'SITE' ? 'predictionPages.ownerConfig.siteScope' : 'predictionPages.ownerConfig.merchantScope'))
 const gate=new OwnerReadGate();let mounted=true
 const current=()=>mounted&&canManageOwnerConfig(props.actor)&&identity(user.userInfo.id)===props.actor.operator_id&&user.userInfo.can_manage_prediction_config===true&&(user.perms.includes('*')||user.perms.includes('prediction_config:lists'))
 const editable=computed(()=>current()&&!legacyBlocked.value&&!storageError.value)
@@ -105,7 +111,7 @@ const selected=computed(()=>items.value.find(i=>i.symbol===symbol.value && visib
 const selectedRoom=ref('35'),roomGeneration=ref(0)
 const presentRows=computed(()=>rows.value.filter(row=>row.owner_enabled&&(scoped.value||row.platform_enabled)))
 const activeRow=computed(()=>presentRows.value.find(row=>row.duration_seconds===selectedRoom.value))
-const roomChoices=computed(()=>rows.value.map(row=>({key:row.duration_seconds,label:`${row.observation_seconds}秒`,present:row.owner_enabled&&(scoped.value||row.platform_enabled),allowed:row.platform_enabled})))
+const roomChoices=computed(()=>rows.value.map(row=>({key:row.duration_seconds,label:t('predictionPages.ownerConfig.secondsShort', { seconds: row.observation_seconds }),present:row.owner_enabled&&(scoped.value||row.platform_enabled),allowed:row.platform_enabled})))
 function changeRoom(key:string,present:boolean){
     if(!editable.value||busy.value||pending.value||loading.value)return
     const row=rows.value.find(row=>row.duration_seconds===key)
@@ -114,7 +120,7 @@ function changeRoom(key:string,present:boolean){
 }
 function periodSummary(item:OwnerConfig){
     const durations=item.symbol===symbol.value?presentRows.value.map(row=>row.observation_seconds):item.rules.filter(row=>row.owner_enabled&&(scoped.value||row.platform_enabled)).map(row=>mode.value==='UP_DOWN'?String(BigInt(row.rule.duration_seconds)-30n):row.rule.duration_seconds)
-    return durations.length?durations.map(duration=>`${duration}秒`).join(' · '):'暂无房间'
+    return durations.length?durations.map(duration=>t('predictionPages.ownerConfig.secondsShort', { seconds: duration })).join(' · '):t('predictionPages.ownerConfig.noRooms')
 }
 const coinEnabled=ref(true),formState=()=>JSON.stringify([coinEnabled.value,rows.value.map(r=>[r.minimum_stake,r.maximum_stake,r.owner_enabled,r.target_payout_rate,r.maximum_odds,r.fixed_odds])])
 const initial=ref(''),dirty=computed(()=>formState()!==initial.value)
@@ -150,7 +156,7 @@ async function load(){
         if(!Array.isArray(result.items)||new Set(result.items.map(i=>i.symbol)).size!==result.items.length)throw Error('INVALID_CATALOG')
         for(const item of result.items){assertOwnerConfig(item,props.actor);if(item.game_type!=='GAME_TYPE_'+game)throw Error('WRONG_GAME')}
         if(!Array.isArray(ordered)||!ordered.every(s=>typeof s==='string'))throw Error('INVALID_SYMBOL_DIRECTORY');directoryOrder.value=ordered;items.value=result.items;symbol.value=visible.value[0]?.symbol??'';project()
-    }catch{if(gate.current(ticket,props.actor,mode.value,'')&&current())loadError.value='配置加载失败，请重试。'}
+    }catch{if(gate.current(ticket,props.actor,mode.value,'')&&current())loadError.value='predictionPages.ownerConfig.loadFailed'}
     finally{if(gate.current(ticket,props.actor,mode.value,''))loading.value=false}
 }
 async function save(){
@@ -167,15 +173,15 @@ async function save(){
         if(!current()||mode.value!==game||symbol.value!==selectedSymbol)return
         readPending()
         if(result.status==='success'){
-            message.value=result.refreshFailed?'保存已成功，配置刷新失败，请重新打开页面查看；无需再次保存。':''
-            if(!result.refreshFailed)ElMessage.success('保存成功')
+            message.value=result.refreshFailed?'predictionPages.ownerConfig.savedRefreshFailed':''
+            if(!result.refreshFailed)ElMessage.success(t('predictionPages.ownerConfig.saved'))
             if(result.latest && result.latest.symbol===symbol.value && result.latest.game_type==='GAME_TYPE_'+mode.value){items.value=items.value.map(i=>i.symbol===symbol.value?result.latest!:i);project()}
-            else {items.value=[];symbol.value='';project();loadError.value='保存已确认，请重试读取最新配置。'}
-        }else {message.value=result.status==='rejected'?'保存未通过，请重新读取配置后调整。':'暂未确认保存结果，请稍后使用原请求确认。';if(result.status==='rejected')loadError.value='保存被拒绝，请读取最新配置后修改。'}
+            else {items.value=[];symbol.value='';project();loadError.value='predictionPages.ownerConfig.reloadAfterSave'}
+        }else {message.value=result.status==='rejected'?'predictionPages.ownerConfig.saveRejected':'predictionPages.ownerConfig.saveUnknown';if(result.status==='rejected')loadError.value='predictionPages.ownerConfig.reloadAfterRejection'}
     }catch(error){
         if(error instanceof Error&&error.message==='NO_CHANGES'){
-            message.value='';ElMessage.success('保存成功')
-        }else message.value=error instanceof Error&&error.message==='SEPARATE_ENABLE'?'请先关闭币种开关并保存参数，再单独开启币种。':'无法保存，请检查金额、赔率范围及待确认请求。'
+            message.value='';ElMessage.success(t('predictionPages.ownerConfig.saved'))
+        }else message.value=error instanceof Error&&error.message==='SEPARATE_ENABLE'?'predictionPages.ownerConfig.separateEnable':'predictionPages.ownerConfig.cannotSave'
     }
     finally{busy.value=false}
 }

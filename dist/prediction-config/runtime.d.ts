@@ -6,6 +6,8 @@ import { OwnerModel, OwnerConfig, OwnerSaveBody, OwnerSaveResult } from './agent
 import { SiteTargets, SiteTarget, SiteConfigRead, SiteSaveBody, SiteSaveResult } from './agent/api/prediction/site-types';
 import type * as PlatformGrid from './platform/views/grid/config/model';
 import type * as AgentGrid from './agent/views/grid/config/model';
+export type PredictionConfigTranslate = (key: string, values?: Record<string, string | number>) => string;
+export declare function configText(translate: PredictionConfigTranslate | undefined, key: string, values?: Record<string, string | number>): string;
 export interface PredictionConfigContext {
     operatorId: string;
     /** Opaque session generation, never an access token. Changes invalidate all in-flight work. */
@@ -138,7 +140,7 @@ export interface PredictionConfigRuntime {
     readonly adapter: PredictionConfigAdapter;
     readonly symbolComponent: Component;
     readonly locale: string;
-    translate?: (key: string) => string;
+    translate?: PredictionConfigTranslate;
     hasTranslation?: (key: string) => boolean;
     registerBeforeLeave?: (guard: () => boolean | Promise<boolean>) => void;
 }
@@ -158,6 +160,6 @@ export declare function useConfigSymbol(): Component;
 export declare function useConfigBeforeLeave(guard: () => boolean | Promise<boolean>): void;
 export declare function useConfigLocale(): {
     locale: Ref<string>;
-    t: (key: string) => string;
+    t: PredictionConfigTranslate;
     te: (key: string) => boolean;
 };

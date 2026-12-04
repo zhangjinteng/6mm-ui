@@ -7,6 +7,28 @@ import type { GameplayConfig, SaveBody, SaveResult } from './agent/api/predictio
 import type { OwnerModel, OwnerConfig, OwnerSaveBody, OwnerSaveResult } from './agent/api/prediction/owner-types'
 import type { SiteTargets, SiteTarget, SiteConfigRead, SiteSaveBody, SiteSaveResult } from './agent/api/prediction/site-types'
 
+import { predictionConfigMessages } from './locales'
+import { defaultLabels } from './locales/default-labels'
+
+export type PredictionConfigTranslate = (key: string, values?: Record<string, string | number>) => string
+
+const defaultMessages = { predictionPages: { ...defaultLabels, ...predictionConfigMessages['zh-CN'] } }
+function defaultMessage(key: string): string | undefined {
+  let message: unknown = defaultMessages
+  for (const part of key.split('.')) {
+    if (!message || typeof message !== 'object' || !Object.hasOwn(message, part)) return
+    message = (message as Record<string, unknown>)[part]
+  }
+  return typeof message === 'string' ? message : undefined
+}
+
+export function configText(translate: PredictionConfigTranslate | undefined, key: string, values?: Record<string, string | number>): string {
+  const translated = translate?.(key, values)
+  if (translated && translated !== key) return translated
+  const fallback = defaultMessage(key) ?? key
+  return values ? fallback.replace(/\{(\w+)\}/g, (placeholder, name: string) => String(values[name] ?? placeholder)) : fallback
+}
+
 export interface PredictionConfigContext {
   operatorId: string
   /** Opaque session generation, never an access token. Changes invalidate all in-flight work. */
@@ -79,7 +101,7 @@ export interface PredictionConfigRuntime {
   readonly adapter: PredictionConfigAdapter
   readonly symbolComponent: Component
   readonly locale: string
-  translate?: (key: string) => string
+  translate?: PredictionConfigTranslate
   hasTranslation?: (key: string) => boolean
   registerBeforeLeave?: (guard: () => boolean | Promise<boolean>) => void
 }
@@ -109,7 +131,7 @@ export function useConfigUser() {
 }
 export function useConfigSymbol(): Component { return useConfigRuntime().symbolComponent }
 export function useConfigBeforeLeave(guard: () => boolean | Promise<boolean>): void { useConfigRuntime().registerBeforeLeave?.(guard) }
-export function useConfigLocale(): { locale: Ref<string>; t: (key: string) => string; te: (key: string) => boolean } {
+export function useConfigLocale(): { locale: Ref<string>; t: PredictionConfigTranslate; te: (key: string) => boolean } {
   const runtime = useConfigRuntime()
-  return { locale: computed(() => runtime.locale), t: key => runtime.translate?.(key) ?? key, te: key => runtime.hasTranslation?.(key) ?? false }
+  return { locale: computed(() => runtime.locale), t: (key, values) => configText(runtime.translate, key, values), te: key => Boolean(runtime.hasTranslation?.(key) || defaultMessage(key)) }
 }

@@ -5214,24 +5214,17 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 			image_media_id: "",
 			sort_order: 10,
 			is_enabled: !0
-		}), U = ue(he()), W = j(), G = _(() => {
-			let e = w.value?.category_image_presets || [], t = W.value;
-			return t && !e.some((e) => e.media_id === t.media_id) ? [t, ...e] : e;
-		}), ve = j(!1), X = j(!1), be = j(!1), xe = j(!1), Z = j(!1), Se = j(""), Ce = j(!1), Q = j(""), we = j(!1), Te = _(() => !f(U.id ? "edit" : "add")), $ = _(() => be.value || xe.value), Ee = "", De;
+		}), U = ue(he()), W = _(() => w.value?.category_image_presets || []), G = "", ve = j(!1), X = j(!1), be = j(!1), xe = j(!1), Z = j(!1), Se = j(""), Ce = j(!1), Q = j(""), we = j(!1), Te = _(() => !f(U.id ? "edit" : "add")), $ = _(() => be.value || xe.value), Ee = "", De;
 		async function Oe(e) {
 			De?.abort(), De = new AbortController();
 			let t = De;
-			W.value = void 0, Object.assign(U, he(), { id: e || "" }), Q.value = "", Z.value = !1, Se.value = "", Ce.value = !1, ve.value = !0, X.value = !0, Ee = JSON.stringify(U);
+			G = "", Object.assign(U, he(), { id: e || "" }), Q.value = "", Z.value = !1, Se.value = "", Ce.value = !1, ve.value = !0, X.value = !0, Ee = JSON.stringify(U);
 			try {
 				if (w.value = await s(t.signal, { cms_source_type: "platform" }), !e || t.signal.aborted) return;
 				let n = await ie("categories", e, t.signal);
 				if (w.value = await s(t.signal, { space_id: String(n.space_id) }), t.signal.aborted) return;
-				n.image_media_id && n.image_url && (W.value = {
-					media_id: n.image_media_id,
-					url: n.image_url,
-					name: "当前图片"
-				}), Object.assign(U, {
-					image_media_id: n.image_media_id || "",
+				G = n.image_media_id || "", Object.assign(U, {
+					image_media_id: G,
 					id: n.id,
 					row_version: n.row_version,
 					name: n.name,
@@ -5266,7 +5259,7 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 					await ae("categories", {
 						name: U.name,
 						parent_id: U.parent_id || null,
-						...!U.parent_id && U.image_media_id && U.image_media_id !== W.value?.media_id ? { image_media_id: U.image_media_id } : {},
+						...!U.parent_id && U.image_media_id && U.image_media_id !== G ? { image_media_id: U.image_media_id } : {},
 						sort_order: U.sort_order,
 						is_enabled: U.is_enabled,
 						id: U.id || void 0,
@@ -5488,7 +5481,7 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 								key: 1,
 								label: "分类图片"
 							}, {
-								default: R(() => [x("div", _n, [(k(!0), b(se, null, de(G.value, (e) => (k(), b("label", { key: e.media_id }, [
+								default: R(() => [x("div", _n, [(k(!0), b(se, null, de(W.value, (e) => (k(), b("label", { key: e.media_id }, [
 									z(x("input", {
 										"onUpdate:modelValue": t[3] ||= (e) => U.image_media_id = e,
 										type: "radio",
@@ -5501,7 +5494,7 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 										alt: ""
 									}, null, 8, yn),
 									x("span", null, N(e.name), 1)
-								]))), 128)), G.value.length ? y("", !0) : (k(), b("span", bn, "暂无可选图片"))])]),
+								]))), 128)), W.value.length ? y("", !0) : (k(), b("span", bn, "暂无可选图片"))])]),
 								_: 1
 							})),
 							x("div", xn, [C(P(o), {
@@ -5584,7 +5577,7 @@ var pn = { class: "announcement-categories" }, mn = ["aria-busy"], hn = {
 			}, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-b01b7652"]]), wn = ["aria-busy"], Tn = { class: "article-editor__header" }, En = { class: "article-editor__heading" }, Dn = { class: "article-editor__commands" }, On = {
+}), [["__scopeId", "data-v-1e3de5aa"]]), wn = ["aria-busy"], Tn = { class: "article-editor__header" }, En = { class: "article-editor__heading" }, Dn = { class: "article-editor__commands" }, On = {
 	key: 2,
 	class: "article-editor__save-error",
 	role: "alert"

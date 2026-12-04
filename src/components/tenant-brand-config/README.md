@@ -26,5 +26,12 @@ derives tenant identity. Raw snapshot/publisher data must never be sent from the
 Run `npm run typecheck` and `npx vitest run src/components/tenant-brand-config/tenant-brand.test.ts`.
 The `/tenant-brand` playground preview uses in-memory data only (`?readonly` for read-only).
 
+Agent and Platform use the backend `WL_BRAND_SELECTABLE_TEMPLATES` setting.
+Unset or `all` keeps all three choices; a comma-separated list limits new
+selections, and `none` hides the template tab. The API returns
+`selectable_template_ids`; omitting it preserves compatibility with older hosts.
+Existing website templates remain active and unrelated saves do not send a
+template change. Sample values and deployment instructions live in the hosts.
+
 Source-only handoff: no publishing or dependency changes are included. A later coordinated
 6mm-php / 6mm-ui release and both-host dependency upgrade is required for live use.

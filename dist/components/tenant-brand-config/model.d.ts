@@ -29,6 +29,7 @@ export interface TenantBrandDetail {
     can_edit?: boolean;
     domain_mode?: 'manual' | 'managed';
     show_primary_domain_settings?: boolean;
+    selectable_template_ids?: NonNullable<SiteBrandAssets['template_id']>[];
 }
 export interface TenantBrandSaveInput extends SiteBrandAssets {
     site_id: string;

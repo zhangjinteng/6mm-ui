@@ -54,7 +54,13 @@ const selectedSiteId = ref(''), pendingSiteId = ref('')
 const confirmVisible = ref(false), switchVisible = ref(false)
 const draft = ref<BrandDomainDraft[]>([])
 type BrandTab = 'domains' | 'templates' | 'appearance' | 'email'
-const tabs = computed<BrandTab[]>(() => props.email ? ['domains', 'templates', 'appearance', 'email'] : ['domains', 'templates', 'appearance'])
+const tabs = computed<BrandTab[]>(() => {
+  const result: BrandTab[] = ['domains']
+  if (selectableThemes.value.length) result.push('templates')
+  result.push('appearance')
+  if (props.email) result.push('email')
+  return result
+})
 const activeTab = ref<BrandTab>('domains')
 const emailVisited = ref(false), emailDirty = ref(false), emailBusy = ref(false)
 const templateId = ref<NonNullable<BrandDomainSite['template_id']>>('template-1'), logoUrl = ref(''), faviconUrl = ref('')
@@ -73,6 +79,14 @@ const themes = [
 ]
 let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))
+const savedTemplateId = computed(() => selectedSite.value?.template_id ?? 'template-1')
+const selectableThemes = computed(() => {
+  if (!detail.value) return []
+  const ids = detail.value.selectable_template_ids
+  return ids === undefined ? themes : themes.filter(theme => ids.includes(theme.id))
+})
+const selectableTemplate = (id: typeof templateId.value) => selectableThemes.value.some(theme => theme.id === id)
+const shownThemes = computed(() => themes.filter(theme => selectableTemplate(theme.id) || theme.id === savedTemplateId.value))
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
 const manualDomains = computed(() => detail.value?.domain_mode === 'manual')
 const showDomainRoles = ref(false)
@@ -80,7 +94,7 @@ const showDomainRoleSettings = computed(() => detail.value?.show_primary_domain_
 const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
 const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
-const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== (selectedSite.value.template_id ?? 'template-1')
+const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== savedTemplateId.value
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
   || logoText.value.trim() !== (selectedSite.value.logo_text ?? '')
   || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
@@ -117,6 +131,7 @@ async function load(): Promise<void> {
     const result = await props.load(controller.signal)
     if (disposed) return
     detail.value = result
+    if (!tabs.value.includes(activeTab.value)) activeTab.value = 'domains'
     const site = result.sites.find(site => site.site_id === selectedSiteId.value) ?? result.sites[0]
     if (site) useSite(site)
     else { selectedSiteId.value = ''; draft.value = [] }
@@ -156,7 +171,9 @@ async function submit(): Promise<void> {
   saving.value = true; saveError.value = ''; uploadFailed.value = false
   const site = selectedSite.value
   const domains = normalizeBrandDomains(draft.value)
-  const brand = site.brand_revision ? { expected_brand_revision: site.brand_revision, template_id: templateId.value,
+  const templateChanged = templateId.value !== savedTemplateId.value
+  const brand = site.brand_revision ? { expected_brand_revision: site.brand_revision,
+    ...(templateChanged ? { template_id: templateId.value } : {}),
     logo_url: logoUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
     const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains, ...brand })
@@ -168,7 +185,8 @@ async function submit(): Promise<void> {
     if (result.brand_revision) site.brand_revision = result.brand_revision
     site.color_primary = colorOverride.value
     site.logo_text = logoText.value.trim() || null
-    Object.assign(site, { template_id: templateId.value, logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null })
+    if (templateChanged) site.template_id = templateId.value
+    Object.assign(site, { logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null })
     if (result.changed) site.updated_at = result.updated_at ?? new Date().toISOString()
     useSite(site); confirmVisible.value = false
     if (props.fullPage) message.success(english.value ? 'Saved successfully' : '保存成功')
@@ -196,7 +214,7 @@ async function moveTab(event: KeyboardEvent): Promise<void> {
   group?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus()
 }
 function selectTab(tab: BrandTab): void {
-  if (busy.value) return
+  if (busy.value || !tabs.value.includes(tab)) return
   activeTab.value = tab
   if (tab === 'email') emailVisited.value = true
 }
@@ -266,13 +284,16 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
               <MmButton v-if="canEditDomains && (manualDomains || !managedDomains.includes(row.domain))" class="mm-tenant-brand-settings__delete" icon-only :aria-label="`${copy.remove} ${row.domain || index + 1}`" :title="copy.remove" :disabled="busy" @click="removeDomain(row.key)"><MmIcon name="trash-2" :size="15" /></MmButton>
               </td></tr></tbody></table></div>
           </fieldset>
-          <div v-show="activeTab === 'templates'">
+          <div v-if="selectableThemes.length" v-show="activeTab === 'templates'">
             <fieldset class="mm-tenant-brand-settings__themes" :disabled="busy || !editable || !selectedSite?.brand_revision">
               <legend>{{ english ? 'Website template' : '网站模板' }}</legend>
               <div class="mm-tenant-brand-settings__theme-grid">
-                <label v-for="theme in themes" :key="theme.id" class="mm-tenant-brand-settings__theme" :class="{ 'is-selected': templateId === theme.id }">
+                <label v-for="theme in shownThemes" :key="theme.id" class="mm-tenant-brand-settings__theme" :class="{ 'is-selected': templateId === theme.id }">
                   <img :src="theme.preview" :alt="english ? theme.english : theme.name" width="1536" height="736" />
-                  <span><input v-model="templateId" type="radio" :name="`${id}-theme`" :value="theme.id" /><strong>{{ english ? theme.english : theme.name }}</strong><MmIcon v-if="templateId === theme.id" name="circle-check" :size="16" /></span>
+                  <span><input v-model="templateId" type="radio" :name="`${id}-theme`" :value="theme.id" :disabled="!selectableTemplate(theme.id)" /><strong>{{ english ? theme.english : theme.name }}</strong><MmIcon v-if="templateId === theme.id" name="circle-check" :size="16" /></span>
+                  <small v-if="!selectableTemplate(theme.id)" class="mm-tenant-brand-settings__hint mm-tenant-brand-settings__theme-note">
+                    {{ english ? 'Currently in use · No longer selectable' : '当前使用 · 不可重新选择' }}
+                  </small>
                 </label>
               </div>
             </fieldset>

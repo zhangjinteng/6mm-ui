@@ -109,16 +109,56 @@ describe('shared tenant brand settings', () => {
     }
   })
 
-  it('includes default template 1 when saving changes to a site with no stored template', async () => {
+  it('keeps the implicit default template when saving unrelated changes', async () => {
     const detail = fixture()
     Object.assign(detail.sites[0], { brand_revision: 'd'.repeat(64), template_id: null })
-    const save = vi.fn(async () => ({ changed: true, brand_revision: 'e'.repeat(64) }))
+    const save = vi.fn(async (_input: unknown) => ({ changed: true, brand_revision: 'e'.repeat(64) }))
     const wrapper = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
     await flushPromises()
     await wrapper.get('input[aria-label="访问域名 1"]').setValue('updated.example')
     await button(wrapper, '保存配置').trigger('click')
     await button(wrapper, '确认保存').trigger('click'); await flushPromises()
-    expect(save).toHaveBeenCalledWith(expect.objectContaining({ template_id: 'template-1', site_id: '10' }))
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ site_id: '10' }))
+    expect(save.mock.calls[0]?.[0]).not.toHaveProperty('template_id')
+    expect(detail.sites[0].template_id).toBeNull()
+    wrapper.unmount()
+  })
+
+  it.each([true, false])('hides the template tab but keeps the current theme when none is selectable (fullPage=%s)', async fullPage => {
+    const detail = { ...fixture(), selectable_template_ids: [] }
+    Object.assign(detail.sites[0], { brand_revision: 'd'.repeat(64), template_id: '6mm' })
+    const save = vi.fn(async (_input: unknown) => ({ changed: true }))
+    const wrapper = mount(TenantBrandSettings, { ...options, props: { fullPage, load: async () => detail, save } })
+    await flushPromises()
+    expect(button(wrapper, '模板')).toBeUndefined()
+    expect(wrapper.find('input[name$="-theme"]').exists()).toBe(false)
+    await button(wrapper, '品牌外观').trigger('click')
+    expect((wrapper.get('input[type=color]').element as HTMLInputElement).value).toBe('#0accaa')
+    await wrapper.get('input[type=color]').setValue('#2457d6')
+    await button(wrapper, '保存配置').trigger('click')
+    await button(wrapper, '确认保存').trigger('click'); await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ color_primary: '#2457D6' }))
+    expect(save.mock.calls[0][0]).not.toHaveProperty('template_id')
+    expect(detail.sites[0].template_id).toBe('6mm')
+    wrapper.unmount()
+  })
+
+  it('keeps the current hidden card disabled and only allows choosing listed templates', async () => {
+    const detail: TenantBrandDetail = { ...fixture(), selectable_template_ids: ['template-2'] }
+    Object.assign(detail.sites[0], { brand_revision: 'd'.repeat(64), template_id: '6mm' })
+    const save = vi.fn(async () => ({ changed: true }))
+    const wrapper = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
+    await flushPromises()
+    await button(wrapper, '模板').trigger('click')
+    expect(wrapper.find('input[value="template-1"]').exists()).toBe(false)
+    expect(wrapper.get('input[value="6mm"]').attributes('disabled')).toBeDefined()
+    expect((wrapper.get('input[value="6mm"]').element as HTMLInputElement).checked).toBe(true)
+    expect(wrapper.text()).toContain('当前使用 · 不可重新选择')
+    await wrapper.get('input[value="template-2"]').setValue(true)
+    await button(wrapper, '保存配置').trigger('click')
+    await button(wrapper, '确认保存').trigger('click'); await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ template_id: 'template-2' }))
+    expect(wrapper.find('input[value="6mm"]').exists()).toBe(false)
     wrapper.unmount()
   })
 

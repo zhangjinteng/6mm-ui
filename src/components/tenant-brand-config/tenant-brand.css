@@ -67,6 +67,8 @@
 .mm-tenant-brand-settings__themes:disabled .mm-tenant-brand-settings__theme { cursor: default; opacity: .7; }
 .mm-tenant-brand-settings__theme > img { display: block; width: 100%; height: auto; }
 .mm-tenant-brand-settings__theme > span { display: flex; align-items: center; gap: 8px; padding: 12px; border-top: 1px solid var(--mm-color-line); }
+.mm-tenant-brand-settings__theme:has(.mm-tenant-brand-settings__theme-note) { cursor: default; }
+.mm-tenant-brand-settings__theme-note { display: block; margin: -8px 12px 10px; }
 .mm-tenant-brand-settings__theme input { accent-color: var(--mm-color-primary); }
 .mm-tenant-brand-settings__theme .mm-icon { margin-left: auto; color: var(--mm-color-primary); }
 .mm-tenant-brand-settings__asset {

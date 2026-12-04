@@ -459,14 +459,17 @@ onBeforeUnmount(() => {
     gap: 14px;
 }
 .taxonomy-editor__images {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
     gap: 12px;
 }
 .taxonomy-editor__images label {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: auto 48px minmax(0, 1fr);
     align-items: center;
     gap: 6px;
+    overflow-wrap: anywhere;
 }
 .taxonomy-editor__images img {
     width: 48px;

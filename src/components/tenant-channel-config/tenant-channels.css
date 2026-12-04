@@ -6,7 +6,7 @@
 .mm-social-channels__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .mm-social-channels__field { min-width: 0; }
 .mm-social-channels__label { display: flex; gap: 9px; align-items: center; min-height: 28px; margin-bottom: 8px; font-weight: 600; }
-.mm-social-channels__mark { display: block; width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; }
+.mm-social-channels__mark { display: block; width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; border-radius: 50%; }
 .mm-social-channels__status { margin-left: auto; color: var(--mm-color-text-muted); font-weight: 400; font-size: 11px; }
 .mm-social-channels__status.is-configured { color: var(--mm-color-success, #00865b); }
 .mm-social-channels__field .mm-input { width: 100%; }

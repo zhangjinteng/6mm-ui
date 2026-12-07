@@ -89,6 +89,10 @@
                             </p>
                         </div>
                     </MmFormItem>
+                    <MmFormItem v-if="!form.parent_id" label="分类图片">
+                        <CategoryImagePicker v-model="form.image_media_id" :options="editorMetadata?.category_image_presets || []"
+                            group-name="help-category-image" :disabled="readonly || busy" />
+                    </MmFormItem>
                     <div class="taxonomy-editor__row">
                         <MmFormItem label="前端排序" required
                             ><MmInputNumber
@@ -152,6 +156,7 @@ const { helpError, deleteHelp, getHelpMetadata, getHelpList, getHelpDetail, save
 const { hasPermission } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
+import CategoryImagePicker from '../../components/CategoryImagePicker.vue'
 import CategoryTreeName from '../../components/CategoryTreeName.vue'
 import { loadCategoryPages, useCategoryTree } from '../../categoryTree'
 import { createCmsSourceColumns, useCmsSourceFields } from "../../cmsSources"
@@ -278,6 +283,7 @@ const initial = () => ({
     name: '',
     code: '',
     parent_id: '',
+    image_media_id: '',
     sort_order: 10 as number | null,
     is_enabled: true
 })
@@ -292,11 +298,13 @@ const visible = ref(false),
     error = ref('')
 const readonly = computed(() => !can(form.id ? 'edit' : 'add'))
 const busy = computed(() => saving.value || deleting.value)
+let originalImageId = ''
 let controller: AbortController | undefined
 async function open(id?: string) {
     controller?.abort()
     controller = new AbortController()
     const current = controller
+    originalImageId = ''
     Object.assign(form, initial(), { id: id || '' })
     error.value = ''
     deleteVisible.value = false
@@ -310,7 +318,9 @@ async function open(id?: string) {
         const data = await getHelpDetail('categories', id, current.signal)
         editorMetadata.value = await getHelpMetadata(current.signal, { space_id: String(data.space_id) })
         if (current.signal.aborted) return
+        originalImageId = data.image_media_id || ''
         Object.assign(form, {
+            image_media_id: originalImageId,
             id: data.id,
             row_version: data.row_version,
             name: data.name,
@@ -348,6 +358,9 @@ async function save() {
         await saveHelp('categories', {
             name: form.name,
             parent_id: form.parent_id || null,
+            ...(!form.parent_id && form.image_media_id && form.image_media_id !== originalImageId
+                ? { image_media_id: form.image_media_id }
+                : {}),
             sort_order: form.sort_order,
             is_enabled: form.is_enabled,
             id: form.id || undefined,

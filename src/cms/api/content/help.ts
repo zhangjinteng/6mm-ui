@@ -39,6 +39,7 @@ export interface HelpArticle extends HelpRow {
     published_at: string | null
 }
 export interface HelpMetadata {
+    category_image_presets?: { media_id: string; url: string; name: string }[]
     cms_source_options?: { value: string; label: string }[]
     source_locale: string
     statistics_scope: 'template'

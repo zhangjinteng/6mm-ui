@@ -90,15 +90,8 @@
                         </div>
                     </MmFormItem>
                     <MmFormItem v-if="!form.parent_id" label="分类图片">
-                        <div class="taxonomy-editor__images" role="radiogroup" aria-label="分类图片">
-                            <label v-for="image in imageOptions" :key="image.media_id">
-                                <input v-model="form.image_media_id" type="radio" name="announcement-category-image"
-                                    :value="image.media_id" :disabled="readonly || busy" />
-                                <img :src="image.url" alt="" />
-                                <span>{{ image.name }}</span>
-                            </label>
-                            <span v-if="!imageOptions.length" class="announcement-hint">暂无可选图片</span>
-                        </div>
+                        <CategoryImagePicker v-model="form.image_media_id" :options="editorMetadata?.category_image_presets || []"
+                            group-name="announcement-category-image" :disabled="readonly || busy" />
                     </MmFormItem>
                     <div class="taxonomy-editor__row">
                         <MmFormItem label="前端排序" required
@@ -168,6 +161,7 @@ import { useCmsRuntime } from "../../../../runtime"
 const { hasPermission } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
+import CategoryImagePicker from '../../components/CategoryImagePicker.vue'
 import CategoryTreeName from '../../components/CategoryTreeName.vue'
 import { loadCategoryPages, useCategoryTree } from '../../categoryTree'
 import { createCmsSourceColumns, useCmsSourceFields } from "../../cmsSources"
@@ -287,7 +281,6 @@ const initial = () => ({
     is_enabled: true
 })
 const form = reactive(initial())
-const imageOptions = computed(() => editorMetadata.value?.category_image_presets || [])
 let originalImageId = ''
 const visible = ref(false),
     loading = ref(false),
@@ -449,24 +442,6 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     gap: 14px;
-}
-.taxonomy-editor__images {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
-    gap: 12px;
-}
-.taxonomy-editor__images label {
-    display: grid;
-    grid-template-columns: auto 48px minmax(0, 1fr);
-    align-items: center;
-    gap: 6px;
-    overflow-wrap: anywhere;
-}
-.taxonomy-editor__images img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
 }
 .taxonomy-editor__row {
     display: grid;

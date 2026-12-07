@@ -22,10 +22,11 @@ export interface TenantBrandDetail {
   sites: BrandDomainSite[]
   can_edit?: boolean
   domain_mode?: 'manual' | 'managed'
+  can_remove_last_manual_domain?: boolean
   show_primary_domain_settings?: boolean
   selectable_template_ids?: NonNullable<SiteBrandAssets['template_id']>[]
 }
-export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[] }
+export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[]; confirm_remove_last_domain?: true }
 export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; brand_revision?: string; updated_at?: string }
 export interface TenantBrandSettingsProps {
   bindingRequest?: DomainBindingRequest

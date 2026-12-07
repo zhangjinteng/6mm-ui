@@ -102,7 +102,12 @@ const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqu
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
 const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
 const emptyDomainDraft = computed(() => selectedSite.value?.domains.length === 0 && draft.value.length === 0)
-const validationError = computed(() => (!emptyDomainDraft.value && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。'))
+const removingLast = computed(() => manualDomains.value && detail.value?.can_remove_last_manual_domain === true
+  && selectedSite.value?.domains.length === 1 && selectedSite.value.config_version !== '0' && draft.value.length === 0)
+const validationError = computed(() => {
+  if (removingLast.value && brandDirty.value) return english.value ? 'Save brand changes separately before removing the last domain.' : '解绑最后一个域名须单独保存，请先恢复域名并保存品牌修改。'
+  return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
+})
 const primaryKey = computed(() => draft.value.find(row => row.is_primary)?.key)
 const siteOptions = computed(() => detail.value?.sites.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const removedDomains = computed(() => selectedSite.value?.domains.filter(row => !normalizeBrandDomains(draft.value).some(next => next.domain === row.domain)).map(row => row.domain) ?? [])
@@ -177,7 +182,8 @@ async function submit(): Promise<void> {
     ...(templateChanged ? { template_id: templateId.value } : {}),
     logo_url: logoUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
-    const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains, ...brand })
+    const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains,
+      ...(removingLast.value ? { confirm_remove_last_domain: true as const } : brand) })
     if (disposed) return
     // The server returns the exact revision for the normalized domain set; keep other sites untouched.
     if (result.config_version) site.config_version = result.config_version
@@ -377,7 +383,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       <template #footer><MmButton @click="switchVisible = false">{{ copy.cancel }}</MmButton><MmButton variant="primary" @click="confirmSwitch">{{ copy.switchSite }}</MmButton></template>
     </MmDialog>
     <MmDialog v-model="confirmVisible" :title="copy.confirm" width="480px" :close-on-click-modal="false" :before-close="() => !saving" :show-close="!saving" :close-on-escape="!saving">
-      <p>{{ copy.confirmText }}</p>
+      <p>{{ removingLast ? (english ? 'Remove the last domain? The site will be kept, but visitors will no longer be able to access it through this domain.' : '确认解绑最后一个域名？站点会保留，但用户将无法通过该域名访问。') : copy.confirmText }}</p>
       <div v-if="removedDomains.length" class="mm-tenant-brand-settings__removed"><strong>{{ copy.removed }}</strong><span v-for="domain in removedDomains" :key="domain">{{ domain }}</span></div>
       <template #footer><MmButton :disabled="saving" @click="confirmVisible = false">{{ copy.cancel }}</MmButton><MmButton variant="primary" :loading="saving" :disabled="saving" @click="submit">{{ copy.confirmSave }}</MmButton></template>
     </MmDialog>

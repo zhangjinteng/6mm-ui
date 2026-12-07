@@ -28,6 +28,22 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it.each([true, false])('confirms manual last-domain removal without submitting brand fields (fullPage=%s)', async fullPage => {
+    const detail = fixture()
+    detail.can_remove_last_manual_domain = true
+    detail.sites[0].brand_revision = 'd'.repeat(64)
+    const save = vi.fn().mockResolvedValue({ changed: true, config_version: '9' })
+    const w = mount(TenantBrandSettings, { ...options, props: { fullPage, load: async () => detail, save } })
+    await flushPromises()
+    await w.get('.mm-tenant-brand-settings__delete').trigger('click')
+    await button(w, '保存配置').trigger('click')
+    expect(w.text()).toContain('确认解绑最后一个域名')
+    expect(save).not.toHaveBeenCalled()
+    await button(w, '确认保存').trigger('click'); await flushPromises()
+    expect(save).toHaveBeenCalledWith({ site_id: '10', expected_revision: 'a'.repeat(64), expected_config_version: '8', domains: [], confirm_remove_last_domain: true })
+    expect(w.text()).toContain('未绑定域名')
+    w.unmount()
+  })
   it('saves an unpublished template without inventing a domain', async () => {
     const detail = fixture()
     Object.assign(detail.sites[0], { domains: [], config_version: '0', brand_revision: 'd'.repeat(64) })

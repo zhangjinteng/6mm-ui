@@ -28,6 +28,7 @@ export interface TenantBrandDetail {
     sites: BrandDomainSite[];
     can_edit?: boolean;
     domain_mode?: 'manual' | 'managed';
+    can_remove_last_manual_domain?: boolean;
     show_primary_domain_settings?: boolean;
     selectable_template_ids?: NonNullable<SiteBrandAssets['template_id']>[];
 }
@@ -37,6 +38,7 @@ export interface TenantBrandSaveInput extends SiteBrandAssets {
     expected_config_version: string;
     expected_brand_revision?: string;
     domains: BrandDomain[];
+    confirm_remove_last_domain?: true;
 }
 export interface TenantBrandSaveResult {
     changed: boolean;

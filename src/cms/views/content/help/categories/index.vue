@@ -89,9 +89,6 @@
                             </p>
                         </div>
                     </MmFormItem>
-                    <MmFormItem v-if="!form.parent_id" label="展示在 VIP 页">
-                        <EnabledToggle v-model="form.show_on_vip_page" :disabled="readonly || busy" aria-label="展示在 VIP 页" />
-                    </MmFormItem>
                     <div class="taxonomy-editor__row">
                         <MmFormItem label="前端排序" required
                             ><MmInputNumber
@@ -281,7 +278,6 @@ const initial = () => ({
     name: '',
     code: '',
     parent_id: '',
-    show_on_vip_page: false,
     sort_order: 10 as number | null,
     is_enabled: true
 })
@@ -320,7 +316,6 @@ async function open(id?: string) {
             name: data.name,
             code: data.code,
             parent_id: data.parent_id || '',
-            show_on_vip_page: data.show_on_vip_page ?? false,
             sort_order: data.sort_order,
             is_enabled: data.is_enabled
         })
@@ -353,7 +348,6 @@ async function save() {
         await saveHelp('categories', {
             name: form.name,
             parent_id: form.parent_id || null,
-            show_on_vip_page: !form.parent_id && form.show_on_vip_page,
             sort_order: form.sort_order,
             is_enabled: form.is_enabled,
             id: form.id || undefined,

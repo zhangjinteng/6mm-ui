@@ -179,11 +179,14 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       <template #footer>
         <div v-if="selected && editable && selected.status!=='cleanup_paused'" class="wl-bindings__actions">
           <MmButton v-if="!inProgress(selected.status)" size="sm" :disabled="busy||disabled" @click="run('remove',selected.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
-          <MmButton v-if="selected.retryable" size="sm" :disabled="busy||disabled" @click="run('retry',selected.domain)">{{t('重试原操作','Retry operation')}}</MmButton>
           <MmButton v-if="step===1 && selected.status==='waiting_for_dns' && !selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verifyOwnership',selected.domain)">{{t('验证域名归属','Verify ownership')}}</MmButton>
           <MmButton v-if="step===2 && selected.status==='waiting_for_dns' && selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('验证 DNS 并开通','Verify DNS and activate')}}</MmButton>
         </div>
-        <MmButton size="sm" @click="selectDomain('')">{{t('关闭','Close')}}</MmButton>
+        <div class="wl-bindings__actions">
+          <MmButton v-if="editable && selected && selected.status!=='cleanup_paused' && (selected.canRetryEarly || selected.retryable)" size="sm"
+            :disabled="busy||disabled" @click="run('retry',selected.domain)"><MmIcon name="refresh-cw" :size="14"/>{{t('手动重试','Retry manually')}}</MmButton>
+          <MmButton size="sm" @click="selectDomain('')">{{t('关闭','Close')}}</MmButton>
+        </div>
       </template>
     </MmDialog>
   </section>

@@ -41,7 +41,7 @@ export interface TenantBrandSettingsProps {
 export interface DomainBindingRow {
   ownershipVerified?: boolean
   progress?: {certificateStatus?:string; deploymentStatus?:string; domainStatus?:string}
-  domain: string; status: string; error?: string | null; retryable?: boolean
+  domain: string; status: string; error?: string | null; retryable?: boolean; canRetryEarly?: boolean
   dnsRecords: {type: string; name: string; values: string[]; ownershipZone?: string}[]
 }
 export interface DomainQuota { used: number; limit: number }

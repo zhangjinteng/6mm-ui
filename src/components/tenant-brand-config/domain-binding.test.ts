@@ -52,12 +52,36 @@ describe('shared domain onboarding', () => {
       const dialog=w.get('[role="dialog"]')
       expect(dialog.text()).toContain(row.get('strong').text())
       if(dialog.text().includes('取消接入 / 解绑'))unlink.push(row.get('strong').text())
-      if(row.get('strong').text()==='deploying.example.com')expect(dialog.text()).toContain('重试原操作')
+      if(row.get('strong').text()==='deploying.example.com')expect(dialog.text()).toContain('手动重试')
       await dialog.get('footer').findAll('button').find(b=>b.text()==='关闭')!.trigger('click')
       expect(w.find('[role="dialog"]').exists()).toBe(false)
     }
     expect(unlink).toEqual(['waiting_for_dns.example.com','active.example.com'])
     w.unmount()
+  })
+  it('expedites a failed binding from the footer without resubmitting or stopping status polling', async()=>{
+    vi.useFakeTimers()
+    const row={domain:'shop.example.com',status:'creating',dnsRecords:[]}
+    const request=vi.fn<DomainBindingRequest>()
+      .mockResolvedValueOnce({bindings:[{...row,canRetryEarly:true}]})
+      .mockResolvedValue({bindings:[row]})
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:false,disabled:false,english:false}})
+    try {
+      await flushPromises()
+      await w.get('tbody button').trigger('click')
+      const buttons=()=>w.get('[role="dialog"] footer').findAll('button')
+      expect(buttons().map(b=>b.text())).toEqual(['关闭'])
+      await w.setProps({editable:true,disabled:true})
+      expect(buttons()[0].element.disabled).toBe(true)
+      await w.setProps({disabled:false})
+      expect(buttons().map(b=>b.text())).toEqual(['手动重试','关闭'])
+      await buttons()[0].trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10','retry',row.domain)
+      expect(buttons().map(b=>b.text())).toEqual(['关闭'])
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(request).toHaveBeenLastCalledWith('10','list',undefined)
+    } finally {w.unmount();vi.useRealTimers()}
   })
   it('includes published-only domains once without inventing a binding or unlink action', async()=>{
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'shop.example.co.uk',status:'active',dnsRecords:[]}]}))

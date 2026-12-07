@@ -70,6 +70,7 @@ export interface DomainBindingRow {
     status: string;
     error?: string | null;
     retryable?: boolean;
+    canRetryEarly?: boolean;
     dnsRecords: {
         type: string;
         name: string;

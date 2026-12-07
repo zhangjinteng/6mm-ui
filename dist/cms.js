@@ -3429,7 +3429,6 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			name: "",
 			code: "",
 			parent_id: "",
-			show_on_vip_page: !1,
 			sort_order: 10,
 			is_enabled: !0
 		}), z = ue(L()), B = j(!1), V = j(!1), he = j(!1), U = j(!1), W = j(!1), G = j(""), ve = j(!1), X = j(""), ye = _(() => !f(z.id ? "edit" : "add")), be = _(() => he.value || U.value), xe;
@@ -3447,7 +3446,6 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 					name: t.name,
 					code: t.code,
 					parent_id: t.parent_id || "",
-					show_on_vip_page: t.show_on_vip_page ?? !1,
 					sort_order: t.sort_order,
 					is_enabled: t.is_enabled
 				});
@@ -3474,7 +3472,6 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 					await c("categories", {
 						name: z.name,
 						parent_id: z.parent_id || null,
-						show_on_vip_page: !z.parent_id && z.show_on_vip_page,
 						sort_order: z.sort_order,
 						is_enabled: z.is_enabled,
 						id: z.id || void 0,
@@ -3590,7 +3587,7 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			}, 16, ["aria-label", "data"]),
 			C(P(u), {
 				modelValue: B.value,
-				"onUpdate:modelValue": t[6] ||= (e) => B.value = e,
+				"onUpdate:modelValue": t[5] ||= (e) => B.value = e,
 				title: `${z.id ? "编辑" : "新增"}帮助${Nt}`,
 				width: "680px",
 				subtitle: "帮助分类用于前端导航与内容归档，最多支持两级",
@@ -3608,14 +3605,14 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 							name: "trash-2",
 							size: 14
 						})]),
-						default: R(() => [t[10] ||= S("删除分类", -1)]),
+						default: R(() => [t[9] ||= S("删除分类", -1)]),
 						_: 1
 					}, 8, ["disabled"])) : y("", !0),
 					C(P(p), {
 						disabled: be.value,
 						onClick: Ce
 					}, {
-						default: R(() => [...t[11] ||= [S("取消", -1)]]),
+						default: R(() => [...t[10] ||= [S("取消", -1)]]),
 						_: 1
 					}, 8, ["disabled"]),
 					ye.value ? y("", !0) : (k(), v(P(p), {
@@ -3689,28 +3686,16 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 									"modelValue",
 									"options",
 									"disabled"
-								]), t[9] ||= x("p", { class: "help-hint" }, " 选择“无”创建一级分类；一级分类数量包含其子分类文章。 ", -1)])]),
+								]), t[8] ||= x("p", { class: "help-hint" }, " 选择“无”创建一级分类；一级分类数量包含其子分类文章。 ", -1)])]),
 								_: 1
 							}),
-							z.parent_id ? y("", !0) : (k(), v(P(o), {
-								key: 1,
-								label: "展示在 VIP 页"
-							}, {
-								default: R(() => [C(Dt, {
-									modelValue: z.show_on_vip_page,
-									"onUpdate:modelValue": t[3] ||= (e) => z.show_on_vip_page = e,
-									disabled: ye.value || be.value,
-									"aria-label": "展示在 VIP 页"
-								}, null, 8, ["modelValue", "disabled"])]),
-								_: 1
-							})),
 							x("div", Mt, [C(P(o), {
 								label: "前端排序",
 								required: ""
 							}, {
 								default: R(() => [C(P(ne), {
 									modelValue: z.sort_order,
-									"onUpdate:modelValue": t[4] ||= (e) => z.sort_order = e,
+									"onUpdate:modelValue": t[3] ||= (e) => z.sort_order = e,
 									min: 0,
 									max: 2147483647,
 									precision: 0,
@@ -3721,7 +3706,7 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 							}), C(P(o), { label: "启用状态" }, {
 								default: R(() => [C(Dt, {
 									modelValue: z.is_enabled,
-									"onUpdate:modelValue": t[5] ||= (e) => z.is_enabled = e,
+									"onUpdate:modelValue": t[4] ||= (e) => z.is_enabled = e,
 									disabled: ye.value || be.value,
 									label: "已启用",
 									"aria-label": "启用状态"
@@ -3736,7 +3721,7 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			}, 8, ["modelValue", "title"]),
 			C(P(u), {
 				modelValue: W.value,
-				"onUpdate:modelValue": t[8] ||= (e) => W.value = e,
+				"onUpdate:modelValue": t[7] ||= (e) => W.value = e,
 				title: "删除帮助分类",
 				width: "420px",
 				"close-on-click-modal": !1,
@@ -3744,16 +3729,16 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			}, {
 				footer: R(() => [C(P(p), {
 					disabled: U.value,
-					onClick: t[7] ||= (e) => W.value = !1
+					onClick: t[6] ||= (e) => W.value = !1
 				}, {
-					default: R(() => [...t[12] ||= [S("取消", -1)]]),
+					default: R(() => [...t[11] ||= [S("取消", -1)]]),
 					_: 1
 				}, 8, ["disabled"]), C(P(p), {
 					variant: "danger",
 					loading: U.value,
 					onClick: Te
 				}, {
-					default: R(() => [...t[13] ||= [S("确认删除", -1)]]),
+					default: R(() => [...t[12] ||= [S("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
 				default: R(() => [x("p", null, "确认删除分类“" + N(z.name) + "”？有关联文章或子分类的分类无法删除。", 1), G.value ? (k(), v(P(n), {
@@ -3766,7 +3751,7 @@ var Et = ["aria-checked", "disabled"], Dt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			}, 8, ["modelValue", "before-close"])
 		]));
 	}
-}), [["__scopeId", "data-v-9fec6852"]]), Ft = ["aria-busy"], It = { class: "article-editor__header" }, Lt = { class: "article-editor__heading" }, Rt = { class: "article-editor__commands" }, zt = {
+}), [["__scopeId", "data-v-69a8a5db"]]), Ft = ["aria-busy"], It = { class: "article-editor__header" }, Lt = { class: "article-editor__heading" }, Rt = { class: "article-editor__commands" }, zt = {
 	key: 2,
 	class: "article-editor__save-error",
 	role: "alert"

@@ -459,6 +459,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			"toolbar-actions": C(() => [h(x(ne), {
 				size: "sm",
 				"icon-only": "",
+				title: M("导出", "Export"),
 				"aria-label": M("导出", "Export"),
 				onClick: be
 			}, {
@@ -467,7 +468,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 					size: 14
 				})]),
 				_: 1
-			}, 8, ["aria-label"])]),
+			}, 8, ["title", "aria-label"])]),
 			"cell-business": C(({ row: e }) => [h(x(E), {
 				round: "",
 				size: "sm",
@@ -594,4 +595,4 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 //#endregion
 export { A as default };
 
-//# sourceMappingURL=ReportsPreview-ouM_bwPz.js.map
+//# sourceMappingURL=ReportsPreview-g4blXFgy.js.map

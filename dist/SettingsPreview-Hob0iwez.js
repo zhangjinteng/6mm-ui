@@ -291,6 +291,7 @@ var z = {
 	归属: "Owner",
 	达标依据: "Evidence",
 	查看: "View",
+	查看带单员: "View lead trader",
 	当前没有达标带单员: "No qualifying lead traders.",
 	没有符合筛选条件的标签: "No matching tags.",
 	没有符合筛选条件的币种: "No matching symbols.",
@@ -1041,8 +1042,9 @@ var ce = { class: "copy-player-config copy-config-form" }, le = { class: "copy-c
 				symbolCap: 190,
 				updatedAt: 145,
 				on: 108,
-				action: 76
+				action: 56
 			}[e.key] ?? 130,
+			align: e.key === "action" ? "center" : void 0,
 			fixed: e.key === "action" ? "right" : void 0
 		}))), st = f(() => nt([
 			["name", "标签名称"],
@@ -1054,7 +1056,8 @@ var ce = { class: "copy-player-config copy-config-form" }, le = { class: "copy-c
 			["action", "操作"]
 		]).map((e) => ({
 			...e,
-			width: e.key === "rule" ? 330 : e.key === "action" ? 76 : 125,
+			width: e.key === "rule" ? 330 : e.key === "action" ? 56 : 125,
+			align: e.key === "action" ? "center" : void 0,
 			fixed: e.key === "action" ? "right" : void 0
 		}))), ct = w({
 			key: "",
@@ -1282,16 +1285,19 @@ var ce = { class: "copy-player-config copy-config-form" }, le = { class: "copy-c
 				}, 1032, ["onClick"])]),
 				"cell-action": O(({ row: e }) => [v(D(k), {
 					size: "sm",
-					"aria-label": c(H.value === "copy-products" ? "配置" : "编辑"),
+					"icon-only": "",
+					title: c(H.value === "copy-products" ? "配置" : "编辑标签"),
+					"aria-label": c(H.value === "copy-products" ? "配置" : "编辑标签") + " " + (e.symbol || e.name),
 					disabled: !F.value.save,
 					onClick: (t) => H.value === "copy-products" ? gt(e.product, e.symbol) : vt(e.index)
 				}, {
-					default: O(() => [v(D(M), {
+					icon: O(() => [v(D(M), {
 						name: "square-pen",
-						size: 14
+						size: 15
 					})]),
 					_: 1
 				}, 8, [
+					"title",
 					"aria-label",
 					"disabled",
 					"onClick"
@@ -1490,7 +1496,7 @@ var ce = { class: "copy-player-config copy-config-form" }, le = { class: "copy-c
 								Z.value = void 0, b("navigate", "copy-leaders", e.id);
 							}
 						}, {
-							default: O(() => [_(E(c("查看")), 1)]),
+							default: O(() => [_(E(c("查看带单员")), 1)]),
 							_: 1
 						}, 8, ["onClick"])]),
 						_: 1
@@ -1581,4 +1587,4 @@ var ce = { class: "copy-player-config copy-config-form" }, le = { class: "copy-c
 //#endregion
 export { tt as default };
 
-//# sourceMappingURL=SettingsPreview-CsPeSUhr.js.map
+//# sourceMappingURL=SettingsPreview-Hob0iwez.js.map

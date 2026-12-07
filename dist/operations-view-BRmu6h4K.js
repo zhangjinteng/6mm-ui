@@ -1,4 +1,4 @@
-import { r as e } from "./ApplicationsPreview-BfhHmAYL.js";
+import { r as e } from "./ApplicationsPreview-BN5Ee-Wq.js";
 //#region src/components/copy-workspace/operations-data.ts
 var t = {
 	"copy-lead-orders": "leadOrders",
@@ -193,6 +193,7 @@ var r = {
 	用户明细: "By follower",
 	全部: "All",
 	查看详情: "View details",
+	查看原始交易: "View original trade",
 	基本信息: "Overview",
 	订单与成交: "Order and fill",
 	关联记录: "Related records",
@@ -502,4 +503,4 @@ function p(e, t, n) {
 //#endregion
 export { f as a, t as c, d as i, n as l, l as n, s as o, p as r, a as s, u as t };
 
-//# sourceMappingURL=operations-view-CeDyyroE.js.map
+//# sourceMappingURL=operations-view-BRmu6h4K.js.map

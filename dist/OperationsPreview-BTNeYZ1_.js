@@ -1,8 +1,8 @@
-import { aa as e, ha as t } from "./src-B5xKdfq4.js";
+import { aa as e, ha as t } from "./src-CFZKF1Tk.js";
 import { i as n, u as r } from "./Loading-DsPriS-4.js";
 import { i as ee, n as te, r as ne } from "./finance-view-DzlB4FNp.js";
 import { t as re } from "./data-Czci7yd1.js";
-import { a as ie, c as ae, i as oe, l as se, n as ce, o as le, r as ue, s as de, t as fe } from "./operations-view-CeDyyroE.js";
+import { a as ie, c as ae, i as oe, l as se, n as ce, o as le, r as ue, s as de, t as fe } from "./operations-view-BRmu6h4K.js";
 import { Fragment as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, createElementVNode as l, createSlots as pe, createTextVNode as u, createVNode as d, defineComponent as me, mergeProps as he, onDeactivated as ge, openBlock as f, ref as p, renderList as m, toDisplayString as h, unref as g, vModelText as _e, watch as ve, withCtx as _, withDirectives as ye, withModifiers as be } from "vue";
 import { MmButton as v, MmDrawer as xe, MmIcon as y, MmProTable as b, MmTag as Se, MmTooltip as Ce } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/OperationsPreview.vue?vue&type=script&setup=true&lang.ts
@@ -63,7 +63,6 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 		}, ht = a(() => O.value ? pt.value.filter((e) => mt[e]) : []), gt = a(() => pt.value.map((e) => {
 			let t = {
 				id: 154,
-				action: 46,
 				time: D.value ? 132 : 128,
 				symbol: 109,
 				reason: 164,
@@ -74,7 +73,8 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			return {
 				key: e,
 				title: U(e),
-				width: e === "action" ? 46 : Math.max(t[e] || 0, te(U(e), ht.value.includes(e) ? 15 : 0)),
+				align: e === "action" ? "center" : void 0,
+				width: e === "action" ? 56 : Math.max(t[e] || 0, te(U(e), ht.value.includes(e) ? 15 : 0)),
 				fixed: e === "action" ? "right" : void 0,
 				sortable: e !== "action",
 				formatter: (e) => C(e) || "—"
@@ -267,7 +267,8 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 		function Z(e, t = e.id) {
 			x.data?.openRelated ? x.data.openRelated("trade-order", t, e) : t === e.id && O.value ? X(e) : t === e.id && w.value === "copy-settlements" ? Y("copy-follow-orders", t) : Y(t === e.sourceOrder ? "copy-lead-orders" : "copy-follow-orders", t);
 		}
-		function Ct(e) {
+		let Ct = a(() => C(O.value && x.data?.openRelated ? "查看原始交易" : "查看详情"));
+		function wt(e) {
 			O.value ? Z(e) : X(e);
 		}
 		function Q(e) {
@@ -304,10 +305,10 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 		}, { immediate: !0 }), ve(() => [K.value.length, I.value], () => {
 			F.value = Math.min(F.value, Math.max(1, Math.ceil(K.value.length / I.value)));
 		});
-		function wt() {
+		function Tt() {
 			ne(ft.value, gt.value.filter((e) => e.key !== "action"), K.value, C);
 		}
-		let Tt = a(() => {
+		let Et = a(() => {
 			let e = R.value;
 			if (!e) return [];
 			let t = [
@@ -399,7 +400,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				"terminated",
 				"remaining"
 			])] : [n("资金变动", fe("copy-share-ledger", !1, T.value).filter((e) => e !== "action"))];
-		}), Et = a(() => {
+		}), Dt = a(() => {
 			let e = R.value;
 			if (!e) return [];
 			let t = [];
@@ -417,7 +418,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			return e.sourceOrder && n("copy-lead-orders", e.sourceOrder, "带单订单号"), e.followOrder && n("copy-follow-orders", e.followOrder, "跟单订单号"), e.order && n(r(e.order), e.order, "入账依据"), O.value && E.value.executions.filter((t) => t.sourceOrder === e.id || t.followOrder === e.id).forEach((t) => {
 				n("copy-executions", t.id, "执行记录"), t.followOrder && t.followOrder !== e.id && n("copy-follow-orders", t.followOrder, "跟单订单");
 			}), w.value === "copy-settlements" && (E.value.followOrders.filter((t) => t.settlement === e.id).forEach((e) => n("copy-follow-orders", e.id, "本期订单")), E.value.ledger.filter((t) => t.settlement === e.id).forEach((e) => n("copy-share-ledger", e.id, e.entry)), E.value.losses.filter((t) => (t.events || "").split(",").includes(e.id)).forEach((e) => n("copy-exit-losses", e.id, "查看本笔待补亏损"))), e.settlement && n("copy-settlements", e.settlement, "查看结算单"), D.value && (e.events || "").split(",").forEach((e) => n("copy-settlements", e, "查看结算单")), t;
-		}), Dt = a(() => C(O.value ? "订单详情" : D.value ? M.value ? "待补亏损明细" : "用户待补亏损详情" : w.value === "copy-executions" ? "跟单执行详情" : w.value === "copy-settlements" ? "结算详情" : "子账户资金流水详情")), Ot = a(() => M.value && R.value ? bt.value.filter((e) => e.leaderId === R.value?.leaderId && e.ownerId === R.value.ownerId) : []), kt = a(() => {
+		}), Ot = a(() => C(O.value ? "订单详情" : D.value ? M.value ? "待补亏损明细" : "用户待补亏损详情" : w.value === "copy-executions" ? "跟单执行详情" : w.value === "copy-settlements" ? "结算详情" : "子账户资金流水详情")), kt = a(() => M.value && R.value ? bt.value.filter((e) => e.leaderId === R.value?.leaderId && e.ownerId === R.value.ownerId) : []), At = a(() => {
 			if (!D.value || M.value || !R.value) return [];
 			let e = new Set((R.value.events || "").split(","));
 			return E.value.settlements.filter((t) => t.ownerId === R.value?.ownerId && e.has(t.id)).flatMap((e) => {
@@ -432,8 +433,8 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				};
 				return n("新增待补", -Number(e.net)), n("盈利抵扣", Number(e.recovery)), e.trigger === "退出最终核算" && n("终止结转", Number(e.remaining)), t;
 			}).sort((e, t) => t.time.localeCompare(e.time));
-		}), At = a(() => w.value === "copy-settlements" && R.value ? E.value.followOrders.filter((e) => e.ownerId === R.value?.ownerId && e.settlement === R.value?.id) : []);
-		function jt(e) {
+		}), jt = a(() => w.value === "copy-settlements" && R.value ? E.value.followOrders.filter((e) => e.ownerId === R.value?.ownerId && e.settlement === R.value?.id) : []);
+		function Mt(e) {
 			Q("users"), N.value = {
 				...P.value,
 				view: "users",
@@ -442,7 +443,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			}, q(N.value);
 		}
 		let $ = p(!1);
-		async function Mt() {
+		async function Nt() {
 			let e = R.value, t = x.data?.inspectReceipt;
 			if (!(!e || !t || $.value)) {
 				$.value = !0;
@@ -456,7 +457,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				}
 			}
 		}
-		async function Nt() {
+		async function Pt() {
 			let e = R.value, t = x.data?.reviewExecution;
 			if (!(!e || !t || $.value || !V.value)) {
 				if (!B.value.trim()) {
@@ -473,7 +474,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				}
 			}
 		}
-		function Pt(e) {
+		function Ft(e) {
 			return /不足|异常/.test(e) ? "danger" : /待|核查中|持仓|预留/.test(e) ? "warning" : /到账|入账|已生成|中奖|已抵扣/.test(e) ? "success" : "info";
 		}
 		return (e, t) => (f(), c("section", we, [(f(), o(g(b), {
@@ -525,7 +526,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				"icon-only": "",
 				"aria-label": C("导出"),
 				title: C("导出"),
-				onClick: wt
+				onClick: Tt
 			}, {
 				default: _(() => [d(g(y), {
 					name: "download",
@@ -561,13 +562,13 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			"cell-action": _(({ row: e }) => [d(g(v), {
 				size: "sm",
 				"icon-only": "",
-				"aria-label": C("查看详情"),
-				title: C("查看详情"),
-				onClick: (t) => Ct(e)
+				"aria-label": Ct.value + " " + e.id,
+				title: Ct.value,
+				onClick: (t) => wt(e)
 			}, {
-				default: _(() => [d(g(y), {
-					name: O.value ? "external-link" : "eye",
-					size: 14
+				icon: _(() => [d(g(y), {
+					name: O.value && n.data?.openRelated ? "external-link" : "eye",
+					size: 15
 				}, null, 8, ["name"])]),
 				_: 1
 			}, 8, [
@@ -577,7 +578,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			])]),
 			"cell-id": _(({ row: e }) => [l("button", {
 				class: "ops-link",
-				onClick: (t) => Ct(e)
+				onClick: (t) => wt(e)
 			}, h(e.id), 9, ke)]),
 			"cell-uid": _(({ row: e }) => [w.value === "copy-follow-orders" ? (f(), c("button", {
 				key: 0,
@@ -603,7 +604,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			"cell-status": _(({ row: e }) => [d(g(Se), {
 				round: "",
 				size: "sm",
-				type: Pt(e.status)
+				type: Ft(e.status)
 			}, {
 				default: _(() => [u(h(C(e.status)), 1)]),
 				_: 2
@@ -649,11 +650,11 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			}, h(e.counts), 9, qe)]),
 			"cell-currentUsers": _(({ row: e }) => [l("button", {
 				class: "ops-link",
-				onClick: (t) => jt(e)
+				onClick: (t) => Mt(e)
 			}, h(e.currentUsers), 9, Je)]),
 			"cell-remaining": _(({ row: e }) => [l("button", {
 				class: "ops-link",
-				onClick: (t) => M.value ? jt(e) : X(e)
+				onClick: (t) => M.value ? Mt(e) : X(e)
 			}, h(e.remaining), 9, Ye)]),
 			_: 2
 		}, [m(ht.value, (e) => ({
@@ -682,7 +683,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			"inline-query-field-keys"
 		])), d(g(xe), {
 			"model-value": !!R.value,
-			title: Dt.value,
+			title: Ot.value,
 			size: "min(720px, 96vw)",
 			"onUpdate:modelValue": t[9] ||= (e) => {
 				e || J();
@@ -690,7 +691,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 		}, {
 			default: _(() => [R.value ? (f(), c("article", Xe, [
 				M.value ? s("", !0) : (f(), c("p", Ze, h(R.value.id), 1)),
-				(f(!0), c(i, null, m(Tt.value, (e) => (f(), c("section", { key: e.name }, [l("h3", null, h(C(e.name)), 1), l("dl", null, [(f(!0), c(i, null, m(e.keys, (e) => (f(), c(i, { key: e }, [l("dt", null, h(U(e)), 1), l("dd", null, h(C(R.value[e])), 1)], 64))), 128))])]))), 128)),
+				(f(!0), c(i, null, m(Et.value, (e) => (f(), c("section", { key: e.name }, [l("h3", null, h(C(e.name)), 1), l("dl", null, [(f(!0), c(i, null, m(e.keys, (e) => (f(), c(i, { key: e }, [l("dt", null, h(U(e)), 1), l("dd", null, h(C(R.value[e])), 1)], 64))), 128))])]))), 128)),
 				D.value && !M.value ? (f(), c("section", Qe, [l("h3", null, h(C("变动明细")), 1), d(g(b), {
 					"keep-empty-header": "",
 					columns: g(ee)([
@@ -716,7 +717,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 							145
 						]
 					], g(S) === "en-US"),
-					data: kt.value,
+					data: At.value,
 					"row-key": "id",
 					"columns-configurable": !1,
 					"show-pagination": !1,
@@ -761,7 +762,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 								"Outstanding (U)"
 							]
 						], g(S) === "en-US"),
-						data: Ot.value,
+						data: kt.value,
 						"row-key": "id",
 						"columns-configurable": !1,
 						"show-pagination": !1,
@@ -787,7 +788,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 							"Net P&L (U)"
 						]
 					], g(S) === "en-US"),
-					data: At.value,
+					data: jt.value,
 					"row-key": "id",
 					"columns-configurable": !1,
 					"show-pagination": !1,
@@ -802,7 +803,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 				w.value === "copy-settlements" && Number(R.value.due) > 0 ? (f(), c("p", it, h(C("分润全部归带单员。")), 1)) : s("", !0),
 				D.value && R.value.phase === "已退出" ? (f(), c("p", at, h(C("正式退出后，本轮剩余亏损终止结转。")), 1)) : s("", !0),
 				n.data?.inspectReceipt && n.data.reviewExecution && w.value === "copy-executions" && ["核查中", "待核查"].includes(R.value.status) ? (f(), c("div", ot, [z.value ? (f(), c(i, { key: 1 }, [
-					d(g(v), { onClick: Mt }, {
+					d(g(v), { onClick: Nt }, {
 						default: _(() => [u(h(C("核对原请求")), 1)]),
 						_: 1
 					}),
@@ -816,7 +817,7 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 					d(g(v), {
 						variant: "primary",
 						disabled: !V.value || $.value,
-						onClick: Nt
+						onClick: Pt
 					}, {
 						default: _(() => [u(h(C("保存核查记录")), 1)]),
 						_: 1
@@ -828,13 +829,13 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 					default: _(() => [u(h(C("核查执行结果")), 1)]),
 					_: 1
 				}))])) : s("", !0),
-				Et.value.length ? (f(), c("section", lt, [l("h3", null, h(C("关联记录")), 1), l("ul", null, [(f(!0), c(i, null, m(Et.value, (e) => (f(), c("li", { key: e.key }, [l("button", {
+				Dt.value.length ? (f(), c("section", lt, [l("h3", null, h(C("关联记录")), 1), l("ul", null, [(f(!0), c(i, null, m(Dt.value, (e) => (f(), c("li", { key: e.key }, [l("button", {
 					class: "ops-link",
 					onClick: (t) => Y(e.page, e.ref)
 				}, h(C(e.text)) + " · " + h(e.ref), 9, ut)]))), 128))])])) : s("", !0),
 				M.value ? (f(), o(g(v), {
 					key: 8,
-					onClick: t[8] ||= (e) => jt(R.value)
+					onClick: t[8] ||= (e) => Mt(R.value)
 				}, {
 					default: _(() => [u(h(C("查看用户明细")), 1)]),
 					_: 1
@@ -843,8 +844,8 @@ var we = { class: "ops" }, Te = ["aria-label"], Ee = { class: "ops-symbol" }, De
 			_: 1
 		}, 8, ["model-value", "title"])]));
 	}
-}), [["__scopeId", "data-v-6e2da937"]]);
+}), [["__scopeId", "data-v-fc7cef3e"]]);
 //#endregion
 export { x as default };
 
-//# sourceMappingURL=OperationsPreview-DYzQugmg.js.map
+//# sourceMappingURL=OperationsPreview-BTNeYZ1_.js.map

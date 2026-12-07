@@ -1,4 +1,4 @@
-import { t as e } from "./ApplicationsPreview-BfhHmAYL.js";
+import { t as e } from "./ApplicationsPreview-BN5Ee-Wq.js";
 import { i as t, u as n } from "./Loading-DsPriS-4.js";
 import { t as r } from "./navigation-B01eDV0w.js";
 import { KeepAlive as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, defineAsyncComponent as l, defineComponent as u, openBlock as d, resolveDynamicComponent as f, toDisplayString as p, unref as m } from "vue";
@@ -19,7 +19,7 @@ var h = { class: "copy-workspace" }, g = {
 	},
 	emits: ["navigate"],
 	setup(t, { emit: u }) {
-		let v = l(() => import("./PeoplePreview-7rQ9Ur_z.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-DYzQugmg.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-CsPeSUhr.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-CUm6r1Bf.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-ouM_bwPz.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
+		let v = l(() => import("./PeoplePreview-1cw1v288.js").then((e) => e.default)), y = l(() => import("./OperationsPreview-BTNeYZ1_.js").then((e) => e.default)), b = l(() => import("./SettingsPreview-Hob0iwez.js").then((e) => e.default)), x = l(() => import("./AccountsPreview-dTtCmIB3.js").then((e) => e.default)), S = l(() => import("./ReportsPreview-g4blXFgy.js").then((e) => e.default)), { locale: C } = n(), w = t, T = a(() => w.data?.host === w.host ? w.data : void 0), E = u, D = a(() => r(w.host, w.page)), O = {
 			applications: e,
 			people: v,
 			operations: y,
@@ -53,4 +53,4 @@ var h = { class: "copy-workspace" }, g = {
 //#endregion
 export { v as default };
 
-//# sourceMappingURL=WorkspacePreview-D9OC_-VT.js.map
+//# sourceMappingURL=WorkspacePreview-BH7SENPV.js.map

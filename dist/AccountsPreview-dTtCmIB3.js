@@ -97,7 +97,8 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 		})), {
 			key: "action",
 			title: F("操作", "Actions"),
-			width: 46,
+			width: 56,
+			align: "center",
 			fixed: "right"
 		}]);
 		function X(e) {
@@ -277,6 +278,7 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 				key: 0,
 				"icon-only": "",
 				size: "sm",
+				title: F("查看对应划转记录", "View transfers"),
 				"aria-label": F("查看对应划转记录", "View transfers"),
 				onClick: r[0] ||= (e) => f.data.openRelated("asset-transfers", "", { accountRole: R.value })
 			}, {
@@ -285,9 +287,10 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 					size: 14
 				})]),
 				_: 1
-			}, 8, ["aria-label"])) : s("", !0), d(_(b), {
+			}, 8, ["title", "aria-label"])) : s("", !0), d(_(b), {
 				"icon-only": "",
 				size: "sm",
+				title: F("导出", "Export"),
 				"aria-label": F("导出", "Export"),
 				onClick: r[1] ||= (e) => _(n)(R.value, Y.value.filter((e) => e.key !== "action"), Q.value)
 			}, {
@@ -296,7 +299,7 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 					size: 14
 				})]),
 				_: 1
-			}, 8, ["aria-label"])]),
+			}, 8, ["title", "aria-label"])]),
 			"cell-ownerType": y(({ row: e }) => [d(_(w), {
 				round: "",
 				size: "sm",
@@ -326,15 +329,20 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 			"cell-action": y(({ row: e }) => [d(_(b), {
 				size: "sm",
 				"icon-only": "",
-				"aria-label": F("查看详情", "View details"),
+				title: F("查看详情", "View details"),
+				"aria-label": F("查看详情", "View details") + " " + e.account,
 				onClick: (t) => W.value = e.account
 			}, {
-				default: y(() => [d(_(S), {
+				icon: y(() => [d(_(S), {
 					name: "eye",
-					size: 14
+					size: 15
 				})]),
 				_: 1
-			}, 8, ["aria-label", "onClick"])]),
+			}, 8, [
+				"title",
+				"aria-label",
+				"onClick"
+			])]),
 			_: 1
 		}, 8, [
 			"aria-label",
@@ -409,4 +417,4 @@ var T = { class: "cw-fin" }, E = { key: 1 }, D = ["onClick"], O = ["onClick"], k
 //#endregion
 export { A as default };
 
-//# sourceMappingURL=AccountsPreview-CUm6r1Bf.js.map
+//# sourceMappingURL=AccountsPreview-dTtCmIB3.js.map

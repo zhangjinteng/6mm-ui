@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { MmButton, MmDrawer, MmIcon, MmProTable, MmTable, MmTag } from '@work-gpt/6mm-ui'
+import { MmButton, MmCard, MmDrawer, MmIcon, MmInfoGrid, MmInfoGridItem, MmProTable, MmTable, MmTag } from '@work-gpt/6mm-ui'
 import type { QueryBarField, QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
 import { choice, ownerFields, sortPeopleRows } from '../copy-workspace/people-tables'
@@ -97,13 +97,17 @@ function query(value: QueryBarValue) { filters.value = { ...value }; page.value 
 const column = (key: string, title: string, width: number) => ({
   key, title: t(title), width, sortable:key !== 'action' && (!queryRemote.value || key !== 'nickname'), formatter: (value: unknown) => t(value) || '—',
 })
+function isReviewable(row: Application) {
+  return !!source.value?.decideApplication && row.status === '待人工审核'
+}
+const showAction = computed(() => platform.value || visible.value.some(isReviewable))
 const columns = computed(() => [
   column('id','申请编号',132), column('uid','UID',108),
   ...(platform.value ? [column('ownerType','归属类型',96),column('ownerName','归属名称',138)] : []),
   column('nickname','带单昵称',104), column('attempt','申请次数',86), column('business','申请产品',92),
   column('check','自动检查结果',122), column('method','审核方式',88), column('status','审核状态',116),
   column('submitted','申请时间',156), column('processed','处理时间',156), column('operator','处理人',96),
-  {...column('action','操作',82), fixed: 'right' as const, hideable:false},
+  ...(showAction.value ? [{...column('action','操作',56), align:'center' as const, fixed:'right' as const, hideable:false}] : []),
 ])
 const ownerFilters = computed<QueryBarField[]>(() => queryRemote.value ? [
   choice('ownerType','归属类型',['商户','白标'],t,true),
@@ -133,17 +137,19 @@ const facts=computed(()=>{
 })
 const checkColumns = computed(() => [
   ['item','检查项'],['requirement','条件'],['actual','实际情况'],['result','结果'],
-].map(([key,title])=>({key,title:t(title)})))
-const historyColumns = computed(()=>[['time','时间'],['status','结果'],['method','方式'],['note','说明']].map(([key,title])=>({key,title:t(title),formatter:t})))
+].map(([key,title], index)=>({key,title:t(title),width:index === 0 ? '34%' : '22%',formatter:t})))
+const historyColumns = computed(()=>[['time','时间'],['status','结果'],['method','方式'],['note','说明']].map(([key,title], index)=>({key,title:t(title),width:index === 0 ? '34%' : '22%',formatter:t})))
 const history=computed(()=>{
   const row=selected.value
   if(!row) return []
   return row.history ?? (row.processed ? [{time:row.processed,status:row.status,method:row.method,note:row.reason||row.note||'—'}] : [])
 })
-const checks = computed(() => (selected.value?.checks ?? []).map(check => ({
-  ...check, item:t(check.item), result:t(check.result),
-})))
-const canReview = computed(() => !!source.value?.decideApplication && selected.value?.status === '待人工审核')
+function resultTone(value: string) {
+  if (['符合', '通过', '已通过', '全部符合'].includes(value)) return 'success'
+  if (['不符合', '未通过'].includes(value)) return 'danger'
+  return 'default'
+}
+const canReview = computed(() => !!selected.value && isReviewable(selected.value))
 watch(canReview, allowed => { if (!allowed) decision.value = undefined })
 function edit(value: Decision) {
   reason.value = ''; note.value = ''; validation.value = ''; decision.value = value
@@ -176,32 +182,57 @@ async function confirm() {
       v-model:current-page="page" v-model:page-size="size" :filters="draft" @update:filters="updateDraft"
       :query-fields="fields" :inline-query-field-keys="platform?['business','uid','ownerType','ownerName','keyword']:['business','uid','keyword','method','check']" :auto-refreshable="false" :columns-configurable="false"
       @refresh="refresh" @retry="refresh" @query="query" @reset="query">
+      <template #cell-id="{row}">
+        <button v-if="!platform && !isReviewable(row)" class="copy-link" :title="row.id" @click="target=row">{{ row.id }}</button>
+        <span v-else :title="row.id">{{ row.id }}</span>
+      </template>
       <template #cell-uid="{row}"><button v-if="source?.openUserProfile" class="copy-link" @click="source.openUserProfile(String(row.uid))">{{row.uid}}</button><span v-else>{{row.uid}}</span></template>
       <template #cell-check="{row}">{{t(applicationCheck(row))}}</template>
       <template #cell-status="{row}"><MmTag :type="row.status === '已通过' ? 'success' : row.status === '未通过' ? 'danger' : 'warning'">{{t(row.status)}}</MmTag></template>
       <template #cell-processed="{row}">{{ row.processed || '—' }}</template>
       <template #cell-operator="{row}">{{ t(row.operator) || '—' }}</template>
-      <template #cell-action="{row}"><button class="copy-link" @click="target=row" :aria-label="t(source?.decideApplication && row.status==='待人工审核'?'审核':'查看详情')" :title="t(source?.decideApplication && row.status==='待人工审核'?'审核申请':'查看详情')"><MmIcon name="panel-right-open" :size="15" /></button></template>
+      <template #cell-action="{row}">
+        <MmButton v-if="platform || isReviewable(row)" size="sm" icon-only
+          :title="t(platform ? '查看详情' : '审核申请')" :aria-label="t(platform ? '查看详情' : '审核申请') + ' ' + row.id" @click="target=row">
+          <template #icon><MmIcon :name="platform ? 'eye' : 'clipboard-check'" :size="15" /></template>
+        </MmButton>
+      </template>
     </MmProTable>
-    <MmDrawer :model-value="!!target && !decision" :title="t('申请审核详情')" size="min(620px, 96vw)" @update:model-value="open => { if (!open) target = undefined }">
+    <MmDrawer :model-value="!!target && !decision" :title="t('申请审核详情')" :subtitle="target?.id" size="min(620px, 96vw)" @update:model-value="open => { if (!open) target = undefined }">
       <p v-if="detailLoading" role="status">{{ t('正在加载申请详情') }}</p>
       <div v-else-if="detailError"><p role="alert">{{ t('申请详情加载失败') }}</p><MmButton @click="detailRevision++">{{ t('重试') }}</MmButton></div>
       <article v-if="selected" class="copy-details">
-        <p class="copy-subtitle">{{selected.id}}</p>
-        <h3>{{t('基本信息')}}</h3>
-        <dl><div v-for="[name,value] in facts" :key="name"><dt>{{t(name)}}</dt><dd>{{t(value) || '—'}}</dd></div></dl>
-        <h3>{{t('申请检查')}}</h3>
-        <MmTable :columns="checkColumns" :data="checks" row-key="item" :empty-text="t(selected.historical?'历史未留存':selected.check==='待核查'?'检查中，等待交易记录。':'暂无记录')" />
-        <h3>{{t('历史审核')}}{{locale==='en-US'?' ('+history.length+')':'（共'+history.length+'次）'}}</h3>
-        <MmTable :columns="historyColumns" :data="history" row-key="time" :empty-text="t('暂无记录')"/>
-        <p v-if="selected.reason">{{t(selected.status === '未通过' ? '驳回原因（用户可见）' : '审核说明')}} · {{t(selected.reason)}}</p>
-        <p v-if="selected.note">{{t('内部备注')}} · {{selected.note}}</p>
-        <template v-if="canReview">
-          <h3>{{t('管理操作')}}</h3><div class="copy-actions">
+        <MmCard :title="t('基本信息')">
+          <MmInfoGrid class="copy-facts">
+            <MmInfoGridItem v-for="[name, value] in facts" :key="name" :label="t(name)">{{ t(value) || '—' }}</MmInfoGridItem>
+          </MmInfoGrid>
+        </MmCard>
+        <MmCard :title="t('申请检查')">
+          <MmTable v-if="selected.checks?.length" :columns="checkColumns" :data="selected.checks" row-key="item">
+            <template #cell-result="{row}"><MmTag :type="resultTone(row.result)" size="sm" round>{{ t(row.result) }}</MmTag></template>
+          </MmTable>
+          <MmInfoGrid v-else :columns="1">
+            <MmInfoGridItem :label="t('检查结果')">{{ t(selected.historical ? '历史未留存' : selected.check === '待核查' ? '检查中，等待交易记录。' : '暂无记录') }}</MmInfoGridItem>
+          </MmInfoGrid>
+        </MmCard>
+        <MmCard :title="t('历史审核') + (locale === 'en-US' ? ' (' + history.length + ')' : '（共' + history.length + '次）')">
+          <MmTable v-if="history.length" :columns="historyColumns" :data="history" row-key="time">
+            <template #cell-status="{row}"><MmTag :type="resultTone(row.status)" size="sm" round>{{ t(row.status) }}</MmTag></template>
+          </MmTable>
+          <p v-else class="copy-detail-text">{{ t('暂无记录') }}</p>
+          <template v-if="selected.reason || selected.note" #footer>
+            <div class="copy-review-notes">
+              <p v-if="selected.reason">{{ t(selected.status === '未通过' ? '驳回原因（用户可见）' : '审核说明') }} · {{ t(selected.reason) }}</p>
+              <p v-if="selected.note">{{ t('内部备注') }} · {{ selected.note }}</p>
+            </div>
+          </template>
+        </MmCard>
+        <MmCard v-if="canReview" :title="t('管理操作')">
+          <div class="copy-actions">
             <MmButton @click="edit('未通过')">{{t('驳回申请')}}</MmButton>
             <MmButton variant="primary" :disabled="!selected.accountActive || selected.authorized===false || !['通过','全部符合'].includes(selected.check)" @click="edit('已通过')">{{t('通过申请')}}</MmButton>
           </div>
-        </template>
+        </MmCard>
       </article>
     </MmDrawer>
     <MmDrawer :model-value="!!decision" size="min(680px,96vw)" :title="t(decision === '未通过' ? '驳回交易员申请' : '通过交易员申请')"
@@ -229,13 +260,19 @@ async function confirm() {
 .copy-link { padding:0; border:0; background:none; color:var(--mm-color-primary,#2877c6); cursor:pointer; font:inherit }
 .copy-link:hover { text-decoration:underline }
 .copy-actions { justify-content:flex-end }
-.copy-details h3 { margin:20px 0 10px; font-size:var(--mm-font-size-md) }
-.copy-details dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin:0 }
-.copy-subtitle,.copy-details dt {color:var(--mm-color-text-muted)}
-.copy-details dd {margin-top:4px}
-.copy-details .copy-actions {justify-content:flex-start}
-.copy-details dt { opacity:.7 }
-.copy-details dd { margin:0 }
+.copy-subtitle { color:var(--mm-color-text-muted) }
+.copy-details { display:grid; gap:var(--mm-space-3); min-width:0 }
+.copy-details :deep(.mm-card__title) { border-inline-start:3px solid var(--mm-color-primary); padding-inline-start:var(--mm-space-2) }
+.copy-details :deep(.mm-card__body) { padding:0 }
+.copy-details :deep(.mm-info-grid), .copy-details :deep(.mm-table) { border:0; border-radius:0 }
+@media (min-width:641px) {
+  .copy-facts:has(> :last-child:nth-child(odd))::after { content:''; background:var(--mm-color-panel) }
+}
+.copy-details :deep(.mm-table td) { white-space:normal; overflow-wrap:anywhere; vertical-align:top }
+.copy-details .copy-actions { justify-content:flex-start; padding:var(--mm-space-3) }
+.copy-detail-text { margin:0; padding:var(--mm-space-3) }
+.copy-review-notes { display:grid; gap:var(--mm-space-1); overflow-wrap:anywhere }
+.copy-review-notes p { margin:0 }
 .copy-form label { display:grid; gap:8px; margin-bottom:12px }
 .copy-form textarea { color:inherit; background:transparent; padding:8px; font:inherit; border:1px solid var(--mm-border-color,#8995a3); border-radius:5px; resize:vertical }
 .copy-form [role=alert] { color:var(--mm-color-danger,#bb382c) }

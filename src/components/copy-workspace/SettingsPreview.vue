@@ -102,8 +102,8 @@ const coins = computed(() => {
   })).filter(r => r.symbol.toUpperCase().includes(query.value.trim().toUpperCase()) && (status.value === '全部状态' || r.on === status.value))
 })
 const coinCols = computed(() => cols([['symbol','币种'], ...(business.value==='预测'?[['product','预测玩法']]:[]), ['periodText','开放周期'], ...(business.value === '合约' ? [['maxLeverage','最高跟单杠杆']] : []), ['maxOrder', business.value === '合约' ? '单笔保证金上限（U）' : '单笔下注上限（U）'], ['symbolCap', business.value === '合约' ? '单合约保证金上限（U）' : '单币种未开奖上限（U）'], ['updatedAt','更新时间'], ['on','跟单状态'], ['action','操作']]).map(c=>({...c,
-  sortable:c.key!=='action', width:({symbol:130,periodText:140,maxLeverage:140,maxOrder:175,symbolCap:190,updatedAt:145,on:108,action:76} as Record<string,number>)[c.key]??130, fixed:c.key==='action'?'right' as const:undefined})))
-const tagCols = computed(() => cols([['name','标签名称'],['period','统计范围'],['rule','固定判定条件'],['matched','达标人数'],['priority','显示排序'],['on','标签开关'],['action','操作']]).map(c=>({...c,width:c.key==='rule'?330:c.key==='action'?76:125, fixed:c.key==='action'?'right' as const:undefined})))
+  sortable:c.key!=='action', width:({symbol:130,periodText:140,maxLeverage:140,maxOrder:175,symbolCap:190,updatedAt:145,on:108,action:56} as Record<string,number>)[c.key]??130, align:c.key==='action'?'center' as const:undefined, fixed:c.key==='action'?'right' as const:undefined})))
+const tagCols = computed(() => cols([['name','标签名称'],['period','统计范围'],['rule','固定判定条件'],['matched','达标人数'],['priority','显示排序'],['on','标签开关'],['action','操作']]).map(c=>({...c,width:c.key==='rule'?330:c.key==='action'?56:125, align:c.key==='action'?'center' as const:undefined, fixed:c.key==='action'?'right' as const:undefined})))
 
 const sorting = ref<TableSortState>({key:'',order:null})
 const collator = computed(()=>new Intl.Collator(locale.value,{numeric:true}))
@@ -250,7 +250,7 @@ function asNumber(value: string | undefined) {
       <template #cell-updatedAt="{value}">{{value||'—'}}</template>
       <template #cell-on="{row}"><SettingSwitch v-if="page==='copy-products'" :t="t" :value="row.on" :label="row.symbol+' '+t('跟单状态')" :disabled="busy || !settings.save || settings.coinFields(row.product,row.symbol).find(f=>f.key==='on')?.locked" @change="toggleCoin(row.product,row.symbol,$event)"/><MmTag v-else :type="row.on==='开启'?'success':'default'">{{t(row.on)}}</MmTag></template>
       <template #cell-matched="{row}"><MmButton variant="text" size="sm" @click="editTag(row.index,true)">{{row.matched.length}}{{locale==='en-US'?'':' 人'}}</MmButton></template>
-      <template #cell-action="{row}"><MmButton size="sm" :aria-label="t(page==='copy-products'?'配置':'编辑')" :disabled="!settings.save" @click="page==='copy-products'?editCoin(row.product,row.symbol):editTag(row.index)"><MmIcon name="square-pen" :size="14"/></MmButton></template>
+      <template #cell-action="{row}"><MmButton size="sm" icon-only :title="t(page==='copy-products'?'配置':'编辑标签')" :aria-label="t(page==='copy-products'?'配置':'编辑标签')+' '+(row.symbol || row.name)" :disabled="!settings.save" @click="page==='copy-products'?editCoin(row.product,row.symbol):editTag(row.index)"><template #icon><MmIcon name="square-pen" :size="15"/></template></MmButton></template>
     </MmProTable>
     <MmDialog v-if="page==='copy-display'" v-model="tagHelp" :title="t('标签判定说明')" :width="620">
       <dl class="copy-tag-help"><template v-for="[label,help] in tagGuide" :key="label"><dt>{{t(label)}}</dt><dd>{{t(help)}}</dd></template></dl>
@@ -259,7 +259,7 @@ function asNumber(value: string | undefined) {
       <div v-if="editor" class="mm-copy-settings-editor">
         <p v-if="editor.hint && editor.kind === 'matched'">{{t(editor.hint)}}</p>
         <p v-if="editorError" role="alert" class="error">{{t(editorError)}}</p>
-        <MmTable v-if="editor.kind === 'matched'" :columns="cols([['uid','UID'],['nickname','带单员'],['ownerType','归属类型'],['owner','归属名称'],['evidence','达标依据'],['action','操作']])" :data="matched" :empty-text="t('当前没有达标带单员')"><template #cell-evidence="{value}">{{t(String(value))}}</template><template #cell-action="{row}"><MmButton variant="text" size="sm" @click="editor=undefined; emit('navigate','copy-leaders',row.id)">{{t('查看')}}</MmButton></template></MmTable>
+        <MmTable v-if="editor.kind === 'matched'" :columns="cols([['uid','UID'],['nickname','带单员'],['ownerType','归属类型'],['owner','归属名称'],['evidence','达标依据'],['action','操作']])" :data="matched" :empty-text="t('当前没有达标带单员')"><template #cell-evidence="{value}">{{t(String(value))}}</template><template #cell-action="{row}"><MmButton variant="text" size="sm" @click="editor=undefined; emit('navigate','copy-leaders',row.id)">{{t('查看带单员')}}</MmButton></template></MmTable>
         <div v-else class="mm-copy-settings-fields"><div v-for="field in editor.fields" :key="field.key" class="mm-copy-settings-field">
           <span>{{t(field.label)}}</span>
           <MmSelect v-if="field.key === 'on'" :model-value="draft.on" :options="options(['开启','关闭'])" :disabled="busy || field.locked" :aria-label="t(field.label)" @update:model-value="draft.on=String($event)"/>

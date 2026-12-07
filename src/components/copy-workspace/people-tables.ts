@@ -34,10 +34,10 @@ export function peopleColumns(page: PeoplePage, platform: boolean, t: (value: un
   const columns = lists[page].filter(([key]) => !platform || key !== 'follower')
   if (platform) {
     columns.splice(page === 'copy-follow-accounts' ? 1 : 2,0,['ownerType','归属类型'],['ownerName','归属名称',140])
-    columns.push(['actions','操作',68])
+    columns.push(['actions','操作',56])
   }
   return columns.map(([key,title,width]) => ({key, title:t(title.replace('30天',days+'天')), width:width ?? 108,
-    sortable:key !== 'actions',fixed:key === 'actions' ? 'right' : undefined, formatter:value=>t(value) || '—'}))
+    align:key === 'actions'?'center':undefined,sortable:key !== 'actions',fixed:key === 'actions' ? 'right' : undefined, formatter:value=>t(value) || '—'}))
 }
 
 type Translate = (value: unknown) => string

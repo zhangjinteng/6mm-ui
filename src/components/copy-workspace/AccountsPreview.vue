@@ -28,7 +28,7 @@ const spec=computed<Field[]>(()=>[
   ...(follows.value?[['reserve','分润预留(U)','Share reserve (U)']] as Field[]:[]),['accountStatus','账户状态','Account status'],
 ])
 const columns=computed(()=>[...tableColumns(spec.value,english.value).map(c=>({...c,sortable:true,formatter:(v:unknown)=>String(v??'—')})),
-  {key:'action',title:t('操作','Actions'),width:46,fixed:'right' as const}])
+  {key:'action',title:t('操作','Actions'),width:56,align:'center' as const,fixed:'right' as const}])
 function options(key:string){return [...new Set(records.value.map(r=>r[key]).filter(Boolean))].map(v=>[v,v] as const)}
 const fields=computed<QueryBarField[]>(()=>{
   const types=[['资金账户',t('资金账户','Funding')],['合约账户',t('合约账户','Futures')]] as const
@@ -74,14 +74,14 @@ const detailFields=computed<Field[]>(()=>[
     <MmProTable keep-empty-header class="copy-full-list" :page-sizes="[20,50,100]" :columns-configurable="false" fill-height :aria-label="title" :columns="columns" :data="visible" row-key="account" :total="filtered.length" v-model:current-page="current"
       v-model:page-size="size" v-model:sort="sort" :filters="draft" @update:filters="update" :query-fields="fields" :inline-query-field-keys="fields.map(f=>f.key)" :auto-refreshable="false" @refresh="data?.refreshPage?.(page)" @query="query" @reset="query">
       <template #toolbar-actions>
-       <MmButton v-if="data?.openRelated" icon-only size="sm" :aria-label="t('查看对应划转记录','View transfers')" @click="data.openRelated('asset-transfers','',{accountRole:title})"><MmIcon name="arrow-left-right" :size="14"/></MmButton>
-       <MmButton icon-only size="sm" :aria-label="t('导出','Export')" @click="downloadTable(title,columns.filter(c=>c.key!=='action'),filtered)"><MmIcon name="download" :size="14"/></MmButton>
+       <MmButton v-if="data?.openRelated" icon-only size="sm" :title="t('查看对应划转记录','View transfers')" :aria-label="t('查看对应划转记录','View transfers')" @click="data.openRelated('asset-transfers','',{accountRole:title})"><MmIcon name="arrow-left-right" :size="14"/></MmButton>
+       <MmButton icon-only size="sm" :title="t('导出','Export')" :aria-label="t('导出','Export')" @click="downloadTable(title,columns.filter(c=>c.key!=='action'),filtered)"><MmIcon name="download" :size="14"/></MmButton>
       </template>
       <template #cell-ownerType="{row}"><MmTag round size="sm" :type="row.ownerType==='商户'?'warning':'primary'">{{row.ownerType}}</MmTag></template>
       <template #cell-accountStatus="{row}"><MmTag v-if="row.accountStatus" round size="sm" :type="row.accountStatus==='正常'?'success':'warning'">{{row.accountStatus}}</MmTag><span v-else>—</span></template>
       <template #cell-account="{row}"><button class="cw-link" @click="selectedId=row.account">{{row.account}}</button></template>
       <template #cell-uid="{row}"><button v-if="data?.openUserProfile" class="cw-link" @click="data.openUserProfile(row.uid)">{{row.uid}}</button><span v-else>{{row.uid}}</span></template>
-      <template #cell-action="{row}"><MmButton size="sm" icon-only :aria-label="t('查看详情','View details')" @click="selectedId=row.account"><MmIcon name="eye" :size="14"/></MmButton></template>
+      <template #cell-action="{row}"><MmButton size="sm" icon-only :title="t('查看详情','View details')" :aria-label="t('查看详情','View details')+' '+row.account" @click="selectedId=row.account"><template #icon><MmIcon name="eye" :size="15"/></template></MmButton></template>
     </MmProTable>
     <MmDrawer :model-value="!!selected" :title="title+t('详情',' details')" size="min(680px,96vw)" @update:model-value="v=>{if(!v) selectedId=''}">
       <template v-if="selected"><p>{{selected.account}}</p><h3>{{t('账户资金','Account funds')}}</h3>

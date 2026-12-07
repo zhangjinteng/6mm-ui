@@ -55,8 +55,8 @@ const orderHints:Record<string,[string,string]>={
 }
 const hints=computed(()=>isOrder.value?keys.value.filter(k=>orderHints[k]):[])
 const columns=computed(()=>keys.value.map(k=>{
- const min:Record<string,number>={id:154,action:46,time:isLoss.value?132:128,symbol:109,reason:164,sourceOrder:150,followOrder:150,relatedId:155}
- return {key:k,title:colTitle(k),width:k==='action'?46:Math.max(min[k]||0,columnWidth(colTitle(k),hints.value.includes(k)?15:0)),
+ const min:Record<string,number>={id:154,time:isLoss.value?132:128,symbol:109,reason:164,sourceOrder:150,followOrder:150,relatedId:155}
+ return {key:k,title:colTitle(k),align:k==='action'?'center' as const:undefined,width:k==='action'?56:Math.max(min[k]||0,columnWidth(colTitle(k),hints.value.includes(k)?15:0)),
   fixed:k==='action'?'right' as const:undefined,sortable:k!=='action',formatter:(v:unknown)=>t(v)||'—'}
 }))
 const opt=(k:string,label:string,options?:string[]):Extract<QueryBarField,{type:'select'}>=>({key:k,label:t(label),type:'select',clearable:true,filterable:k==='ownerName',placeholder:k==='ownerName'?(locale.value==='en-US'?'Search or select owner':'搜索或选择归属名称'):t('全部')+(locale.value==='en-US'?' ':'')+t(label),options:(options??[...new Set(all.value.map(r=>r[k]).filter(Boolean))]).map(value=>({label:t(value),value}))})
@@ -148,6 +148,7 @@ function originalOrder(row:OperationRow,id=row.id){
  else if(id===row.id&&key.value==='copy-settlements')navigate('copy-follow-orders',id)
  else navigate(id===row.sourceOrder?'copy-lead-orders':'copy-follow-orders',id)
 }
+const actionTitle = computed(() => t(isOrder.value && props.data?.openRelated ? '查看原始交易' : '查看详情'))
 function openRow(row:OperationRow){if(isOrder.value)originalOrder(row);else open(row)}
 function lossTab(v:'leaders'|'users'){close();lossView.value=v;draft.value={...draft.value,view:v};pageNumber.value=1;sort.value={key:'',order:null}}
 
@@ -250,7 +251,7 @@ function statusType(value:string){return /不足|异常/.test(value)?'danger':/�
    <template #cell-symbol="{row}"><span class="ops-symbol"><img v-if="row.iconUrl" alt="" :src="row.iconUrl"/><strong>{{String(row.symbol||'—').split('/')[0]}}</strong><small v-if="String(row.symbol).includes('/')">/{{String(row.symbol).split('/')[1]}}</small></span></template>
    <template #cell-ownerType="{row}"><MmTag round size="sm" :type="row.ownerType==='商户'?'warning':'primary'">{{t(row.ownerType)}}</MmTag></template>
    <template #cell-product="{row}"><MmTag round size="sm" :type="row.product==='合约'?'primary':'default'">{{t(row.product)||'—'}}</MmTag></template>
-   <template #cell-action="{row}"><MmButton size="sm" icon-only :aria-label="t('查看详情')" :title="t('查看详情')" @click="openRow(row)"><MmIcon :name="isOrder?'external-link':'eye'" :size="14"/></MmButton></template>
+   <template #cell-action="{row}"><MmButton size="sm" icon-only :aria-label="actionTitle+' '+row.id" :title="actionTitle" @click="openRow(row)"><template #icon><MmIcon :name="isOrder && data?.openRelated ? 'external-link' : 'eye'" :size="15"/></template></MmButton></template>
    <template #cell-id="{row}"><button class="ops-link" @click="openRow(row)">{{row.id}}</button></template>
    <template #cell-uid="{row}"><button v-if="key==='copy-follow-orders'" class="ops-link" @click="navigate('copy-follow-accounts',row.uid)">{{row.uid}}</button><button v-else-if="data?.openUserProfile" class="ops-link" @click="data.openUserProfile(row.uid)">{{row.uid}}</button><button v-else-if="isLoss" class="ops-link" @click="open(row)">{{row.uid}}</button><span v-else>{{row.uid}}</span></template>
    <template #cell-leaderUid="{row}"><button class="ops-link" @click="open(row)">{{row.leaderUid}}</button></template>

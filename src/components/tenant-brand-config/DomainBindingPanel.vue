@@ -169,7 +169,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           <p v-else>{{selected.status==='waiting_for_platform_ips'?title(selected.status):t('暂无 DNS 记录','No DNS records available')}}</p>
         </template>
         <template v-else>
-          <dl class="wl-progress" aria-live="polite"><div><dt>Lambda {{t('开通进度','provisioning')}}</dt><dd>{{title(selected.status)}}</dd></div>
+          <dl class="wl-progress" aria-live="polite"><div><dt>{{t('域名接入状态','Domain connection status')}}</dt><dd>{{title(selected.status)}}</dd></div>
             <div><dt>{{t('HTTPS 证书','HTTPS certificate')}}</dt><dd>{{selected.progress?.certificateStatus || (selected.status==='active'?t('已签发','Issued'):t('等待上游状态','Awaiting status'))}}</dd></div>
             <div><dt>{{t('CDN 接入','CDN deployment')}}</dt><dd>{{selected.progress?.deploymentStatus || selected.progress?.domainStatus || (selected.status==='active'?t('已就绪','Ready'):t('等待上游状态','Awaiting status'))}}</dd></div>
           </dl>

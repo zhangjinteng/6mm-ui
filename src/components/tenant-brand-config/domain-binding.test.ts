@@ -156,7 +156,9 @@ describe('shared domain onboarding', () => {
     await w.findAll('button').find(b=>b.text()==='验证 DNS 并开通')!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(4,'10','verify','shop.example.com')
-    expect(w.get('[role="dialog"]').text()).toContain('Lambda 开通进度')
+    expect(w.get('.wl-progress dt').text()).toBe('域名接入状态')
+    await w.setProps({english:true})
+    expect(w.get('.wl-progress dt').text()).toBe('Domain connection status')
     w.unmount()
   })
   it('requires explicit confirmation and sends the displayed version for the last domain', async () => {

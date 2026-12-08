@@ -10,14 +10,14 @@ const props = withDefaults(defineProps<{ transport: TenantCustomerServiceTranspo
 const emit = defineEmits<{ 'state-change': [value: TenantCustomerServiceDetail | null]; 'busy-change': [value: boolean] }>()
 const { locale } = useLocale()
 const copy = computed(() => locale.value === 'en-US' ? {
-  name: '6MM Customer Service', description: 'Create and manage the customer-service account for this white label.',
+  name: '6MM Customer Service', description: 'Manage customer service for this white label. Turning it off does not suspend the remote service.',
   scope: 'Effective immediately · Applies to all sites of this white label',
   loading: 'Loading…', writing: 'Processing…', enabled: 'Enabled', disabled: 'Disabled', pending: 'Needs verification', failed: 'Operation failed',
   ready: 'Customer service is not configured. Contact the platform administrator.', unsupported: 'Another provider is configured. Contact the platform administrator.',
   error: 'Could not load the customer-service status.', uncertain: 'The operation was not confirmed. Reload the status before trying again.',
   reload: 'Reload status', verify: 'Verify', readonly: 'You do not have permission to change customer service.', cooldown: 'Please wait before verifying again.',
 } : {
-  name: '6MM客服', description: '开通并管理当前白标的客服服务。', scope: '即时生效 · 影响当前白标所有站点',
+  name: '6MM客服', description: '管理当前白标的客服功能；关闭不会停用远程客服服务。', scope: '即时生效 · 影响当前白标所有站点',
   loading: '加载中', writing: '处理中', enabled: '已启用', disabled: '已关闭', pending: '待核验', failed: '操作失败',
   ready: '客服服务未配置，请联系平台管理员。', unsupported: '已有其他客服服务商，请联系平台管理员处理。',
   error: '客服状态读取失败。', uncertain: '操作结果未确认，请先重新加载状态后核验。', reload: '重新加载状态', verify: '核验',
@@ -34,7 +34,7 @@ const retryable = computed(() => {
   const op = detail.value?.operation
   return !!op && (op.status === 'confirmed' || (['pending', 'inflight'].includes(op.status) && op.attempts < 5 && clock.value >= (op.retry_after || 0) * 1000))
 })
-const disabled = computed(() => props.disabled || busy.value || !detail.value || !editable.value || failedRead.value || uncertain.value || unresolved.value || !detail.value.service_ready || detail.value.binding_status === 'unsupported')
+const disabled = computed(() => props.disabled || busy.value || !detail.value || !editable.value || failedRead.value || uncertain.value || unresolved.value || (!detail.value.enabled && !detail.value.service_ready) || detail.value.binding_status === 'unsupported')
 const status = computed(() => {
   if (writing.value) return copy.value.writing
   if (reading.value) return copy.value.loading
@@ -63,9 +63,10 @@ async function load(): Promise<void> {
   finally { if (!disposed) reading.value = false }
 }
 async function toggle(retry = false): Promise<void> {
-  if (!detail.value || busy.value || props.disabled || !editable.value || failedRead.value || uncertain.value || !detail.value.service_ready
+  if (!detail.value || busy.value || props.disabled || !editable.value || failedRead.value || uncertain.value
     || (retry ? !retryable.value : disabled.value)) return
   const enabled = retry ? detail.value.operation!.enabled : !detail.value.enabled
+  if (enabled && !detail.value.service_ready) return
   const input = { site_id: detail.value.site_id, expected_config_version: detail.value.config_version, expected_entitlement_version: detail.value.entitlement_version,
     enabled, client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' }
   writing.value = true; error.value = ''
@@ -100,7 +101,7 @@ defineExpose({ reload: load, isBusy: busy })
     <div v-if="notice || failedRead || uncertain || unresolved" class="mm-tenant-customer__feedback" :class="{ 'is-error': error || detail?.operation?.status === 'failed' }">
       <p v-if="notice" role="alert">{{ notice }}</p>
       <MmButton v-if="failedRead || uncertain" size="sm" :disabled="busy || props.disabled" @click="load">{{ copy.reload }}</MmButton>
-      <MmButton v-else-if="unresolved" size="sm" :disabled="busy || props.disabled || !editable || !retryable || !detail?.service_ready" @click="toggle(true)">{{ copy.verify }}</MmButton>
+      <MmButton v-else-if="unresolved" size="sm" :disabled="busy || props.disabled || !editable || !retryable || (!!detail?.operation?.enabled && !detail?.service_ready)" @click="toggle(true)">{{ copy.verify }}</MmButton>
       <span v-if="unresolved && !retryable" class="mm-tenant-customer__hint">{{ copy.cooldown }}</span>
     </div>
   </div>

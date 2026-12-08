@@ -50,6 +50,19 @@ describe('shared 6MM customer service', () => {
     }
   })
 
+  it('allows local close without remote setup, while keeping remote open blocked', async () => {
+    const toggle = vi.fn(async () => ({ changed: true, detail: state({ service_ready: false }) }))
+    const wrapper = mount(Card, { props: { transport: { load: async () => state({ enabled: true, service_ready: false, binding_status: 'bound' }), toggle } } })
+    await flushPromises()
+    expect(wrapper.text()).toContain('关闭不会停用远程客服服务')
+    expect(wrapper.get('[role="switch"]').attributes('disabled')).toBeUndefined()
+    await wrapper.get('[role="switch"]').trigger('click'); await flushPromises()
+    expect(toggle).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }))
+    expect(wrapper.get('[role="switch"]').attributes('aria-checked')).toBe('false')
+    expect(wrapper.get('[role="switch"]').attributes('disabled')).toBeDefined()
+    wrapper.unmount()
+  })
+
   it('locks reversal and only retries the original operation after an explicit verification', async () => {
     const toggle = vi.fn(async (_input: TenantCustomerServiceToggleInput) => ({ changed: true, detail: state({ enabled: true }) }))
     const wrapper = mount(Card, { props: { transport: { load: async () => pending(), toggle } } })

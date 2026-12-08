@@ -63,15 +63,15 @@ const tabs = computed<BrandTab[]>(() => {
 })
 const activeTab = ref<BrandTab>('domains')
 const emailVisited = ref(false), emailDirty = ref(false), emailBusy = ref(false)
-const templateId = ref<NonNullable<BrandDomainSite['template_id']>>('template-1'), logoUrl = ref(''), faviconUrl = ref('')
-const logoUploading = ref(false), faviconUploading = ref(false)
+const templateId = ref<NonNullable<BrandDomainSite['template_id']>>('template-1'), logoUrl = ref(''), logoDarkUrl = ref(''), faviconUrl = ref('')
+const logoUploading = ref(false), logoDarkUploading = ref(false), faviconUploading = ref(false)
 const logoText = ref('')
 const colorOverride = ref<string | null>(null)
 const templateColor = computed(() => (themes.find(theme => theme.id === templateId.value) ?? themes[0]).color)
 const color = computed(() => colorOverride.value ?? templateColor.value)
 const validColor = computed(() => /^#[0-9A-F]{6}$/.test(color.value))
 function setColor(event: Event) { colorOverride.value = (event.target as HTMLInputElement).value.toUpperCase() }
-const uploading = computed(() => logoUploading.value || faviconUploading.value)
+const uploading = computed(() => logoUploading.value || logoDarkUploading.value || faviconUploading.value)
 const themes = [
   { id: 'template-1' as const, name: '模板1', english: 'Template 1', preview: themeOnePreview, color: '#FFB13F' },
   { id: 'template-2' as const, name: '模板2', english: 'Template 2', preview: themeTwoPreview, color: '#B7F214' },
@@ -97,7 +97,7 @@ const busy = computed(() => loading.value || saving.value || uploading.value || 
 const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== savedTemplateId.value
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
   || logoText.value.trim() !== (selectedSite.value.logo_text ?? '')
-  || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
+  || logoDarkUrl.value !== (selectedSite.value.logo_dark_url ?? '') || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
 const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqual(draft.value, selectedSite.value.domains) || brandDirty.value))
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
 const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
@@ -126,7 +126,7 @@ function useSite(site: BrandDomainSite): void {
   colorOverride.value = site.color_primary ?? null
   logoText.value = site.logo_text ?? ''
   draft.value = site.domains.map(row => ({ ...row, key: ++nextKey, existing: true }))
-  templateId.value = site.template_id ?? 'template-1'; logoUrl.value = site.logo_url ?? ''; faviconUrl.value = site.favicon_url ?? ''
+  templateId.value = site.template_id ?? 'template-1'; logoUrl.value = site.logo_url ?? ''; logoDarkUrl.value = site.logo_dark_url ?? ''; faviconUrl.value = site.favicon_url ?? ''
   saveError.value = ''
 }
 async function load(): Promise<void> {
@@ -180,7 +180,7 @@ async function submit(): Promise<void> {
   const templateChanged = templateId.value !== savedTemplateId.value
   const brand = site.brand_revision ? { expected_brand_revision: site.brand_revision,
     ...(templateChanged ? { template_id: templateId.value } : {}),
-    logo_url: logoUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
+    logo_url: logoUrl.value || null, logo_dark_url: logoDarkUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
     const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains,
       ...(removingLast.value ? { confirm_remove_last_domain: true as const } : brand) })
@@ -193,7 +193,7 @@ async function submit(): Promise<void> {
     site.color_primary = colorOverride.value
     site.logo_text = logoText.value.trim() || null
     if (templateChanged) site.template_id = templateId.value
-    Object.assign(site, { logo_url: logoUrl.value || null, favicon_url: faviconUrl.value || null })
+    Object.assign(site, { logo_url: logoUrl.value || null, logo_dark_url: logoDarkUrl.value || null, favicon_url: faviconUrl.value || null })
     if (result.changed) site.updated_at = result.updated_at ?? new Date().toISOString()
     useSite(site); confirmVisible.value = false
     if (props.fullPage) message.success(english.value ? 'Saved successfully' : '保存成功')
@@ -343,9 +343,14 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             <div class="mm-tenant-brand-settings__image-grid">
               <section class="mm-tenant-brand-settings__asset"><h3>{{ english ? 'Website logo' : '网站 Logo' }}</h3>
                 <p class="mm-tenant-brand-settings__hint">{{ english ? 'Used in the site header and brand identity.' : '用于网站页头等品牌展示位置。' }}</p>
+                <h4>{{ english ? 'Light theme' : '浅色主题' }}</h4>
                 <ContentCoverUpload :key="`${selectedSiteId}-logo`" v-model="logoUrl" :label="english ? 'Website logo' : '网站 Logo'"
                   :disabled="busy || !editable || !props.uploadImage || !selectedSite?.brand_revision" :upload="uploadImage"
                   @busy-change="logoUploading = $event" @start="saveError = ''" @error="uploadError" />
+                <h4>{{ english ? 'Dark theme' : '深色主题' }}</h4>
+                <ContentCoverUpload :key="`${selectedSiteId}-logo-dark`" v-model="logoDarkUrl" :label="english ? 'Dark theme logo' : '深色主题 Logo'"
+                  :disabled="busy || !editable || !props.uploadImage || !selectedSite?.brand_revision" :upload="uploadImage"
+                  @busy-change="logoDarkUploading = $event" @start="saveError = ''" @error="uploadError" />
                 <label class="mm-brand-logo-label">
                   <span>{{ english ? 'Logo text (optional)' : 'Logo 文字（选填）' }}</span>
                   <MmInput v-model="logoText" :maxlength="64" :disabled="busy || !editable || !selectedSite?.brand_revision"

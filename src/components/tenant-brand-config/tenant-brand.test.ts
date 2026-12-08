@@ -217,8 +217,9 @@ describe('shared tenant brand settings', () => {
         await input.trigger('change'); await flushPromises()
       }
       await pick(0, new File(['logo'], 'logo.png', { type: 'image/png' }))
-      await pick(1, new File(['favicon'], 'favicon.webp', { type: 'image/webp' }))
-      expect(uploadImage.mock.calls.map(args => args[0])).toEqual(['10', '10'])
+      await pick(1, new File(['dark'], 'dark.png', { type: 'image/png' }))
+      await pick(2, new File(['favicon'], 'favicon.webp', { type: 'image/webp' }))
+      expect(uploadImage.mock.calls.map(args => args[0])).toEqual(['10', '10', '10'])
       expect(wrapper.get('img[alt="网站 Logo"]').attributes('src')).toBe('https://cdn.example/logo.png')
       const text = wrapper.get('.mm-brand-logo-label input')
       expect(wrapper.find('.mm-brand-logo-preview span').exists()).toBe(false)
@@ -232,7 +233,7 @@ describe('shared tenant brand settings', () => {
       await button(wrapper, '保存配置').trigger('click')
       await button(wrapper, '确认保存').trigger('click'); await flushPromises()
       expect(save).toHaveBeenCalledWith(expect.objectContaining({ site_id: '10', template_id: 'template-2',
-        expected_brand_revision: 'd'.repeat(64), logo_text: 'Example', logo_url: 'https://cdn.example/logo.png', favicon_url: 'https://cdn.example/favicon.webp' }))
+        expected_brand_revision: 'd'.repeat(64), logo_text: 'Example', logo_url: 'https://cdn.example/logo.png', logo_dark_url: 'https://cdn.example/dark.png', favicon_url: 'https://cdn.example/favicon.webp' }))
       expect(button(wrapper, '保存配置').attributes('disabled')).toBeDefined()
       wrapper.unmount()
     }

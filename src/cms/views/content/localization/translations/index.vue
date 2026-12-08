@@ -433,6 +433,7 @@ import {
 import { useTranslationsApi, type TranslationDetail, type TranslationJob, type TranslationMetadata, type TranslationModule, type TranslationRow, type TranslationScope, type TranslationSettings } from "../../../../api/content/translations"
 
 import {
+    translationRequestKey,
     editsFor,
     fieldDone,
     jobActive,
@@ -760,7 +761,7 @@ function openJob(mode: 'batch' | 'field') {
     jobMode.value = mode
     jobLocales.value = [...(metadata.value?.target_locales || [])]
     jobError.value = ''
-    jobRequestKey = crypto.randomUUID()
+    jobRequestKey = translationRequestKey()
     jobOpen.value = true
 }
 async function submitJob() {

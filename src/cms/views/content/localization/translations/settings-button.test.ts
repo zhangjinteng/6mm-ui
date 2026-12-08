@@ -9,7 +9,7 @@ const api = vi.hoisted(() => ({
     space_id: '7', space_revision: '1', space_enabled: true, source_locale: 'zh-CN', target_locales: ['en'],
     locales: [{ code: 'en', label: 'English', native: 'English', flag: '', done: 0, total: 0 }],
     modules: [], done: 0, total: 0 })),
-  getTranslationList: vi.fn(async () => ({ lists: [], count: 0 })),
+  getTranslationList: vi.fn(async () => ({ lists: [] as {id: string; title: string; done: number; total: number}[], count: 0 })),
   getTranslationJob: vi.fn(async () => ({ job: null })),
   getTranslationSettings: vi.fn(async () => ({ space_id: '7', space_revision: '1', target_locales: ['en'],
     provider: 'google', api_version: 'v2', credential_ref: 'database', credential_configured: false,
@@ -43,5 +43,42 @@ describe('CMS translation settings entry (Agent and Platform)', () => {
     await flushPromises()
     expect(w.find('.translation-toolbar__actions .mm-translation-settings-button').exists()).toBe(false)
     w.unmount()
+  })
+})
+
+describe('translation jobs on HTTP', () => {
+  it('opens both dialogs and keeps a different UUID for each confirmed action', async () => {
+    const getRandomValues = globalThis.crypto.getRandomValues.bind(globalThis.crypto)
+    vi.stubGlobal('crypto', { getRandomValues })
+    const row = { id: '541', title: '课程', done: 0, total: 1 }
+    api.getTranslationList.mockResolvedValueOnce({ lists: [row], count: 1 })
+    api.getTranslationDetail.mockResolvedValueOnce({ ...row, fields: [
+      { key: 'title', label: '标题', source: '课程', translatable: true, translations: [] },
+    ] })
+    api.createTranslationJob.mockReset().mockResolvedValue({ job: null })
+    const w = mount(Page, { global: { stubs: { teleport: true }, provide: {
+      [cmsRuntimeKey as symbol]: { mode: 'white_label', hasPermission: () => true },
+    } } })
+    const button = (label: string) => w.findAll('button').find(b => b.text() === label)!
+    try {
+      await flushPromises()
+      for (const [index, label] of ['批量翻译', '翻译当前字段'].entries()) {
+        await button(label).trigger('click')
+        expect(w.get('[role="dialog"]').text()).toContain('确认翻译')
+        expect(api.createTranslationJob).toHaveBeenCalledTimes(index)
+        await button('确认翻译').trigger('click')
+        await flushPromises()
+      }
+      const [batch, field] = api.createTranslationJob.mock.calls.map(call => call[1])
+      for (const payload of [batch, field]) {
+        expect(payload.request_key).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+        expect(payload.target_locales).toEqual(['en'])
+      }
+      expect(field.request_key).not.toBe(batch.request_key)
+      expect(field).toMatchObject({ id: '541', field_name: 'title' })
+    } finally {
+      w.unmount()
+      vi.unstubAllGlobals()
+    }
   })
 })

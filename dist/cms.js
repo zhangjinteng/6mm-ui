@@ -6471,10 +6471,17 @@ function Gn() {
 }
 //#endregion
 //#region src/cms/views/content/localization/translations/model.ts
-var Kn = (e, t) => t > 0 ? Math.min(100, Math.round(e / t * 100)) : 0, qn = (e, t) => `${e}:${t}`;
-function Jn(e, t) {
+function Kn() {
+	if (typeof crypto.randomUUID == "function") return crypto.randomUUID();
+	let e = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16));
+	e[6] = e[6] & 15 | 64, e[8] = e[8] & 63 | 128;
+	let t = Array.from(e, (e) => e.toString(16).padStart(2, "0")).join("");
+	return `${t.slice(0, 8)}-${t.slice(8, 12)}-${t.slice(12, 16)}-${t.slice(16, 20)}-${t.slice(20)}`;
+}
+var qn = (e, t) => t > 0 ? Math.min(100, Math.round(e / t * 100)) : 0, Jn = (e, t) => `${e}:${t}`;
+function Yn(e, t) {
 	return e ? e.fields.flatMap((e) => e.translations.flatMap((n) => {
-		let r = t[qn(e.key, n.locale)] ?? n.text;
+		let r = t[Jn(e.key, n.locale)] ?? n.text;
 		return r === n.text ? [] : [{
 			field_name: e.key,
 			locale: n.locale,
@@ -6484,25 +6491,25 @@ function Jn(e, t) {
 		}];
 	})) : [];
 }
-function Yn(e) {
-	return Object.fromEntries(e.fields.flatMap((e) => e.translations.map((t) => [qn(e.key, t.locale), t.text])));
-}
 function Xn(e) {
+	return Object.fromEntries(e.fields.flatMap((e) => e.translations.map((t) => [Jn(e.key, t.locale), t.text])));
+}
+function Zn(e) {
 	return e?.translations.filter((e) => e.status === "ready").length ?? 0;
 }
-var Zn = (e) => !!e && ["queued", "running"].includes(e.status), Qn = {
+var Qn = (e) => !!e && ["queued", "running"].includes(e.status), $n = {
 	queued: "等待处理",
 	running: "翻译中",
 	succeeded: "翻译完成",
 	partial_failed: "部分未完成",
 	failed: "翻译未完成",
 	cancelled: "已取消"
-}, $n = {
+}, er = {
 	draft: "草稿",
 	scheduled: "定时发布",
 	published: "已发布"
 };
-function er(e) {
+function tr(e) {
 	if (e && typeof e == "object") {
 		let t = e;
 		return Object.values(t.errors || {}).flat()[0] || t.msg || t.message || "操作失败，请稍后重试";
@@ -6511,52 +6518,52 @@ function er(e) {
 }
 //#endregion
 //#region src/cms/views/content/localization/translations/index.vue?vue&type=script&setup=true&lang.ts
-var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { class: "translation-title" }, ir = { class: "translation-title__icon" }, ar = { class: "translation-progress" }, or = { class: "translation-toolbar__actions" }, sr = { class: "source-language" }, cr = {
+var nr = ["aria-busy"], rr = { class: "translation-toolbar surface" }, ir = { class: "translation-title" }, ar = { class: "translation-title__icon" }, or = { class: "translation-progress" }, sr = { class: "translation-toolbar__actions" }, cr = { class: "source-language" }, lr = {
 	key: 3,
 	class: "translation-job surface",
 	role: "status"
-}, lr = { key: 0 }, ur = { key: 1 }, dr = ["title"], fr = {
+}, ur = { key: 0 }, dr = { key: 1 }, fr = ["title"], pr = {
 	class: "language-overview surface",
 	"aria-label": "目标语言完成度"
-}, pr = [
+}, mr = [
 	"disabled",
 	"title",
 	"onClick"
-], mr = {
+], hr = {
 	class: "module-bar surface",
 	"aria-label": "翻译内容模块"
-}, hr = { class: "module-count" }, gr = { class: "translation-workspace surface" }, _r = { class: "content-browser" }, vr = { class: "content-browser__header" }, yr = ["aria-busy"], br = {
+}, gr = { class: "module-count" }, _r = { class: "translation-workspace surface" }, vr = { class: "content-browser" }, yr = { class: "content-browser__header" }, br = ["aria-busy"], xr = {
 	key: 0,
 	class: "region-status",
 	role: "status"
-}, xr = [
+}, Sr = [
 	"aria-current",
 	"disabled",
 	"onClick"
-], Sr = { class: "content-item__text" }, Cr = ["title"], wr = {
+], Cr = { class: "content-item__text" }, wr = ["title"], Tr = {
 	key: 0,
 	class: "region-status"
-}, Tr = { class: "content-browser__footer" }, Er = ["aria-busy"], Dr = {
+}, Er = { class: "content-browser__footer" }, Dr = ["aria-busy"], Or = {
 	key: 0,
 	class: "editor-state",
 	role: "status"
-}, Or = { class: "translation-editor__header" }, kr = { class: "translation-editor__title" }, Ar = { key: 0 }, jr = ["title"], Mr = { class: "source-field" }, Nr = { class: "section-heading" }, Pr = [
+}, kr = { class: "translation-editor__header" }, Ar = { class: "translation-editor__title" }, jr = { key: 0 }, Mr = ["title"], Nr = { class: "source-field" }, Pr = { class: "section-heading" }, Fr = [
 	"value",
 	"rows",
 	"aria-label"
-], Fr = { class: "section-heading target-heading" }, Ir = {
+], Ir = { class: "section-heading target-heading" }, Lr = {
 	key: 0,
 	class: "empty-source"
-}, Lr = {
+}, Rr = {
 	key: 1,
 	class: "empty-source"
-}, Rr = ["data-locale"], zr = { class: "target-field__heading" }, Br = ["for"], Vr = {
+}, zr = ["data-locale"], Br = { class: "target-field__heading" }, Vr = ["for"], Hr = {
 	key: 0,
 	class: "status-stale"
-}, Hr = {
+}, Ur = {
 	key: 1,
 	class: "status-ready"
-}, Ur = [
+}, Wr = [
 	"id",
 	"onUpdate:modelValue",
 	"rows",
@@ -6564,10 +6571,10 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 	"disabled",
 	"dir",
 	"placeholder"
-], Wr = { class: "target-field__count" }, Gr = {
+], Gr = { class: "target-field__count" }, Kr = {
 	key: 2,
 	class: "editor-state"
-}, Kr = { class: "job-confirm" }, qr = /*#__PURE__*/ h(/* @__PURE__ */ w({
+}, qr = { class: "job-confirm" }, Jr = /*#__PURE__*/ h(/* @__PURE__ */ w({
 	__name: "index",
 	setup(e) {
 		let { cancelTranslationJob: i, createTranslationJob: l, getTranslationDetail: ee, getTranslationJob: te, getTranslationList: ne, getTranslationMetadata: ae, getTranslationSettings: f, saveTranslations: h, saveTranslationSettings: w, testTranslationConnection: T } = Gn(), { hasPermission: E } = G(), D = M(), j = M(""), ue = M("news:content"), de = M([]), I = M(), L = M(""), R = M("title"), z = M(""), B = M(""), pe = M(1), W = M(0), K = M({}), q = M(!1), J = M(!1), Y = M(!1), he = M(!1), X = M(""), Z = M(""), ge = M(), Q = M(null), _e = M(!1), ve = M(!1), ye = {
@@ -6577,7 +6584,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				return w(e, t);
 			},
 			testConnection: (e, t) => T(e.space_id, e.space_revision, t)
-		}, $ = M(!1), be = M("field"), xe = M([]), Se = M(""), Ce = M(!1), we = M(!1), Te, Ee, De, Oe, ke, Ae = new AbortController(), je, Me = "", Ne = _(() => E(["cms_translation:edit"])), Pe = _(() => E(["cms_translation:config"])), Fe = _(() => E(["cms_translation:translate"])), Ie = _(() => he.value || ve.value || Ce.value), Le = _(() => Jn(I.value, K.value).length > 0), Re = _(() => Kn(D.value?.done || 0, D.value?.total || 0)), ze = _(() => ({
+		}, $ = M(!1), be = M("field"), xe = M([]), Se = M(""), Ce = M(!1), we = M(!1), Te, Ee, De, Oe, ke, Ae = new AbortController(), je, Me = "", Ne = _(() => E(["cms_translation:edit"])), Pe = _(() => E(["cms_translation:config"])), Fe = _(() => E(["cms_translation:translate"])), Ie = _(() => he.value || ve.value || Ce.value), Le = _(() => Yn(I.value, K.value).length > 0), Re = _(() => qn(D.value?.done || 0, D.value?.total || 0)), ze = _(() => ({
 			space_id: j.value,
 			module: ue.value.split(":")[0],
 			kind: ue.value.endsWith(":category") ? "category" : "content"
@@ -6600,11 +6607,11 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				n ? n.push(t) : e.push([t]);
 			}
 			return e;
-		}), Ye = _(() => !!j.value && D.value?.space_enabled && !!D.value.target_locales.length && !Zn(Q.value) && !Ie.value && !Le.value && !q.value && !J.value), Xe = _(() => Q.value ? Kn([
+		}), Ye = _(() => !!j.value && D.value?.space_enabled && !!D.value.target_locales.length && !Qn(Q.value) && !Ie.value && !Le.value && !q.value && !J.value), Xe = _(() => Q.value ? qn([
 			"succeeded",
 			"skipped",
 			"cancelled"
-		].reduce((e, t) => e + (Q.value?.counts[t] || 0), 0) + (Zn(Q.value) ? 0 : Q.value.counts.failed || 0), Q.value.total) : 0), Ze = (e) => D.value?.target_locales.includes(e) ?? !1, Qe = (e) => D.value?.locales.find((t) => t.code === e), $e = (e) => ({
+		].reduce((e, t) => e + (Q.value?.counts[t] || 0), 0) + (Qn(Q.value) ? 0 : Q.value.counts.failed || 0), Q.value.total) : 0), Ze = (e) => D.value?.target_locales.includes(e) ?? !1, Qe = (e) => D.value?.locales.find((t) => t.code === e), $e = (e) => ({
 			news: "file-text",
 			academy: "landmark",
 			help: "info",
@@ -6615,7 +6622,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 		}
 		function tt() {
 			let e = Te;
-			Te = void 0, we.value = !1, K.value = I.value ? Yn(I.value) : {}, e?.();
+			Te = void 0, we.value = !1, K.value = I.value ? Xn(I.value) : {}, e?.();
 		}
 		function nt() {
 			we.value = !1, Te = void 0, ke?.(!1), ke = void 0;
@@ -6654,7 +6661,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				if (e.signal.aborted) return;
 				D.value = t, j.value = t.space_id || "", await ut(), vt();
 			} catch (t) {
-				e.signal.aborted || (X.value = er(t));
+				e.signal.aborted || (X.value = tr(t));
 			} finally {
 				e.signal.aborted || (q.value = !1);
 			}
@@ -6679,7 +6686,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				if (e.signal.aborted) return;
 				de.value = n.lists, W.value = n.count, de.value[0] && await dt(de.value[0].id);
 			} catch (t) {
-				e.signal.aborted || (de.value = [], W.value = 0, X.value = er(t));
+				e.signal.aborted || (de.value = [], W.value = 0, X.value = tr(t));
 			} finally {
 				e.signal.aborted || (J.value = !1);
 			}
@@ -6691,16 +6698,16 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			try {
 				let n = await ee({ ...ze.value }, e, t.signal);
 				if (t.signal.aborted) return;
-				I.value = n, K.value = Yn(n), n.fields.some((e) => e.key === R.value) || (R.value = n.fields[0]?.key || ""), ge.value?.scrollTo({ top: 0 });
+				I.value = n, K.value = Xn(n), n.fields.some((e) => e.key === R.value) || (R.value = n.fields[0]?.key || ""), ge.value?.scrollTo({ top: 0 });
 			} catch (e) {
-				t.signal.aborted || (X.value = er(e));
+				t.signal.aborted || (X.value = tr(e));
 			} finally {
 				t.signal.aborted || (Y.value = !1);
 			}
 		}
 		async function ft() {
 			if (!I.value || !Ne.value || Ie.value) return;
-			let e = Jn(I.value, K.value);
+			let e = Yn(I.value, K.value);
 			if (e.length) {
 				if (e.some((e) => !e.text.trim())) {
 					X.value = "译文不能为空；未翻译的语言请保持未填写。";
@@ -6709,11 +6716,11 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				he.value = !0, X.value = "";
 				try {
 					let t = await h({ ...ze.value }, I.value.id, e);
-					I.value = t, K.value = Yn(t);
+					I.value = t, K.value = Xn(t);
 					let n = de.value.findIndex((e) => e.id === t.id);
 					n >= 0 && (de.value[n] = t), d.success("翻译已保存"), lt();
 				} catch (e) {
-					X.value = er(e);
+					X.value = tr(e);
 				} finally {
 					he.value = !1;
 				}
@@ -6731,7 +6738,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			Pe.value && j.value && !Le.value ? _e.value = !0 : Le.value && d.warning("请先保存或放弃当前译文修改，再修改配置。");
 		}
 		function ht(e) {
-			be.value = e, xe.value = [...D.value?.target_locales || []], Se.value = "", Me = crypto.randomUUID(), $.value = !0;
+			be.value = e, xe.value = [...D.value?.target_locales || []], Se.value = "", Me = Kn(), $.value = !0;
 		}
 		async function gt() {
 			if (!(!xe.value.length || Ce.value)) {
@@ -6747,25 +6754,25 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					});
 					Q.value = e.job, $.value = !1, d.success("翻译任务已提交"), _t();
 				} catch (e) {
-					Se.value = er(e);
+					Se.value = tr(e);
 				} finally {
 					Ce.value = !1;
 				}
 			}
 		}
 		function _t() {
-			clearTimeout(je), Zn(Q.value) && (je = setTimeout(() => {
+			clearTimeout(je), Qn(Q.value) && (je = setTimeout(() => {
 				vt();
 			}, 3e3));
 		}
 		async function vt() {
 			let e = j.value;
 			if (!e || Ae.signal.aborted) return;
-			let t = Zn(Q.value);
+			let t = Qn(Q.value);
 			try {
 				let n = await te(e, Ae.signal);
 				if (e !== j.value) return;
-				Q.value = n.job, t && !Zn(Q.value) && (await lt(), !Le.value && !Ie.value && L.value && await dt(L.value));
+				Q.value = n.job, t && !Qn(Q.value) && (await lt(), !Le.value && !Ie.value && L.value && await dt(L.value));
 			} catch {}
 			_t();
 		}
@@ -6774,7 +6781,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				let e = await i(j.value, Q.value.id);
 				Q.value = e.job, clearTimeout(je), lt();
 			} catch (e) {
-				X.value = er(e);
+				X.value = tr(e);
 			}
 		}
 		function bt(e) {
@@ -6793,10 +6800,10 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			"aria-label": "多语言翻译管理",
 			"aria-busy": q.value
 		}, [
-			x("header", nr, [x("div", rr, [x("span", ir, [C(F(g), {
+			x("header", rr, [x("div", ir, [x("span", ar, [C(F(g), {
 				name: "globe",
 				size: 21
-			})]), x("div", null, [i[15] ||= x("h1", null, "语言翻译管理", -1), x("div", ar, [
+			})]), x("div", null, [i[15] ||= x("h1", null, "语言翻译管理", -1), x("div", or, [
 				x("strong", null, P(Re.value) + "%", 1),
 				C(F(c), {
 					percentage: Re.value,
@@ -6805,7 +6812,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					"aria-label": "全部翻译完成度"
 				}, null, 8, ["percentage"]),
 				x("span", null, P(D.value?.done.toLocaleString() || 0) + " / " + P(D.value?.total.toLocaleString() || 0) + " 个目标字段", 1)
-			])])]), x("div", or, [
+			])])]), x("div", sr, [
 				C(F(re), {
 					"model-value": j.value,
 					options: Be.value,
@@ -6819,7 +6826,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					"options",
 					"disabled"
 				]),
-				x("span", sr, [i[16] ||= S("内容源语言 ", -1), x("b", null, P(Ge.value), 1)]),
+				x("span", cr, [i[16] ||= S("内容源语言 ", -1), x("b", null, P(Ge.value), 1)]),
 				Pe.value ? (A(), v(F(t), {
 					key: 0,
 					disabled: !j.value || Ie.value,
@@ -6890,12 +6897,12 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				default: V(() => [...i[21] ||= [S("尚未启用目标语言，请在“翻译配置”中选择语言后开始翻译。", -1)]]),
 				_: 1
 			})) : y("", !0),
-			Q.value ? (A(), b("div", cr, [
+			Q.value ? (A(), b("div", lr, [
 				C(F(g), {
-					name: F(Zn)(Q.value) ? "loader-circle" : "info",
+					name: F(Qn)(Q.value) ? "loader-circle" : "info",
 					size: 15
 				}, null, 8, ["name"]),
-				x("strong", null, P(F(Qn)[Q.value.status] || Q.value.status), 1),
+				x("strong", null, P(F($n)[Q.value.status] || Q.value.status), 1),
 				x("span", null, "任务 #" + P(Q.value.id), 1),
 				C(F(c), {
 					percentage: Xe.value,
@@ -6904,10 +6911,10 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				}, null, 8, ["percentage"]),
 				x("span", null, [
 					S(P(Q.value.counts.succeeded || 0) + " / " + P(Q.value.total) + " 已完成", 1),
-					Q.value.counts.failed ? (A(), b("span", lr, " · " + P(Q.value.counts.failed) + " 失败", 1)) : y("", !0),
-					Q.value.counts.skipped ? (A(), b("span", ur, " · " + P(Q.value.counts.skipped) + " 冲突跳过", 1)) : y("", !0)
+					Q.value.counts.failed ? (A(), b("span", ur, " · " + P(Q.value.counts.failed) + " 失败", 1)) : y("", !0),
+					Q.value.counts.skipped ? (A(), b("span", dr, " · " + P(Q.value.counts.skipped) + " 冲突跳过", 1)) : y("", !0)
 				]),
-				F(Zn)(Q.value) && Fe.value ? (A(), v(F(p), {
+				F(Qn)(Q.value) && Fe.value ? (A(), v(F(p), {
 					key: 0,
 					size: "sm",
 					variant: "text",
@@ -6929,9 +6936,9 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					key: 2,
 					class: "translation-job__error",
 					title: Q.value.errors.map((e) => `${e.target_locale}: ${e.error_code}`).join("；")
-				}, P(Q.value.errors[0].error_code) + "（可重新提交补翻）", 9, dr)) : y("", !0)
+				}, P(Q.value.errors[0].error_code) + "（可重新提交补翻）", 9, fr)) : y("", !0)
 			])) : y("", !0),
-			x("div", fr, [(A(!0), b(se, null, N(Ve.value, (e) => (A(), b("button", {
+			x("div", pr, [(A(!0), b(se, null, N(Ve.value, (e) => (A(), b("button", {
 				key: e.code,
 				type: "button",
 				class: k(["language-card", {
@@ -6944,14 +6951,14 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			}, [
 				x("span", null, P(e.flag), 1),
 				x("span", null, P(e.label), 1),
-				x("strong", null, P(Ze(e.code) ? F(Kn)(e.done, e.total) + "%" : "未启用"), 1),
+				x("strong", null, P(Ze(e.code) ? F(qn)(e.done, e.total) + "%" : "未启用"), 1),
 				C(F(c), {
-					percentage: F(Kn)(e.done, e.total),
+					percentage: F(qn)(e.done, e.total),
 					"show-text": !1,
 					"stroke-width": 2
 				}, null, 8, ["percentage"])
-			], 10, pr))), 128))]),
-			x("nav", mr, [(A(!0), b(se, null, N(Je.value, (e) => (A(), b("div", {
+			], 10, mr))), 128))]),
+			x("nav", hr, [(A(!0), b(se, null, N(Je.value, (e) => (A(), b("div", {
 				key: e[0].module,
 				class: "module-group"
 			}, [(A(!0), b(se, null, N(e, (e) => (A(), v(F(p), {
@@ -6971,7 +6978,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 						size: 14
 					}, null, 8, ["name"])),
 					S(P(e.label), 1),
-					x("span", hr, P(e.count), 1)
+					x("span", gr, P(e.count), 1)
 				]),
 				_: 2
 			}, 1032, [
@@ -6982,8 +6989,8 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				"aria-pressed",
 				"onClick"
 			]))), 128))]))), 128))]),
-			x("main", gr, [x("aside", _r, [
-				x("div", vr, [x("div", null, [x("strong", null, P(qe.value), 1), x("span", null, P(W.value) + " 条" + P(ze.value.kind === "category" ? "分类" : "内容"), 1)]), C(F(m), {
+			x("main", _r, [x("aside", vr, [
+				x("div", yr, [x("div", null, [x("strong", null, P(qe.value), 1), x("span", null, P(W.value) + " 条" + P(ze.value.kind === "category" ? "分类" : "内容"), 1)]), C(F(m), {
 					modelValue: z.value,
 					"onUpdate:modelValue": i[5] ||= (e) => z.value = e,
 					size: "sm",
@@ -7001,22 +7008,22 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				x("div", {
 					class: "content-browser__list",
 					"aria-busy": J.value
-				}, [J.value ? (A(), b("p", br, "加载内容中…")) : (A(), b(se, { key: 1 }, [(A(!0), b(se, null, N(de.value, (e) => (A(), b("button", {
+				}, [J.value ? (A(), b("p", xr, "加载内容中…")) : (A(), b(se, { key: 1 }, [(A(!0), b(se, null, N(de.value, (e) => (A(), b("button", {
 					key: e.id,
 					type: "button",
 					class: k(["content-item", { "is-selected": L.value === e.id }]),
 					"aria-current": L.value === e.id ? "true" : void 0,
 					disabled: Ie.value,
 					onClick: (t) => st(e.id)
-				}, [x("span", Sr, [x("strong", { title: e.title }, P(e.title), 9, Cr), x("small", null, P(F($n)[e.publish_status || ""] || "分类") + " · " + P(e.done) + "/" + P(e.total), 1)]), C(F(c), {
+				}, [x("span", Cr, [x("strong", { title: e.title }, P(e.title), 9, wr), x("small", null, P(F(er)[e.publish_status || ""] || "分类") + " · " + P(e.done) + "/" + P(e.total), 1)]), C(F(c), {
 					type: "circle",
-					percentage: F(Kn)(e.done, e.total),
+					percentage: F(qn)(e.done, e.total),
 					"show-text": !1,
 					size: 16,
 					"stroke-width": 2,
 					status: e.total && e.done === e.total ? "success" : "warning"
-				}, null, 8, ["percentage", "status"])], 10, xr))), 128)), de.value.length ? y("", !0) : (A(), b("p", wr, P(B.value ? "没有匹配的内容" : "暂无可翻译内容"), 1))], 64))], 8, yr),
-				x("footer", Tr, [
+				}, null, 8, ["percentage", "status"])], 10, Sr))), 128)), de.value.length ? y("", !0) : (A(), b("p", Tr, P(B.value ? "没有匹配的内容" : "暂无可翻译内容"), 1))], 64))], 8, br),
+				x("footer", Er, [
 					C(F(p), {
 						size: "sm",
 						"icon-only": "",
@@ -7048,17 +7055,17 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			]), x("section", {
 				class: "translation-editor",
 				"aria-busy": Y.value
-			}, [Y.value ? (A(), b("div", Dr, [C(F(g), {
+			}, [Y.value ? (A(), b("div", Or, [C(F(g), {
 				name: "loader-circle",
 				size: 28
-			}), i[24] ||= x("p", null, "加载译文中…", -1)])) : I.value ? (A(), b(se, { key: 1 }, [x("header", Or, [x("div", kr, [x("span", null, [S(P(qe.value) + " ", 1), Le.value ? (A(), b("em", Ar, "有未保存修改")) : y("", !0)]), x("h2", { title: I.value.title }, P(I.value.title), 9, jr)]), C(F(r), {
+			}), i[24] ||= x("p", null, "加载译文中…", -1)])) : I.value ? (A(), b(se, { key: 1 }, [x("header", kr, [x("div", Ar, [x("span", null, [S(P(qe.value) + " ", 1), Le.value ? (A(), b("em", jr, "有未保存修改")) : y("", !0)]), x("h2", { title: I.value.title }, P(I.value.title), 9, Mr)]), C(F(r), {
 				modelValue: R.value,
 				"onUpdate:modelValue": i[8] ||= (e) => R.value = e
 			}, {
 				default: V(() => [(A(!0), b(se, null, N(I.value.fields, (e) => (A(), v(F(a), {
 					key: e.key,
 					name: e.key,
-					label: `${e.label} ${e.translatable ? F(Xn)(e) + "/" + e.translations.length : "—"}`
+					label: `${e.label} ${e.translatable ? F(Zn)(e) + "/" + e.translations.length : "—"}`
 				}, null, 8, ["name", "label"]))), 128))]),
 				_: 1
 			}, 8, ["modelValue"])]), Ke.value ? (A(), b("div", {
@@ -7067,7 +7074,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				ref_key: "editorBody",
 				ref: ge
 			}, [
-				x("section", Mr, [x("div", Nr, [x("strong", null, [S(P(Ge.value) + " ", 1), C(F(oe), {
+				x("section", Nr, [x("div", Pr, [x("strong", null, [S(P(Ge.value) + " ", 1), C(F(oe), {
 					size: "sm",
 					type: "primary",
 					effect: "soft"
@@ -7080,8 +7087,8 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					rows: Ke.value.key === "body_html" ? 5 : 2,
 					class: "translation-textarea source-textarea",
 					"aria-label": `原文${Ke.value.label}`
-				}, null, 8, Pr)]),
-				x("div", Fr, [i[27] ||= x("strong", null, "目标语言", -1), x("span", null, P(I.value.fields.find((e) => e.key === R.value)?.translations.length || 0) + " 种语言 · 手工修改后请保存", 1)]),
+				}, null, 8, Fr)]),
+				x("div", Ir, [i[27] ||= x("strong", null, "目标语言", -1), x("span", null, P(I.value.fields.find((e) => e.key === R.value)?.translations.length || 0) + " 种语言 · 手工修改后请保存", 1)]),
 				Ke.value.translatable ? Ke.value.translations.length ? (A(), b("div", {
 					key: 2,
 					class: k(["target-grid", { "is-body": R.value === "body_html" }])
@@ -7090,30 +7097,30 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					class: k(["target-field", { "is-focused": Z.value === e.locale }]),
 					"data-locale": e.locale
 				}, [
-					x("div", zr, [x("label", { for: `translation-${R.value}-${e.locale}` }, [S(P(Qe(e.locale)?.native || e.locale) + " ", 1), x("small", null, P(e.locale), 1)], 8, Br), e.status === "stale" ? (A(), b("span", Vr, "原文已更新")) : e.status === "ready" ? (A(), b("span", Hr, P(e.method === "machine" ? "机器翻译" : "已保存"), 1)) : y("", !0)]),
+					x("div", Br, [x("label", { for: `translation-${R.value}-${e.locale}` }, [S(P(Qe(e.locale)?.native || e.locale) + " ", 1), x("small", null, P(e.locale), 1)], 8, Vr), e.status === "stale" ? (A(), b("span", Hr, "原文已更新")) : e.status === "ready" ? (A(), b("span", Ur, P(e.method === "machine" ? "机器翻译" : "已保存"), 1)) : y("", !0)]),
 					H(x("textarea", {
 						id: `translation-${R.value}-${e.locale}`,
-						"onUpdate:modelValue": (t) => K.value[F(qn)(R.value, e.locale)] = t,
+						"onUpdate:modelValue": (t) => K.value[F(Jn)(R.value, e.locale)] = t,
 						class: "translation-textarea",
 						rows: R.value === "body_html" ? 10 : 2,
 						maxlength: Ke.value.max_length,
 						disabled: !Ne.value || !D.value?.space_enabled || Ie.value,
 						dir: e.locale === "ar" ? "rtl" : "auto",
 						placeholder: `请输入${Qe(e.locale)?.native || e.locale}翻译${R.value === "body_html" ? "（HTML）" : ""}`
-					}, null, 8, Ur), [[fe, K.value[F(qn)(R.value, e.locale)]]]),
-					x("div", Wr, P((K.value[F(qn)(R.value, e.locale)] || "").length.toLocaleString()) + " / " + P(Ke.value.max_length.toLocaleString()), 1)
-				], 10, Rr))), 128))], 2)) : (A(), b("div", Lr, " 请先在“翻译配置”中启用目标语言。 ")) : (A(), b("div", Ir, [C(F(g), {
+					}, null, 8, Wr), [[fe, K.value[F(Jn)(R.value, e.locale)]]]),
+					x("div", Gr, P((K.value[F(Jn)(R.value, e.locale)] || "").length.toLocaleString()) + " / " + P(Ke.value.max_length.toLocaleString()), 1)
+				], 10, zr))), 128))], 2)) : (A(), b("div", Rr, " 请先在“翻译配置”中启用目标语言。 ")) : (A(), b("div", Lr, [C(F(g), {
 					name: "info",
 					size: 18
 				}), i[28] ||= S("原文字段为空，不参与翻译和完成度统计。 ", -1)]))
-			], 512)) : y("", !0)], 64)) : (A(), b("div", Gr, [C(F(ie), { description: X.value ? "内容加载失败，可点击刷新重试" : "选择左侧内容开始翻译" }, null, 8, ["description"]), X.value ? (A(), v(F(p), {
+			], 512)) : y("", !0)], 64)) : (A(), b("div", Kr, [C(F(ie), { description: X.value ? "内容加载失败，可点击刷新重试" : "选择左侧内容开始翻译" }, null, 8, ["description"]), X.value ? (A(), v(F(p), {
 				key: 0,
 				size: "sm",
 				onClick: ct
 			}, {
 				default: V(() => [...i[29] ||= [S("重新加载", -1)]]),
 				_: 1
-			})) : y("", !0)]))], 8, Er)]),
+			})) : y("", !0)]))], 8, Dr)]),
 			C(F(s), {
 				modelValue: _e.value,
 				"onUpdate:modelValue": i[9] ||= (e) => _e.value = e,
@@ -7148,7 +7155,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 					default: V(() => [...i[32] ||= [S("确认翻译", -1)]]),
 					_: 1
 				}, 8, ["loading", "disabled"])]),
-				default: V(() => [x("div", Kr, [
+				default: V(() => [x("div", qr, [
 					x("p", null, P(be.value === "field" ? `当前内容的「${Ke.value?.label}」` : `当前空间「${qe.value}」${B.value ? "中匹配搜索条件的内容" : "全部内容"}`), 1),
 					C(F(o), { label: "目标语言" }, {
 						default: V(() => [C(F(re), {
@@ -7208,18 +7215,18 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 				})]),
 				_: 1
 			}, 8, ["modelValue"])
-		], 8, tr));
+		], 8, nr));
 	}
-}), [["__scopeId", "data-v-b88318ee"]]), Jr = {
+}), [["__scopeId", "data-v-d03815fd"]]), Yr = {
 	key: 0,
 	class: "mm-cms-site"
-}, Yr = ["disabled"], Xr = ["value"], Zr = {
+}, Xr = ["disabled"], Zr = ["value"], Qr = {
 	key: 1,
 	role: "alert"
-}, Qr = {
+}, $r = {
 	key: 2,
 	role: "status"
-}, $r = { key: 3 }, ei = ["disabled"], ti = /*#__PURE__*/ h(/* @__PURE__ */ w({
+}, ei = { key: 3 }, ti = ["disabled"], ni = /*#__PURE__*/ h(/* @__PURE__ */ w({
 	__name: "MmCmsPage",
 	props: {
 		page: {},
@@ -7245,7 +7252,7 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			"feedback/list": vn,
 			"announcement/categories": En,
 			"announcement/list": Wn,
-			"localization/translations": qr
+			"localization/translations": Jr
 		}, r = t.runtime.mode === "white_label" && !!t.runtime.resolveSiteInRequest, i = M(!1), a = M(0), o = M([]), s = M(""), c = M(""), l = M(t.runtime.mode === "white_label" && !r), ee = M(!1), u = _(() => o.value.find((e) => e.site_id === s.value)), te = _(() => n[t.page]), d = _(() => t.runtime.hasPermission([
 			"cms_news:add",
 			"cms_academy:add",
@@ -7336,30 +7343,30 @@ var tr = ["aria-busy"], nr = { class: "translation-toolbar surface" }, rr = { cl
 			}
 		}), ce(() => {
 			re = !1, oe.invalidate(), ne.abort();
-		}), (t, n) => (A(), b("section", { class: k(["mm-cms-page", { "is-viewport": e.viewport }]) }, [e.runtime.mode === "white_label" && e.showSiteSelector && (!F(r) || i.value) ? (A(), b("header", Jr, [x("label", null, [n[1] ||= S("内容站点 ", -1), H(x("select", {
+		}), (t, n) => (A(), b("section", { class: k(["mm-cms-page", { "is-viewport": e.viewport }]) }, [e.runtime.mode === "white_label" && e.showSiteSelector && (!F(r) || i.value) ? (A(), b("header", Yr, [x("label", null, [n[1] ||= S("内容站点 ", -1), H(x("select", {
 			"onUpdate:modelValue": n[0] ||= (e) => s.value = e,
 			disabled: l.value
 		}, [(A(!0), b(se, null, N(o.value, (e) => (A(), b("option", {
 			key: e.site_id,
 			value: e.site_id
-		}, P(e.label), 9, Xr))), 128))], 8, Yr), [[R, s.value]])]), n[2] ||= x("span", null, "各站点内容独立管理", -1)])) : y("", !0), c.value ? (A(), b("p", Zr, P(c.value), 1)) : l.value ? (A(), b("p", Qr, "正在加载站点…")) : e.runtime.mode === "white_label" && (!F(r) || i.value) && !u.value?.space_id ? (A(), b("div", $r, [x("p", null, P(u.value ? "该站点尚未初始化内容空间。" : "暂无可管理的内容站点。"), 1), u.value && d.value ? (A(), b("button", {
+		}, P(e.label), 9, Zr))), 128))], 8, Xr), [[R, s.value]])]), n[2] ||= x("span", null, "各站点内容独立管理", -1)])) : y("", !0), c.value ? (A(), b("p", Qr, P(c.value), 1)) : l.value ? (A(), b("p", $r, "正在加载站点…")) : e.runtime.mode === "white_label" && (!F(r) || i.value) && !u.value?.space_id ? (A(), b("div", ei, [x("p", null, P(u.value ? "该站点尚未初始化内容空间。" : "暂无可管理的内容站点。"), 1), u.value && d.value ? (A(), b("button", {
 			key: 0,
 			type: "button",
 			disabled: ee.value,
 			onClick: m
-		}, "初始化空内容空间", 8, ei)) : y("", !0)])) : (A(), v(de(te.value), { key: `${e.page}:${e.identityKey}:${F(r) ? a.value : u.value?.space_id ?? "platform"}` }))], 2));
+		}, "初始化空内容空间", 8, ti)) : y("", !0)])) : (A(), v(de(te.value), { key: `${e.page}:${e.identityKey}:${F(r) ? a.value : u.value?.space_id ?? "platform"}` }))], 2));
 	}
 }), [["__scopeId", "data-v-f447749a"]]);
 //#endregion
 //#region src/cms/permission-tree.ts
-function ni(e, t, n = "", r = 0) {
+function ri(e, t, n = "", r = 0) {
 	let i = e.children ?? [], a = e.type === "C" && !!(e.perms?.startsWith("cms_") || e.perms?.startsWith("whiteLabel:site:")), o = t(e), s = n ? `${n} / ${o}` : o, c = a || e.type === "M" && r > 0 ? s : n;
 	return [...!i.length || a ? [{
 		id: e.id,
 		name: a || e.type === "A" && e.perms?.startsWith("cms_") ? s : o
-	}] : [], ...i.flatMap((e) => ni(e, t, c, r + 1))];
+	}] : [], ...i.flatMap((e) => ri(e, t, c, r + 1))];
 }
-function ri(e, t) {
+function ii(e, t) {
 	let n = new Set(t.map(String)), r = /* @__PURE__ */ new Set(), i = [];
 	function a(e) {
 		let t = e.children ?? [], o = (!t.length || e.type === "C" && (e.perms?.startsWith("cms_") || e.perms?.startsWith("whiteLabel:site:"))) && n.has(String(e.id));
@@ -7369,6 +7376,6 @@ function ri(e, t) {
 	return e.forEach(a), i;
 }
 //#endregion
-export { ti as MmCmsPage, e as MmMediaUpload, ni as cmsPermissionItems, ri as cmsPermissionSubmission, f as createMediaUploader };
+export { ni as MmCmsPage, e as MmMediaUpload, ri as cmsPermissionItems, ii as cmsPermissionSubmission, f as createMediaUploader };
 
 //# sourceMappingURL=cms.js.map

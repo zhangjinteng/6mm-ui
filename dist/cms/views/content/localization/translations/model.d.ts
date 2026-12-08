@@ -1,4 +1,5 @@
 import { TranslationDetail, TranslationEdit, TranslationField, TranslationJob } from '../../../../api/content/translations';
+export declare function translationRequestKey(): string;
 export declare const percent: (done: number, total: number) => number;
 export declare const valueKey: (field: string, locale: string) => string;
 export declare function editsFor(detail: TranslationDetail | undefined, values: Record<string, string>): TranslationEdit[];

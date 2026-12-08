@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-mijlvs-H.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -253,7 +253,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 	setup(e, { expose: t, emit: n }) {
 		let r = e, i = n, { locale: a } = p(), o = x(() => a.value === "en-US" ? {
 			name: "6MM Customer Service",
-			description: "Create and manage the customer-service account for this white label.",
+			description: "Manage customer service for this white label. Turning it off does not suspend the remote service.",
 			scope: "Effective immediately · Applies to all sites of this white label",
 			loading: "Loading…",
 			writing: "Processing…",
@@ -271,7 +271,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 			cooldown: "Please wait before verifying again."
 		} : {
 			name: "6MM客服",
-			description: "开通并管理当前白标的客服服务。",
+			description: "管理当前白标的客服功能；关闭不会停用远程客服服务。",
 			scope: "即时生效 · 影响当前白标所有站点",
 			loading: "加载中",
 			writing: "处理中",
@@ -294,7 +294,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 		].includes(s.value.operation.status)), S = x(() => r.canEdit && s.value?.can_edit !== !1), D = x(() => {
 			let e = s.value?.operation;
 			return !!e && (e.status === "confirmed" || ["pending", "inflight"].includes(e.status) && e.attempts < 5 && h.value >= (e.retry_after || 0) * 1e3);
-		}), A = x(() => r.disabled || y.value || !s.value || !S.value || d.value || f.value || b.value || !s.value.service_ready || s.value.binding_status === "unsupported"), j = x(() => u.value ? o.value.writing : l.value ? o.value.loading : f.value || b.value || d.value ? o.value.pending : s.value?.operation?.status === "failed" ? o.value.failed : s.value?.enabled ? o.value.enabled : o.value.disabled), M = x(() => m.value || s.value?.operation?.message || (S.value ? s.value && !s.value.service_ready ? o.value.ready : s.value?.binding_status === "unsupported" ? o.value.unsupported : "" : o.value.readonly));
+		}), A = x(() => r.disabled || y.value || !s.value || !S.value || d.value || f.value || b.value || !s.value.enabled && !s.value.service_ready || s.value.binding_status === "unsupported"), j = x(() => u.value ? o.value.writing : l.value ? o.value.loading : f.value || b.value || d.value ? o.value.pending : s.value?.operation?.status === "failed" ? o.value.failed : s.value?.enabled ? o.value.enabled : o.value.disabled), M = x(() => m.value || s.value?.operation?.message || (S.value ? s.value && !s.value.service_ready ? o.value.ready : s.value?.binding_status === "unsupported" ? o.value.unsupported : "" : o.value.readonly));
 		function N(e) {
 			if (!e || typeof e.enabled != "boolean" || typeof e.service_ready != "boolean" || !/^[1-9][0-9]*$/.test(e.site_id) || !/^[1-9][0-9]*$/.test(e.entitlement_version)) throw Error("Invalid customer-service response");
 			s.value = e, f.value = !1, d.value = !1, i("state-change", e), v && clearTimeout(v), h.value = Date.now();
@@ -317,8 +317,10 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 			}
 		}
 		async function F(e = !1) {
-			if (!s.value || y.value || r.disabled || !S.value || d.value || f.value || !s.value.service_ready || (e ? !D.value : A.value)) return;
-			let t = e ? s.value.operation.enabled : !s.value.enabled, n = {
+			if (!s.value || y.value || r.disabled || !S.value || d.value || f.value || (e ? !D.value : A.value)) return;
+			let t = e ? s.value.operation.enabled : !s.value.enabled;
+			if (t && !s.value.service_ready) return;
+			let n = {
 				site_id: s.value.site_id,
 				expected_config_version: s.value.config_version,
 				expected_entitlement_version: s.value.entitlement_version,
@@ -394,7 +396,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 			}, 8, ["disabled"])) : b.value ? (U(), C(Y($), {
 				key: 2,
 				size: "sm",
-				disabled: y.value || r.disabled || !S.value || !D.value || !s.value?.service_ready,
+				disabled: y.value || r.disabled || !S.value || !D.value || !!s.value?.operation?.enabled && !s.value?.service_ready,
 				onClick: t[1] ||= (e) => F(!0)
 			}, {
 				default: Z(() => [O(J(o.value.verify), 1)]),
@@ -403,7 +405,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-BS8O4zzH.js").then((e)
 			b.value && !D.value ? (U(), T("span", yt, J(o.value.cooldown), 1)) : w("", !0)
 		], 2)) : w("", !0)], 8, ft));
 	}
-}), [["__scopeId", "data-v-ed70fbb9"]]), xt = {
+}), [["__scopeId", "data-v-089e627c"]]), xt = {
 	success: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.272 38.272 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z",
 	info: "M512 64a448 448 0 1 1 0 896.064A448 448 0 0 1 512 64m67.2 275.072c33.28 0 60.288-23.104 60.288-57.344s-27.072-57.344-60.288-57.344c-33.28 0-60.16 23.104-60.16 57.344s26.88 57.344 60.16 57.344M590.912 699.2c0-6.848 2.368-24.64 1.024-34.752l-52.608 60.544c-10.88 11.456-24.512 19.392-30.912 17.28a12.992 12.992 0 0 1-8.256-14.72l87.68-276.992c7.168-35.136-12.544-67.2-54.336-71.296-44.096 0-108.992 44.736-148.48 101.504 0 6.784-1.28 23.68.064 33.792l52.544-60.608c10.88-11.328 23.552-19.328 29.952-17.152a12.8 12.8 0 0 1 7.808 16.128L388.48 728.576c-10.048 32.256 8.96 63.872 55.04 71.04 67.84 0 107.904-43.648 147.456-100.416z",
 	warning: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 192a58.432 58.432 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.432 58.432 0 0 0 512 256m0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4",
@@ -58747,4 +58749,4 @@ var FD = { class: "history-page" }, ID = { class: "history-page__close" }, LD = 
 //#endregion
 export { xS as $, kn as $i, wh as $n, lu as $r, Bv as $t, Pw as A, zi as Ai, Lg as An, Ef as Ar, My as At, KS as B, xr as Bi, cg as Bn, rf as Br, my as Bt, iT as C, Ze as Ca, Eo as Ci, Jg as Cn, Ip as Cr, Sb as Ct, Kw as D, sa as Di, Wg as Dn, yp as Dr, $y as Dt, qw as E, Ga as Ei, Gg as En, Cp as Er, fb as Et, LC as F, li as Fi, Og as Fn, uf as Fr, Dy as Ft, RS as G, yr as Gi, Yh as Gn, Dd as Gr, yy as Gt, BS as H, wr as Hi, ug as Hn, Qd as Hr, hy as Ht, FC as I, ri as Ii, Eg as In, df as Ir, ly as It, kS as J, Zn as Ji, jh as Jn, Nu as Jr, iy as Jt, MS as K, hr as Ki, Kh as Kn, _d as Kr, oy as Kt, xC as L, br as Li, Tg as Ln, ff as Lr, cy as Lt, iw as M, fi as Mi, Ng as Mn, xf as Mr, Fy as Mt, ZC as N, di as Ni, Pg as Nn, yf as Nr, jy as Nt, Hw as O, oa as Oi, Vg as On, _p as Or, Xy as Ot, JC as P, pi as Pi, jg as Pn, _f as Pr, Ay as Pt, TS as Q, Mn as Qi, Th as Qn, vu as Qr, Gv as Qt, hC as R, Sr as Ri, yg as Rn, sf as Rr, uy as Rt, aT as S, Qe as Sa, jo as Si, Yg as Sn, em as Sr, bb as St, Zw as T, Ka as Ti, Kg as Tn, Op as Tr, gb as Tt, VS as U, Er as Ui, sg as Un, Kd as Ur, _y as Ut, GS as V, Cr as Vi, lg as Vn, tf as Vr, gy as Vt, HS as W, Dr as Wi, eg as Wn, Ad as Wr, vy as Wt, ES as X, Ln as Xi, kh as Xn, Ou as Xr, qv as Xt, OS as Y, Jn as Yi, Ah as Yn, Mu as Yr, Kv as Yt, DS as Z, Pn as Zi, Oh as Zn, Cu as Zr, Jv as Zt, kE as _, kt as _a, bl as _i, i_ as _n, gm as _r, jb as _t, GD as a, qt as aa, nu as ai, X_ as an, ch as ar, Px as at, oT as b, st as ba, fc as bi, Zg as bn, rm as br, Ob as bt, PD as c, Yt as ca, Ql as ci, f_ as cn, Qm as cr, bx as ct, OD as d, Wt as da, Tl as di, l_ as dn, Um as dr, vx as dt, Dn as ea, cu as ei, zv as en, dh as er, fS as et, AD as f, Ht as fa, El as fi, $g as fn, _m as fr, Bb as ft, mD as g, Bt as ga, Sl as gi, a_ as gn, dm as gr, Fb as gt, vD as h, Xt as ha, wl as hi, n_ as hn, fm as hr, Ib as ht, QD as i, mn as ia, iu as ii, sv as in, gh as ir, oS as it, uw as j, Ci as ji, Mg as jn, Tf as jr, ky as jt, Vw as k, Ui as ki, Rg as kn, fp as kr, Py as kt, ND as l, Ut as la, Kl as li, d_ as ln, Xm as lr, Cx as lt, DD as m, $t as ma, Cl as mi, t_ as mn, pm as mr, Pb as mt, aO as n, _n as na, au as ni, Cv as nn, hh as nr, dS as nt, LD as o, Jt as oa, Jl as oi, I_ as on, sh as or, yx as ot, MD as p, Gt as pa, Dl as pi, e_ as pn, bm as pr, kb as pt, AS as q, fr as qi, Bh as qn, zu as qr, ay as qt, rO as r, hn as ra, ru as ri, gv as rn, mh as rr, mS as rt, jD as s, en as sa, Zl as si, b_ as sn, rh as sr, xx as st, sO as t, Cn as ta, ou as ti, Pv as tn, fh as tr, pS as tt, kD as u, Zt as ua, Fl as ui, u_ as un, Jm as ur, Sx as ut, gT as v, bt as va, mc as vi, Qg as vn, vm as vr, Ab as vt, Qw as w, qa as wi, qg as wn, Pp as wr, xb as wt, dT as x, Q as xa, No as xi, Xg as xn, tm as xr, yb as xt, fT as y, $ as ya, pc as yi, r_ as yn, um as yr, Mb as yt, sC as z, Tr as zi, vg as zn, of as zr, sy as zt };
 
-//# sourceMappingURL=src-D_I8wQV8.js.map
+//# sourceMappingURL=src-BVGy6uUG.js.map

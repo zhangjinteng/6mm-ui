@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-CPVnPUqU.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-CSHW5KH0.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -253,7 +253,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-CPVnPUqU.js").then((e)
 	setup(e, { expose: t, emit: n }) {
 		let r = e, i = n, { locale: a } = p(), o = x(() => a.value === "en-US" ? {
 			name: "6MM Customer Service",
-			description: "Manage customer service for this white label. Turning it off does not suspend the remote service.",
+			description: "Manage customer service for this white label.",
 			scope: "Effective immediately · Applies to all sites of this white label",
 			loading: "Loading…",
 			writing: "Processing…",
@@ -271,7 +271,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-CPVnPUqU.js").then((e)
 			cooldown: "Please wait before verifying again."
 		} : {
 			name: "6MM客服",
-			description: "管理当前白标的客服功能；关闭不会停用远程客服服务。",
+			description: "管理当前白标的客服功能。",
 			scope: "即时生效 · 影响当前白标所有站点",
 			loading: "加载中",
 			writing: "处理中",
@@ -405,7 +405,7 @@ var Ze = Object.assign(A(() => import("./WorkspacePreview-CPVnPUqU.js").then((e)
 			b.value && !D.value ? (U(), T("span", yt, J(o.value.cooldown), 1)) : w("", !0)
 		], 2)) : w("", !0)], 8, ft));
 	}
-}), [["__scopeId", "data-v-089e627c"]]), xt = {
+}), [["__scopeId", "data-v-22149e3e"]]), xt = {
 	success: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.272 38.272 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336z",
 	info: "M512 64a448 448 0 1 1 0 896.064A448 448 0 0 1 512 64m67.2 275.072c33.28 0 60.288-23.104 60.288-57.344s-27.072-57.344-60.288-57.344c-33.28 0-60.16 23.104-60.16 57.344s26.88 57.344 60.16 57.344M590.912 699.2c0-6.848 2.368-24.64 1.024-34.752l-52.608 60.544c-10.88 11.456-24.512 19.392-30.912 17.28a12.992 12.992 0 0 1-8.256-14.72l87.68-276.992c7.168-35.136-12.544-67.2-54.336-71.296-44.096 0-108.992 44.736-148.48 101.504 0 6.784-1.28 23.68.064 33.792l52.544-60.608c10.88-11.328 23.552-19.328 29.952-17.152a12.8 12.8 0 0 1 7.808 16.128L388.48 728.576c-10.048 32.256 8.96 63.872 55.04 71.04 67.84 0 107.904-43.648 147.456-100.416z",
 	warning: "M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896m0 192a58.432 58.432 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.432 58.432 0 0 0 512 256m0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4",
@@ -58774,4 +58774,4 @@ var LD = { class: "history-page" }, RD = { class: "history-page__close" }, zD = 
 //#endregion
 export { CS as $, kn as $i, Eh as $n, du as $r, Hv as $t, Iw as A, zi as Ai, zg as An, Of as Ar, Py as At, JS as B, xr as Bi, ug as Bn, of as Br, gy as Bt, oT as C, Ze as Ca, Eo as Ci, Xg as Cn, Rp as Cr, wb as Ct, Jw as D, sa as Di, Kg as Dn, xp as Dr, tb as Dt, Yw as E, Ga as Ei, qg as En, Tp as Er, mb as Et, zC as F, li as Fi, Ag as Fn, ff as Fr, ky as Ft, BS as G, yr as Gi, Zh as Gn, kd as Gr, xy as Gt, HS as H, wr as Hi, fg as Hn, ef as Hr, _y as Ht, LC as I, ri as Ii, Og as In, pf as Ir, dy as It, jS as J, Zn as Ji, Nh as Jn, Fu as Jr, oy as Jt, PS as K, hr as Ki, Jh as Kn, yd as Kr, cy as Kt, CC as L, br as Li, Dg as Ln, mf as Lr, uy as Lt, ow as M, fi as Mi, Fg as Mn, Cf as Mr, Ly as Mt, $C as N, di as Ni, Ig as Nn, xf as Nr, Ny as Nt, Ww as O, oa as Oi, Ug as On, yp as Or, Qy as Ot, XC as P, pi as Pi, Ng as Pn, yf as Pr, My as Pt, DS as Q, Mn as Qi, Dh as Qn, bu as Qr, qv as Qt, _C as R, Sr as Ri, xg as Rn, lf as Rr, fy as Rt, sT as S, Qe as Sa, jo as Si, Zg as Sn, nm as Sr, Sb as St, $w as T, Ka as Ti, Jg as Tn, Ap as Tr, vb as Tt, US as U, Er as Ui, lg as Un, Jd as Ur, yy as Ut, qS as V, Cr as Vi, dg as Vn, rf as Vr, vy as Vt, WS as W, Dr as Wi, ng as Wn, Md as Wr, by as Wt, OS as X, Ln as Xi, jh as Xn, Au as Xr, Yv as Xt, AS as Y, Jn as Yi, Mh as Yn, Pu as Yr, Jv as Yt, kS as Z, Pn as Zi, Ah as Zn, Tu as Zr, Xv as Zt, jE as _, kt as _a, Sl as _i, o_ as _n, vm as _r, Nb as _t, qD as a, qt as aa, iu as ai, Q_ as an, uh as ar, Ix as at, cT as b, st as ba, mc as bi, $g as bn, am as br, Ab as bt, ID as c, Yt as ca, eu as ci, m_ as cn, eh as cr, Sx as ct, AD as d, Wt as da, Dl as di, d_ as dn, Gm as dr, bx as dt, Dn as ea, uu as ei, Vv as en, ph as er, mS as et, MD as f, Ht as fa, Ol as fi, t_ as fn, ym as fr, Hb as ft, gD as g, Bt as ga, wl as gi, s_ as gn, pm as gr, Lb as gt, bD as h, Xt as ha, El as hi, i_ as hn, mm as hr, Rb as ht, eO as i, mn as ia, ou as ii, lv as in, vh as ir, cS as it, fw as j, Ci as ji, Pg as jn, Df as jr, jy as jt, Uw as k, Ui as ki, Bg as kn, mp as kr, Iy as kt, FD as l, Ut as la, Jl as li, p_ as ln, Qm as lr, Tx as lt, kD as m, $t as ma, Tl as mi, r_ as mn, hm as mr, Ib as mt, sO as n, _n as na, su as ni, Tv as nn, _h as nr, pS as nt, zD as o, Jt as oa, Xl as oi, R_ as on, lh as or, xx as ot, PD as p, Gt as pa, kl as pi, n_ as pn, Sm as pr, jb as pt, MS as q, fr as qi, Hh as qn, Vu as qr, sy as qt, aO as r, hn as ra, au as ri, vv as rn, gh as rr, gS as rt, ND as s, en as sa, $l as si, S_ as sn, ah as sr, Cx as st, lO as t, Cn as ta, cu as ti, Iv as tn, mh as tr, hS as tt, jD as u, Zt as ua, Ll as ui, f_ as un, Xm as ur, wx as ut, vT as v, bt as va, gc as vi, e_ as vn, bm as vr, Mb as vt, eT as w, qa as wi, Yg as wn, Ip as wr, Cb as wt, pT as x, Q as xa, No as xi, Qg as xn, rm as xr, xb as xt, mT as y, $ as ya, hc as yi, a_ as yn, fm as yr, Pb as yt, lC as z, Tr as zi, bg as zn, cf as zr, ly as zt };
 
-//# sourceMappingURL=src-C-cT-YNh.js.map
+//# sourceMappingURL=src-Cqouheuj.js.map

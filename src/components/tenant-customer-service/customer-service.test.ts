@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
+import { createMmLocaleContext, mmLocaleKey } from '../../composables/use-locale'
 import Card from './TenantCustomerServiceCard.vue'
 import Features from '../tenant-feature-settings/TenantFeatureSettings.vue'
 import type { TenantCustomerServiceDetail, TenantCustomerServiceToggleInput } from './model'
@@ -15,6 +16,19 @@ const options = { global: { stubs: { teleport: true } } }
 const button = (wrapper: ReturnType<typeof mount>, text: string) => wrapper.findAll('button').find(item => item.text().trim() === text)!
 
 describe('shared 6MM customer service', () => {
+  it.each([
+    ['zh-CN', '管理当前白标的客服功能。'],
+    ['en-US', 'Manage customer service for this white label.'],
+  ] as const)('shows only the customer-service description in %s', async (locale, description) => {
+    const wrapper = mount(Card, {
+      props: { transport: { load: async () => state(), toggle: vi.fn() } },
+      global: { provide: { [mmLocaleKey as symbol]: createMmLocaleContext(locale) } },
+    })
+    await flushPromises()
+    expect(wrapper.get('.mm-tenant-feature-settings__card-copy p').text()).toBe(description)
+    wrapper.unmount()
+  })
+
   it('loads without writes and immediately toggles using only server scope/version', async () => {
     const toggle = vi.fn(async (_input: TenantCustomerServiceToggleInput) => ({ changed: true, detail: state({ enabled: true, entitlement_version: '4' }) }))
     const wrapper = mount(Card, { props: { transport: { load: async () => state(), toggle } } })
@@ -54,7 +68,6 @@ describe('shared 6MM customer service', () => {
     const toggle = vi.fn(async () => ({ changed: true, detail: state({ service_ready: false }) }))
     const wrapper = mount(Card, { props: { transport: { load: async () => state({ enabled: true, service_ready: false, binding_status: 'bound' }), toggle } } })
     await flushPromises()
-    expect(wrapper.text()).toContain('关闭不会停用远程客服服务')
     expect(wrapper.get('[role="switch"]').attributes('disabled')).toBeUndefined()
     await wrapper.get('[role="switch"]').trigger('click'); await flushPromises()
     expect(toggle).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }))

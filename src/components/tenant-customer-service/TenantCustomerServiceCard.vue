@@ -10,14 +10,14 @@ const props = withDefaults(defineProps<{ transport: TenantCustomerServiceTranspo
 const emit = defineEmits<{ 'state-change': [value: TenantCustomerServiceDetail | null]; 'busy-change': [value: boolean] }>()
 const { locale } = useLocale()
 const copy = computed(() => locale.value === 'en-US' ? {
-  name: '6MM Customer Service', description: 'Manage customer service for this white label. Turning it off does not suspend the remote service.',
+  name: '6MM Customer Service', description: 'Manage customer service for this white label.',
   scope: 'Effective immediately · Applies to all sites of this white label',
   loading: 'Loading…', writing: 'Processing…', enabled: 'Enabled', disabled: 'Disabled', pending: 'Needs verification', failed: 'Operation failed',
   ready: 'Customer service is not configured. Contact the platform administrator.', unsupported: 'Another provider is configured. Contact the platform administrator.',
   error: 'Could not load the customer-service status.', uncertain: 'The operation was not confirmed. Reload the status before trying again.',
   reload: 'Reload status', verify: 'Verify', readonly: 'You do not have permission to change customer service.', cooldown: 'Please wait before verifying again.',
 } : {
-  name: '6MM客服', description: '管理当前白标的客服功能；关闭不会停用远程客服服务。', scope: '即时生效 · 影响当前白标所有站点',
+  name: '6MM客服', description: '管理当前白标的客服功能。', scope: '即时生效 · 影响当前白标所有站点',
   loading: '加载中', writing: '处理中', enabled: '已启用', disabled: '已关闭', pending: '待核验', failed: '操作失败',
   ready: '客服服务未配置，请联系平台管理员。', unsupported: '已有其他客服服务商，请联系平台管理员处理。',
   error: '客服状态读取失败。', uncertain: '操作结果未确认，请先重新加载状态后核验。', reload: '重新加载状态', verify: '核验',

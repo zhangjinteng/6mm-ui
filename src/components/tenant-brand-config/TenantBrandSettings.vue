@@ -67,15 +67,16 @@ const templateId = ref<NonNullable<BrandDomainSite['template_id']>>('template-1'
 const logoUploading = ref(false), logoDarkUploading = ref(false), faviconUploading = ref(false)
 const logoText = ref('')
 const colorOverride = ref<string | null>(null)
-const templateColor = computed(() => (themes.find(theme => theme.id === templateId.value) ?? themes[0]).color)
+const templateColor = computed(() => (themes.find(theme => theme.id === templateId.value) ?? legacyDefaultTheme).color)
 const color = computed(() => colorOverride.value ?? templateColor.value)
 const validColor = computed(() => /^#[0-9A-F]{6}$/.test(color.value))
 function setColor(event: Event) { colorOverride.value = (event.target as HTMLInputElement).value.toUpperCase() }
 const uploading = computed(() => logoUploading.value || logoDarkUploading.value || faviconUploading.value)
+const legacyDefaultTheme = { id: 'template-1' as const, name: '模板1', english: 'Template 1', preview: themeOnePreview, color: '#FFB13F' }
 const themes = [
-  { id: 'template-1' as const, name: '模板1', english: 'Template 1', preview: themeOnePreview, color: '#FFB13F' },
-  { id: 'template-2' as const, name: '模板2', english: 'Template 2', preview: themeTwoPreview, color: '#B7F214' },
   { id: '6mm' as const, name: '6MM', english: '6MM', preview: sixMmPreview, color: '#0ACCAA' },
+  legacyDefaultTheme,
+  { id: 'template-2' as const, name: '模板2', english: 'Template 2', preview: themeTwoPreview, color: '#B7F214' },
 ]
 let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))

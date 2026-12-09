@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-CSHW5KH0.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-tursqgqK.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -27721,42 +27721,42 @@ var _c = ["aria-busy"], vc = {
 			switchSite: "切换站点"
 		}), d = ce(), m = G(null), h = G(!1), g = G(!1), v = G(!1), y = G(""), b = G(!1), S = G(""), D = G(""), A = G(!1), j = G(!1), M = G([]), N = x(() => {
 			let e = ["domains"];
-			return Ce.value.length && e.push("templates"), e.push("appearance"), a.email && e.push("email"), e;
-		}), P = G("domains"), F = G(!1), I = G(!1), z = G(!1), H = G("template-1"), te = G(""), ne = G(""), W = G(""), re = G(!1), q = G(!1), ie = G(!1), ae = G(""), oe = G(null), se = x(() => (_e.find((e) => e.id === H.value) ?? _e[0]).color), le = x(() => oe.value ?? se.value), de = x(() => /^#[0-9A-F]{6}$/.test(le.value));
+			return we.value.length && e.push("templates"), e.push("appearance"), a.email && e.push("email"), e;
+		}), P = G("domains"), F = G(!1), I = G(!1), z = G(!1), H = G("template-1"), te = G(""), ne = G(""), W = G(""), re = G(!1), q = G(!1), ie = G(!1), ae = G(""), oe = G(null), se = x(() => (ve.find((e) => e.id === H.value) ?? _e).color), le = x(() => oe.value ?? se.value), de = x(() => /^#[0-9A-F]{6}$/.test(le.value));
 		function X(e) {
 			oe.value = e.target.value.toUpperCase();
 		}
-		let pe = x(() => re.value || q.value || ie.value), _e = [
-			{
-				id: "template-1",
-				name: "模板1",
-				english: "Template 1",
-				preview: dc,
-				color: "#FFB13F"
-			},
-			{
-				id: "template-2",
-				name: "模板2",
-				english: "Template 2",
-				preview: fc,
-				color: "#B7F214"
-			},
+		let pe = x(() => re.value || q.value || ie.value), _e = {
+			id: "template-1",
+			name: "模板1",
+			english: "Template 1",
+			preview: dc,
+			color: "#FFB13F"
+		}, ve = [
 			{
 				id: "6mm",
 				name: "6MM",
 				english: "6MM",
 				preview: pc,
 				color: "#0ACCAA"
+			},
+			_e,
+			{
+				id: "template-2",
+				name: "模板2",
+				english: "Template 2",
+				preview: fc,
+				color: "#B7F214"
 			}
-		], ve = 0, ye, be = !1, xe = x(() => m.value?.sites.find((e) => e.site_id === S.value)), Se = x(() => xe.value?.template_id ?? "template-1"), Ce = x(() => {
+		], ye = 0, be, xe = !1, Se = x(() => m.value?.sites.find((e) => e.site_id === S.value)), Ce = x(() => Se.value?.template_id ?? "template-1"), we = x(() => {
 			if (!m.value) return [];
 			let e = m.value.selectable_template_ids;
-			return e === void 0 ? _e : _e.filter((t) => e.includes(t.id));
-		}), we = (e) => Ce.value.some((t) => t.id === e), Te = x(() => _e.filter((e) => we(e.id) || e.id === Se.value)), Ee = x(() => a.canEdit && m.value?.can_edit !== !1), De = x(() => m.value?.domain_mode === "manual"), Oe = G(!1), ke = x(() => m.value?.show_primary_domain_settings !== !1), Ae = x(() => a.fullPage && !De.value && !!a.bindingRequest), je = x(() => Ee.value && (De.value || !!a.bindingRequest)), Me = x(() => h.value || g.value || pe.value || z.value), Ne = x(() => !!xe.value && (H.value !== Se.value || oe.value !== (xe.value.color_primary ?? null) || ae.value.trim() !== (xe.value.logo_text ?? "") || ne.value !== (xe.value.logo_dark_url ?? "") || te.value !== (xe.value.logo_url ?? "") || W.value !== (xe.value.favicon_url ?? ""))), Pe = x(() => !!xe.value && (!hc(M.value, xe.value.domains) || Ne.value)), Fe = x(() => Pe.value || I.value), Ie = x(() => !!xe.value && xe.value.config_version !== "0" && xe.value.domains.length === 0), Le = x(() => xe.value?.domains.length === 0 && M.value.length === 0), Re = x(() => De.value && m.value?.can_remove_last_manual_domain === !0 && xe.value?.domains.length === 1 && xe.value.config_version !== "0" && M.value.length === 0), ze = x(() => Re.value && Ne.value ? l.value ? "Save brand changes separately before removing the last domain." : "解绑最后一个域名须单独保存，请先恢复域名并保存品牌修改。" : !Le.value && !Re.value && gc(M.value, l.value) || (de.value ? "" : l.value ? "Enter a color in #RRGGBB format." : "请输入 #RRGGBB 格式的主题色。")), Be = x(() => M.value.find((e) => e.is_primary)?.key), Ve = x(() => m.value?.sites.map((e) => ({
+			return e === void 0 ? ve : ve.filter((t) => e.includes(t.id));
+		}), Te = (e) => we.value.some((t) => t.id === e), Ee = x(() => ve.filter((e) => Te(e.id) || e.id === Ce.value)), De = x(() => a.canEdit && m.value?.can_edit !== !1), Oe = x(() => m.value?.domain_mode === "manual"), ke = G(!1), Ae = x(() => m.value?.show_primary_domain_settings !== !1), je = x(() => a.fullPage && !Oe.value && !!a.bindingRequest), Me = x(() => De.value && (Oe.value || !!a.bindingRequest)), Ne = x(() => h.value || g.value || pe.value || z.value), Pe = x(() => !!Se.value && (H.value !== Ce.value || oe.value !== (Se.value.color_primary ?? null) || ae.value.trim() !== (Se.value.logo_text ?? "") || ne.value !== (Se.value.logo_dark_url ?? "") || te.value !== (Se.value.logo_url ?? "") || W.value !== (Se.value.favicon_url ?? ""))), Fe = x(() => !!Se.value && (!hc(M.value, Se.value.domains) || Pe.value)), Ie = x(() => Fe.value || I.value), Le = x(() => !!Se.value && Se.value.config_version !== "0" && Se.value.domains.length === 0), Re = x(() => Se.value?.domains.length === 0 && M.value.length === 0), ze = x(() => Oe.value && m.value?.can_remove_last_manual_domain === !0 && Se.value?.domains.length === 1 && Se.value.config_version !== "0" && M.value.length === 0), Be = x(() => ze.value && Pe.value ? l.value ? "Save brand changes separately before removing the last domain." : "解绑最后一个域名须单独保存，请先恢复域名并保存品牌修改。" : !Re.value && !ze.value && gc(M.value, l.value) || (de.value ? "" : l.value ? "Enter a color in #RRGGBB format." : "请输入 #RRGGBB 格式的主题色。")), Ve = x(() => M.value.find((e) => e.is_primary)?.key), He = x(() => m.value?.sites.map((e) => ({
 			label: `${e.site_name} · ${e.site_id}`,
 			value: e.site_id
-		})) ?? []), He = x(() => xe.value?.domains.filter((e) => !mc(M.value).some((t) => t.domain === e.domain)).map((e) => e.domain) ?? []), Ue = x(() => {
-			let e = xe.value?.updated_at;
+		})) ?? []), Ue = x(() => Se.value?.domains.filter((e) => !mc(M.value).some((t) => t.domain === e.domain)).map((e) => e.domain) ?? []), We = x(() => {
+			let e = Se.value?.updated_at;
 			if (!e) return "—";
 			if (a.formatUpdatedAt) return a.formatUpdatedAt(e);
 			let t = new Date(e.replace(" ", "T"));
@@ -27769,69 +27769,69 @@ var _c = ["aria-busy"], vc = {
 				hour12: !1
 			}).format(t);
 		});
-		function We(e) {
-			S.value !== e.site_id && (i.value = [], Oe.value = !1), S.value = e.site_id, oe.value = e.color_primary ?? null, ae.value = e.logo_text ?? "", M.value = e.domains.map((e) => ({
+		function Ge(e) {
+			S.value !== e.site_id && (i.value = [], ke.value = !1), S.value = e.site_id, oe.value = e.color_primary ?? null, ae.value = e.logo_text ?? "", M.value = e.domains.map((e) => ({
 				...e,
-				key: ++ve,
+				key: ++ye,
 				existing: !0
 			})), H.value = e.template_id ?? "template-1", te.value = e.logo_url ?? "", ne.value = e.logo_dark_url ?? "", W.value = e.favicon_url ?? "", y.value = "";
 		}
-		async function Ge() {
-			if (!Me.value) {
-				ye?.abort(), ye = new AbortController(), h.value = !0, v.value = !1, y.value = "";
+		async function Ke() {
+			if (!Ne.value) {
+				be?.abort(), be = new AbortController(), h.value = !0, v.value = !1, y.value = "";
 				try {
-					let e = await a.load(ye.signal);
-					if (be) return;
+					let e = await a.load(be.signal);
+					if (xe) return;
 					m.value = e, N.value.includes(P.value) || (P.value = "domains");
 					let t = e.sites.find((e) => e.site_id === S.value) ?? e.sites[0];
-					t ? We(t) : (S.value = "", M.value = []);
+					t ? Ge(t) : (S.value = "", M.value = []);
 				} catch {
-					be || (v.value = !0);
+					xe || (v.value = !0);
 				} finally {
-					be || (h.value = !1);
+					xe || (h.value = !1);
 				}
 			}
 		}
-		function Ke(e) {
-			if (!(Me.value || e === S.value || !m.value?.sites.some((t) => t.site_id === e))) {
-				if (Fe.value) {
+		function qe(e) {
+			if (!(Ne.value || e === S.value || !m.value?.sites.some((t) => t.site_id === e))) {
+				if (Ie.value) {
 					D.value = e, j.value = !0;
 					return;
 				}
-				We(m.value.sites.find((t) => t.site_id === e));
+				Ge(m.value.sites.find((t) => t.site_id === e));
 			}
 		}
-		function qe() {
-			if (Me.value) return;
-			let e = m.value?.sites.find((e) => e.site_id === D.value);
-			e && We(e), j.value = !1;
-		}
 		function Je() {
-			Me.value || !Ee.value || !De.value || !xe.value || M.value.length >= 20 || M.value.push({
-				key: ++ve,
+			if (Ne.value) return;
+			let e = m.value?.sites.find((e) => e.site_id === D.value);
+			e && Ge(e), j.value = !1;
+		}
+		function Ye() {
+			Ne.value || !De.value || !Oe.value || !Se.value || M.value.length >= 20 || M.value.push({
+				key: ++ye,
 				domain: "",
 				is_primary: !M.value.length,
 				existing: !1
 			});
 		}
-		function Ye(e) {
-			Me.value || !je.value || M.value.forEach((t) => {
+		function Xe(e) {
+			Ne.value || !Me.value || M.value.forEach((t) => {
 				t.is_primary = t.key === e;
 			});
 		}
-		function Xe(e) {
-			Me.value || !je.value || (M.value = M.value.filter((t) => t.key !== e));
-		}
-		function Ze() {
-			!Me.value && xe.value && We(xe.value);
+		function Ze(e) {
+			Ne.value || !Me.value || (M.value = M.value.filter((t) => t.key !== e));
 		}
 		function Qe() {
-			Me.value || !Ee.value || !Pe.value || ze.value || v.value || (A.value = !0);
+			!Ne.value && Se.value && Ge(Se.value);
 		}
-		async function $e() {
-			if (Me.value || !Ee.value || !Pe.value || ze.value || !xe.value || v.value) return;
+		function $e() {
+			Ne.value || !De.value || !Fe.value || Be.value || v.value || (A.value = !0);
+		}
+		async function et() {
+			if (Ne.value || !De.value || !Fe.value || Be.value || !Se.value || v.value) return;
 			g.value = !0, y.value = "", b.value = !1;
-			let e = xe.value, t = mc(M.value), n = H.value !== Se.value, r = e.brand_revision ? {
+			let e = Se.value, t = mc(M.value), n = H.value !== Ce.value, r = e.brand_revision ? {
 				expected_brand_revision: e.brand_revision,
 				...n ? { template_id: H.value } : {},
 				logo_url: te.value || null,
@@ -27846,56 +27846,56 @@ var _c = ["aria-busy"], vc = {
 					expected_revision: e.revision,
 					expected_config_version: e.config_version,
 					domains: t,
-					...Re.value ? { confirm_remove_last_domain: !0 } : r
+					...ze.value ? { confirm_remove_last_domain: !0 } : r
 				});
-				if (be) return;
+				if (xe) return;
 				i.config_version && (e.config_version = i.config_version), e.domains = t, i.revision && (e.revision = i.revision), i.brand_revision && (e.brand_revision = i.brand_revision), e.color_primary = oe.value, e.logo_text = ae.value.trim() || null, n && (e.template_id = H.value), Object.assign(e, {
 					logo_url: te.value || null,
 					logo_dark_url: ne.value || null,
 					favicon_url: W.value || null
-				}), i.changed && (e.updated_at = i.updated_at ?? (/* @__PURE__ */ new Date()).toISOString()), We(e), A.value = !1, a.fullPage && Bt.success(l.value ? "Saved successfully" : "保存成功"), o("saved");
+				}), i.changed && (e.updated_at = i.updated_at ?? (/* @__PURE__ */ new Date()).toISOString()), Ge(e), A.value = !1, a.fullPage && Bt.success(l.value ? "Saved successfully" : "保存成功"), o("saved");
 			} catch (e) {
-				if (!be) {
+				if (!xe) {
 					let t = e?.response?.data?.msg;
 					y.value = typeof t == "string" ? `${t} ${u.value.saveFailed}` : u.value.saveFailed, a.fullPage && Bt.error(l.value ? "Save failed. Please try again." : "保存失败，请重试"), A.value = !1;
 				}
 			} finally {
-				be || (g.value = !1);
+				xe || (g.value = !1);
 			}
 		}
-		async function et(e, t) {
-			if (!a.uploadImage || !xe.value || !Ee.value) throw Error("当前站点不支持图片上传");
-			return a.uploadImage(xe.value.site_id, e, t);
+		async function tt(e, t) {
+			if (!a.uploadImage || !Se.value || !De.value) throw Error("当前站点不支持图片上传");
+			return a.uploadImage(Se.value.site_id, e, t);
 		}
-		async function tt(e) {
-			if (Me.value) return;
+		async function Q(e) {
+			if (Ne.value) return;
 			let t = e.currentTarget.parentElement, n = e.key === "ArrowLeft" ? -1 : 1;
-			Q(N.value[(N.value.indexOf(P.value) + n + N.value.length) % N.value.length]), await L(), t?.querySelector("[aria-selected=\"true\"]")?.focus();
-		}
-		function Q(e) {
-			Me.value || !N.value.includes(e) || (P.value = e, e === "email" && (F.value = !0));
+			nt(N.value[(N.value.indexOf(P.value) + n + N.value.length) % N.value.length]), await L(), t?.querySelector("[aria-selected=\"true\"]")?.focus();
 		}
 		function nt(e) {
-			xe.value && xe.value.site_id === e.site_id && (xe.value.config_version = e.publication_version);
+			Ne.value || !N.value.includes(e) || (P.value = e, e === "email" && (F.value = !0));
 		}
 		function rt(e) {
+			Se.value && Se.value.site_id === e.site_id && (Se.value.config_version = e.publication_version);
+		}
+		function it(e) {
 			let t = e;
 			b.value = !0, y.value = t?.response?.data?.msg || t?.message || "图片上传失败，请重试";
 		}
-		function it(e) {
-			(Fe.value || pe.value) && (e.preventDefault(), e.returnValue = "");
+		function at(e) {
+			(Ie.value || pe.value) && (e.preventDefault(), e.returnValue = "");
 		}
 		return ee(() => {
-			window.addEventListener("beforeunload", it), Ge();
+			window.addEventListener("beforeunload", at), Ke();
 		}), V(() => {
-			be = !0, ye?.abort(), window.removeEventListener("beforeunload", it);
+			xe = !0, be?.abort(), window.removeEventListener("beforeunload", at);
 		}), n({
-			hasUnsavedChanges: Fe,
-			isSaving: Me
+			hasUnsavedChanges: Ie,
+			isSaving: Ne
 		}), (n, r) => (U(), T("section", {
 			class: R(["mm-tenant-brand-settings", { "is-page": e.fullPage }]),
 			"data-mm-component": "tenant-brand-settings",
-			"aria-busy": Me.value
+			"aria-busy": Ne.value
 		}, [
 			e.fullPage ? (U(), T("header", vc, [
 				E("span", yc, [k(Y(c), {
@@ -27906,7 +27906,7 @@ var _c = ["aria-busy"], vc = {
 				E("div", bc, [E("span", null, [k(Y(c), {
 					name: "clock",
 					size: 12
-				}), O(J(u.value.updated), 1)]), E("time", null, J(Ue.value), 1)])
+				}), O(J(u.value.updated), 1)]), E("time", null, J(We.value), 1)])
 			])) : w("", !0),
 			E("div", {
 				class: "mm-tenant-brand-settings__tabs",
@@ -27920,9 +27920,9 @@ var _c = ["aria-busy"], vc = {
 				"aria-selected": P.value === e,
 				"aria-controls": `${Y(d)}-panel`,
 				tabindex: P.value === e ? 0 : -1,
-				disabled: Me.value,
-				onClick: (t) => Q(e),
-				onKeydown: [he(ge(tt, ["prevent"]), ["right"]), he(ge(tt, ["prevent"]), ["left"])]
+				disabled: Ne.value,
+				onClick: (t) => nt(e),
+				onKeydown: [he(ge(Q, ["prevent"]), ["right"]), he(ge(Q, ["prevent"]), ["left"])]
 			}, [
 				k(Y(c), {
 					name: e === "domains" ? "globe" : e === "templates" ? "layout-dashboard" : e === "email" ? "mail" : "image",
@@ -27943,16 +27943,16 @@ var _c = ["aria-busy"], vc = {
 			}, [h.value ? (U(), C(Y(f), {
 				key: 0,
 				text: u.value.loading
-			}, null, 8, ["text"])) : v.value ? (U(), T("div", Tc, [E("p", null, J(u.value.loadFailed), 1), k(Y($), { onClick: Ge }, {
+			}, null, 8, ["text"])) : v.value ? (U(), T("div", Tc, [E("p", null, J(u.value.loadFailed), 1), k(Y($), { onClick: Ke }, {
 				default: Z(() => [O(J(u.value.reload), 1)]),
 				_: 1
 			})])) : m.value ? (U(), T("div", Ec, [
-				me(E("div", Dc, [E("h3", null, J(u.value.titleDomains), 1), Ee.value && xe.value && De.value ? (U(), C(Y($), {
+				me(E("div", Dc, [E("h3", null, J(u.value.titleDomains), 1), De.value && Se.value && Oe.value ? (U(), C(Y($), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
-					disabled: Me.value || M.value.length >= 20,
-					onClick: Je
+					disabled: Ne.value || M.value.length >= 20,
+					onClick: Ye
 				}, {
 					icon: Z(() => [k(Y(c), {
 						name: "plus",
@@ -27963,10 +27963,10 @@ var _c = ["aria-busy"], vc = {
 				}, 8, ["disabled"])) : w("", !0)], 512), [[fe, P.value === "domains"]]),
 				m.value.sites.length > 1 ? (U(), T("label", Oc, [E("span", null, J(u.value.site), 1), k(Y(fr), {
 					"model-value": S.value,
-					options: Ve.value,
+					options: He.value,
 					"aria-label": u.value.site,
-					disabled: Me.value,
-					"onUpdate:modelValue": r[0] ||= (e) => Ke(String(e))
+					disabled: Ne.value,
+					"onUpdate:modelValue": r[0] ||= (e) => qe(String(e))
 				}, null, 8, [
 					"model-value",
 					"options",
@@ -27974,18 +27974,18 @@ var _c = ["aria-busy"], vc = {
 					"disabled"
 				])])) : w("", !0),
 				m.value.sites.length ? (U(), T(_, { key: 2 }, [
-					!De.value && e.bindingRequest && xe.value && P.value === "domains" ? (U(), C(uc, {
+					!Oe.value && e.bindingRequest && Se.value && P.value === "domains" ? (U(), C(uc, {
 						key: S.value,
 						"site-id": S.value,
 						request: e.bindingRequest,
-						editable: Ee.value,
-						disabled: Me.value || Fe.value,
+						editable: De.value,
+						disabled: Ne.value || Ie.value,
 						english: l.value,
 						"save-quota": e.saveDomainQuota,
-						published: xe.value.domains.map((e) => e.domain),
-						"config-version": xe.value.config_version,
+						published: Se.value.domains.map((e) => e.domain),
+						"config-version": Se.value.config_version,
 						onUpdated: r[1] ||= (e) => i.value = e,
-						onPublication: Ge
+						onPublication: Ke
 					}, null, 8, [
 						"site-id",
 						"request",
@@ -27996,28 +27996,28 @@ var _c = ["aria-busy"], vc = {
 						"published",
 						"config-version"
 					])) : w("", !0),
-					ze.value && P.value === "domains" ? (U(), T("p", Ac, J(ze.value), 1)) : w("", !0),
-					!M.value.length && (Ie.value || !i.value.length) && P.value === "domains" ? (U(), T("p", jc, J(Ie.value ? l.value ? "No domain bound" : "未绑定域名" : u.value.empty), 1)) : w("", !0),
-					ke.value && Ae.value && M.value.length && Ee.value && P.value === "domains" ? (U(), C(Y($), {
+					Be.value && P.value === "domains" ? (U(), T("p", Ac, J(Be.value), 1)) : w("", !0),
+					!M.value.length && (Le.value || !i.value.length) && P.value === "domains" ? (U(), T("p", jc, J(Le.value ? l.value ? "No domain bound" : "未绑定域名" : u.value.empty), 1)) : w("", !0),
+					Ae.value && je.value && M.value.length && De.value && P.value === "domains" ? (U(), C(Y($), {
 						key: 3,
 						size: "sm",
-						"aria-expanded": Oe.value,
-						onClick: r[2] ||= (e) => Oe.value = !Oe.value
+						"aria-expanded": ke.value,
+						onClick: r[2] ||= (e) => ke.value = !ke.value
 					}, {
 						default: Z(() => [O(J(l.value ? "Primary domain settings" : "主域名设置"), 1)]),
 						_: 1
 					}, 8, ["aria-expanded"])) : w("", !0),
-					ke.value ? me((U(), T("fieldset", {
+					Ae.value ? me((U(), T("fieldset", {
 						key: 4,
 						class: "mm-tenant-brand-settings__domains",
-						disabled: Me.value || !Ee.value
+						disabled: Ne.value || !De.value
 					}, [E("legend", Nc, J(u.value.titleDomains), 1), E("div", Pc, [E("table", {
 						class: "brand-domain-table",
 						"aria-label": u.value.titleDomains
 					}, [E("thead", null, [E("tr", null, [
 						E("th", null, J(u.value.tab), 1),
 						E("th", null, J(l.value ? "Role" : "域名角色"), 1),
-						je.value ? (U(), T("th", Ic, J(l.value ? "Actions" : "操作"), 1)) : w("", !0)
+						Me.value ? (U(), T("th", Ic, J(l.value ? "Actions" : "操作"), 1)) : w("", !0)
 					])]), E("tbody", null, [(U(!0), T(_, null, K(M.value, (e, n) => (U(), T("tr", {
 						key: e.key,
 						class: "mm-tenant-brand-settings__row"
@@ -28028,8 +28028,8 @@ var _c = ["aria-busy"], vc = {
 							"aria-label": `${u.value.address} ${n + 1}`,
 							placeholder: "trade.example.com",
 							maxlength: 254,
-							readonly: !Ee.value || !De.value,
-							disabled: Me.value || !Ee.value
+							readonly: !De.value || !Oe.value,
+							disabled: Ne.value || !De.value
 						}, {
 							prefix: Z(() => [k(Y(c), {
 								name: "globe",
@@ -28047,11 +28047,11 @@ var _c = ["aria-busy"], vc = {
 							button: "",
 							size: "sm",
 							name: `${Y(d)}-primary-domain`,
-							"model-value": Be.value,
+							"model-value": Ve.value,
 							value: e.key,
-							disabled: Me.value || !je.value,
+							disabled: Ne.value || !Me.value,
 							"aria-label": `${u.value.setPrimary} ${e.domain || n + 1}`,
-							"onUpdate:modelValue": (t) => Ye(e.key)
+							"onUpdate:modelValue": (t) => Xe(e.key)
 						}, {
 							default: Z(() => [O(J(e.is_primary ? u.value.primary : u.value.backup), 1)]),
 							_: 2
@@ -28063,14 +28063,14 @@ var _c = ["aria-busy"], vc = {
 							"aria-label",
 							"onUpdate:modelValue"
 						])])]),
-						je.value ? (U(), T("td", zc, [je.value && (De.value || !i.value.includes(e.domain)) ? (U(), C(Y($), {
+						Me.value ? (U(), T("td", zc, [Me.value && (Oe.value || !i.value.includes(e.domain)) ? (U(), C(Y($), {
 							key: 0,
 							class: "mm-tenant-brand-settings__delete",
 							"icon-only": "",
 							"aria-label": `${u.value.remove} ${e.domain || n + 1}`,
 							title: u.value.remove,
-							disabled: Me.value,
-							onClick: (t) => Xe(e.key)
+							disabled: Ne.value,
+							onClick: (t) => Ze(e.key)
 						}, {
 							default: Z(() => [k(Y(c), {
 								name: "trash-2",
@@ -28083,11 +28083,11 @@ var _c = ["aria-busy"], vc = {
 							"disabled",
 							"onClick"
 						])) : w("", !0)])) : w("", !0)
-					]))), 128))])], 8, Fc)])], 8, Mc)), [[fe, P.value === "domains" && M.value.length && (!Ae.value || Oe.value)]]) : w("", !0),
-					Ce.value.length ? me((U(), T("div", Bc, [E("fieldset", {
+					]))), 128))])], 8, Fc)])], 8, Mc)), [[fe, P.value === "domains" && M.value.length && (!je.value || ke.value)]]) : w("", !0),
+					we.value.length ? me((U(), T("div", Bc, [E("fieldset", {
 						class: "mm-tenant-brand-settings__themes",
-						disabled: Me.value || !Ee.value || !xe.value?.brand_revision
-					}, [E("legend", null, J(l.value ? "Website template" : "网站模板"), 1), E("div", Hc, [(U(!0), T(_, null, K(Te.value, (e) => (U(), T("label", {
+						disabled: Ne.value || !De.value || !Se.value?.brand_revision
+					}, [E("legend", null, J(l.value ? "Website template" : "网站模板"), 1), E("div", Hc, [(U(!0), T(_, null, K(Ee.value, (e) => (U(), T("label", {
 						key: e.id,
 						class: R(["mm-tenant-brand-settings__theme", { "is-selected": H.value === e.id }])
 					}, [
@@ -28103,7 +28103,7 @@ var _c = ["aria-busy"], vc = {
 								type: "radio",
 								name: `${Y(d)}-theme`,
 								value: e.id,
-								disabled: !we(e.id)
+								disabled: !Te(e.id)
 							}, null, 8, Wc), [[ue, H.value]]),
 							E("strong", null, J(l.value ? e.english : e.name), 1),
 							H.value === e.id ? (U(), C(Y(c), {
@@ -28112,7 +28112,7 @@ var _c = ["aria-busy"], vc = {
 								size: 16
 							})) : w("", !0)
 						]),
-						we(e.id) ? w("", !0) : (U(), T("small", Gc, J(l.value ? "Currently in use · No longer selectable" : "当前使用 · 不可重新选择"), 1))
+						Te(e.id) ? w("", !0) : (U(), T("small", Gc, J(l.value ? "Currently in use · No longer selectable" : "当前使用 · 不可重新选择"), 1))
 					], 2))), 128))])], 8, Vc)], 512)), [[fe, P.value === "templates"]]) : w("", !0),
 					me(E("div", Kc, [
 						E("section", {
@@ -28123,7 +28123,7 @@ var _c = ["aria-busy"], vc = {
 							E("p", Jc, [O(J(l.value ? "Template default" : "当前模板默认色") + " · ", 1), E("code", null, J(se.value), 1)]),
 							E("fieldset", {
 								class: "mm-brand-color",
-								disabled: Me.value || !Ee.value || !xe.value?.brand_revision
+								disabled: Ne.value || !De.value || !Se.value?.brand_revision
 							}, [E("div", Xc, [E("input", {
 								type: "color",
 								"aria-label": l.value ? "Pick a color" : "选择主题色",
@@ -28138,7 +28138,7 @@ var _c = ["aria-busy"], vc = {
 								onInput: X
 							}, null, 40, Qc)]), k(Y($), {
 								size: "sm",
-								disabled: oe.value === null || Me.value || !Ee.value,
+								disabled: oe.value === null || Ne.value || !De.value,
 								onClick: r[4] ||= (e) => oe.value = null
 							}, {
 								default: Z(() => [O(J(l.value ? "Use template default" : "恢复模板默认色"), 1)]),
@@ -28156,7 +28156,7 @@ var _c = ["aria-busy"], vc = {
 							key: 1,
 							name: "globe",
 							size: 13
-						})), E("span", null, J(xe.value?.site_name), 1)])]), E("div", al, [te.value ? (U(), T("div", ol, [E("img", {
+						})), E("span", null, J(Se.value?.site_name), 1)])]), E("div", al, [te.value ? (U(), T("div", ol, [E("img", {
 							src: te.value,
 							alt: "Logo"
 						}, null, 8, sl), ae.value.trim() ? (U(), T("span", {
@@ -28175,11 +28175,11 @@ var _c = ["aria-busy"], vc = {
 								modelValue: te.value,
 								"onUpdate:modelValue": r[5] ||= (e) => te.value = e,
 								label: l.value ? "Website logo" : "网站 Logo",
-								disabled: Me.value || !Ee.value || !a.uploadImage || !xe.value?.brand_revision,
-								upload: et,
+								disabled: Ne.value || !De.value || !a.uploadImage || !Se.value?.brand_revision,
+								upload: tt,
 								onBusyChange: r[6] ||= (e) => re.value = e,
 								onStart: r[7] ||= (e) => y.value = "",
-								onError: rt
+								onError: it
 							}, null, 8, [
 								"modelValue",
 								"label",
@@ -28191,11 +28191,11 @@ var _c = ["aria-busy"], vc = {
 								modelValue: ne.value,
 								"onUpdate:modelValue": r[8] ||= (e) => ne.value = e,
 								label: l.value ? "Dark theme logo" : "深色主题 Logo",
-								disabled: Me.value || !Ee.value || !a.uploadImage || !xe.value?.brand_revision,
-								upload: et,
+								disabled: Ne.value || !De.value || !a.uploadImage || !Se.value?.brand_revision,
+								upload: tt,
 								onBusyChange: r[9] ||= (e) => q.value = e,
 								onStart: r[10] ||= (e) => y.value = "",
-								onError: rt
+								onError: it
 							}, null, 8, [
 								"modelValue",
 								"label",
@@ -28205,7 +28205,7 @@ var _c = ["aria-busy"], vc = {
 								modelValue: ae.value,
 								"onUpdate:modelValue": r[11] ||= (e) => ae.value = e,
 								maxlength: 64,
-								disabled: Me.value || !Ee.value || !xe.value?.brand_revision,
+								disabled: Ne.value || !De.value || !Se.value?.brand_revision,
 								placeholder: l.value ? "Leave blank for logo only" : "留空时只显示 Logo"
 							}, null, 8, [
 								"modelValue",
@@ -28220,11 +28220,11 @@ var _c = ["aria-busy"], vc = {
 								modelValue: W.value,
 								"onUpdate:modelValue": r[12] ||= (e) => W.value = e,
 								label: l.value ? "Browser tab icon" : "浏览器标签页图标",
-								disabled: Me.value || !Ee.value || !a.uploadImage || !xe.value?.brand_revision,
-								upload: et,
+								disabled: Ne.value || !De.value || !a.uploadImage || !Se.value?.brand_revision,
+								upload: tt,
 								onBusyChange: r[13] ||= (e) => ie.value = e,
 								onStart: r[14] ||= (e) => y.value = "",
-								onError: rt
+								onError: it
 							}, null, 8, [
 								"modelValue",
 								"label",
@@ -28234,17 +28234,17 @@ var _c = ["aria-busy"], vc = {
 						E("p", gl, [k(Y(c), {
 							name: "globe",
 							size: 14
-						}), O(J(Le.value && xe.value?.config_version === "0" ? l.value ? "Saved as a draft until the first domain is connected." : "可先保存草稿，接入首个域名后生效。" : l.value ? "Changes take effect after saving and apply to all domains of this site." : "保存配置后生效，同一站点的所有域名共用。"), 1)])
+						}), O(J(Re.value && Se.value?.config_version === "0" ? l.value ? "Saved as a draft until the first domain is connected." : "可先保存草稿，接入首个域名后生效。" : l.value ? "Changes take effect after saving and apply to all domains of this site." : "保存配置后生效，同一站点的所有域名共用。"), 1)])
 					], 512), [[fe, P.value === "appearance"]]),
-					a.email && F.value && xe.value ? me((U(), C(Wo, {
+					a.email && F.value && Se.value ? me((U(), C(Wo, {
 						key: 6,
-						"site-id": xe.value.site_id,
+						"site-id": Se.value.site_id,
 						adapter: a.email,
-						"can-edit": Ee.value,
+						"can-edit": De.value,
 						onState: r[15] ||= (e) => {
 							I.value = e.dirty, z.value = e.busy;
 						},
-						onSaved: nt
+						onSaved: rt
 					}, null, 8, [
 						"site-id",
 						"adapter",
@@ -28253,45 +28253,45 @@ var _c = ["aria-busy"], vc = {
 				], 64)) : (U(), T("p", kc, J(u.value.emptySites), 1))
 			])) : w("", !0)], 8, wc),
 			P.value === "email" ? e.fullPage ? w("", !0) : (U(), T("footer", bl, [k(Y($), {
-				disabled: Me.value,
+				disabled: Ne.value,
 				onClick: r[17] ||= (e) => o("close")
 			}, {
 				default: Z(() => [O(J(u.value.close), 1)]),
 				_: 1
 			}, 8, ["disabled"])])) : (U(), T("footer", _l, [
 				y.value && (!e.fullPage || b.value) ? (U(), T("span", vl, J(y.value), 1)) : (U(), T("span", yl, [k(Y(c), {
-					name: Fe.value ? "alert" : "circle-check",
+					name: Ie.value ? "alert" : "circle-check",
 					size: 14
-				}, null, 8, ["name"]), O(J(Ee.value ? Fe.value ? u.value.dirty : u.value.saved : u.value.readonly), 1)])),
+				}, null, 8, ["name"]), O(J(De.value ? Ie.value ? u.value.dirty : u.value.saved : u.value.readonly), 1)])),
 				y.value ? (U(), C(Y($), {
 					key: 2,
-					disabled: Me.value,
-					onClick: Ge
+					disabled: Ne.value,
+					onClick: Ke
 				}, {
 					default: Z(() => [O(J(u.value.discardReload), 1)]),
 					_: 1
 				}, 8, ["disabled"])) : w("", !0),
 				e.fullPage ? (U(), C(Y($), {
 					key: 3,
-					disabled: Me.value || !Pe.value || !Ee.value,
-					onClick: Ze
+					disabled: Ne.value || !Fe.value || !De.value,
+					onClick: Qe
 				}, {
 					default: Z(() => [O(J(u.value.discard), 1)]),
 					_: 1
 				}, 8, ["disabled"])) : (U(), C(Y($), {
 					key: 4,
-					disabled: Me.value,
+					disabled: Ne.value,
 					onClick: r[16] ||= (e) => o("close")
 				}, {
-					default: Z(() => [O(J(Ee.value ? u.value.cancel : u.value.close), 1)]),
+					default: Z(() => [O(J(De.value ? u.value.cancel : u.value.close), 1)]),
 					_: 1
 				}, 8, ["disabled"])),
-				Ee.value ? (U(), C(Y($), {
+				De.value ? (U(), C(Y($), {
 					key: 5,
 					variant: "primary",
 					loading: g.value,
-					disabled: Me.value || !xe.value || !Pe.value || !!ze.value || v.value,
-					onClick: Qe
+					disabled: Ne.value || !Se.value || !Fe.value || !!Be.value || v.value,
+					onClick: $e
 				}, {
 					icon: Z(() => [k(Y(c), {
 						name: "save",
@@ -28313,7 +28313,7 @@ var _c = ["aria-busy"], vc = {
 					_: 1
 				}), k(Y($), {
 					variant: "primary",
-					onClick: qe
+					onClick: Je
 				}, {
 					default: Z(() => [O(J(u.value.switchSite), 1)]),
 					_: 1
@@ -28340,12 +28340,12 @@ var _c = ["aria-busy"], vc = {
 					variant: "primary",
 					loading: g.value,
 					disabled: g.value,
-					onClick: $e
+					onClick: et
 				}, {
 					default: Z(() => [O(J(u.value.confirmSave), 1)]),
 					_: 1
 				}, 8, ["loading", "disabled"])]),
-				default: Z(() => [E("p", null, J(Re.value ? l.value ? "Remove the last domain? The site will be kept, but visitors will no longer be able to access it through this domain." : "确认解绑最后一个域名？站点会保留，但用户将无法通过该域名访问。" : u.value.confirmText), 1), He.value.length ? (U(), T("div", xl, [E("strong", null, J(u.value.removed), 1), (U(!0), T(_, null, K(He.value, (e) => (U(), T("span", { key: e }, J(e), 1))), 128))])) : w("", !0)]),
+				default: Z(() => [E("p", null, J(ze.value ? l.value ? "Remove the last domain? The site will be kept, but visitors will no longer be able to access it through this domain." : "确认解绑最后一个域名？站点会保留，但用户将无法通过该域名访问。" : u.value.confirmText), 1), Ue.value.length ? (U(), T("div", xl, [E("strong", null, J(u.value.removed), 1), (U(!0), T(_, null, K(Ue.value, (e) => (U(), T("span", { key: e }, J(e), 1))), 128))])) : w("", !0)]),
 				_: 1
 			}, 8, [
 				"modelValue",
@@ -58774,4 +58774,4 @@ var LD = { class: "history-page" }, RD = { class: "history-page__close" }, zD = 
 //#endregion
 export { CS as $, kn as $i, Eh as $n, du as $r, Hv as $t, Iw as A, zi as Ai, zg as An, Of as Ar, Py as At, JS as B, xr as Bi, ug as Bn, of as Br, gy as Bt, oT as C, Ze as Ca, Eo as Ci, Xg as Cn, Rp as Cr, wb as Ct, Jw as D, sa as Di, Kg as Dn, xp as Dr, tb as Dt, Yw as E, Ga as Ei, qg as En, Tp as Er, mb as Et, zC as F, li as Fi, Ag as Fn, ff as Fr, ky as Ft, BS as G, yr as Gi, Zh as Gn, kd as Gr, xy as Gt, HS as H, wr as Hi, fg as Hn, ef as Hr, _y as Ht, LC as I, ri as Ii, Og as In, pf as Ir, dy as It, jS as J, Zn as Ji, Nh as Jn, Fu as Jr, oy as Jt, PS as K, hr as Ki, Jh as Kn, yd as Kr, cy as Kt, CC as L, br as Li, Dg as Ln, mf as Lr, uy as Lt, ow as M, fi as Mi, Fg as Mn, Cf as Mr, Ly as Mt, $C as N, di as Ni, Ig as Nn, xf as Nr, Ny as Nt, Ww as O, oa as Oi, Ug as On, yp as Or, Qy as Ot, XC as P, pi as Pi, Ng as Pn, yf as Pr, My as Pt, DS as Q, Mn as Qi, Dh as Qn, bu as Qr, qv as Qt, _C as R, Sr as Ri, xg as Rn, lf as Rr, fy as Rt, sT as S, Qe as Sa, jo as Si, Zg as Sn, nm as Sr, Sb as St, $w as T, Ka as Ti, Jg as Tn, Ap as Tr, vb as Tt, US as U, Er as Ui, lg as Un, Jd as Ur, yy as Ut, qS as V, Cr as Vi, dg as Vn, rf as Vr, vy as Vt, WS as W, Dr as Wi, ng as Wn, Md as Wr, by as Wt, OS as X, Ln as Xi, jh as Xn, Au as Xr, Yv as Xt, AS as Y, Jn as Yi, Mh as Yn, Pu as Yr, Jv as Yt, kS as Z, Pn as Zi, Ah as Zn, Tu as Zr, Xv as Zt, jE as _, kt as _a, Sl as _i, o_ as _n, vm as _r, Nb as _t, qD as a, qt as aa, iu as ai, Q_ as an, uh as ar, Ix as at, cT as b, st as ba, mc as bi, $g as bn, am as br, Ab as bt, ID as c, Yt as ca, eu as ci, m_ as cn, eh as cr, Sx as ct, AD as d, Wt as da, Dl as di, d_ as dn, Gm as dr, bx as dt, Dn as ea, uu as ei, Vv as en, ph as er, mS as et, MD as f, Ht as fa, Ol as fi, t_ as fn, ym as fr, Hb as ft, gD as g, Bt as ga, wl as gi, s_ as gn, pm as gr, Lb as gt, bD as h, Xt as ha, El as hi, i_ as hn, mm as hr, Rb as ht, eO as i, mn as ia, ou as ii, lv as in, vh as ir, cS as it, fw as j, Ci as ji, Pg as jn, Df as jr, jy as jt, Uw as k, Ui as ki, Bg as kn, mp as kr, Iy as kt, FD as l, Ut as la, Jl as li, p_ as ln, Qm as lr, Tx as lt, kD as m, $t as ma, Tl as mi, r_ as mn, hm as mr, Ib as mt, sO as n, _n as na, su as ni, Tv as nn, _h as nr, pS as nt, zD as o, Jt as oa, Xl as oi, R_ as on, lh as or, xx as ot, PD as p, Gt as pa, kl as pi, n_ as pn, Sm as pr, jb as pt, MS as q, fr as qi, Hh as qn, Vu as qr, sy as qt, aO as r, hn as ra, au as ri, vv as rn, gh as rr, gS as rt, ND as s, en as sa, $l as si, S_ as sn, ah as sr, Cx as st, lO as t, Cn as ta, cu as ti, Iv as tn, mh as tr, hS as tt, jD as u, Zt as ua, Ll as ui, f_ as un, Xm as ur, wx as ut, vT as v, bt as va, gc as vi, e_ as vn, bm as vr, Mb as vt, eT as w, qa as wi, Yg as wn, Ip as wr, Cb as wt, pT as x, Q as xa, No as xi, Qg as xn, rm as xr, xb as xt, mT as y, $ as ya, hc as yi, a_ as yn, fm as yr, Pb as yt, lC as z, Tr as zi, bg as zn, cf as zr, ly as zt };
 
-//# sourceMappingURL=src-Cqouheuj.js.map
+//# sourceMappingURL=src-BXcygVTn.js.map

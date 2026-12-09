@@ -203,7 +203,7 @@ describe('shared tenant brand settings', () => {
       expect(wrapper.findAll('.mm-tenant-brand-settings__theme img')).toHaveLength(3)
       expect(wrapper.get('.mm-tenant-brand-settings__themes').isVisible()).toBe(true)
       expect(wrapper.get('.mm-tenant-brand-settings__themes legend').text()).toBe('网站模板')
-      expect(wrapper.findAll('.mm-tenant-brand-settings__theme strong').map(label => label.text())).toEqual(['模板1', '模板2', '6MM'])
+      expect(wrapper.findAll('.mm-tenant-brand-settings__theme strong').map(label => label.text())).toEqual(['6MM', '模板1', '模板2'])
       expect(wrapper.get('.mm-tenant-brand-settings__image-grid').isVisible()).toBe(false)
       await wrapper.get('input[value="template-2"]').setValue(true)
       await button(wrapper, '品牌外观').trigger('click')

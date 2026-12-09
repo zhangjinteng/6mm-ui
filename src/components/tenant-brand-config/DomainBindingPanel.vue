@@ -135,7 +135,11 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       <table class="brand-domain-table" :aria-label="t('已配置及接入中的域名','Configured and onboarding domains')">
         <thead><tr><th>{{t('域名','Domain')}}</th><th>{{t('类型','Type')}}</th><th>{{t('状态','Status')}}</th><th>{{t('操作','Actions')}}</th></tr></thead>
         <tbody v-for="r in displayRows" :key="r.domain">
-          <tr><td><span class="brand-domain-name"><MmIcon name="globe" :size="16"/><strong>{{r.domain}}</strong></span></td>
+          <tr><td><span class="brand-domain-name"><MmIcon name="globe" :size="16"/>
+            <a v-if="!r.domain.includes('*') && hostnameKind(r.domain)" :href="'https://'+r.domain" target="_blank"
+              rel="noopener noreferrer" :title="t('在新标签页打开域名','Open domain in a new tab')"><strong>{{r.domain}}</strong></a>
+            <strong v-else>{{r.domain}}</strong>
+          </span></td>
             <td>{{domainType(r.domain)}}</td>
             <td><span class="brand-domain-badge" :class="{'is-active':r.status==='active','is-waiting':r.status==='waiting_for_dns','is-error':r.error||r.retryable}">{{title(r.status)}}</span></td>
             <td><button v-if="hasDetails(r)" type="button" class="brand-domain-manage" aria-haspopup="dialog" @click="selectDomain(r.domain)">

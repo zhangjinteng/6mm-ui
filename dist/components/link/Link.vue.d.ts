@@ -16,8 +16,8 @@ declare const __VLS_base: import('vue').DefineComponent<LinkProps, {}, {}, {}, {
     underline: import('./types').LinkUnderline;
     target: string;
     href: string;
-    external: boolean;
     rel: string;
+    external: boolean;
     tone: import('./types').LinkTone;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

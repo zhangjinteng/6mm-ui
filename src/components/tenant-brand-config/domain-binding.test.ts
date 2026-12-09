@@ -4,6 +4,26 @@ import DomainBindingPanel from './DomainBindingPanel.vue'
 import type { DomainBindingRequest } from './model'
 
 describe('shared domain onboarding', () => {
+  it('links concrete domains to HTTPS in a new tab without changing management', async () => {
+    const request = vi.fn<DomainBindingRequest>(async () => ({
+      bindings: [{ domain: 'shop.example.com', status: 'active', dnsRecords: [] }]
+    }))
+    const w = mount(DomainBindingPanel, { global: { stubs: { teleport: true } }, props: {
+      siteId: '10', request, editable: true, english: false, disabled: false,
+      published: ['legacy.example.com', '*.example.com', 'example.com/path']
+    } })
+    try {
+      await flushPromises()
+      const links = w.findAll('tbody a')
+      expect(links.map(link => [link.text(), link.attributes('href'), link.attributes('target'), link.attributes('rel')]))
+        .toEqual(['shop.example.com', 'legacy.example.com'].map(host => [
+          host, 'https://' + host, '_blank', 'noopener noreferrer'
+        ]))
+      await w.get('tbody button').trigger('click')
+      expect(w.get('[role="dialog"]').text()).toContain('shop.example.com')
+      expect(request).toHaveBeenCalledTimes(1)
+    } finally { w.unmount() }
+  })
   it.each([0,3])('rejects root domain input without consuming quota (used: %i)',async used=>{
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[],quota:{used,limit:3}}))
     const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})

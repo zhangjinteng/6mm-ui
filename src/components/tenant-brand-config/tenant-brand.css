@@ -31,6 +31,7 @@
 .brand-domain-table td:first-child:not([colspan]) { width: 42%; }
 .brand-domain-name, .brand-domain-manage, .brand-domain-badge { display: inline-flex; align-items: center; gap: 7px; }
 .brand-domain-name { overflow-wrap: anywhere; }
+.brand-domain-name a { color: var(--mm-color-primary); text-decoration: underline; text-underline-offset: 2px; }
 .brand-domain-name .mm-icon { color: var(--mm-color-text-muted); flex-shrink: 0; }
 .brand-domain-manage { color: var(--mm-color-primary); border: 0; background: transparent; font: inherit; cursor: pointer; padding: 5px 0; white-space: nowrap; }
 .brand-domain-badge { padding: 3px 8px; border-radius: 5px; font-size: 12px; background: var(--mm-color-bg, #f5f6f8); }

@@ -10,7 +10,6 @@
             show-cell-title
             :aria-label="`${noun}管理`"
             :data="visibleRows"
-            :show-pagination="false"
         >
             <template #cell-cms_source_type="{ row }"><SourceTypeTag :source-type="row.cms_source_type ?? null" /></template>
             <template #toolbar-actions>
@@ -158,7 +157,7 @@ const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
 import CategoryImagePicker from '../../components/CategoryImagePicker.vue'
 import CategoryTreeName from '../../components/CategoryTreeName.vue'
-import { loadCategoryPages, useCategoryTree } from '../../categoryTree'
+import { loadCategoryPage, useCategoryTree } from '../../categoryTree'
 import { createCmsSourceColumns, useCmsSourceFields } from "../../cmsSources"
 import SourceTypeTag from "../../../../components/source-type-tag/index.vue"
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
@@ -256,18 +255,20 @@ const queryFields = computed<QueryBarField[]>(() => [
         ]
     }
 ])
-const { proTableBindings, rows, reload } = cmsSources.bindTable(useMmProTable<HelpRow>({
+const { proTableBindings, rows, reload, currentPage } = cmsSources.bindTable(useMmProTable<HelpRow>({
     initialAutoRefreshSeconds: 0,
     initialPageSize: 20,
     queryFields,
-    request: async ({ filters, signal, reason }) => {
+    request: async ({ filters, page, pageSize, signal, reason }) => {
         const params = Object.fromEntries(
             Object.entries(filters).filter(([, v]) => v !== '' && v != null)
         )
-        const result = await loadCategoryPages((page, pageSize) => getHelpList<HelpRow>(
-            'categories', { ...params, page_no: page, page_size: pageSize }, signal
+        const result = await loadCategoryPage(() => getHelpList<HelpRow>(
+            'categories', { ...params, category_paging: 'roots', page_no: page, page_size: pageSize }, signal
         ), signal)
-        if (!signal.aborted && (reason === 'query' || reason === 'reset')) {
+        const lastPage = Math.max(1, Math.ceil(result.total / pageSize))
+        if (page > lastPage) currentPage.value = lastPage
+        if (!signal.aborted && ['initial', 'query', 'reset', 'state-change'].includes(reason)) {
             expanded.value = Object.keys(params).length
                 ? new Set(result.rows.filter(r => r.parent_id != null).map(r => String(r.parent_id)))
                 : new Set()
@@ -419,6 +420,15 @@ onBeforeUnmount(() => {
 })
 </script>
 <style scoped>
+@media (max-width: 640px) {
+    :deep(.mm-pro-table__pagination) {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    :deep(.mm-pro-table__pagination-summary) {
+        width: 100%;
+    }
+}
 .help-categories {
     height: calc(100vh - var(--navbar-height, 54px) - 24px);
     display: flex;

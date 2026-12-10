@@ -17,10 +17,14 @@ const params = new URLSearchParams(location.search)
 const page = (params.get('page') || 'news/categories') as CmsPage
 const inline = params.get('inline') === '1'
 const sourceFilters = params.get('sources') === '1'
+const treePagination = params.get('tree') === '1'
 const metadataRequests = ref(0), listRequests = ref(0)
 const tenantOptions = [{ value: '10', label: '白标甲' }, { value: '20', label: '白标乙' }]
 const requests: string[] = []
 ;(window as any).cmsRequests = requests
+const treeRequests: Record<string, unknown>[] = []
+;(window as any).cmsTreeRequests = treeRequests
+;(window as any).cmsTreeRootCount = 25
 const cms_context = { sites: [{ site_id: '1', space_id: '11', label: '站点 A' }], site_id: '1', space_id: '11' }
 const rows = Array.from({ length: 20 }, (_, i) => ({
   id: String(i + 1), row_version: '1', code: `ROW-${i + 1}`, name: `分类 ${i + 1}`, title: `内容 ${i + 1}`,
@@ -48,6 +52,21 @@ const runtime: CmsRuntime = {
         } as T
       }
       listRequests.value++
+      if (treePagination) {
+        const query = options.params || {}
+        treeRequests.push({ ...query })
+        const roots = Array.from({ length: (window as any).cmsTreeRootCount }, (_, i) => ({
+          ...rows[i % rows.length], id: String(i + 1), code: `ROOT-${i + 1}`, name: `父分类 ${i + 1}`,
+        }))
+        const family = (root: typeof roots[number]) => [root, ...[1, 2].map(i => ({
+          ...root, id: `${root.id}-${i}`, code: `CHILD-${root.id}-${i}`,
+          name: `子分类 ${root.id}-${i}`, parent_id: root.id,
+        }))]
+        const matched = roots.filter(root => !query.keyword || family(root).some(row => row.name.includes(query.keyword)))
+        const start = (Number(query.page_no || 1) - 1) * Number(query.page_size || 20)
+        return { cms_context, count: matched.length,
+          lists: matched.slice(start, start + Number(query.page_size || 20)).flatMap(family) } as T
+      }
       const selected = sourceFilters ? rows.filter(row =>
         (!options.params?.cms_source_type || row.cms_source_type === options.params.cms_source_type) &&
         (!options.params?.cms_tenant_id || row.cms_tenant_id === options.params.cms_tenant_id) &&

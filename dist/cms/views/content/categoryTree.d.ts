@@ -1,5 +1,5 @@
 import { Ref } from 'vue';
-export declare function loadCategoryPages<T>(page: (n: number, size: number) => Promise<{
+export declare function loadCategoryPage<T>(load: () => Promise<{
     lists: T[];
     count: number;
 }>, signal: AbortSignal): Promise<{

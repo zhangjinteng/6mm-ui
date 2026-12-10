@@ -11,7 +11,7 @@
             aria-label="意见反馈"
             :page-sizes="[20, 50, 100]"
         >
-            <template #cell-cms_source_type="{ row }"><SourceTypeTag :source-type="row.cms_source_type ?? null" /></template>
+            <template #cell-cms_source_type="{ row }"><SourceTypeTag platform-label="平台" :source-type="row.cms_source_type ?? null" /></template>
             <template #cell-source_type="{ row }">
                 <MmTag
                     size="sm"
@@ -180,7 +180,7 @@ const columns: ProTableColumn<FeedbackRow>[] = [
     { key: 'actions', title: '操作', width: 64, fixed: 'right', align: 'center', hideable: false }
 ]
 const queryFields = computed<QueryBarField[]>(() => [
-    ...cmsSources.fields,
+    ...cmsSources.fields.filter(field => field.key !== 'cms_source_type'),
     {
         key: 'code',
         label: '反馈ID',

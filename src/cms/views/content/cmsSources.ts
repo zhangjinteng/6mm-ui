@@ -24,7 +24,7 @@ export function useCmsSourceFields<T extends CmsSourceMetadata>(
     const platform = useCmsRuntime().mode === 'platform'
     const fields = reactive<QueryBarField[]>(platform ? [
         { key: 'cms_source_type', label: '来源类型', type: 'segmented', width: 200, defaultValue: '', options: [
-            { label: '全部', value: '' }, { label: '平台', value: 'platform' }, { label: '白标', value: 'white_label' }
+            { label: '全部', value: '' }, { label: '模板', value: 'platform' }, { label: '白标', value: 'white_label' }
         ] },
         { key: 'cms_tenant_id', label: '白标昵称', type: 'select', width: 180, defaultValue: '',
             filterable: true, placeholder: '搜索白标昵称', options: [{ label: '全部白标', value: '' }] }

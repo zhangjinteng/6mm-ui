@@ -11,7 +11,8 @@ vi.mock('../index', async original => {
       name: 'SourceFilterTestTable',
       props: ['columns', 'queryFields', 'filters', 'data', 'currentPage'],
       emits: ['update:filters', 'update:currentPage', 'query', 'reset'],
-      setup: props => () => h('div', JSON.stringify(props.data)),
+      setup: (props, { slots }) => () => h('div', (props.data ?? []).map((row: any) =>
+        h('span', slots['cell-cms_source_type']?.({ row })))),
     }),
   }
 })
@@ -94,6 +95,11 @@ describe.each(pages)('%s CMS ownership filters', (_page, Component) => {
       platformColumns.filter((column: any) => !['cms_source_name', 'cms_source_type'].includes(column.key))
         .map((column: any) => column.key),
     )
+    const labels = platform.table().findAll('span > .mm-tag').map(tag => tag.text())
+    expect(labels).toEqual([Component === FeedbackList ? '平台' : '模板', '白标', '白标'])
+    if (Component !== FeedbackList) {
+      expect(platform.field('cms_source_type').options.map((option: any) => option.label)).toEqual(['全部', '模板', '白标'])
+    }
     // Presentation changes must not strip ownership data or change the request scope.
     expect(whiteLabel.table().props('data')[0]).toMatchObject({ cms_source_type: 'white_label', cms_tenant_id: '10' })
   })
@@ -157,9 +163,33 @@ it('keeps the shared ownership controls and filterable tenant nicknames', async 
   await flushPromises()
   expect(f.field('cms_source_type')).toMatchObject({ type: 'segmented', label: '来源类型', width: 200, defaultValue: '' })
   expect(f.field('cms_source_type').options).toEqual([
-    { label: '全部', value: '' }, { label: '平台', value: 'platform' }, { label: '白标', value: 'white_label' },
+    { label: '全部', value: '' }, { label: '模板', value: 'platform' }, { label: '白标', value: 'white_label' },
   ])
   expect(f.field('cms_tenant_id')).toMatchObject({ type: 'select', filterable: true, disabled: false })
+})
+
+it('removes only the feedback ownership switch while keeping tenant search and reset', async () => {
+  const f = fixture(FeedbackList)
+  await flushPromises()
+  const defaults = { ...f.table().props('filters') }
+  expect(f.field('cms_source_type')).toBeUndefined()
+  expect(defaults).not.toHaveProperty('cms_source_type')
+  expect(f.field('cms_tenant_id')).toMatchObject({ type: 'select', filterable: true, disabled: false })
+  expect(f.field('source_type')).toMatchObject({ type: 'select', label: '用户来源类型' })
+  expect(f.listCalls().at(-1)!.params.cms_source_type).toBeUndefined()
+  expect(f.table().props('data')).toHaveLength(3)
+
+  await f.change({ cms_tenant_id: '10' })
+  expect(f.listCalls().at(-1)!.params.cms_tenant_id).toBe('10')
+  expect(f.listCalls().at(-1)!.params.cms_source_type).toBeUndefined()
+  expect(f.metadataCalls().at(-1)!.params.cms_tenant_id).toBe('10')
+  expect(f.table().props('data')).toHaveLength(1)
+
+  f.table().vm.$emit('reset', defaults)
+  await flushPromises()
+  expect(f.listCalls().at(-1)!.params.cms_tenant_id).toBeUndefined()
+  expect(f.listCalls().at(-1)!.params.cms_source_type).toBeUndefined()
+  expect(f.table().props('data')).toHaveLength(3)
 })
 
 it('clears owner-dependent filters and resets pagination before submitting a scope change', async () => {

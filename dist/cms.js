@@ -150,7 +150,7 @@ function ge(e, t) {
 				value: ""
 			},
 			{
-				label: "平台",
+				label: "模板",
 				value: "platform"
 			},
 			{
@@ -245,17 +245,19 @@ function ge(e, t) {
 //#region src/cms/components/source-type-tag/index.vue
 var Q = /* @__PURE__ */ w({
 	__name: "index",
-	props: { sourceType: { default: "merchant" } },
+	props: {
+		sourceType: { default: "merchant" },
+		platformLabel: { default: "模板" }
+	},
 	setup(e) {
 		let t = e, n = {
 			merchant: "商户",
-			white_label: "白标",
-			platform: "平台"
+			white_label: "白标"
 		}, r = {
 			merchant: "primary",
 			white_label: "info",
 			platform: "success"
-		}, i = _(() => t.sourceType ? n[t.sourceType] : "-"), a = _(() => t.sourceType ? r[t.sourceType] : "default");
+		}, i = _(() => t.sourceType === "platform" ? t.platformLabel : t.sourceType ? n[t.sourceType] : "-"), a = _(() => t.sourceType ? r[t.sourceType] : "default");
 		return (e, t) => (A(), v(F(oe), {
 			effect: "soft",
 			round: "",
@@ -4848,7 +4850,7 @@ var un = { class: "feedback-page" }, dn = ["aria-busy"], fn = {
 				hideable: !1
 			}
 		], ie = _(() => [
-			...ne.fields,
+			...ne.fields.filter((e) => e.key !== "cms_source_type"),
 			{
 				key: "code",
 				label: "反馈ID",
@@ -4982,7 +4984,10 @@ var un = { class: "feedback-page" }, dn = ["aria-busy"], fn = {
 				100
 			]
 		}), {
-			"cell-cms_source_type": V(({ row: e }) => [C(Q, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+			"cell-cms_source_type": V(({ row: e }) => [C(Q, {
+				"platform-label": "平台",
+				"source-type": e.cms_source_type ?? null
+			}, null, 8, ["source-type"])]),
 			"cell-source_type": V(({ row: e }) => [C(F(oe), {
 				size: "sm",
 				effect: "soft",
@@ -5065,7 +5070,7 @@ var un = { class: "feedback-page" }, dn = ["aria-busy"], fn = {
 			_: 1
 		}, 8, ["modelValue", "subtitle"])]));
 	}
-}), [["__scopeId", "data-v-750f3a8a"]]);
+}), [["__scopeId", "data-v-41056a0a"]]);
 //#endregion
 //#region src/cms/api/content/announcement.ts
 function yn() {

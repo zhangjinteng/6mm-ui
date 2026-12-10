@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-tursqgqK.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-paEzjlVZ.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -48377,7 +48377,13 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 			"recommendation",
 			"user_type",
 			"operation"
-		].includes(String(e.key))), A = (e) => e.filter((e) => !["keyword", "user_type"].includes(String(e.key))), j = (e, t) => mf(e.change_type, e.amount, "all") === "adjust_isolated_margin" ? a("调整逐仓保证金") : String(t || e.change_type || "-"), M = {
+		].includes(String(e.key))), A = (e) => e.filter((e) => !["keyword", "user_type"].includes(String(e.key))), j = (e) => {
+			let t = Xt();
+			return A(e).map((e) => e.key === "time_range" && e.type === "date-range" ? {
+				...e,
+				defaultValue: [qt(t, -6), t]
+			} : e);
+		}, M = (e, t) => mf(e.change_type, e.amount, "all") === "adjust_isolated_margin" ? a("调整逐仓保证金") : String(t || e.change_type || "-"), N = {
 			position: (e, t) => n.tables.position({
 				...e,
 				keyword: y.value
@@ -48404,7 +48410,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 				...e,
 				keyword: y.value
 			}, t)
-		}, N = x(() => o.value?.positions), P = x(() => o.value?.orders), F = (e, t) => e?.reduce((e, n) => e + t(n), 0) ?? null, I = (e) => F(e, (e) => Number(e.quantity) * Number(n.marketPrices[e.symbol] ?? NaN)), L = (e) => F(e, (e) => Number(e.margin ?? e.margin_price ?? 0)), z = (e) => F(e, (e) => Number(e.unrealized_pnl ?? 0)), B = (e) => F(e, (e) => Math.max(Number(e.original_qty) - Number(e.filled_qty), 0) * (Number(e.order_price) || Number(n.marketPrices[e.symbol] ?? NaN))), V = x(() => I(N.value)), ee = x(() => L(N.value)), H = x(() => z(N.value)), te = x(() => B(P.value)), ne = x(() => [
+		}, P = x(() => o.value?.positions), F = x(() => o.value?.orders), I = (e, t) => e?.reduce((e, n) => e + t(n), 0) ?? null, L = (e) => I(e, (e) => Number(e.quantity) * Number(n.marketPrices[e.symbol] ?? NaN)), z = (e) => I(e, (e) => Number(e.margin ?? e.margin_price ?? 0)), B = (e) => I(e, (e) => Number(e.unrealized_pnl ?? 0)), V = (e) => I(e, (e) => Math.max(Number(e.original_qty) - Number(e.filled_qty), 0) * (Number(e.order_price) || Number(n.marketPrices[e.symbol] ?? NaN))), ee = x(() => L(P.value)), H = x(() => z(P.value)), te = x(() => B(P.value)), ne = x(() => V(F.value)), W = x(() => [
 			{
 				label: "U本位钱包余额(U)",
 				value: o.value?.account?.wallet_balance
@@ -48415,12 +48421,12 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 			},
 			{
 				label: "当前持仓面值(U)",
-				value: V.value,
-				hint: N.value && N.value.length + " " + a("个仓位")
+				value: ee.value,
+				hint: P.value && P.value.length + " " + a("个仓位")
 			},
 			{
 				label: "保证金占用(U)",
-				value: ee.value
+				value: H.value
 			},
 			{
 				label: "30日成交量(U)",
@@ -48431,7 +48437,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 				value: o.value?.realized_pnl
 			}
 		]);
-		function W(e) {
+		function re(e) {
 			if (e == null || typeof e == "number" && !Number.isFinite(e)) return "-";
 			let t = Number(e);
 			return Number.isFinite(t) ? Number(t.toFixed(2)).toLocaleString(void 0, {
@@ -48439,14 +48445,14 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 				maximumFractionDigits: 2
 			}) : String(e);
 		}
-		function re(e) {
+		function ie(e) {
 			if (e == null || typeof e == "number" && !Number.isFinite(e)) return "-";
 			let t = Number(e);
 			if (!Number.isFinite(t)) return "-";
-			let n = W(Math.abs(t));
+			let n = re(Math.abs(t));
 			return t > 0 ? `+${n}` : t < 0 ? `-${n}` : n;
 		}
-		function ie(e) {
+		function oe(e) {
 			if (e == null || typeof e == "number" && !Number.isFinite(e)) return "-";
 			let t = Number(e);
 			return t > 0 ? "is-positive" : t < 0 ? "is-negative" : "";
@@ -48499,12 +48505,12 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 					])]),
 					q(t.$slots, "actions", { portrait: o.value })
 				]),
-				E("section", Wx, [(U(!0), T(_, null, K(ne.value, (e) => (U(), T("article", {
+				E("section", Wx, [(U(!0), T(_, null, K(W.value, (e) => (U(), T("article", {
 					key: e.label,
 					class: "profile-metric-card"
 				}, [
 					E("span", null, J(a(e.label)), 1),
-					E("strong", null, J(W(e.value)), 1),
+					E("strong", null, J(re(e.value)), 1),
 					e.hint ? (U(), T("small", Gx, J(e.hint), 1)) : w("", !0)
 				]))), 128))]),
 				k(Y(Tp), {
@@ -48530,11 +48536,11 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						size: "sm"
 					}, {
 						default: Z(() => [
-							E("div", null, [E("dt", null, J(a("钱包余额(U)")), 1), E("dd", null, J(W(o.value.account?.wallet_balance)), 1)]),
-							E("div", null, [E("dt", null, J(a("可用余额(U)")), 1), E("dd", null, J(W(o.value.account?.available_balance)), 1)]),
-							E("div", null, [E("dt", null, J(a("未实现盈亏(U)")), 1), E("dd", { class: R(ie(H.value)) }, J(re(H.value)), 3)]),
-							E("div", null, [E("dt", null, J(a("保证金占用(U)")), 1), E("dd", null, J(W(ee.value)), 1)]),
-							E("div", null, [E("dt", null, J(a("当前委托量(U)")), 1), E("dd", null, J(W(te.value)), 1)])
+							E("div", null, [E("dt", null, J(a("钱包余额(U)")), 1), E("dd", null, J(re(o.value.account?.wallet_balance)), 1)]),
+							E("div", null, [E("dt", null, J(a("可用余额(U)")), 1), E("dd", null, J(re(o.value.account?.available_balance)), 1)]),
+							E("div", null, [E("dt", null, J(a("未实现盈亏(U)")), 1), E("dd", { class: R(oe(te.value)) }, J(ie(te.value)), 3)]),
+							E("div", null, [E("dt", null, J(a("保证金占用(U)")), 1), E("dd", null, J(re(H.value)), 1)]),
+							E("div", null, [E("dt", null, J(a("当前委托量(U)")), 1), E("dd", null, J(re(ne.value)), 1)])
 						]),
 						_: 1
 					}),
@@ -48576,7 +48582,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						30,
 						40
 					],
-					request: M.position
+					request: N.position
 				}, null, 8, [
 					"filter-drawer-subtitle",
 					"filter-drawer-title",
@@ -48596,7 +48602,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						40
 					],
 					"query-fields": A,
-					request: M.order
+					request: N.order
 				}, {
 					"cell-symbol": Z(({ row: e }) => [q(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol), 1)])]),
 					_: 3
@@ -48614,7 +48620,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						40
 					],
 					"query-fields": A,
-					request: M.conditionOrder
+					request: N.conditionOrder
 				}, {
 					"cell-symbol": Z(({ row: e }) => [q(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol), 1)])]),
 					_: 3
@@ -48632,7 +48638,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						30,
 						40
 					],
-					request: M.historyDeal
+					request: N.historyDeal
 				}, {
 					"cell-symbol": Z(({ row: e }) => [q(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol), 1)])]),
 					_: 3
@@ -48650,7 +48656,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						30,
 						40
 					],
-					request: M.historyPosition
+					request: N.historyPosition
 				}, {
 					"cell-symbol": Z(({ row: e }) => [q(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol), 1)])]),
 					_: 3
@@ -48667,8 +48673,8 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						30,
 						40
 					],
-					"query-fields": A,
-					request: M.fundFlow
+					"query-fields": j,
+					request: N.fundFlow
 				}, {
 					"cell-change_type": Z(({ row: e, label: t }) => [k(Y(Q), {
 						effect: "soft",
@@ -48676,7 +48682,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 						size: "sm",
 						type: "default"
 					}, {
-						default: Z(() => [O(J(j(e, t)), 1)]),
+						default: Z(() => [O(J(M(e, t)), 1)]),
 						_: 2
 					}, 1024)]),
 					"cell-symbol": Z(({ row: e }) => [q(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol || "-"), 1)])]),
@@ -48686,7 +48692,7 @@ var Ex = { class: "mm-trade-fill-table__id" }, Dx = { key: 1 }, Ox = { class: "m
 			_: 3
 		}, 8, ["model-value", "title"]));
 	}
-}), [["__scopeId", "data-v-dbe8e894"]]);
+}), [["__scopeId", "data-v-e6121060"]]);
 //#endregion
 //#region src/components/user-asset-table/formatters.ts
 function lS(e) {
@@ -58774,4 +58780,4 @@ var LD = { class: "history-page" }, RD = { class: "history-page__close" }, zD = 
 //#endregion
 export { CS as $, kn as $i, Eh as $n, du as $r, Hv as $t, Iw as A, zi as Ai, zg as An, Of as Ar, Py as At, JS as B, xr as Bi, ug as Bn, of as Br, gy as Bt, oT as C, Ze as Ca, Eo as Ci, Xg as Cn, Rp as Cr, wb as Ct, Jw as D, sa as Di, Kg as Dn, xp as Dr, tb as Dt, Yw as E, Ga as Ei, qg as En, Tp as Er, mb as Et, zC as F, li as Fi, Ag as Fn, ff as Fr, ky as Ft, BS as G, yr as Gi, Zh as Gn, kd as Gr, xy as Gt, HS as H, wr as Hi, fg as Hn, ef as Hr, _y as Ht, LC as I, ri as Ii, Og as In, pf as Ir, dy as It, jS as J, Zn as Ji, Nh as Jn, Fu as Jr, oy as Jt, PS as K, hr as Ki, Jh as Kn, yd as Kr, cy as Kt, CC as L, br as Li, Dg as Ln, mf as Lr, uy as Lt, ow as M, fi as Mi, Fg as Mn, Cf as Mr, Ly as Mt, $C as N, di as Ni, Ig as Nn, xf as Nr, Ny as Nt, Ww as O, oa as Oi, Ug as On, yp as Or, Qy as Ot, XC as P, pi as Pi, Ng as Pn, yf as Pr, My as Pt, DS as Q, Mn as Qi, Dh as Qn, bu as Qr, qv as Qt, _C as R, Sr as Ri, xg as Rn, lf as Rr, fy as Rt, sT as S, Qe as Sa, jo as Si, Zg as Sn, nm as Sr, Sb as St, $w as T, Ka as Ti, Jg as Tn, Ap as Tr, vb as Tt, US as U, Er as Ui, lg as Un, Jd as Ur, yy as Ut, qS as V, Cr as Vi, dg as Vn, rf as Vr, vy as Vt, WS as W, Dr as Wi, ng as Wn, Md as Wr, by as Wt, OS as X, Ln as Xi, jh as Xn, Au as Xr, Yv as Xt, AS as Y, Jn as Yi, Mh as Yn, Pu as Yr, Jv as Yt, kS as Z, Pn as Zi, Ah as Zn, Tu as Zr, Xv as Zt, jE as _, kt as _a, Sl as _i, o_ as _n, vm as _r, Nb as _t, qD as a, qt as aa, iu as ai, Q_ as an, uh as ar, Ix as at, cT as b, st as ba, mc as bi, $g as bn, am as br, Ab as bt, ID as c, Yt as ca, eu as ci, m_ as cn, eh as cr, Sx as ct, AD as d, Wt as da, Dl as di, d_ as dn, Gm as dr, bx as dt, Dn as ea, uu as ei, Vv as en, ph as er, mS as et, MD as f, Ht as fa, Ol as fi, t_ as fn, ym as fr, Hb as ft, gD as g, Bt as ga, wl as gi, s_ as gn, pm as gr, Lb as gt, bD as h, Xt as ha, El as hi, i_ as hn, mm as hr, Rb as ht, eO as i, mn as ia, ou as ii, lv as in, vh as ir, cS as it, fw as j, Ci as ji, Pg as jn, Df as jr, jy as jt, Uw as k, Ui as ki, Bg as kn, mp as kr, Iy as kt, FD as l, Ut as la, Jl as li, p_ as ln, Qm as lr, Tx as lt, kD as m, $t as ma, Tl as mi, r_ as mn, hm as mr, Ib as mt, sO as n, _n as na, su as ni, Tv as nn, _h as nr, pS as nt, zD as o, Jt as oa, Xl as oi, R_ as on, lh as or, xx as ot, PD as p, Gt as pa, kl as pi, n_ as pn, Sm as pr, jb as pt, MS as q, fr as qi, Hh as qn, Vu as qr, sy as qt, aO as r, hn as ra, au as ri, vv as rn, gh as rr, gS as rt, ND as s, en as sa, $l as si, S_ as sn, ah as sr, Cx as st, lO as t, Cn as ta, cu as ti, Iv as tn, mh as tr, hS as tt, jD as u, Zt as ua, Ll as ui, f_ as un, Xm as ur, wx as ut, vT as v, bt as va, gc as vi, e_ as vn, bm as vr, Mb as vt, eT as w, qa as wi, Yg as wn, Ip as wr, Cb as wt, pT as x, Q as xa, No as xi, Qg as xn, rm as xr, xb as xt, mT as y, $ as ya, hc as yi, a_ as yn, fm as yr, Pb as yt, lC as z, Tr as zi, bg as zn, cf as zr, ly as zt };
 
-//# sourceMappingURL=src-BXcygVTn.js.map
+//# sourceMappingURL=src-Dx9lujxp.js.map

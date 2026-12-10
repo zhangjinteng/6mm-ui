@@ -22,6 +22,7 @@ export interface AnnouncementArticle extends AnnouncementRow {
     related_articles: Pick<AnnouncementArticle, 'id' | 'code' | 'title'>[]
     title: string
     category_id: string | null
+    category_path?: string | null
     summary: string | null
     body_html: string
     seo_description: string | null

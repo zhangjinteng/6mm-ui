@@ -26,6 +26,7 @@ export interface HelpArticle extends HelpRow {
     helpful_rate: number | null;
     title: string;
     category_id: string | null;
+    category_path?: string | null;
     summary: string | null;
     body_html: string;
     seo_description: string | null;

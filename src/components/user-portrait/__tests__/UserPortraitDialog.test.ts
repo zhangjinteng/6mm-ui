@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
+import { MmQueryBar, type QueryBarField } from '../../query-bar'
 import Dialog from '../UserPortraitDialog.vue'
 import type { UserPortrait } from '../types'
 
@@ -40,4 +41,38 @@ it('does not show a late response for the previously selected user', async () =>
   expect(document.body.textContent).toContain('profile-2')
   expect(document.body.textContent).not.toContain('profile-1')
   wrapper.unmount()
+})
+
+it('opens and resets account changes to seven local dates without blocking custom ranges', async () => {
+  vi.setSystemTime(new Date(2026, 11, 3, 12))
+  const fundFlow = vi.fn(async () => ({ rows: [], hasMore: false }))
+  const wrapper = mount(Dialog, { props: {
+    modelValue: true, subject: 1, initialTab: 'fundFlow', request: async () => snapshot(1),
+    tables: { fundFlow }, marketPrices: {},
+  } })
+  try {
+    await flushPromises()
+    const calls = () => fundFlow.mock.calls
+    const defaults = { start_time: '2026-11-27 00:00:00', end_time: '2026-12-03 23:59:59' }
+    expect(calls()).toHaveLength(1)
+    expect(fundFlow).toHaveBeenLastCalledWith(expect.objectContaining({ ...defaults, keyword: 'uid:91001' }), expect.anything())
+    const queryBar = wrapper.getComponent(MmQueryBar)
+    expect((queryBar.props('fields') as QueryBarField[]).find(field => field.key === 'time_range')?.defaultValue)
+      .toEqual(['2026-11-27', '2026-12-03'])
+    queryBar.vm.$emit('query', { time_range: ['2026-10-02', '2026-10-04'] })
+    await flushPromises()
+    expect(fundFlow).toHaveBeenLastCalledWith(expect.objectContaining({
+      start_time: '2026-10-02 00:00:00', end_time: '2026-10-04 23:59:59',
+    }), expect.anything())
+
+    const reset = queryBar.findAll('button').find(button => button.text().trim() === '重置')
+    expect(reset).toBeDefined()
+    await reset!.trigger('click')
+    await flushPromises()
+    expect(calls()).toHaveLength(3)
+    expect(fundFlow).toHaveBeenLastCalledWith(expect.objectContaining(defaults), expect.anything())
+  } finally {
+    wrapper.unmount()
+    vi.useRealTimers()
+  }
 })

@@ -158,6 +158,21 @@ describe.each(pages)('%s CMS ownership filters', (_page, Component) => {
   })
 })
 
+it.each([NewsList, HelpArticles, AnnouncementList])('uses the resolved category path when its ID is absent from filter metadata', async (component) => {
+  const f = fixture(component)
+  await flushPromises()
+  const column = f.table().props('columns').find((column: any) => column.key === 'category_id')
+  expect(column.formatter('99', { category_path: '一级分类 / 二级分类' })).toBe('一级分类 / 二级分类')
+  expect(column.formatter('99', { category_path: null })).toBe('—')
+})
+
+it('renders resolved course category names in the API order', async () => {
+  const f = fixture(AcademyCourses)
+  await flushPromises()
+  const column = f.table().props('columns').find((column: any) => column.key === 'categories')
+  expect(column.formatter([{ id: '8', name: '分类甲' }, { id: '5', name: '分类乙' }])).toBe('分类甲 / 分类乙')
+})
+
 it('keeps the shared ownership controls and filterable tenant nicknames', async () => {
   const f = fixture()
   await flushPromises()

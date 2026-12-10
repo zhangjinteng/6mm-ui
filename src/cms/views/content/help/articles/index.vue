@@ -96,7 +96,9 @@ const columns: ProTableColumn<HelpArticle>[] = [
         dataIndex: 'category_id',
         title: '文章分类',
         width: 220,
-        formatter: (v) => helpCategoryLabel(metadata.value, v)
+        formatter: (value, row) => row.category_path === undefined
+            ? helpCategoryLabel(metadata.value, value)
+            : row.category_path ?? '—'
     },
     { key: 'sort_order', dataIndex: 'sort_order', title: '排序', width: 70 },
     {

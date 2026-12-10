@@ -15,6 +15,7 @@ export interface NewsRow {
 export interface NewsArticle extends NewsRow {
     title: string;
     category_id: string | null;
+    category_path?: string | null;
     summary: string | null;
     body_html: string;
     seo_description: string | null;

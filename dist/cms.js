@@ -1,4 +1,4 @@
-import { Ai as e, Di as t, Fi as n, Gi as r, I as i, Ki as a, Ln as o, Oi as s, R as c, Rn as l, Ur as ee, Yi as u, ai as te, ga as d, ki as ne, qi as re, qr as ie, ur as ae, xa as oe, y as f, ya as p } from "./src-BXcygVTn.js";
+import { Ai as e, Di as t, Fi as n, Gi as r, I as i, Ki as a, Ln as o, Oi as s, R as c, Rn as l, Ur as ee, Yi as u, ai as te, ga as d, ki as ne, qi as re, qr as ie, ur as ae, xa as oe, y as f, ya as p } from "./src-Dx9lujxp.js";
 import { a as m, i as h, n as g } from "./Loading-DsPriS-4.js";
 import { Fragment as se, computed as _, createBlock as v, createCommentVNode as y, createElementBlock as b, createElementVNode as x, createTextVNode as S, createVNode as C, defineComponent as w, inject as T, mergeModels as E, mergeProps as D, nextTick as O, normalizeClass as k, onBeforeUnmount as ce, onMounted as le, openBlock as A, provide as j, reactive as ue, ref as M, renderList as N, resolveDynamicComponent as de, toDisplayString as P, unref as F, useModel as I, vModelRadio as L, vModelSelect as R, vModelText as fe, vShow as z, watch as B, withCtx as V, withDirectives as H, withKeys as U, withModifiers as pe } from "vue";
 //#region src/cms/runtime.ts
@@ -1569,7 +1569,7 @@ var je = ["aria-busy"], Me = { class: "article-editor__header" }, Ne = { class: 
 				dataIndex: "category_id",
 				title: "新闻分类",
 				width: 220,
-				formatter: (e) => n(u.value, e)
+				formatter: (e, t) => t.category_path === void 0 ? n(u.value, e) : t.category_path ?? "—"
 			},
 			{
 				key: "sort_order",
@@ -1778,7 +1778,7 @@ var je = ["aria-busy"], Me = { class: "article-editor__header" }, Ne = { class: 
 			_: 1
 		}, 16), [[z, !s.value]])]));
 	}
-}), [["__scopeId", "data-v-15e6f2c5"]]);
+}), [["__scopeId", "data-v-8976149c"]]);
 //#endregion
 //#region src/cms/api/content/academy.ts
 function Ye() {
@@ -4484,7 +4484,7 @@ var Nt = ["aria-checked", "disabled"], Pt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 				dataIndex: "category_id",
 				title: "文章分类",
 				width: 220,
-				formatter: (e) => r(d.value, e)
+				formatter: (e, t) => t.category_path === void 0 ? r(d.value, e) : t.category_path ?? "—"
 			},
 			{
 				key: "sort_order",
@@ -4718,7 +4718,7 @@ var Nt = ["aria-checked", "disabled"], Pt = /*#__PURE__*/ h(/* @__PURE__ */ w({
 			}, 16), [[z, !c.value]])
 		]));
 	}
-}), [["__scopeId", "data-v-9671264b"]]);
+}), [["__scopeId", "data-v-44de6b83"]]);
 //#endregion
 //#region src/cms/api/content/feedback.ts
 function ln() {
@@ -6202,7 +6202,7 @@ var bn = { class: "announcement-categories" }, xn = ["aria-busy"], Sn = {
 				dataIndex: "category_id",
 				title: "公告分类",
 				width: 220,
-				formatter: (e) => i(u.value, e)
+				formatter: (e, t) => t.category_path === void 0 ? i(u.value, e) : t.category_path ?? "—"
 			},
 			{
 				key: "title",
@@ -6412,7 +6412,7 @@ var bn = { class: "announcement-categories" }, xn = ["aria-busy"], Sn = {
 			_: 1
 		}, 16), [[z, !s.value]])]));
 	}
-}), [["__scopeId", "data-v-3d615d55"]]);
+}), [["__scopeId", "data-v-49e169a2"]]);
 //#endregion
 //#region src/cms/api/content/translations.ts
 function Gn() {

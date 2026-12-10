@@ -303,7 +303,7 @@
                         :initial-page-size="20"
                         mode="all"
                         :page-sizes="[20, 30, 40]"
-                        :query-fields="omitIdentityFilters"
+                        :query-fields="fundFlowFilters"
                         :request="requests.fundFlow"
                     >
                         <template #cell-change_type="{ row, label }">
@@ -325,6 +325,7 @@
 <script setup lang="ts">
 import {computed, ref, shallowRef, watch} from 'vue'
 import { useLocale } from '../../composables/use-locale'
+import { addDays, todayDateValue } from '../../shared/date'
 import { MmDialog } from '../dialog'
 import { MmAvatar } from '../avatar'
 import { MmTag } from '../tag'
@@ -334,6 +335,7 @@ import { MmPositionTable } from '../position-table'
 import { MmCurrentOrderTable } from '../current-order-table'
 import { MmConditionOrderTable } from '../condition-order-table'
 import { MmHistoryPositionTable } from '../history-position-table'
+import type { QueryBarField } from '../query-bar'
 import { MmTradeFillTable } from '../trade-fill-table'
 import { MmAccountChangeLogTable, resolveAccountChangeType, type AccountChangeLogRow } from '../account-change-log-table'
 import type { PortraitTab, PortraitTables, UserPortrait } from './types'
@@ -393,6 +395,11 @@ const profileMenuItems: {label: string; value: PortraitTab}[] = [
 const omitIdentity = <T extends {key: unknown}>(columns: T[]) => columns.filter(c =>
     !['platform_user_id','user_id','username','recommendation','user_type','operation'].includes(String(c.key)))
 const omitIdentityFilters = <T extends {key: unknown}>(fields: T[]) => fields.filter(f => !['keyword','user_type'].includes(String(f.key)))
+const fundFlowFilters = (fields: QueryBarField[]): QueryBarField[] => {
+    const today = todayDateValue()
+    return omitIdentityFilters(fields).map(field => field.key === 'time_range' && field.type === 'date-range'
+        ? { ...field, defaultValue: [addDays(today, -6), today] } : field)
+}
 const getAccountChangeTypeLabel = (row: AccountChangeLogRow, label: unknown) =>
     resolveAccountChangeType(row.change_type, row.amount, 'all') === 'adjust_isolated_margin'
         ? tr('调整逐仓保证金') : String(label || row.change_type || '-')

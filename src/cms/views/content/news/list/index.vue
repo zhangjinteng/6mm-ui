@@ -92,7 +92,9 @@ const columns: ProTableColumn<NewsArticle>[] = [
         dataIndex: 'category_id',
         title: '新闻分类',
         width: 220,
-        formatter: (v) => newsCategoryLabel(metadata.value, v)
+        formatter: (value, row) => row.category_path === undefined
+            ? newsCategoryLabel(metadata.value, value)
+            : row.category_path ?? '—'
     },
     { key: 'sort_order', dataIndex: 'sort_order', title: '排序', width: 70 },
     { key: 'publish_status', title: '发布状态', width: 100 },

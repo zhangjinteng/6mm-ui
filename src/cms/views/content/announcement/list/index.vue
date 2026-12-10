@@ -91,7 +91,9 @@ const columns: ProTableColumn<AnnouncementArticle>[] = [
         dataIndex: 'category_id',
         title: '公告分类',
         width: 220,
-        formatter: (v) => announcementCategoryLabel(metadata.value, v)
+        formatter: (value, row) => row.category_path === undefined
+            ? announcementCategoryLabel(metadata.value, value)
+            : row.category_path ?? '—'
     },
     { key: 'title', dataIndex: 'title', title: '公告标题', width: 240, hideable: false },
     { key: 'publish_status', title: '发布状态', width: 100 },

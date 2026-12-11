@@ -51,7 +51,7 @@ function domainType(name:string){
   return !kind?'—':kind==='root'?t('根域名','Root domain'):t('子域名','Subdomain')
 }
 const rootInput=computed(()=>hostnameKind(input.value.trim())==='root')
-const hasDetails=(r:DomainBindingRow)=>r.status!=='published'
+const hasDetails=(r:DomainBindingRow)=>!r.role&&r.status!=='published'
 const labels:Record<string,[string,string]>={
   published:['已配置','Configured'],
   waiting_for_platform_ips:['等待平台固定 IP','Waiting for platform IPs'],waiting_for_dns:['等待 DNS 验证','Waiting for DNS'],
@@ -63,14 +63,18 @@ const labels:Record<string,[string,string]>={
 }
 const title=(s:string)=>labels[s]?.[p.english?1:0]??s
 const inProgress=(status:string)=>['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(status)
-async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
+async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string, background=false) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
   if(action==='prepare'&&(full.value||rootInput.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
   const last = action==='remove' && p.published?.length===1 && p.published[0]===domain
-  if(action==='remove'&&!window.confirm(last
-    ? t(`确认解绑最后一个域名 ${domain}？解绑后站点会保留，但用户将无法通过该域名访问。`,`Remove the last domain ${domain}? The site will be kept but will no longer be accessible via this domain.`)
-    : t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'))return
+  if(action==='remove'){
+    const prompt=last
+      ? t(`确认解绑最后一个域名 ${domain}？解绑后站点会保留，但用户将无法通过该域名访问。`,`Remove the last domain ${domain}? The site will be kept but will no longer be accessible via this domain.`)
+      : t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'
+    const hasServices=rows.value.some(row=>row.domain===domain && row.dependencies?.length)
+    if(!window.confirm(prompt+(hasServices ? '\n'+t('解绑该 DNS 区域最后一个网站域名时，自动绑定的 API/WS 也会解绑。','Removing the last website in this DNS zone also removes its automatically bound API and WS domains.') : '')))return
+  }
   clearTimeout(timer); busy.value=true; error.value=''
   try{
     if(action==='quota'){
@@ -78,16 +82,18 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
       if(!disposed){ quota.value=result.quota; limitDraft.value=String(result.quota.limit) }
       return
     }
-    const result=last ? await p.request(p.siteId,'removeLast',domain,p.configVersion) : await p.request(p.siteId,action,domain)
+    const result=background ? await p.request(p.siteId,'list',undefined,undefined,{background:true})
+      : last ? await p.request(p.siteId,'removeLast',domain,p.configVersion)
+      : await p.request(p.siteId,action,domain)
     if(disposed)return
     if(result.quota){
       if(!quota.value || limitDraft.value===String(quota.value.limit)) limitDraft.value=String(result.quota.limit)
       quota.value=result.quota
     }
-    const active=(items:DomainBindingRow[])=>JSON.stringify(items.filter(r=>r.status==='active').map(r=>r.domain).sort())
+    const active=(items:DomainBindingRow[])=>JSON.stringify(items.filter(r=>!r.role&&r.status==='active').map(r=>r.domain).sort())
     const changed=loaded&&active(rows.value)!==active(result.bindings)
     rows.value=result.bindings; loaded=true
-    emit('updated',rows.value.map(r=>r.domain))
+    emit('updated',rows.value.filter(r=>!r.role).map(r=>r.domain))
     if(last){ selectDomain(''); emit('publication') }
     else if(changed&&!p.disabled){
       if(selectedDomain.value)pendingPublication=true
@@ -103,7 +109,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     if(!disposed)error.value=(e as {response?:{data?:{msg?:string}}})?.response?.data?.msg || (typeof e==='string'?e:(e as Error)?.message) || t('操作失败，请刷新重试','Request failed; please refresh')
   }finally{
     busy.value=false
-    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run(),15000)
+    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run('list',undefined,true),15000)
   }
 }
 async function copy(value:string){try{await navigator.clipboard.writeText(value);copied.value=value}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
@@ -136,13 +142,14 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
         <thead><tr><th>{{t('域名','Domain')}}</th><th>{{t('类型','Type')}}</th><th>{{t('状态','Status')}}</th><th>{{t('操作','Actions')}}</th></tr></thead>
         <tbody v-for="r in displayRows" :key="r.domain">
           <tr><td><span class="brand-domain-name"><MmIcon name="globe" :size="16"/>
-            <a v-if="!r.domain.includes('*') && hostnameKind(r.domain)" :href="'https://'+r.domain" target="_blank"
+            <a v-if="!r.role && !r.domain.includes('*') && hostnameKind(r.domain)" :href="'https://'+r.domain" target="_blank"
               rel="noopener noreferrer" :title="t('在新标签页打开域名','Open domain in a new tab')"><strong>{{r.domain}}</strong></a>
             <strong v-else>{{r.domain}}</strong>
           </span></td>
-            <td>{{domainType(r.domain)}}</td>
-            <td><span class="brand-domain-badge" :class="{'is-active':r.status==='active','is-waiting':r.status==='waiting_for_dns','is-error':r.error||r.retryable}">{{title(r.status)}}</span></td>
-            <td><button v-if="hasDetails(r)" type="button" class="brand-domain-manage" aria-haspopup="dialog" @click="selectDomain(r.domain)">
+            <td>{{r.role ? r.role.toUpperCase() : domainType(r.domain)}}</td>
+            <td><span class="brand-domain-badge" :title="r.role ? r.error || undefined : undefined" :class="{'is-active':r.status==='active','is-waiting':r.status==='waiting_for_dns','is-error':r.error||r.retryable}">{{title(r.status)}}</span></td>
+            <td><button v-if="r.role && r.status==='deleting' && (r.retryable||r.canRetryEarly) && editable" type="button" class="brand-domain-manage" :disabled="busy||disabled" @click="run('retry',r.domain)">{{t('重试解绑','Retry unbinding')}}</button>
+            <button v-else-if="hasDetails(r)" type="button" class="brand-domain-manage" aria-haspopup="dialog" @click="selectDomain(r.domain)">
               {{editable?t('管理','Manage'):t('查看','View')}}<MmIcon name="chevron-right" :size="14"/>
             </button><span v-else>—</span></td>
           </tr>
@@ -176,6 +183,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           <dl class="wl-progress" aria-live="polite"><div><dt>{{t('域名接入状态','Domain connection status')}}</dt><dd>{{title(selected.status)}}</dd></div>
             <div><dt>{{t('HTTPS 证书','HTTPS certificate')}}</dt><dd>{{selected.progress?.certificateStatus || (selected.status==='active'?t('已签发','Issued'):t('等待上游状态','Awaiting status'))}}</dd></div>
             <div><dt>{{t('CDN 接入','CDN deployment')}}</dt><dd>{{selected.progress?.deploymentStatus || selected.progress?.domainStatus || (selected.status==='active'?t('已就绪','Ready'):t('等待上游状态','Awaiting status'))}}</dd></div>
+            <div v-for="item in selected.dependencies || []" :key="item.domain"><dt>{{item.domain}}</dt><dd>{{item.status==='conflict'?t('域名无法重复绑定','Domain already in use'):title(item.status)}}</dd></div>
           </dl>
           <p v-if="selected.status==='active'" class="wl-complete">https://{{selected.domain}} {{t('已完成接入。','is active.')}}</p>
         </template>

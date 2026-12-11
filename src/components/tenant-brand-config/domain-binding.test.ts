@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, it, expect, vi } from 'vitest'
 import DomainBindingPanel from './DomainBindingPanel.vue'
-import type { DomainBindingRequest } from './model'
+import type { DomainBindingRequest, DomainBindingRow } from './model'
 
 describe('shared domain onboarding', () => {
   it('links concrete domains to HTTPS in a new tab without changing management', async () => {
@@ -227,6 +227,45 @@ describe('shared domain onboarding', () => {
       expect(request).toHaveBeenLastCalledWith('10','removeLast',domain,'23')
       expect(w.emitted('publication')).toBeTruthy()
     } finally {confirm.mockRestore();w.unmount()}
+  })
+  it('shows API and WS without individual unbind buttons and handles cleanup after website removal', async () => {
+    const api:DomainBindingRow={domain:'api.example.com',role:'api',status:'active',dnsRecords:[]}
+    const ws:DomainBindingRow={...api,domain:'ws.example.com',role:'ws'}
+    const website:DomainBindingRow={domain:'shop.example.com',status:'active',dnsRecords:[],dependencies:[api,ws]}
+    const request=vi.fn<DomainBindingRequest>()
+      .mockResolvedValueOnce({bindings:[website,api,ws],quota:{used:3,limit:3}})
+      .mockResolvedValueOnce({bindings:[{...api,status:'deleting',canRetryEarly:true},{...ws,status:'deleting'}],quota:{used:2,limit:3}})
+      .mockResolvedValue({bindings:[],quota:{used:0,limit:3}})
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',configVersion:'23',request,editable:true,disabled:false,english:false,published:[website.domain]}})
+    const confirm=vi.spyOn(window,'confirm').mockReturnValue(false)
+    try {
+      await flushPromises()
+      const rows=()=>w.findAll('tbody')
+      expect(rows().map(row=>row.get('td:nth-child(2)').text())).toEqual(['子域名','API','WS'])
+      expect(rows()[1].get('td:nth-child(3)').text()).toBe('已启用')
+      expect(rows()[1].find('button').exists()).toBe(false)
+      expect(rows()[2].find('button').exists()).toBe(false)
+      await rows()[0].get('button').trigger('click')
+      const unlink=w.get('[role="dialog"] footer').findAll('button').find(b=>b.text()==='取消接入 / 解绑')!
+      await unlink.trigger('click')
+      expect(request).toHaveBeenCalledTimes(1)
+      expect(confirm).toHaveBeenCalledWith(expect.stringContaining('自动绑定的 API/WS 也会解绑'))
+      confirm.mockReturnValue(true)
+      await unlink.trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10','removeLast',website.domain,'23')
+      await w.setProps({published:[]})
+      expect(rows()[0].text()).toContain('解绑中')
+      expect(rows()[0].get('button').text()).toBe('重试解绑')
+      expect(rows()[1].find('button').exists()).toBe(false)
+      await rows()[0].get('button').trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10','retry',api.domain)
+      expect(rows()).toEqual([])
+      expect(w.emitted('publication')).toHaveLength(1)
+      expect(w.emitted('updated')?.at(-1)).toEqual([[]])
+      expect(w.text()).toContain('已用 0 / 3')
+    } finally { confirm.mockRestore(); w.unmount() }
   })
   it('does not offer write actions to read-only operators', async () => {
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'demo.test',status:'active',dnsRecords:[]}]}))

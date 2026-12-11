@@ -63,6 +63,7 @@ export interface TenantBrandSettingsProps {
     email?: TenantEmailAdapter;
 }
 export interface DomainBindingRow {
+    role?: 'api' | 'ws';
     ownershipVerified?: boolean;
     progress?: {
         certificateStatus?: string;

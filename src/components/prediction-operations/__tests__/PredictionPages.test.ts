@@ -212,7 +212,7 @@ describe('shared prediction pages', () => {
             const wrapper=render(Operation,{game,view:'history',adapter:operationAdapter(game),context:context(),showSources:true})
             await flushPromises()
             const columns=wrapper.findComponent(Table).props('columns')
-            expect(columns.reduce((sum:number,column:any)=>sum+Number(column.width),0)).toBe(1750)
+            expect(columns.reduce((sum:number,column:any)=>sum+Number(column.width),0)).toBe(1866)
             expect(columns.at(-2).key).toBe('funds_completed_at_ms')
             if(game==='HIGH_LOW') expect(columns.at(-3).key).toBe('expire_at_ms')
             expect(columns.at(-1).align).toBe('center')

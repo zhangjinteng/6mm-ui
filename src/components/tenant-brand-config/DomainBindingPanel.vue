@@ -63,7 +63,7 @@ const labels:Record<string,[string,string]>={
 }
 const title=(s:string)=>labels[s]?.[p.english?1:0]??s
 const inProgress=(status:string)=>['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(status)
-async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string) {
+async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string, background=false) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
   if(action==='prepare'&&(full.value||rootInput.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
@@ -78,7 +78,8 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
       if(!disposed){ quota.value=result.quota; limitDraft.value=String(result.quota.limit) }
       return
     }
-    const result=last ? await p.request(p.siteId,'removeLast',domain,p.configVersion) : await p.request(p.siteId,action,domain)
+    const result=background ? await p.request(p.siteId,'list',undefined,undefined,{background:true})
+      : last ? await p.request(p.siteId,'removeLast',domain,p.configVersion) : await p.request(p.siteId,action,domain)
     if(disposed)return
     if(result.quota){
       if(!quota.value || limitDraft.value===String(quota.value.limit)) limitDraft.value=String(result.quota.limit)
@@ -103,7 +104,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     if(!disposed)error.value=(e as {response?:{data?:{msg?:string}}})?.response?.data?.msg || (typeof e==='string'?e:(e as Error)?.message) || t('操作失败，请刷新重试','Request failed; please refresh')
   }finally{
     busy.value=false
-    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run(),15000)
+    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run('list',undefined,true),15000)
   }
 }
 async function copy(value:string){try{await navigator.clipboard.writeText(value);copied.value=value}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
@@ -176,6 +177,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           <dl class="wl-progress" aria-live="polite"><div><dt>{{t('域名接入状态','Domain connection status')}}</dt><dd>{{title(selected.status)}}</dd></div>
             <div><dt>{{t('HTTPS 证书','HTTPS certificate')}}</dt><dd>{{selected.progress?.certificateStatus || (selected.status==='active'?t('已签发','Issued'):t('等待上游状态','Awaiting status'))}}</dd></div>
             <div><dt>{{t('CDN 接入','CDN deployment')}}</dt><dd>{{selected.progress?.deploymentStatus || selected.progress?.domainStatus || (selected.status==='active'?t('已就绪','Ready'):t('等待上游状态','Awaiting status'))}}</dd></div>
+            <div v-for="item in selected.dependencies || []" :key="item.domain"><dt>{{item.domain}}</dt><dd>{{item.status==='conflict'?t('域名无法重复绑定','Domain already in use'):title(item.status)}}</dd></div>
           </dl>
           <p v-if="selected.status==='active'" class="wl-complete">https://{{selected.domain}} {{t('已完成接入。','is active.')}}</p>
         </template>

@@ -69,6 +69,10 @@ export interface DomainBindingRow {
         deploymentStatus?: string;
         domainStatus?: string;
     };
+    dependencies?: {
+        domain: string;
+        status: string;
+    }[];
     domain: string;
     status: string;
     error?: string | null;
@@ -85,7 +89,9 @@ export interface DomainQuota {
     used: number;
     limit: number;
 }
-export type DomainBindingRequest = (siteId: string, action: 'list' | 'prepare' | 'verifyOwnership' | 'verify' | 'remove' | 'removeLast' | 'retry', domain?: string, expectedVersion?: string) => Promise<{
+export type DomainBindingRequest = (siteId: string, action: 'list' | 'prepare' | 'verifyOwnership' | 'verify' | 'remove' | 'removeLast' | 'retry', domain?: string, expectedVersion?: string, options?: {
+    background?: boolean;
+}) => Promise<{
     bindings: DomainBindingRow[];
     quota?: DomainQuota;
 }>;

@@ -43,11 +43,15 @@ export interface TenantBrandSettingsProps {
 export interface DomainBindingRow {
   ownershipVerified?: boolean
   progress?: {certificateStatus?:string; deploymentStatus?:string; domainStatus?:string}
+  dependencies?: {domain:string; status:string}[]
   domain: string; status: string; error?: string | null; retryable?: boolean; canRetryEarly?: boolean
   dnsRecords: {type: string; name: string; values: string[]; ownershipZone?: string}[]
 }
 export interface DomainQuota { used: number; limit: number }
-export type DomainBindingRequest = (siteId: string, action: 'list'|'prepare'|'verifyOwnership'|'verify'|'remove'|'removeLast'|'retry', domain?: string, expectedVersion?: string) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
+export type DomainBindingRequest = (
+  siteId: string, action: 'list'|'prepare'|'verifyOwnership'|'verify'|'remove'|'removeLast'|'retry',
+  domain?: string, expectedVersion?: string, options?: { background?: boolean }
+) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
 
 export interface TenantEmailConfig {
   site_id: string

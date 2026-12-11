@@ -100,8 +100,29 @@ describe('shared domain onboarding', () => {
       expect(request).toHaveBeenLastCalledWith('10','retry',row.domain)
       expect(buttons().map(b=>b.text())).toEqual(['关闭'])
       await vi.advanceTimersByTimeAsync(15000)
-      expect(request).toHaveBeenLastCalledWith('10','list',undefined)
+      expect(request).toHaveBeenLastCalledWith('10','list',undefined,undefined,{background:true})
     } finally {w.unmount();vi.useRealTimers()}
+  })
+  it('marks only timer-driven status requests as background', async () => {
+    vi.useFakeTimers()
+    const request = vi.fn<DomainBindingRequest>().mockResolvedValue({
+      bindings: [{ domain: 'shop.example.com', status: 'deploying', dnsRecords: [] }]
+    })
+    const w = mount(DomainBindingPanel, {
+      props: { siteId: '10', request, editable: true, disabled: false, english: false }
+    })
+    try {
+      await flushPromises()
+      expect(request.mock.calls).toEqual([['10', 'list', undefined]])
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(request).toHaveBeenLastCalledWith('10', 'list', undefined, undefined, { background: true })
+      await w.findAll('button').find(button => button.text() === '刷新状态')!.trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10', 'list', undefined)
+      expect(request).toHaveBeenCalledTimes(3)
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(request).toHaveBeenLastCalledWith('10', 'list', undefined, undefined, { background: true })
+    } finally { w.unmount(); vi.useRealTimers() }
   })
   it('includes published-only domains once without inventing a binding or unlink action', async()=>{
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'shop.example.co.uk',status:'active',dnsRecords:[]}]}))
@@ -149,7 +170,9 @@ describe('shared domain onboarding', () => {
   it('obtains DNS records, then verifies the saved hostname as a separate action', async () => {
     const request=vi.fn<DomainBindingRequest>(async (_,action)=>({bindings:action==='list'?[]:[{
       domain:'shop.example.com',status:action==='verify'?'creating':'waiting_for_dns',ownershipVerified:action!=='prepare',
-      dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'},{type:'CNAME',name:'shop',values:['target.example.net']}]
+      dnsRecords:[{type:'TXT',name:'_6mm-verify',values:['unique-proof'],ownershipZone:'example.com'},
+        ...['shop','api','ws'].map(name=>({type:'CNAME',name,values:['target.example.net']}))],
+      dependencies:[{domain:'api.example.com',status:'active'},{domain:'ws.example.com',status:'creating'}]
     }]}))
     const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,english:false,disabled:false}})
     await flushPromises()
@@ -172,11 +195,15 @@ describe('shared domain onboarding', () => {
     await w.findAll('button').find(b=>b.text()==='验证域名归属')!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(3,'10','verifyOwnership','shop.example.com')
-    expect(w.get('[role="dialog"]').text()).toContain('target.example.net')
+    const records=w.get('[role="dialog"] table').findAll('tbody tr')
+    expect(records.map(row=>row.findAll('code').map(code=>code.text())))
+      .toEqual(['shop','api','ws'].map(name=>[name,'target.example.net']))
     await w.findAll('button').find(b=>b.text()==='验证 DNS 并开通')!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(4,'10','verify','shop.example.com')
     expect(w.get('.wl-progress dt').text()).toBe('域名接入状态')
+    expect(w.get('.wl-progress').text()).toContain('api.example.com已启用')
+    expect(w.get('.wl-progress').text()).toContain('ws.example.com正在提交开通')
     await w.setProps({english:true})
     expect(w.get('.wl-progress dt').text()).toBe('Domain connection status')
     w.unmount()

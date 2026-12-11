@@ -1,3 +1,4 @@
+import { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope';
 export type AnnouncementKind = 'categories' | 'articles';
 export interface AnnouncementRow {
     [key: string]: unknown;
@@ -32,6 +33,7 @@ export interface AnnouncementArticle extends AnnouncementRow {
     published_at: string | null;
 }
 export interface AnnouncementMetadata {
+    cms_create_targets?: CmsCreateTarget[];
     category_image_presets?: {
         media_id: string;
         url: string;
@@ -47,11 +49,7 @@ export interface AnnouncementMetadata {
     })[];
 }
 export declare function useAnnouncementApi(): {
-    getAnnouncementMetadata: (signal?: AbortSignal, scope?: {
-        space_id?: string;
-        cms_source_type?: string;
-        cms_tenant_id?: string;
-    }) => Promise<AnnouncementMetadata>;
+    getAnnouncementMetadata: (signal?: AbortSignal, scope?: CmsMetadataScope) => Promise<AnnouncementMetadata>;
     getAnnouncementList: <T = AnnouncementRow>(kind: AnnouncementKind, params: Record<string, unknown>, signal?: AbortSignal) => Promise<{
         lists: T[];
         count: number;

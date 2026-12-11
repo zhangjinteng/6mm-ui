@@ -55,6 +55,12 @@
                 label-position="top"
                 @submit.prevent="save"
             >
+                <CmsCreateTargetField
+                    v-if="!form.id && createScope.enabled"
+                    v-model="form.target_space_ids"
+                    :options="editorMetadata?.cms_create_targets"
+                    :disabled="busy || readonly"
+                />
                 <MmFormItem :label="`${noun}名称`" required
                     ><MmInput
                         v-model="form.name"
@@ -125,6 +131,8 @@
 </template>
 <script setup lang="ts">
 import { useCmsRuntime } from "../../../../runtime"
+import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
+import { useCmsCreateScope } from '../../components/useCmsCreateScope'
 const { hasPermission } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
@@ -148,7 +156,7 @@ import {
     type ProTableColumn,
     type QueryBarField
 } from "../../../../../index"
-import { useAcademyApi, type AcademyRow } from "../../../../api/content/academy"
+import { useAcademyApi, type AcademyMetadata, type AcademyRow } from "../../../../api/content/academy"
 const { academyDifficulties, academyError, getAcademyList, getAcademyMetadata, getAcademyDetail, saveAcademy, deleteAcademyCategory } = useAcademyApi()
 
 
@@ -229,6 +237,7 @@ const { proTableBindings, reload, currentPage, pageSize, total } = cmsSources.bi
 }))
 
 const initial = () => ({
+    target_space_ids: [] as string[],
     id: '',
     row_version: '',
     name: '',
@@ -237,6 +246,8 @@ const initial = () => ({
     is_enabled: true
 })
 const form = reactive(initial())
+const editorMetadata = ref<AcademyMetadata>()
+const createScope = useCmsCreateScope(getAcademyMetadata, data => { editorMetadata.value = data })
 const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
@@ -260,10 +271,13 @@ async function open(id?: string) {
     deleteError.value = ''
     loadFailed.value = false
     visible.value = true
-    loading.value = !!id
+    loading.value = !!id || createScope.enabled
     original = JSON.stringify(form)
-    if (!id) return
     try {
+        if (!id) {
+            if (createScope.enabled) editorMetadata.value = await getAcademyMetadata(current.signal, createScope.scope(true))
+            return
+        }
         const data = await getAcademyDetail('categories', id, current.signal)
         if (current.signal.aborted) return
         Object.assign(form, {
@@ -313,6 +327,7 @@ async function save() {
     try {
         await saveAcademy('categories', {
             ...form,
+            target_space_ids: !form.id && createScope.enabled ? form.target_space_ids : undefined,
             id: form.id || undefined,
             row_version: form.id ? form.row_version : undefined
         })

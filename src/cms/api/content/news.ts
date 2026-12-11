@@ -1,4 +1,5 @@
 import { useCmsRuntime } from "../../runtime"
+import type { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope'
 import { createMediaUploader } from '../../../services/media-upload'
 export type NewsKind = 'categories' | 'articles'
 export interface NewsRow {
@@ -29,6 +30,7 @@ export interface NewsArticle extends NewsRow {
     published_at: string | null
 }
 export interface NewsMetadata {
+    cms_create_targets?: CmsCreateTarget[]
     cms_source_options?: { value: string; label: string }[]
     source_locale: string
     categories: (Pick<NewsRow, 'id' | 'name' | 'parent_id' | 'is_enabled' | 'sort_order'> & {
@@ -38,7 +40,7 @@ export interface NewsMetadata {
 export function useNewsApi() {
 const request = useCmsRuntime().request
 const base = '/cms/news'
-const getNewsMetadata = (signal?: AbortSignal, scope: { space_id?: string; cms_source_type?: string; cms_tenant_id?: string } = {}) =>
+const getNewsMetadata = (signal?: AbortSignal, scope: CmsMetadataScope = {}) =>
     request.get<NewsMetadata>({ url: `${base}/metadata`, params: scope, signal })
 const getNewsList = <T = NewsRow>(
     kind: NewsKind,

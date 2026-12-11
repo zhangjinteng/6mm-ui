@@ -65,6 +65,14 @@
                     label-position="top"
                     @submit.prevent="save"
                 >
+                    <CmsCreateTargetField
+                        v-if="!form.id && createScope.enabled"
+                        v-model="form.target_space_ids"
+                        :options="editorMetadata?.cms_create_targets"
+                        :disabled="busy || readonly"
+                        :error="createFailure"
+                        @update:model-value="createScope.update"
+                    />
                     <MmFormItem v-if="form.id" label="分类ID"
                         ><MmInput :model-value="form.code" disabled
                     /></MmFormItem>
@@ -125,7 +133,7 @@
                     v-if="!readonly"
                     variant="primary"
                     :loading="saving"
-                    :disabled="loading || loadFailed || deleting"
+                    :disabled="loading || loadFailed || deleting || createPending || !!createFailure"
                     @click="save"
                     >保存{{ noun }}</MmButton
                 ></template
@@ -151,6 +159,8 @@
 </template>
 <script setup lang="ts">
 import { useCmsRuntime } from "../../../../runtime"
+import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
+import { useCmsCreateScope } from '../../components/useCmsCreateScope'
 const { helpError, deleteHelp, getHelpMetadata, getHelpList, getHelpDetail, saveHelp } = useHelpApi()
 const { hasPermission } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
@@ -279,6 +289,7 @@ const { proTableBindings, rows, reload, currentPage } = cmsSources.bindTable(use
 const { visibleRows, expanded, groups, allExpanded, toggle, toggleAll } = useCategoryTree(rows)
 
 const initial = () => ({
+    target_space_ids: [] as string[],
     id: '',
     row_version: '',
     name: '',
@@ -289,6 +300,11 @@ const initial = () => ({
     is_enabled: true
 })
 const form = reactive(initial())
+const createScope = useCmsCreateScope(getHelpMetadata, data => {
+    editorMetadata.value = data
+    if (!data.categories.some(category => category.id === form.parent_id && !category.parent_id)) form.parent_id = ''
+})
+const { pending: createPending, failure: createFailure } = createScope
 const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
@@ -302,6 +318,7 @@ const busy = computed(() => saving.value || deleting.value)
 let originalImageId = ''
 let controller: AbortController | undefined
 async function open(id?: string) {
+    createScope.reset()
     controller?.abort()
     controller = new AbortController()
     const current = controller
@@ -314,7 +331,7 @@ async function open(id?: string) {
     visible.value = true
     loading.value = true
     try {
-        editorMetadata.value = await getHelpMetadata(current.signal, { cms_source_type: 'platform' })
+        editorMetadata.value = await getHelpMetadata(current.signal, createScope.scope(!id))
         if (!id || current.signal.aborted) return
         const data = await getHelpDetail('categories', id, current.signal)
         editorMetadata.value = await getHelpMetadata(current.signal, { space_id: String(data.space_id) })
@@ -348,7 +365,7 @@ function close() {
     if (beforeClose()) visible.value = false
 }
 async function save() {
-    if (readonly.value || busy.value || loading.value || loadFailed.value) return
+    if (readonly.value || busy.value || loading.value || loadFailed.value || createPending.value || createFailure.value) return
     if (!form.name.trim() || form.sort_order === null) {
         error.value = '请填写分类名称和排序'
         return
@@ -357,6 +374,7 @@ async function save() {
     error.value = ''
     try {
         await saveHelp('categories', {
+            target_space_ids: !form.id && createScope.enabled ? form.target_space_ids : undefined,
             name: form.name,
             parent_id: form.parent_id || null,
             ...(!form.parent_id && form.image_media_id && form.image_media_id !== originalImageId

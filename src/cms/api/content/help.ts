@@ -1,4 +1,5 @@
 import { useCmsRuntime } from "../../runtime"
+import type { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope'
 import { createMediaUploader } from "../../../services/media-upload"
 export type HelpKind = 'categories' | 'articles'
 export interface HelpRow {
@@ -40,6 +41,7 @@ export interface HelpArticle extends HelpRow {
     published_at: string | null
 }
 export interface HelpMetadata {
+    cms_create_targets?: CmsCreateTarget[]
     category_image_presets?: { media_id: string; url: string; name: string }[]
     cms_source_options?: { value: string; label: string }[]
     source_locale: string
@@ -51,7 +53,7 @@ export interface HelpMetadata {
 export function useHelpApi() {
 const request = useCmsRuntime().request
 const base = '/cms/help'
-const getHelpMetadata = (signal?: AbortSignal, scope: { space_id?: string; cms_source_type?: string; cms_tenant_id?: string } = {}) =>
+const getHelpMetadata = (signal?: AbortSignal, scope: CmsMetadataScope = {}) =>
     request.get<HelpMetadata>({ url: `${base}/metadata`, params: scope, signal })
 const getHelpList = <T = HelpRow>(
     kind: HelpKind,

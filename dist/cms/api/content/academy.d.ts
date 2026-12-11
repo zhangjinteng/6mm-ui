@@ -1,3 +1,4 @@
+import { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope';
 export type AcademyKind = 'categories' | 'courses';
 export interface AcademyRow {
     [key: string]: unknown;
@@ -30,6 +31,7 @@ export interface AcademyCourse extends AcademyRow {
     published_at: string | null;
 }
 export interface AcademyMetadata {
+    cms_create_targets?: CmsCreateTarget[];
     cms_source_options?: {
         value: string;
         label: string;
@@ -39,11 +41,7 @@ export interface AcademyMetadata {
     categories: Pick<AcademyRow, 'id' | 'name' | 'is_enabled' | 'difficulty_levels'>[];
 }
 export declare function useAcademyApi(): {
-    getAcademyMetadata: (signal?: AbortSignal, scope?: {
-        space_id?: string;
-        cms_source_type?: string;
-        cms_tenant_id?: string;
-    }) => Promise<AcademyMetadata>;
+    getAcademyMetadata: (signal?: AbortSignal, scope?: CmsMetadataScope) => Promise<AcademyMetadata>;
     getAcademyList: <T = AcademyRow>(kind: AcademyKind, params: Record<string, unknown>, signal?: AbortSignal) => Promise<{
         lists: T[];
         count: number;

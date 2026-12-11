@@ -1,4 +1,5 @@
 import { useCmsRuntime } from "../../runtime"
+import type { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope'
 import { createMediaUploader } from "../../../services/media-upload"
 export type AcademyKind = 'categories' | 'courses'
 export interface AcademyRow {
@@ -29,6 +30,7 @@ export interface AcademyCourse extends AcademyRow {
     published_at: string | null
 }
 export interface AcademyMetadata {
+    cms_create_targets?: CmsCreateTarget[]
     cms_source_options?: { value: string; label: string }[]
     source_locale: string
     enabled_locales: string[]
@@ -37,7 +39,7 @@ export interface AcademyMetadata {
 export function useAcademyApi() {
 const request = useCmsRuntime().request
 const base = '/cms/academy'
-const getAcademyMetadata = (signal?: AbortSignal, scope: { space_id?: string; cms_source_type?: string; cms_tenant_id?: string } = {}) =>
+const getAcademyMetadata = (signal?: AbortSignal, scope: CmsMetadataScope = {}) =>
     request.get<AcademyMetadata>({ url: `${base}/metadata`, params: scope, signal })
 const getAcademyList = <T = AcademyRow>(
     kind: AcademyKind,

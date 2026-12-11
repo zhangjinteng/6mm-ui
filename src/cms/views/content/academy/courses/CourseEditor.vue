@@ -29,7 +29,7 @@
                 <MmButton
                     v-if="!readonly"
                     size="sm"
-                    :disabled="loading || loadFailed || saving || uploading"
+                    :disabled="loading || loadFailed || saving || uploading || createPending || !!createFailure"
                     @click="draft"
                     ><template #icon><MmIcon name="save" :size="14" /></template>保存草稿</MmButton
                 >
@@ -48,7 +48,7 @@
                         v-if="canPublish"
                         variant="primary"
                         size="sm"
-                        :disabled="loading || loadFailed || uploading"
+                        :disabled="loading || loadFailed || uploading || createPending || !!createFailure"
                         :loading="saving"
                         @click="save(form.scheduled_local ? 'scheduled' : 'published')"
                         ><template #icon><MmIcon name="arrow-up-to-line" :size="14" /></template
@@ -71,6 +71,14 @@
             <div class="course-editor__body">
                 <aside class="course-editor__settings">
                     <MmForm :model="form" :rules="fieldRules" label-position="top" @submit.prevent>
+                        <CmsCreateTargetField
+                            v-if="!props.courseId && createScope.enabled"
+                            v-model="form.target_space_ids"
+                            :options="metadata?.cms_create_targets"
+                            :disabled="locked"
+                            :error="createFailure"
+                            @update:model-value="createScope.update"
+                        />
                         <MmFormItem
                             label="课程分类"
                             prop="category_ids"
@@ -263,6 +271,8 @@
 </template>
 <script setup lang="ts">
 import { useCmsRuntime } from "../../../../runtime"
+import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
+import { useCmsCreateScope } from '../../components/useCmsCreateScope'
 const { hasPermission } = useCmsRuntime()
 
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
@@ -314,7 +324,13 @@ const readonly = computed(
         (!canPublish.value && currentStatus.value !== 'draft')
 )
 const locked = computed(() => readonly.value || saving.value)
+const createScope = useCmsCreateScope(getAcademyMetadata, data => {
+    metadata.value = data
+    form.category_ids = form.category_ids.filter(id => data.categories.some(category => category.id === id && category.is_enabled))
+})
+const { pending: createPending, failure: createFailure } = createScope
 const form = reactive({
+    target_space_ids: [] as string[],
     id: '',
     row_version: '',
     title: '',
@@ -412,6 +428,7 @@ function localDate(value: string | null) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
 async function load() {
+    createScope.reset()
     controller?.abort()
     controller = new AbortController()
     const current = controller
@@ -419,7 +436,7 @@ async function load() {
     loadFailed.value = false
     error.value = ''
     try {
-        metadata.value = await getAcademyMetadata(current.signal, { cms_source_type: 'platform' })
+        metadata.value = await getAcademyMetadata(current.signal, createScope.scope(!props.courseId))
         if (props.courseId) {
             const data = await getAcademyDetail<AcademyCourse>(
                 'courses',
@@ -469,7 +486,7 @@ function confirmDraft() {
     void save('draft')
 }
 async function save(status: AcademyCourse['publish_status']) {
-    if (locked.value || loading.value || loadFailed.value || uploading.value) return
+    if (locked.value || loading.value || loadFailed.value || uploading.value || createPending.value || createFailure.value) return
     attempted.value = status === 'draft' ? 'draft' : 'publish'
     validationNow.value = Date.now()
     saveError.value = ''
@@ -485,6 +502,7 @@ async function save(status: AcademyCourse['publish_status']) {
     try {
         await saveAcademy('courses', {
             ...form,
+            target_space_ids: !form.id && createScope.enabled ? form.target_space_ids : undefined,
             id: form.id || undefined,
             row_version: form.id ? form.row_version : undefined,
             difficulty_level: form.difficulty_level || null,

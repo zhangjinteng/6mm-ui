@@ -1,3 +1,4 @@
+import { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope';
 export type HelpKind = 'categories' | 'articles';
 export interface HelpRow {
     [key: string]: unknown;
@@ -38,6 +39,7 @@ export interface HelpArticle extends HelpRow {
     published_at: string | null;
 }
 export interface HelpMetadata {
+    cms_create_targets?: CmsCreateTarget[];
     category_image_presets?: {
         media_id: string;
         url: string;
@@ -54,11 +56,7 @@ export interface HelpMetadata {
     })[];
 }
 export declare function useHelpApi(): {
-    getHelpMetadata: (signal?: AbortSignal, scope?: {
-        space_id?: string;
-        cms_source_type?: string;
-        cms_tenant_id?: string;
-    }) => Promise<HelpMetadata>;
+    getHelpMetadata: (signal?: AbortSignal, scope?: CmsMetadataScope) => Promise<HelpMetadata>;
     getHelpList: <T = HelpRow>(kind: HelpKind, params: Record<string, unknown>, signal?: AbortSignal) => Promise<{
         lists: T[];
         count: number;

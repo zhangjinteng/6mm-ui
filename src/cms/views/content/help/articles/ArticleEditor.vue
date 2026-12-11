@@ -28,7 +28,7 @@
                 <MmButton
                     v-if="!readonly"
                     size="sm"
-                    :disabled="loading || loadFailed || saving"
+                    :disabled="loading || loadFailed || saving || createPending || !!createFailure"
                     @click="draft"
                     ><template #icon><MmIcon name="save" :size="14" /></template>保存草稿</MmButton
                 >
@@ -46,7 +46,7 @@
                     v-if="!readonly && canPublish"
                     variant="primary"
                     size="sm"
-                    :disabled="loading || loadFailed"
+                    :disabled="loading || loadFailed || createPending || !!createFailure"
                     :loading="saving"
                     @click="save(form.scheduled_local ? 'scheduled' : 'published')"
                     ><template #icon><MmIcon name="arrow-up-to-line" :size="14" /></template
@@ -71,6 +71,14 @@
             <div class="article-editor__body">
                 <aside class="article-editor__settings">
                     <MmForm :model="form" :rules="fieldRules" label-position="top" @submit.prevent>
+                        <CmsCreateTargetField
+                            v-if="!props.articleId && createScope.enabled"
+                            v-model="form.target_space_ids"
+                            :options="metadata?.cms_create_targets"
+                            :disabled="locked"
+                            :error="createFailure"
+                            @update:model-value="createScope.update"
+                        />
                         <MmFormItem
                             label="文章分类"
                             prop="category_id"
@@ -309,6 +317,8 @@
 </template>
 <script setup lang="ts">
 import { useCmsRuntime } from "../../../../runtime"
+import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
+import { useCmsCreateScope } from '../../components/useCmsCreateScope'
 const { helpError, helpCategoryLabel, deleteHelp, getHelpDetail, getHelpMetadata, getHelpList, saveHelp, uploadHelpCover } = useHelpApi()
 const { hasPermission } = useCmsRuntime()
 
@@ -372,7 +382,13 @@ async function removeArticle() {
     }
 }
 const locked = computed(() => readonly.value || saving.value)
+const createScope = useCmsCreateScope(getHelpMetadata, data => {
+    metadata.value = data
+    if (!data.categories.some(category => category.id === form.category_id && category.parent_id && category.effective_enabled)) form.category_id = ''
+})
+const { pending: createPending, failure: createFailure } = createScope
 const form = reactive({
+    target_space_ids: [] as string[],
     id: '',
     row_version: '',
     title: '',
@@ -453,6 +469,7 @@ function localDate(value: string | null) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
 async function load() {
+    createScope.reset()
     controller?.abort()
     controller = new AbortController()
     const current = controller
@@ -460,7 +477,7 @@ async function load() {
     loadFailed.value = false
     error.value = ''
     try {
-        metadata.value = await getHelpMetadata(current.signal, { cms_source_type: 'platform' })
+        metadata.value = await getHelpMetadata(current.signal, createScope.scope(!props.articleId))
         if (props.articleId) {
             const data = await getHelpDetail<HelpArticle>(
                 'articles',
@@ -514,7 +531,7 @@ function confirmDraft() {
     void save('draft')
 }
 async function save(status: HelpArticle['publish_status']) {
-    if (locked.value || loading.value || loadFailed.value) return
+    if (locked.value || loading.value || loadFailed.value || createPending.value || createFailure.value) return
     error.value = ''
     if (!(await validateSave(status))) return
     const scheduled = form.scheduled_local ? new Date(form.scheduled_local) : null
@@ -523,6 +540,7 @@ async function save(status: HelpArticle['publish_status']) {
     try {
         await saveHelp('articles', {
             ...form,
+            target_space_ids: !form.id && createScope.enabled ? form.target_space_ids : undefined,
             id: form.id || undefined,
             row_version: form.id ? form.row_version : undefined,
             category_id: form.category_id || null,

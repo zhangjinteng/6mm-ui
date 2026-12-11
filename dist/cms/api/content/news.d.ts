@@ -1,3 +1,4 @@
+import { CmsCreateTarget, CmsMetadataScope } from '../../views/content/components/useCmsCreateScope';
 export type NewsKind = 'categories' | 'articles';
 export interface NewsRow {
     [key: string]: unknown;
@@ -27,6 +28,7 @@ export interface NewsArticle extends NewsRow {
     published_at: string | null;
 }
 export interface NewsMetadata {
+    cms_create_targets?: CmsCreateTarget[];
     cms_source_options?: {
         value: string;
         label: string;
@@ -37,11 +39,7 @@ export interface NewsMetadata {
     })[];
 }
 export declare function useNewsApi(): {
-    getNewsMetadata: (signal?: AbortSignal, scope?: {
-        space_id?: string;
-        cms_source_type?: string;
-        cms_tenant_id?: string;
-    }) => Promise<NewsMetadata>;
+    getNewsMetadata: (signal?: AbortSignal, scope?: CmsMetadataScope) => Promise<NewsMetadata>;
     getNewsList: <T = NewsRow>(kind: NewsKind, params: Record<string, unknown>, signal?: AbortSignal) => Promise<{
         lists: T[];
         count: number;

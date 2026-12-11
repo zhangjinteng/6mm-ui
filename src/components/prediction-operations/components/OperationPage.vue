@@ -222,6 +222,7 @@ const enumFilters = computed(() =>
           ]
         : [
               { key: 'direction', label: '方向', values: orderChoices.direction },
+              { key: 'trade_source', label: '交易来源', values: orderChoices.trade_source },
               { key: 'order_source', label: '订单来源', values: orderChoices.order_source },
               { key: 'business_status', label: '业务状态', values: orderChoices.business_status },
               { key: 'fund_status', label: '资金状态', values: orderChoices.fund_status },
@@ -280,7 +281,7 @@ const localizedColumns = computed(() => (props.columns ? props.columns(columns.v
 })))
 const inlineKeys = computed(() => isRound.value
     ? ['created_range', 'status', 'round_id', 'symbol', 'duration_seconds']
-    : ['user_keyword', 'created_range', 'order_id', ...(props.game === 'UP_DOWN' ? ['round_id'] : [])])
+    : ['user_keyword', 'created_range', 'order_id', 'trade_source', ...(props.game === 'UP_DOWN' ? ['round_id'] : [])])
 const symbolOptions = useSymbolOptions(allowed, props.adapter.symbols, () => props.context.identityKey)
 const queryFields = computed<QueryBarField[]>(() => {
     const fields: QueryBarField[] = [
@@ -302,7 +303,7 @@ const queryFields = computed<QueryBarField[]>(() => {
             clearable: true,
             placeholder: `${field.label}：全部`,
             width: 120,
-            options: field.values.map((value) => ({ value, label: enumLabel(value) }))
+            options: [...(field.key === 'trade_source' ? [{ value: '', label: '全部' }] : []), ...field.values.map((value) => ({ value, label: enumLabel(value) }))]
         })),
         props.game === 'UP_DOWN'
             ? {
@@ -364,7 +365,7 @@ const queryFields = computed<QueryBarField[]>(() => {
               'user_keyword',
               'created_range',
               'order_id',
-              ...(props.game === 'UP_DOWN' ? ['round_id'] : []),
+              'trade_source', ...(props.game === 'UP_DOWN' ? ['round_id'] : []),
               'public_user_id',
               'user_name',
               'agent_id',

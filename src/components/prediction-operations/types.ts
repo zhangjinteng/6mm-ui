@@ -23,6 +23,7 @@ export interface OrderRow extends Record<string, unknown> {
     agent_id: string
     user_id: string
     home_site_id: string
+    trade_source?: 'NORMAL' | 'LEAD' | 'COPY' | null
     order_source: string
     game_type: string
     symbol: string

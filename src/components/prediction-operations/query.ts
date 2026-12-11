@@ -30,6 +30,7 @@ export function defaultQueryRange(view: 'rounds' | 'current' | 'history', now = 
 }
 export const orderChoices = {
     direction: ['UP', 'DOWN'],
+    trade_source: ['NORMAL', 'LEAD', 'COPY'],
     order_source: ['PLAYER', 'MARKET_MAKER'],
     business_status: ['PENDING', 'ACTIVE', 'RESULT_READY', 'SETTLED', 'CANCELED'],
     fund_status: [

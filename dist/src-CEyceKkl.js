@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-paEzjlVZ.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-CUDh7goZ.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -54509,6 +54509,10 @@ var PT = Symbol("prediction-presentation"), FT = (e) => {
 	代理ID: "Agent ID",
 	用户ID: "User ID",
 	归属站点ID: "Home site ID",
+	交易来源: "Trade source",
+	普通: "Regular",
+	带单: "Lead trade",
+	跟单: "Copy trade",
 	订单来源: "Order source",
 	玩法: "Game",
 	交易对: "Symbol",
@@ -54863,6 +54867,9 @@ function JT(e, t = "UP_DOWN") {
 	return t === "UP_DOWN" ? n[e] ? `${n[e]}秒` : `历史周期${e}秒` : `${e}秒`;
 }
 var YT = {
+	NORMAL: "普通",
+	LEAD: "带单",
+	COPY: "跟单",
 	PLAYER: "玩家",
 	MARKET_MAKER: "做市机器人",
 	UP: "上涨",
@@ -54978,6 +54985,11 @@ function tE(e, t = /* @__PURE__ */ new Date()) {
 }
 var nE = {
 	direction: ["UP", "DOWN"],
+	trade_source: [
+		"NORMAL",
+		"LEAD",
+		"COPY"
+	],
 	order_source: ["PLAYER", "MARKET_MAKER"],
 	business_status: [
 		"PENDING",
@@ -55207,6 +55219,11 @@ function sE(e) {
 	}
 }
 var cE = {
+	trade_source: {
+		key: "trade_source",
+		label: "交易来源",
+		kind: "enum"
+	},
 	order_id: {
 		key: "order_id",
 		label: "订单号"
@@ -55402,6 +55419,7 @@ var cE = {
 }, lE = {
 	UP_DOWN_CURRENT: [
 		"order_id",
+		"trade_source",
 		"round_id",
 		"public_user_id",
 		"user_name",
@@ -55419,6 +55437,7 @@ var cE = {
 	],
 	UP_DOWN_HISTORY: [
 		"order_id",
+		"trade_source",
 		"round_id",
 		"public_user_id",
 		"user_name",
@@ -55441,6 +55460,7 @@ var cE = {
 	],
 	HIGH_LOW_CURRENT: [
 		"order_id",
+		"trade_source",
 		"public_user_id",
 		"user_name",
 		"source_name",
@@ -55457,6 +55477,7 @@ var cE = {
 	],
 	HIGH_LOW_HISTORY: [
 		"order_id",
+		"trade_source",
 		"public_user_id",
 		"user_name",
 		"source_name",
@@ -55875,6 +55896,11 @@ var hE = (e, t) => e?.trim() || t?.trim() || "-", gE = { key: 1 }, _E = /* @__PU
 				values: nE.direction
 			},
 			{
+				key: "trade_source",
+				label: "交易来源",
+				values: nE.trade_source
+			},
+			{
 				key: "order_source",
 				label: "订单来源",
 				values: nE.order_source
@@ -55969,6 +55995,7 @@ var hE = (e, t) => e?.trim() || t?.trim() || "-", gE = { key: 1 }, _E = /* @__PU
 			"user_keyword",
 			"created_range",
 			"order_id",
+			"trade_source",
 			...n.game === "UP_DOWN" ? ["round_id"] : []
 		]), de = yT(S, n.adapter.symbols, () => n.context.identityKey), fe = x(() => {
 			let e = [
@@ -56002,10 +56029,13 @@ var hE = (e, t) => e?.trim() || t?.trim() || "-", gE = { key: 1 }, _E = /* @__PU
 					clearable: !0,
 					placeholder: `${e.label}：全部`,
 					width: 120,
-					options: e.values.map((e) => ({
+					options: [...e.key === "trade_source" ? [{
+						value: "",
+						label: "全部"
+					}] : [], ...e.values.map((e) => ({
 						value: e,
 						label: XT(e)
-					}))
+					}))]
 				})),
 				n.game === "UP_DOWN" ? {
 					key: "duration_seconds",
@@ -56083,6 +56113,7 @@ var hE = (e, t) => e?.trim() || t?.trim() || "-", gE = { key: 1 }, _E = /* @__PU
 				"user_keyword",
 				"created_range",
 				"order_id",
+				"trade_source",
 				...n.game === "UP_DOWN" ? ["round_id"] : [],
 				"public_user_id",
 				"user_name",
@@ -56406,7 +56437,7 @@ var hE = (e, t) => e?.trim() || t?.trim() || "-", gE = { key: 1 }, _E = /* @__PU
 			"row"
 		])) : w("", !0)], 64)) : (U(), T("p", wE, J(Y(t)("没有此页面的查询权限")), 1))], 2));
 	}
-}), [["__scopeId", "data-v-f9ada17f"]]), ME = (e) => e == null ? "—" : e === "" ? "（空）" : typeof e == "string" || typeof e == "number" ? String(e) : "—";
+}), [["__scopeId", "data-v-a1ddc989"]]), ME = (e) => e == null ? "—" : e === "" ? "（空）" : typeof e == "string" || typeof e == "number" ? String(e) : "—";
 function NE(e) {
 	let t = new Date(e), n = (e) => String(e).padStart(2, "0");
 	return `${t.getFullYear()}-${n(t.getMonth() + 1)}-${n(t.getDate())} ${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}`;
@@ -58780,4 +58811,4 @@ var LD = { class: "history-page" }, RD = { class: "history-page__close" }, zD = 
 //#endregion
 export { CS as $, kn as $i, Eh as $n, du as $r, Hv as $t, Iw as A, zi as Ai, zg as An, Of as Ar, Py as At, JS as B, xr as Bi, ug as Bn, of as Br, gy as Bt, oT as C, Ze as Ca, Eo as Ci, Xg as Cn, Rp as Cr, wb as Ct, Jw as D, sa as Di, Kg as Dn, xp as Dr, tb as Dt, Yw as E, Ga as Ei, qg as En, Tp as Er, mb as Et, zC as F, li as Fi, Ag as Fn, ff as Fr, ky as Ft, BS as G, yr as Gi, Zh as Gn, kd as Gr, xy as Gt, HS as H, wr as Hi, fg as Hn, ef as Hr, _y as Ht, LC as I, ri as Ii, Og as In, pf as Ir, dy as It, jS as J, Zn as Ji, Nh as Jn, Fu as Jr, oy as Jt, PS as K, hr as Ki, Jh as Kn, yd as Kr, cy as Kt, CC as L, br as Li, Dg as Ln, mf as Lr, uy as Lt, ow as M, fi as Mi, Fg as Mn, Cf as Mr, Ly as Mt, $C as N, di as Ni, Ig as Nn, xf as Nr, Ny as Nt, Ww as O, oa as Oi, Ug as On, yp as Or, Qy as Ot, XC as P, pi as Pi, Ng as Pn, yf as Pr, My as Pt, DS as Q, Mn as Qi, Dh as Qn, bu as Qr, qv as Qt, _C as R, Sr as Ri, xg as Rn, lf as Rr, fy as Rt, sT as S, Qe as Sa, jo as Si, Zg as Sn, nm as Sr, Sb as St, $w as T, Ka as Ti, Jg as Tn, Ap as Tr, vb as Tt, US as U, Er as Ui, lg as Un, Jd as Ur, yy as Ut, qS as V, Cr as Vi, dg as Vn, rf as Vr, vy as Vt, WS as W, Dr as Wi, ng as Wn, Md as Wr, by as Wt, OS as X, Ln as Xi, jh as Xn, Au as Xr, Yv as Xt, AS as Y, Jn as Yi, Mh as Yn, Pu as Yr, Jv as Yt, kS as Z, Pn as Zi, Ah as Zn, Tu as Zr, Xv as Zt, jE as _, kt as _a, Sl as _i, o_ as _n, vm as _r, Nb as _t, qD as a, qt as aa, iu as ai, Q_ as an, uh as ar, Ix as at, cT as b, st as ba, mc as bi, $g as bn, am as br, Ab as bt, ID as c, Yt as ca, eu as ci, m_ as cn, eh as cr, Sx as ct, AD as d, Wt as da, Dl as di, d_ as dn, Gm as dr, bx as dt, Dn as ea, uu as ei, Vv as en, ph as er, mS as et, MD as f, Ht as fa, Ol as fi, t_ as fn, ym as fr, Hb as ft, gD as g, Bt as ga, wl as gi, s_ as gn, pm as gr, Lb as gt, bD as h, Xt as ha, El as hi, i_ as hn, mm as hr, Rb as ht, eO as i, mn as ia, ou as ii, lv as in, vh as ir, cS as it, fw as j, Ci as ji, Pg as jn, Df as jr, jy as jt, Uw as k, Ui as ki, Bg as kn, mp as kr, Iy as kt, FD as l, Ut as la, Jl as li, p_ as ln, Qm as lr, Tx as lt, kD as m, $t as ma, Tl as mi, r_ as mn, hm as mr, Ib as mt, sO as n, _n as na, su as ni, Tv as nn, _h as nr, pS as nt, zD as o, Jt as oa, Xl as oi, R_ as on, lh as or, xx as ot, PD as p, Gt as pa, kl as pi, n_ as pn, Sm as pr, jb as pt, MS as q, fr as qi, Hh as qn, Vu as qr, sy as qt, aO as r, hn as ra, au as ri, vv as rn, gh as rr, gS as rt, ND as s, en as sa, $l as si, S_ as sn, ah as sr, Cx as st, lO as t, Cn as ta, cu as ti, Iv as tn, mh as tr, hS as tt, jD as u, Zt as ua, Ll as ui, f_ as un, Xm as ur, wx as ut, vT as v, bt as va, gc as vi, e_ as vn, bm as vr, Mb as vt, eT as w, qa as wi, Yg as wn, Ip as wr, Cb as wt, pT as x, Q as xa, No as xi, Qg as xn, rm as xr, xb as xt, mT as y, $ as ya, hc as yi, a_ as yn, fm as yr, Pb as yt, lC as z, Tr as zi, bg as zn, cf as zr, ly as zt };
 
-//# sourceMappingURL=src-Dx9lujxp.js.map
+//# sourceMappingURL=src-CEyceKkl.js.map

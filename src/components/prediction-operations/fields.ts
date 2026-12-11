@@ -131,6 +131,7 @@ function missingSettlementLedgerText(row: Record<string, unknown>): string | und
 
 // Main table business columns are separate from original detail facts.
 const operationTableDefinitions: Record<string, Field> = {
+    trade_source: { key: 'trade_source', label: '交易来源', kind: 'enum' },
     order_id: { key: 'order_id', label: '\u8ba2\u5355\u53f7' },
     debit_ledger_id: { key: 'debit_ledger_id', label: '\u6263\u6b3e\u6d41\u6c34\u53f7' },
     round_id: { key: 'round_id', label: '\u573a\u6b21\u7f16\u53f7' },
@@ -205,6 +206,7 @@ const operationTableDefinitions: Record<string, Field> = {
 const operationTables: Record<string, string[]> = {
     UP_DOWN_CURRENT: [
         'order_id',
+        'trade_source',
         'round_id',
         'public_user_id',
         'user_name',
@@ -222,6 +224,7 @@ const operationTables: Record<string, string[]> = {
     ],
     UP_DOWN_HISTORY: [
         'order_id',
+        'trade_source',
         'round_id',
         'public_user_id',
         'user_name',
@@ -244,6 +247,7 @@ const operationTables: Record<string, string[]> = {
     ],
     HIGH_LOW_CURRENT: [
         'order_id',
+        'trade_source',
         'public_user_id',
         'user_name',
         'source_name',
@@ -260,6 +264,7 @@ const operationTables: Record<string, string[]> = {
     ],
     HIGH_LOW_HISTORY: [
         'order_id',
+        'trade_source',
         'public_user_id',
         'user_name',
         'source_name',

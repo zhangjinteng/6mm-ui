@@ -3,6 +3,7 @@ export declare function dateRangeQuery(range: unknown, timeField?: string): Reco
 export declare function defaultQueryRange(view: 'rounds' | 'current' | 'history', now?: Date): [Date, Date];
 export declare const orderChoices: {
     direction: string[];
+    trade_source: string[];
     order_source: string[];
     business_status: string[];
     fund_status: string[];

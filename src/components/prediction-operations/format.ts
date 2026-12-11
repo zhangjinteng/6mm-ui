@@ -49,6 +49,9 @@ export function roomLabel(duration: string, game = 'UP_DOWN'): string {
         : `${duration}秒`
 }
 const labels: Record<string, string> = {
+    NORMAL: '普通',
+    LEAD: '带单',
+    COPY: '跟单',
     PLAYER: '玩家',
     MARKET_MAKER: '做市机器人',
     UP: '上涨',

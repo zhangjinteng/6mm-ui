@@ -1,18 +1,27 @@
 <template>
   <MmDialog :model-value="modelValue" title="翻译配置" :subtitle="subtitle"
-    width="560px" :close-on-click-modal="false" :before-close="() => !busy"
+    width="560px" :close-on-click-modal="false" :before-close="() => !actionPending"
     @update:model-value="emit('update:modelValue', $event)">
     <MmAlert v-if="error" type="error">{{ error }}
       <MmButton size="sm" :disabled="busy" @click="load">重新加载配置</MmButton>
     </MmAlert>
-    <div v-if="loading" role="status"><MmLoading size="sm" />加载配置中…</div>
+    <div v-if="loading" role="status" aria-label="正在加载翻译配置">
+      <div class="mm-translation-settings mm-translation-settings__skeleton" aria-hidden="true">
+        <div>目标语言<span /></div>
+        <div class="mm-translation-settings__toggle">开启自动翻译<span /></div>
+        <div class="mm-translation-settings__credential">Google API Key<span /><span /><span /></div>
+        <div class="mm-translation-settings__grid">
+          <div v-for="label in ['并发上限', '请求超时（秒）', '最大尝试次数']" :key="label">{{ label }}<span /></div>
+        </div>
+      </div>
+    </div>
     <div v-else-if="settings" class="mm-translation-settings">
       <label>目标语言<MmSelect v-model="settings.target_locales" :options="localeOptions"
         multiple filterable :max-tag-count="4" placeholder="选择需要维护的目标语言"
         :disabled="busy || readonly" aria-label="翻译目标语言" /></label>
       <TranslationEnabledToggle v-model="settings.is_enabled" :disabled="busy || readonly"
         :credential-ready="settings.credential_configured || !!apiKey.trim()" />
-      <div v-if="settings.credential_locked" class="mm-translation-settings__credential">
+      <div v-if="settings.credential_locked" class="mm-translation-settings__credential is-locked">
         <strong>Google API Key</strong>
         <small>当前使用平台公共密钥，由平台统一管理。</small>
       </div>
@@ -34,7 +43,7 @@
     <MmAlert v-if="readonly" type="info">当前账号没有翻译配置权限，仅可查看。</MmAlert>
     <template #footer>
       <MmButton :loading="testing" :disabled="busy || readonly || !settings || (!settings.credential_configured && !apiKey.trim())" @click="test">测试连接</MmButton>
-      <MmButton :disabled="busy" @click="emit('update:modelValue', false)">取消</MmButton>
+      <MmButton :disabled="actionPending" @click="emit('update:modelValue', false)">取消</MmButton>
       <MmButton variant="primary" :loading="saving" :disabled="busy || readonly || !settings" @click="save">保存翻译配置</MmButton>
     </template>
   </MmDialog>
@@ -47,7 +56,6 @@ import MmButton from '../button/Button.vue';
 import MmDialog from '../dialog/Dialog.vue';
 import MmInput from '../input/Input.vue';
 import MmInputNumber from '../input-number/InputNumber.vue';
-import MmLoading from '../loading/Loading.vue';
 import MmSelect from '../select/Select.vue';
 import TranslationEnabledToggle from '../translation-enabled-toggle/TranslationEnabledToggle.vue';
 import { message } from '../../services/message';
@@ -60,9 +68,16 @@ const settings = ref<TranslationSettings>();
 const apiKey = ref(''), error = ref('');
 const loading = ref(false), saving = ref(false), testing = ref(false);
 const readonly = computed(() => settings.value?.can_edit === false);
-const busy = computed(() => loading.value || saving.value || testing.value);
+const actionPending = computed(() => saving.value || testing.value);
+const busy = computed(() => loading.value || actionPending.value);
 let generation = 0;
-const subtitle = computed(() => `${settings.value?.configuration_scope === 'merchant' ? '当前主商户独立配置' : settings.value?.configuration_scope === 'platform' ? '平台统一配置' : '当前内容空间共用'} · Google Cloud Translation Basic v2`);
+const subtitle = computed(() => {
+  const provider = 'Google Cloud Translation Basic v2';
+  if (!settings.value) return provider;
+  const scope = settings.value.configuration_scope;
+  const owner = scope === 'merchant' ? '当前主商户独立配置' : scope === 'platform' ? '平台统一配置' : '当前内容空间共用';
+  return `${owner} · ${provider}`;
+});
 const localeOptions = computed(() => (props.locales || []).filter(item => item.value !== (settings.value?.source_locale || 'zh-CN')));
 watch(busy, value => emit('busy', value));
 watch(() => props.modelValue, open => {

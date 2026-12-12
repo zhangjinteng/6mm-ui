@@ -16,6 +16,17 @@
 
 .mm-translation-settings__credential {
   min-width: 0;
+  /* Reserve the input and both helper lines while the credential mode is unknown. */
+  min-height: 112px;
+}
+
+.mm-translation-settings__credential.is-locked {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  background: var(--mm-color-soft);
+  border-radius: 8px;
 }
 
 .mm-translation-settings__credential small {
@@ -37,4 +48,60 @@
   .mm-translation-settings__grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.mm-translation-settings__skeleton {
+  font-size: 12px;
+  color: var(--mm-color-text-muted);
+}
+
+.mm-translation-settings__skeleton span {
+  display: block;
+  height: var(--mm-control-height-md);
+  margin-top: 7px;
+  border-radius: var(--mm-radius-sm);
+  background: linear-gradient(100deg, var(--mm-color-line) 35%, var(--mm-color-soft) 50%, var(--mm-color-line) 65%);
+  background-size: 250% 100%;
+}
+
+.mm-translation-settings__skeleton .mm-translation-settings__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  min-height: 71px;
+  border: 1px solid var(--mm-color-line);
+  border-radius: 8px;
+}
+
+.mm-translation-settings__toggle span {
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+}
+
+.mm-translation-settings__skeleton .mm-translation-settings__credential span + span {
+  width: 34%;
+  height: 12px;
+  margin-top: 12px;
+}
+
+.mm-translation-settings__skeleton .mm-translation-settings__credential span:last-child {
+  width: 76%;
+}
+
+.mm-translation-settings__skeleton .mm-translation-settings__grid span {
+  height: calc(var(--mm-control-height-md) + 2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mm-translation-settings__skeleton span {
+    animation: mm-translation-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes mm-translation-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
 }

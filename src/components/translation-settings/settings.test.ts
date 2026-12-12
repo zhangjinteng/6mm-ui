@@ -19,6 +19,32 @@ function fixture(extra = {}) {
 const button = (w: VueWrapper, label: string) => w.findAll('button').find(b => b.text() === label)!
 
 describe('shared translation settings (CMS, SEO, tags)', () => {
+  it.each(['取消', '关闭'])('allows %s while the form skeleton is visible', async action => {
+    const { w, actions } = fixture()
+    await w.setProps({ modelValue: false })
+    actions.load.mockImplementationOnce(() => new Promise(() => {}))
+    await w.setProps({ modelValue: true })
+    expect(w.get('.mm-dialog__body [role="status"]').attributes('aria-label')).toBe('正在加载翻译配置')
+    expect(w.find('.mm-loading').exists()).toBe(false)
+    expect(button(w, '测试连接').attributes('disabled')).toBeDefined()
+    expect(button(w, '保存翻译配置').attributes('disabled')).toBeDefined()
+    await (action === '取消' ? button(w, action) : w.get('.mm-dialog__close')).trigger('click')
+    await flushPromises()
+    expect(w.emitted('update:modelValue')).toEqual([[false]])
+    w.unmount()
+  })
+  it('retries a failed load inside the dialog', async () => {
+    const { w, actions } = fixture()
+    await w.setProps({ modelValue: false })
+    actions.load.mockRejectedValueOnce(new Error('offline'))
+    await w.setProps({ modelValue: true }); await flushPromises()
+    expect(w.text()).toContain('翻译配置加载失败')
+    expect(w.find('.mm-translation-settings__skeleton').exists()).toBe(false)
+    await button(w, '重新加载配置').trigger('click'); await flushPromises()
+    expect(w.find('input[type="password"]').exists()).toBe(true)
+    expect(w.text()).not.toContain('翻译配置加载失败')
+    w.unmount()
+  })
   it('uses the screen-2 fields and never binds the saved mask as the key', async () => {
     const { w } = fixture(); await flushPromises()
     for (const label of ['目标语言', '开启自动翻译', 'Google API Key', '并发上限', '请求超时（秒）', '最大尝试次数']) expect(w.text()).toContain(label)

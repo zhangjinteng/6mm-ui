@@ -5,6 +5,8 @@ export type HedgingMonitorStatus =
   | "global_off"
   | "symbol_off"
   | "account_unavailable"
+  | "api_domain_missing"
+  | "api_domain_pending"
   | "observing"
   | "data_stale"
   | "open_required"

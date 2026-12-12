@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-DElvMFJv.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-DEprpkUY.js").then((e) => e.default)), { name: "MmCopyWorkspacePreview" }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BN5Ee-Wq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -42757,6 +42757,8 @@ var H_ = { class: "mm-pro-table__query mm-hedging-query-bar" }, U_ = /*#__PURE__
 				global_off: "总开关已关闭",
 				symbol_off: "币种已关闭",
 				account_unavailable: "账户不可用",
+				api_domain_missing: "未绑定API域名",
+				api_domain_pending: "API域名未生效",
 				observing: "观察中",
 				data_stale: "数据已过期",
 				open_required: "待首次对冲",
@@ -42818,6 +42820,8 @@ var H_ = { class: "mm-pro-table__query mm-hedging-query-bar" }, U_ = /*#__PURE__
 				global_off: "Service disabled",
 				symbol_off: "Symbol disabled",
 				account_unavailable: "Account unavailable",
+				api_domain_missing: "API domain not bound",
+				api_domain_pending: "API domain inactive",
 				observing: "Observing",
 				data_stale: "Data stale",
 				open_required: "Initial hedge required",
@@ -43041,7 +43045,7 @@ var H_ = { class: "mm-pro-table__query mm-hedging-query-bar" }, U_ = /*#__PURE__
 			return l.value.statuses[e] || t || e;
 		}
 		function ue(e) {
-			return e === "balanced" ? "success" : e === "execution_failed" ? "danger" : e === "account_unavailable" || e === "data_stale" ? "info" : "warning";
+			return e === "balanced" ? "success" : e === "execution_failed" || e === "api_domain_missing" ? "danger" : e === "account_unavailable" || e === "data_stale" ? "info" : "warning";
 		}
 		function de(e) {
 			let t = Number(e);
@@ -43310,7 +43314,7 @@ var H_ = { class: "mm-pro-table__query mm-hedging-query-bar" }, U_ = /*#__PURE__
 			])) : w("", !0)])
 		]));
 	}
-}), [["__scopeId", "data-v-33d00713"]]), fv = { class: "mm-hedging-symbol-config" }, pv = {
+}), [["__scopeId", "data-v-3f9afff1"]]), fv = { class: "mm-hedging-symbol-config" }, pv = {
 	key: 0,
 	class: "mm-hedging-symbol-config__table-header"
 }, mv = { class: "mm-hedging-symbol-config__toolbar" }, hv = { class: "mm-hedging-symbol-config__actions" }, gv = { class: "mm-hedging-symbol-config__body mm-pro-table__body" }, _v = { class: "mm-hedging-symbol-config__exchange" }, vv = { class: "mm-pro-table__state-icon is-loading" }, yv = { class: "mm-hedging-symbol-config__footer" }, bv = /* @__PURE__ */ j({
@@ -58823,4 +58827,4 @@ var zD = { class: "history-page" }, BD = { class: "history-page__close" }, VD = 
 //#endregion
 export { TS as $, kn as $i, Oh as $n, pu as $r, Wv as $t, Rw as A, zi as Ai, Vg as An, Af as Ar, Iy as At, XS as B, xr as Bi, fg as Bn, cf as Br, vy as Bt, cT as C, Ze as Ca, Eo as Ci, Qg as Cn, Bp as Cr, Eb as Ct, Xw as D, sa as Di, Jg as Dn, Cp as Dr, rb as Dt, Zw as E, Ga as Ei, Yg as En, Dp as Er, gb as Et, VC as F, li as Fi, Mg as Fn, mf as Fr, jy as Ft, HS as G, yr as Gi, $h as Gn, jd as Gr, Cy as Gt, WS as H, wr as Hi, mg as Hn, nf as Hr, yy as Ht, zC as I, ri as Ii, Ag as In, hf as Ir, py as It, NS as J, Zn as Ji, Fh as Jn, Lu as Jr, cy as Jt, IS as K, hr as Ki, Xh as Kn, xd as Kr, uy as Kt, TC as L, br as Li, kg as Ln, gf as Lr, fy as Lt, cw as M, fi as Mi, Lg as Mn, Tf as Mr, zy as Mt, tw as N, di as Ni, Rg as Nn, Cf as Nr, Fy as Nt, Kw as O, oa as Oi, Gg as On, xp as Or, eb as Ot, QC as P, pi as Pi, Fg as Pn, xf as Pr, Py as Pt, kS as Q, Mn as Qi, kh as Qn, Su as Qr, Yv as Qt, yC as R, Sr as Ri, Cg as Rn, df as Rr, my as Rt, lT as S, Qe as Sa, jo as Si, $g as Sn, im as Sr, wb as St, tT as T, Ka as Ti, Xg as Tn, Mp as Tr, bb as Tt, GS as U, Er as Ui, dg as Un, Xd as Ur, xy as Ut, YS as V, Cr as Vi, pg as Vn, of as Vr, by as Vt, KS as W, Dr as Wi, ig as Wn, Pd as Wr, Sy as Wt, AS as X, Ln as Xi, Nh as Xn, Mu as Xr, Zv as Xt, MS as Y, Jn as Yi, Ph as Yn, Iu as Yr, Xv as Yt, jS as Z, Pn as Zi, Mh as Zn, Du as Zr, Qv as Zt, NE as _, kt as _a, wl as _i, c_ as _n, bm as _r, Fb as _t, YD as a, qt as aa, ou as ai, ev as an, fh as ar, Rx as at, uT as b, st as ba, gc as bi, t_ as bn, sm as br, Mb as bt, RD as c, Yt as ca, nu as ci, g_ as cn, nh as cr, wx as ct, MD as d, Wt as da, kl as di, p_ as dn, qm as dr, Sx as dt, Dn as ea, fu as ei, Uv as en, hh as er, gS as et, PD as f, Ht as fa, Al as fi, r_ as fn, xm as fr, Wb as ft, vD as g, Bt as ga, El as gi, l_ as gn, hm as gr, zb as gt, SD as h, Xt as ha, Ol as hi, o_ as hn, gm as hr, Bb as ht, nO as i, mn as ia, cu as ii, dv as in, bh as ir, uS as it, mw as j, Ci as ji, Ig as jn, kf as jr, Ny as jt, Gw as k, Ui as ki, Hg as kn, gp as kr, Ry as kt, LD as l, Ut as la, Xl as li, h_ as ln, eh as lr, Dx as lt, jD as m, $t as ma, Dl as mi, a_ as mn, _m as mr, Rb as mt, lO as n, _n as na, lu as ni, Dv as nn, yh as nr, hS as nt, VD as o, Jt as oa, Ql as oi, B_ as on, dh as or, Cx as ot, ID as p, Gt as pa, jl as pi, i_ as pn, wm as pr, Nb as pt, PS as q, fr as qi, Wh as qn, Uu as qr, ly as qt, sO as r, hn as ra, su as ri, bv as rn, vh as rr, vS as rt, FD as s, en as sa, tu as si, w_ as sn, sh as sr, Tx as st, dO as t, Cn as ta, uu as ti, Rv as tn, gh as tr, _S as tt, ND as u, Zt as ua, zl as ui, m_ as un, Qm as ur, Ex as ut, bT as v, bt as va, vc as vi, n_ as vn, Sm as vr, Pb as vt, nT as w, qa as wi, Zg as wn, Rp as wr, Tb as wt, hT as x, Q as xa, No as xi, e_ as xn, am as xr, Cb as xt, gT as y, $ as ya, _c as yi, s_ as yn, mm as yr, Ib as yt, dC as z, Tr as zi, Sg as zn, uf as zr, dy as zt };
 
-//# sourceMappingURL=src-yFwfyhrJ.js.map
+//# sourceMappingURL=src-Dwhp8MN6.js.map

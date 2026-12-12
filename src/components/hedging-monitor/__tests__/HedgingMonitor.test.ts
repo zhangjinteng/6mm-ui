@@ -2,10 +2,11 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 
 import HedgingMonitor from "../HedgingMonitor.vue";
+import type { HedgingMonitorResult } from "../types";
 
 describe("MmHedgingMonitor", () => {
   it("loads rows and keeps the platform agent dimension optional", async () => {
-    const request = vi.fn(async () => ({
+    const request = vi.fn(async (): Promise<HedgingMonitorResult> => ({
       count: 1,
       lists: [{
         account_name: "main", action_status: "balanced", actual_hedge_quantity: "-0.5", actual_hedge_usdt: "-50",
@@ -45,6 +46,12 @@ describe("MmHedgingMonitor", () => {
     expect(wrapper.text()).toContain("50.00%");
     expect(wrapper.text()).toContain("对冲正常");
 
+    const response = await request.mock.results[0]!.value;
+    request.mockResolvedValueOnce({
+      ...response,
+      lists: [{ ...response.lists[0]!, status: "api_domain_missing", status_label: "api_domain_missing" }],
+      options: { statuses: [{ value: "api_domain_missing", label: "api_domain_missing" }] },
+    });
     const selects = wrapper.findAllComponents({ name: "MmSelect" });
     selects[2]?.vm.$emit("update:modelValue", "1");
     selects[3]?.vm.$emit("update:modelValue", "0");
@@ -53,6 +60,15 @@ describe("MmHedgingMonitor", () => {
     await flushPromises();
 
     expect(request).toHaveBeenLastCalledWith({ global_enabled: "1", page: 1, page_size: 20, symbol_enabled: "0" });
+
+    expect(wrapper.text()).toContain("未绑定API域名");
+    const statusFilter = wrapper.findAllComponents({ name: "MmSelect" })[1]!;
+    expect(statusFilter.props("options")).toContainEqual({ label: "未绑定API域名", value: "api_domain_missing" });
+    statusFilter.vm.$emit("update:modelValue", "api_domain_missing");
+    await wrapper.vm.$nextTick();
+    await wrapper.findAll("button").find((button) => button.text().includes("查询"))?.trigger("click");
+    await flushPromises();
+    expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ status: "api_domain_missing" }));
 
     await wrapper.findAll("button").find((button) => button.text().includes("重置"))?.trigger("click");
     await flushPromises();

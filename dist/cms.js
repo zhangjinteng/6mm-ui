@@ -1,19 +1,19 @@
 import { Ai as e, Di as t, Fi as n, Gi as r, I as i, Ki as a, Ln as o, Oi as s, R as c, Rn as l, Ur as ee, Yi as u, ai as te, ga as d, ki as ne, qi as re, qr as ie, ur as ae, xa as oe, y as f, ya as p } from "./src-CTenfDvG.js";
 import { a as m, i as h, n as g } from "./Loading-DsPriS-4.js";
-import { Fragment as _, computed as v, createBlock as y, createCommentVNode as b, createElementBlock as x, createElementVNode as S, createTextVNode as C, createVNode as w, defineComponent as T, inject as E, mergeModels as D, mergeProps as O, nextTick as se, normalizeClass as ce, onBeforeUnmount as le, onMounted as ue, openBlock as k, provide as A, reactive as de, ref as j, renderList as fe, resolveDynamicComponent as pe, toDisplayString as M, unref as N, useModel as P, vModelRadio as F, vModelSelect as I, vModelText as me, vShow as L, watch as R, withCtx as z, withDirectives as B, withKeys as he, withModifiers as ge } from "vue";
+import { Fragment as _, computed as v, createBlock as y, createCommentVNode as b, createElementBlock as x, createElementVNode as S, createTextVNode as C, createVNode as w, defineComponent as T, inject as E, mergeModels as D, mergeProps as O, nextTick as k, normalizeClass as se, onBeforeUnmount as ce, onMounted as le, openBlock as A, provide as j, reactive as ue, ref as M, renderList as de, resolveDynamicComponent as fe, toDisplayString as N, unref as P, useModel as F, vModelRadio as I, vModelSelect as L, vModelText as pe, vShow as R, watch as z, withCtx as B, withDirectives as V, withKeys as me, withModifiers as he } from "vue";
 //#region src/cms/runtime.ts
-var V = Symbol("MmCms");
-function H() {
-	let e = E(V);
+var H = Symbol("MmCms");
+function U() {
+	let e = E(H);
 	if (!e) throw Error("CMS host adapter is missing");
 	return e;
 }
-function _e(e) {
-	H().registerBeforeLeave?.(e);
+function ge(e) {
+	U().registerBeforeLeave?.(e);
 }
 //#endregion
 //#region src/cms/site-transport.ts
-function U(e, t, n) {
+function W(e, t, n) {
 	let r = !0, i = n, a = () => {
 		if (!r) throw Error("站点已切换，请重新操作");
 	};
@@ -59,7 +59,7 @@ function U(e, t, n) {
 }
 //#endregion
 //#region src/cms/views/content/components/CmsCreateTargetField.vue
-var ve = /* @__PURE__ */ T({
+var _e = /* @__PURE__ */ T({
 	__name: "CmsCreateTargetField",
 	props: {
 		modelValue: {},
@@ -70,11 +70,11 @@ var ve = /* @__PURE__ */ T({
 	emits: ["update:modelValue"],
 	setup(e, { emit: t }) {
 		let n = t;
-		return (t, r) => (k(), y(N(o), {
+		return (t, r) => (A(), y(P(o), {
 			label: "白标站点",
 			error: e.error
 		}, {
-			default: z(() => [w(N(re), {
+			default: B(() => [w(P(re), {
 				"model-value": e.modelValue,
 				options: e.options,
 				disabled: e.disabled,
@@ -97,8 +97,8 @@ var ve = /* @__PURE__ */ T({
 });
 //#endregion
 //#region src/cms/views/content/components/useCmsCreateScope.ts
-function ye(e, t) {
-	let n = H().mode === "platform", r = j(!1), i = j(""), a;
+function ve(e, t) {
+	let n = U().mode === "platform", r = M(!1), i = M(""), a;
 	function o() {
 		a?.abort(), r.value = !1, i.value = "";
 	}
@@ -122,7 +122,7 @@ function ye(e, t) {
 			c.signal.aborted || (r.value = !1);
 		}
 	}
-	return le(o), {
+	return ce(o), {
 		enabled: n,
 		pending: r,
 		failure: i,
@@ -133,11 +133,11 @@ function ye(e, t) {
 }
 //#endregion
 //#region src/cms/views/content/components/CategoryTreeName.vue?vue&type=script&setup=true&lang.ts
-var W = ["aria-expanded", "aria-label"], G = {
+var G = ["aria-expanded", "aria-label"], K = {
 	key: 1,
 	class: "spacer",
 	"aria-hidden": "true"
-}, K = /*#__PURE__*/ h(/* @__PURE__ */ T({
+}, q = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "CategoryTreeName",
 	props: {
 		name: {},
@@ -147,21 +147,21 @@ var W = ["aria-expanded", "aria-label"], G = {
 	},
 	emits: ["toggle"],
 	setup(e) {
-		return (t, n) => (k(), x("div", { class: ce(["category-name", { child: e.child }]) }, [e.branch ? (k(), x("button", {
+		return (t, n) => (A(), x("div", { class: se(["category-name", { child: e.child }]) }, [e.branch ? (A(), x("button", {
 			key: 0,
 			type: "button",
 			"aria-expanded": e.expanded,
 			"aria-label": (e.expanded ? "收起" : "展开") + e.name,
-			onClick: n[0] ||= ge((e) => t.$emit("toggle"), ["stop"])
-		}, [w(N(g), {
+			onClick: n[0] ||= he((e) => t.$emit("toggle"), ["stop"])
+		}, [w(P(g), {
 			name: e.expanded ? "chevron-down" : "chevron-right",
 			size: 14
-		}, null, 8, ["name"])], 8, W)) : (k(), x("span", G)), S("span", null, M(e.name), 1)], 2));
+		}, null, 8, ["name"])], 8, G)) : (A(), x("span", K)), S("span", null, N(e.name), 1)], 2));
 	}
 }), [["__scopeId", "data-v-dd16b37d"]]);
 //#endregion
 //#region src/cms/views/content/categoryTree.ts
-async function q(e, t) {
+async function J(e, t) {
 	t.throwIfAborted();
 	let n = await e();
 	return t.throwIfAborted(), {
@@ -169,8 +169,8 @@ async function q(e, t) {
 		total: n.count
 	};
 }
-function J(e) {
-	let t = j(/* @__PURE__ */ new Set()), n = v(() => {
+function Y(e) {
+	let t = M(/* @__PURE__ */ new Set()), n = v(() => {
 		let t = [], n = /* @__PURE__ */ new Map(), r = new Set(e.value.map((e) => e.id));
 		for (let i of e.value) {
 			let e = String(i.parent_id ?? "");
@@ -198,8 +198,8 @@ function J(e) {
 }
 //#endregion
 //#region src/cms/views/content/cmsSources.ts
-function Y() {
-	return H().mode === "white_label" ? [] : [{
+function X() {
+	return U().mode === "white_label" ? [] : [{
 		key: "cms_source_name",
 		dataIndex: "cms_source_name",
 		title: "来源昵称",
@@ -211,8 +211,8 @@ function Y() {
 		width: 100
 	}];
 }
-function be(e, t) {
-	let n = H().mode === "platform", r = de(n ? [{
+function ye(e, t) {
+	let n = U().mode === "platform", r = ue(n ? [{
 		key: "cms_source_type",
 		label: "来源类型",
 		type: "segmented",
@@ -271,9 +271,9 @@ function be(e, t) {
 			!o && !s.signal.aborted && r[1]?.type === "select" && (r[1].disabled = !0);
 		}
 	}
-	ue(() => {
+	le(() => {
 		if (n || t) return ee();
-	}), le(() => {
+	}), ce(() => {
 		o = !0, a?.abort();
 	});
 	function u(e) {
@@ -289,13 +289,13 @@ function be(e, t) {
 		}, d = (n) => {
 			e.reset(n === void 0 ? void 0 : u(n)), a = s(t.value);
 		};
-		return R(() => t.value.cms_source_type, (e) => {
+		return z(() => t.value.cms_source_type, (e) => {
 			e === "platform" && (t.value.cms_tenant_id = ""), r[1].disabled = e === "platform";
 		}, {
 			immediate: !0,
 			flush: "sync"
-		}), R([() => String(t.value.cms_source_type || ""), () => String(t.value.cms_tenant_id || "")], () => {
-			l(t.value), ee(), se(() => {
+		}), z([() => String(t.value.cms_source_type || ""), () => String(t.value.cms_tenant_id || "")], () => {
+			l(t.value), ee(), k(() => {
 				!o && !c(a, s(t.value)) && te();
 			});
 		}), {
@@ -317,7 +317,7 @@ function be(e, t) {
 }
 //#endregion
 //#region src/cms/components/source-type-tag/index.vue
-var xe = /* @__PURE__ */ T({
+var be = /* @__PURE__ */ T({
 	__name: "index",
 	props: {
 		sourceType: { default: "merchant" },
@@ -332,21 +332,21 @@ var xe = /* @__PURE__ */ T({
 			white_label: "info",
 			platform: "success"
 		}, i = v(() => t.sourceType === "platform" ? t.platformLabel : t.sourceType ? n[t.sourceType] : "-"), a = v(() => t.sourceType ? r[t.sourceType] : "default");
-		return (e, t) => (k(), y(N(oe), {
+		return (e, t) => (A(), y(P(oe), {
 			effect: "soft",
 			round: "",
 			size: "sm",
 			type: a.value
 		}, {
-			default: z(() => [C(M(i.value), 1)]),
+			default: B(() => [C(N(i.value), 1)]),
 			_: 1
 		}, 8, ["type"]));
 	}
 });
 //#endregion
 //#region src/cms/api/content/news.ts
-function X() {
-	let e = H().request, t = "/cms/news", n = (n, r = {}) => e.get({
+function Z() {
+	let e = U().request, t = "/cms/news", n = (n, r = {}) => e.get({
 		url: `${t}/metadata`,
 		params: r,
 		signal: n
@@ -408,7 +408,7 @@ function X() {
 }
 //#endregion
 //#region src/cms/views/content/news/EnabledToggle.vue?vue&type=script&setup=true&lang.ts
-var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
+var xe = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "EnabledToggle",
 	props: {
 		modelValue: { type: Boolean },
@@ -416,10 +416,10 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	},
 	emits: ["update:modelValue"],
 	setup(e) {
-		return (t, n) => (k(), x("button", {
+		return (t, n) => (A(), x("button", {
 			type: "button",
 			role: "switch",
-			class: ce(["news-toggle", { "is-on": e.modelValue }]),
+			class: se(["news-toggle", { "is-on": e.modelValue }]),
 			"aria-checked": e.modelValue,
 			"aria-label": "启用状态",
 			disabled: e.disabled,
@@ -427,7 +427,7 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 		}, [n[1] ||= S("span", {
 			class: "news-toggle__track",
 			"aria-hidden": "true"
-		}, [S("span")], -1), S("span", null, M(e.modelValue ? "已启用" : "已停用"), 1)], 10, Z));
+		}, [S("span")], -1), S("span", null, N(e.modelValue ? "已启用" : "已停用"), 1)], 10, xe));
 	}
 }), [["__scopeId", "data-v-8b527db1"]]), Ce = { class: "news-categories" }, we = ["aria-busy"], Te = {
 	key: 0,
@@ -436,9 +436,9 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 }, Q = { class: "taxonomy-editor__field" }, Ee = { class: "taxonomy-editor__row" }, $ = "分类", De = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { newsError: t, deleteNews: r, getNewsMetadata: i, getNewsList: a, getNewsDetail: s, saveNews: c } = X(), { hasPermission: ie } = H(), { formatDateTime: ae } = H(), f = (e) => ie([`cms_news_category:${e}`]), h = j(), _ = j(), T = be(i, (e) => {
-			h.value = e;
-		}), E = [
+		let { newsError: t, deleteNews: r, getNewsMetadata: i, getNewsList: a, getNewsDetail: s, saveNews: c } = Z(), { hasPermission: ie, mode: ae } = U(), { formatDateTime: f } = U(), h = (e) => ie([`cms_news_category:${e}`]), _ = M(), T = M(), E = ye(i, (e) => {
+			_.value = e;
+		}), D = [
 			{
 				key: "name",
 				dataIndex: "name",
@@ -446,7 +446,7 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				width: 210,
 				hideable: !1
 			},
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -458,7 +458,7 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				dataIndex: "parent_id",
 				title: "父分类",
 				width: 180,
-				formatter: (e) => h.value?.categories.find((t) => t.id === e)?.name || "一级分类"
+				formatter: (e) => _.value?.categories.find((t) => t.id === e)?.name || "一级分类"
 			},
 			{
 				key: "news_count",
@@ -488,7 +488,7 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				dataIndex: "updated_at",
 				title: "更新时间",
 				width: 180,
-				formatter: ae
+				formatter: f
 			},
 			{
 				key: "actions",
@@ -498,8 +498,8 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				fixed: "right",
 				hideable: !1
 			}
-		], D = [
-			...T.fields,
+		], k = [
+			...E.fields,
 			{
 				key: "code",
 				label: "分类ID",
@@ -537,25 +537,30 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					}
 				]
 			}
-		], { proTableBindings: se, rows: ce, reload: ue, currentPage: A } = T.bindTable(te({
+		], se = "", { proTableBindings: le, rows: j, reload: de, currentPage: fe, filters: F, query: I } = E.bindTable(te({
 			initialAutoRefreshSeconds: 0,
 			initialPageSize: 20,
-			queryFields: D,
+			queryFields: k,
 			request: async ({ filters: e, page: t, pageSize: n, signal: r, reason: i }) => {
-				let o = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), s = await q(() => a("categories", {
+				se = String(e.is_enabled ?? "");
+				let o = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), s = await J(() => a("categories", {
 					...o,
 					category_paging: "roots",
 					page_no: t,
 					page_size: n
 				}, r), r), c = Math.max(1, Math.ceil(s.total / n));
-				return t > c && (A.value = c), !r.aborted && [
+				return t > c && (fe.value = c), !r.aborted && [
 					"initial",
 					"query",
 					"reset",
 					"state-change"
 				].includes(i) && (pe.value = Object.keys(o).length ? new Set(s.rows.filter((e) => e.parent_id != null).map((e) => String(e.parent_id))) : /* @__PURE__ */ new Set()), s;
 			}
-		})), { visibleRows: fe, expanded: pe, groups: P, allExpanded: F, toggle: I, toggleAll: me } = J(ce), L = () => ({
+		}));
+		ae === "white_label" && z(() => F.value.is_enabled, (e) => {
+			String(e ?? "") !== se && I();
+		});
+		let { visibleRows: L, expanded: pe, groups: R, allExpanded: V, toggle: me, toggleAll: H } = Y(j), ge = () => ({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -564,18 +569,18 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 			parent_id: "",
 			sort_order: 10,
 			is_enabled: !0
-		}), R = de(L()), B = ye(i, (e) => {
-			_.value = e, e.categories.some((e) => e.id === R.parent_id && !e.parent_id) || (R.parent_id = "");
-		}), { pending: he, failure: V } = B, _e = j(!1), U = j(!1), W = j(!1), G = j(!1), Z = j(!1), De = j(""), Oe = j(!1), ke = j(""), Ae = j(!1), je = v(() => !f(R.id ? "edit" : "add")), Me = v(() => W.value || G.value), Ne = "", Pe;
-		async function Fe(e) {
-			B.reset(), Pe?.abort(), Pe = new AbortController();
-			let n = Pe;
-			Object.assign(R, L(), { id: e || "" }), ke.value = "", Z.value = !1, De.value = "", Oe.value = !1, _e.value = !0, U.value = !0, Ne = JSON.stringify(R);
+		}), W = ue(ge()), G = ve(i, (e) => {
+			T.value = e, e.categories.some((e) => e.id === W.parent_id && !e.parent_id) || (W.parent_id = "");
+		}), { pending: K, failure: xe } = G, De = M(!1), Oe = M(!1), ke = M(!1), Ae = M(!1), je = M(!1), Me = M(""), Ne = M(!1), Pe = M(""), Fe = M(!1), Ie = v(() => !h(W.id ? "edit" : "add")), Le = v(() => ke.value || Ae.value), Re = "", ze;
+		async function Be(e) {
+			G.reset(), ze?.abort(), ze = new AbortController();
+			let n = ze;
+			Object.assign(W, ge(), { id: e || "" }), Pe.value = "", je.value = !1, Me.value = "", Ne.value = !1, De.value = !0, Oe.value = !0, Re = JSON.stringify(W);
 			try {
-				if (_.value = await i(n.signal, B.scope(!e)), !e || n.signal.aborted) return;
+				if (T.value = await i(n.signal, G.scope(!e)), !e || n.signal.aborted) return;
 				let t = await s("categories", e, n.signal);
-				if (_.value = await i(n.signal, { space_id: String(t.space_id) }), n.signal.aborted) return;
-				Object.assign(R, {
+				if (T.value = await i(n.signal, { space_id: String(t.space_id) }), n.signal.aborted) return;
+				Object.assign(W, {
 					id: t.id,
 					row_version: t.row_version,
 					name: t.name,
@@ -583,112 +588,112 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					parent_id: t.parent_id || "",
 					sort_order: t.sort_order,
 					is_enabled: t.is_enabled
-				}), Ne = JSON.stringify(R);
+				}), Re = JSON.stringify(W);
 			} catch (e) {
-				n.signal.aborted || (Oe.value = !0, ke.value = t(e));
+				n.signal.aborted || (Ne.value = !0, Pe.value = t(e));
 			} finally {
-				n.signal.aborted || (U.value = !1);
+				n.signal.aborted || (Oe.value = !1);
 			}
 		}
-		function Ie() {
-			return Me.value ? !1 : !U.value && !Oe.value && JSON.stringify(R) !== Ne ? (Ae.value = !0, !1) : (Pe?.abort(), !0);
+		function Ve() {
+			return Le.value ? !1 : !Oe.value && !Ne.value && JSON.stringify(W) !== Re ? (Fe.value = !0, !1) : (ze?.abort(), !0);
 		}
-		function Le() {
-			Me.value || (Pe?.abort(), _e.value = !1);
+		function He() {
+			Le.value || (ze?.abort(), De.value = !1);
 		}
-		function Re() {
-			Ae.value = !1, _e.value = !1;
+		function Ue() {
+			Fe.value = !1, De.value = !1;
 		}
-		async function ze() {
-			if (!(je.value || Me.value || U.value || Oe.value || he.value || V.value)) {
-				if (!R.name.trim() || R.sort_order === null) {
-					ke.value = "请填写分类名称和排序";
+		async function We() {
+			if (!(Ie.value || Le.value || Oe.value || Ne.value || K.value || xe.value)) {
+				if (!W.name.trim() || W.sort_order === null) {
+					Pe.value = "请填写分类名称和排序";
 					return;
 				}
-				W.value = !0, ke.value = "";
+				ke.value = !0, Pe.value = "";
 				try {
 					await c("categories", {
-						target_space_ids: !R.id && B.enabled ? R.target_space_ids : void 0,
-						name: R.name,
-						parent_id: R.parent_id || null,
-						sort_order: R.sort_order,
-						is_enabled: R.is_enabled,
-						id: R.id || void 0,
-						row_version: R.id ? R.row_version : void 0
-					}), _e.value = !1, d.success("保存成功"), await Promise.all([ue(), Ue()]);
+						target_space_ids: !W.id && G.enabled ? W.target_space_ids : void 0,
+						name: W.name,
+						parent_id: W.parent_id || null,
+						sort_order: W.sort_order,
+						is_enabled: W.is_enabled,
+						id: W.id || void 0,
+						row_version: W.id ? W.row_version : void 0
+					}), De.value = !1, d.success("保存成功"), await Promise.all([de(), Je()]);
 				} catch (e) {
-					ke.value = t(e);
+					Pe.value = t(e);
 				} finally {
-					W.value = !1;
+					ke.value = !1;
 				}
 			}
 		}
-		function Be() {
-			!R.id || !f("delete") || Me.value || U.value || Oe.value || (De.value = "", Z.value = !0);
+		function Ge() {
+			!W.id || !h("delete") || Le.value || Oe.value || Ne.value || (Me.value = "", je.value = !0);
 		}
-		async function Ve() {
-			if (!(!Z.value || !R.id || !f("delete") || Me.value || U.value || Oe.value)) {
-				G.value = !0, De.value = "";
+		async function Ke() {
+			if (!(!je.value || !W.id || !h("delete") || Le.value || Oe.value || Ne.value)) {
+				Ae.value = !0, Me.value = "";
 				try {
-					await r("categories", R.id, R.row_version), Z.value = !1, _e.value = !1, d.success("分类已删除"), await Promise.all([ue(), Ue()]);
+					await r("categories", W.id, W.row_version), je.value = !1, De.value = !1, d.success("分类已删除"), await Promise.all([de(), Je()]);
 				} catch (e) {
-					De.value = t(e);
+					Me.value = t(e);
 				} finally {
-					G.value = !1;
+					Ae.value = !1;
 				}
 			}
 		}
-		let He = v(() => [{
+		let qe = v(() => [{
 			label: "无（一级分类）",
 			value: ""
-		}, ...(_.value?.categories || []).filter((e) => !e.parent_id && e.id !== R.id).map((e) => ({
+		}, ...(T.value?.categories || []).filter((e) => !e.parent_id && e.id !== W.id).map((e) => ({
 			label: e.name + (e.is_enabled ? "" : "（已停用）"),
 			value: e.id
-		}))]), Ue = T.loadMetadata;
-		return le(() => {
-			Pe?.abort();
-		}), (e, t) => (k(), x("div", Ce, [
-			w(N(ee), O(N(se), {
+		}))]), Je = E.loadMetadata;
+		return ce(() => {
+			ze?.abort();
+		}), (e, t) => (A(), x("div", Ce, [
+			w(P(ee), O(P(le), {
 				"auto-refreshable": !1,
-				columns: E,
+				columns: D,
 				"row-key": "id",
 				"fill-height": "",
 				"columns-configurable": "",
 				"show-cell-title": "",
 				"aria-label": `${$}管理`,
-				data: N(fe)
+				data: P(L)
 			}), {
-				"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-				"toolbar-actions": z(() => [f("add") ? (k(), y(N(p), {
+				"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+				"toolbar-actions": B(() => [h("add") ? (A(), y(P(p), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
-					onClick: t[0] ||= (e) => Fe()
+					onClick: t[0] ||= (e) => Be()
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "plus",
 						size: 14
 					})]),
-					default: z(() => [C("新增" + M($))]),
+					default: B(() => [C("新增" + N($))]),
 					_: 1
-				})) : b("", !0), w(N(p), {
+				})) : b("", !0), w(P(p), {
 					size: "sm",
-					disabled: !N(P).children.size,
-					onClick: N(me)
+					disabled: !P(R).children.size,
+					onClick: P(H)
 				}, {
-					icon: z(() => [w(N(g), {
-						name: N(F) ? "chevron-up" : "chevron-down",
+					icon: B(() => [w(P(g), {
+						name: P(V) ? "chevron-up" : "chevron-down",
 						size: 14
 					}, null, 8, ["name"])]),
-					default: z(() => [C(" " + M(N(F) ? "全部收起" : "全部展开"), 1)]),
+					default: B(() => [C(" " + N(P(V) ? "全部收起" : "全部展开"), 1)]),
 					_: 1
 				}, 8, ["disabled", "onClick"])]),
-				"cell-name": z(({ row: e }) => [w(K, {
+				"cell-name": B(({ row: e }) => [w(q, {
 					name: e.name,
 					child: e.parent_id != null,
-					branch: N(P).children.has(e.id),
-					expanded: N(pe).has(e.id),
-					onToggle: (t) => N(I)(e.id)
+					branch: P(R).children.has(e.id),
+					expanded: P(pe).has(e.id),
+					onToggle: (t) => P(me)(e.id)
 				}, null, 8, [
 					"name",
 					"child",
@@ -696,23 +701,23 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					"expanded",
 					"onToggle"
 				])]),
-				"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+				"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.is_enabled ? "success" : "danger"
 				}, {
-					default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+					default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-actions": z(({ row: e }) => [w(N(p), {
+				"cell-actions": B(({ row: e }) => [w(P(p), {
 					size: "sm",
 					"icon-only": "",
-					title: f("edit") ? `编辑${$}` : `${$}详情`,
+					title: h("edit") ? `编辑${$}` : `${$}详情`,
 					"aria-label": `编辑${$}`,
-					onClick: (t) => Fe(e.id)
+					onClick: (t) => Be(e.id)
 				}, {
-					default: z(() => [w(N(g), {
-						name: f("edit") ? "square-pen" : "panel-right-open",
+					default: B(() => [w(P(g), {
+						name: h("edit") ? "square-pen" : "panel-right-open",
 						size: 15
 					}, null, 8, ["name"])]),
 					_: 1
@@ -723,76 +728,76 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				])]),
 				_: 1
 			}, 16, ["aria-label", "data"]),
-			w(N(u), {
-				modelValue: _e.value,
-				"onUpdate:modelValue": t[6] ||= (e) => _e.value = e,
-				title: `${R.id ? "编辑" : "新增"}新闻${$}`,
+			w(P(u), {
+				modelValue: De.value,
+				"onUpdate:modelValue": t[6] ||= (e) => De.value = e,
+				title: `${W.id ? "编辑" : "新增"}新闻${$}`,
 				width: "680px",
 				subtitle: "新闻分类用于前端导航与内容归档，最多支持两级",
 				"close-on-click-modal": !1,
-				"before-close": Ie
+				"before-close": Ve
 			}, {
-				footer: z(() => [
-					R.id && f("delete") ? (k(), y(N(p), {
+				footer: B(() => [
+					W.id && h("delete") ? (A(), y(P(p), {
 						key: 0,
 						variant: "danger",
-						disabled: U.value || Oe.value || Me.value,
-						onClick: Be
+						disabled: Oe.value || Ne.value || Le.value,
+						onClick: Ge
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "trash-2",
 							size: 14
 						})]),
-						default: z(() => [t[12] ||= C("删除分类", -1)]),
+						default: B(() => [t[12] ||= C("删除分类", -1)]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
-						disabled: Me.value,
-						onClick: Le
+					w(P(p), {
+						disabled: Le.value,
+						onClick: He
 					}, {
-						default: z(() => [...t[13] ||= [C("取消", -1)]]),
+						default: B(() => [...t[13] ||= [C("取消", -1)]]),
 						_: 1
 					}, 8, ["disabled"]),
-					je.value ? b("", !0) : (k(), y(N(p), {
+					Ie.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						variant: "primary",
-						loading: W.value,
-						disabled: U.value || Oe.value || G.value || N(he) || !!N(V),
-						onClick: ze
+						loading: ke.value,
+						disabled: Oe.value || Ne.value || Ae.value || P(K) || !!P(xe),
+						onClick: We
 					}, {
-						default: z(() => [C("保存" + M($))]),
+						default: B(() => [C("保存" + N($))]),
 						_: 1
 					}, 8, ["loading", "disabled"]))
 				]),
-				default: z(() => [S("div", {
+				default: B(() => [S("div", {
 					class: "taxonomy-editor",
-					"aria-busy": U.value
+					"aria-busy": Oe.value
 				}, [
-					U.value ? (k(), x("div", Te, [w(N(g), {
+					Oe.value ? (A(), x("div", Te, [w(P(g), {
 						name: "loader-circle",
 						class: "news-spin",
 						size: 24
-					}), S("span", null, "正在读取" + M($) + "...")])) : b("", !0),
-					ke.value ? (k(), y(N(n), {
+					}), S("span", null, "正在读取" + N($) + "...")])) : b("", !0),
+					Pe.value ? (A(), y(P(n), {
 						key: 1,
 						type: "error",
 						closable: !1,
-						description: ke.value
+						description: Pe.value
 					}, null, 8, ["description"])) : b("", !0),
-					!U.value && !Oe.value ? (k(), y(N(l), {
+					!Oe.value && !Ne.value ? (A(), y(P(l), {
 						key: 2,
-						model: R,
+						model: W,
 						"label-position": "top",
-						onSubmit: ge(ze, ["prevent"])
+						onSubmit: he(We, ["prevent"])
 					}, {
-						default: z(() => [
-							!R.id && N(B).enabled ? (k(), y(ve, {
+						default: B(() => [
+							!W.id && P(G).enabled ? (A(), y(_e, {
 								key: 0,
-								modelValue: R.target_space_ids,
-								"onUpdate:modelValue": [t[1] ||= (e) => R.target_space_ids = e, N(B).update],
-								options: _.value?.cms_create_targets,
-								disabled: Me.value || je.value,
-								error: N(V)
+								modelValue: W.target_space_ids,
+								"onUpdate:modelValue": [t[1] ||= (e) => W.target_space_ids = e, P(G).update],
+								options: T.value?.cms_create_targets,
+								disabled: Le.value || Ie.value,
+								error: P(xe)
 							}, null, 8, [
 								"modelValue",
 								"options",
@@ -800,25 +805,25 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								"error",
 								"onUpdate:modelValue"
 							])) : b("", !0),
-							R.id ? (k(), y(N(o), {
+							W.id ? (A(), y(P(o), {
 								key: 1,
 								label: "分类ID"
 							}, {
-								default: z(() => [w(N(m), {
-									"model-value": R.code,
+								default: B(() => [w(P(m), {
+									"model-value": W.code,
 									disabled: ""
 								}, null, 8, ["model-value"])]),
 								_: 1
 							})) : b("", !0),
-							w(N(o), {
+							w(P(o), {
 								label: `${$}名称`,
 								required: ""
 							}, {
-								default: z(() => [w(N(m), {
-									modelValue: R.name,
-									"onUpdate:modelValue": t[2] ||= (e) => R.name = e,
+								default: B(() => [w(P(m), {
+									modelValue: W.name,
+									"onUpdate:modelValue": t[2] ||= (e) => W.name = e,
 									maxlength: 120,
-									disabled: je.value || Me.value,
+									disabled: Ie.value || Le.value,
 									"aria-label": `${$}名称`
 								}, null, 8, [
 									"modelValue",
@@ -827,12 +832,12 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								])]),
 								_: 1
 							}, 8, ["label"]),
-							w(N(o), { label: "父分类" }, {
-								default: z(() => [S("div", Q, [w(N(re), {
-									modelValue: R.parent_id,
-									"onUpdate:modelValue": t[3] ||= (e) => R.parent_id = e,
-									options: He.value,
-									disabled: je.value || Me.value,
+							w(P(o), { label: "父分类" }, {
+								default: B(() => [S("div", Q, [w(P(re), {
+									modelValue: W.parent_id,
+									"onUpdate:modelValue": t[3] ||= (e) => W.parent_id = e,
+									options: qe.value,
+									disabled: Ie.value || Le.value,
 									"aria-label": "父分类"
 								}, null, 8, [
 									"modelValue",
@@ -841,25 +846,25 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								]), t[11] ||= S("p", { class: "news-hint" }, " 选择“无”创建一级分类；一级分类数量包含其子分类新闻。 ", -1)])]),
 								_: 1
 							}),
-							S("div", Ee, [w(N(o), {
+							S("div", Ee, [w(P(o), {
 								label: "前端排序",
 								required: ""
 							}, {
-								default: z(() => [w(N(ne), {
-									modelValue: R.sort_order,
-									"onUpdate:modelValue": t[4] ||= (e) => R.sort_order = e,
+								default: B(() => [w(P(ne), {
+									modelValue: W.sort_order,
+									"onUpdate:modelValue": t[4] ||= (e) => W.sort_order = e,
 									min: 0,
 									max: 2147483647,
 									precision: 0,
-									disabled: je.value || Me.value,
+									disabled: Ie.value || Le.value,
 									"aria-label": "前端排序"
 								}, null, 8, ["modelValue", "disabled"])]),
 								_: 1
-							}), w(N(o), { label: "启用状态" }, {
-								default: z(() => [w(Se, {
-									modelValue: R.is_enabled,
-									"onUpdate:modelValue": t[5] ||= (e) => R.is_enabled = e,
-									disabled: je.value || Me.value,
+							}), w(P(o), { label: "启用状态" }, {
+								default: B(() => [w(Se, {
+									modelValue: W.is_enabled,
+									"onUpdate:modelValue": t[5] ||= (e) => W.is_enabled = e,
+									disabled: Ie.value || Le.value,
 									label: "已启用",
 									"aria-label": "启用状态"
 								}, null, 8, ["modelValue", "disabled"])]),
@@ -871,57 +876,57 @@ var Z = ["aria-checked", "disabled"], Se = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				], 8, we)]),
 				_: 1
 			}, 8, ["modelValue", "title"]),
-			w(N(u), {
-				modelValue: Z.value,
-				"onUpdate:modelValue": t[8] ||= (e) => Z.value = e,
+			w(P(u), {
+				modelValue: je.value,
+				"onUpdate:modelValue": t[8] ||= (e) => je.value = e,
 				title: "删除新闻分类",
 				width: "420px",
 				"close-on-click-modal": !1,
-				"before-close": () => !G.value
+				"before-close": () => !Ae.value
 			}, {
-				footer: z(() => [w(N(p), {
-					disabled: G.value,
-					onClick: t[7] ||= (e) => Z.value = !1
+				footer: B(() => [w(P(p), {
+					disabled: Ae.value,
+					onClick: t[7] ||= (e) => je.value = !1
 				}, {
-					default: z(() => [...t[14] ||= [C("取消", -1)]]),
+					default: B(() => [...t[14] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "danger",
-					loading: G.value,
-					onClick: Ve
+					loading: Ae.value,
+					onClick: Ke
 				}, {
-					default: z(() => [...t[15] ||= [C("确认删除", -1)]]),
+					default: B(() => [...t[15] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [S("p", null, "确认删除分类“" + M(R.name) + "”？有关联新闻或子分类的分类无法删除。", 1), De.value ? (k(), y(N(n), {
+				default: B(() => [S("p", null, "确认删除分类“" + N(W.name) + "”？有关联新闻或子分类的分类无法删除。", 1), Me.value ? (A(), y(P(n), {
 					key: 0,
 					type: "error",
 					closable: !1,
-					description: De.value
+					description: Me.value
 				}, null, 8, ["description"])) : b("", !0)]),
 				_: 1
 			}, 8, ["modelValue", "before-close"]),
-			w(N(u), {
-				modelValue: Ae.value,
-				"onUpdate:modelValue": t[10] ||= (e) => Ae.value = e,
+			w(P(u), {
+				modelValue: Fe.value,
+				"onUpdate:modelValue": t[10] ||= (e) => Fe.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: t[9] ||= (e) => Ae.value = !1 }, {
-					default: z(() => [...t[16] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: t[9] ||= (e) => Fe.value = !1 }, {
+					default: B(() => [...t[16] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
-					onClick: Re
+					onClick: Ue
 				}, {
-					default: z(() => [...t[17] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...t[17] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-844592ae"]]), Oe = {
+}), [["__scopeId", "data-v-f2510cb1"]]), Oe = {
 	news: "新闻",
 	help: "文章",
 	announcement: "公告"
@@ -1028,21 +1033,21 @@ function je(e, t) {
 //#endregion
 //#region src/cms/views/content/useArticleValidation.ts
 function Me(e, t, n, r) {
-	let i = j(), a = j(), o = j(null), s = j(Date.now()), c = de({}), l = j(""), ee = Object.fromEntries(ke.map((e) => [e, {
+	let i = M(), a = M(), o = M(null), s = M(Date.now()), c = ue({}), l = M(""), ee = Object.fromEntries(ke.map((e) => [e, {
 		required: e === "title" || e === "category_id",
 		trigger: "submit"
 	}])), u = v(() => o.value ? Ae(e, t(), n, o.value === "draft" ? "draft" : e.scheduled_local ? "scheduled" : "published", s.value) : {}), te = v(() => ({
 		...c,
 		...u.value
 	})), d = v(() => Object.keys(te.value).length);
-	for (let t of ke) R(() => e[t], () => {
+	for (let t of ke) z(() => e[t], () => {
 		delete c[t], l.value = "", s.value = Date.now();
 	}, { deep: !0 });
 	function ne() {
 		te.value.seo_description && a.value?.focus();
 	}
 	async function re() {
-		await se();
+		await k();
 		let e = [...i.value?.querySelectorAll("[data-prop]") || []].find((e) => te.value[e.dataset.prop]);
 		if (!e && te.value.seo_description) {
 			r.value ? ne() : r.value = !0;
@@ -1104,22 +1109,22 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 	props: { articleId: {} },
 	emits: ["close", "saved"],
 	setup(t, { emit: r }) {
-		let { newsError: a, newsCategoryLabel: s, deleteNews: c, getNewsDetail: ee, getNewsMetadata: te, saveNews: ie, uploadNewsCover: ae } = X(), { hasPermission: oe } = H(), f = t, h = r, T = j(!0), E = j(!1), D = j(!1), O = j(""), se = j(!1), ce = j(!1), A = j(!1), fe = j(!1), pe = j(H().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), P = j(), F = j("draft"), I = j(!1), L = v(() => oe(["cms_news:publish"])), R = v(() => !oe([`cms_news:${f.articleId ? "edit" : "add"}`]) || !L.value && F.value !== "draft"), he = v(() => oe(["cms_news:delete"]) && (L.value || F.value === "draft"));
-		async function V() {
-			if (!(!he.value || E.value || T.value || D.value)) {
+		let { newsError: a, newsCategoryLabel: s, deleteNews: c, getNewsDetail: ee, getNewsMetadata: te, saveNews: ie, uploadNewsCover: ae } = Z(), { hasPermission: oe } = U(), f = t, h = r, T = M(!0), E = M(!1), D = M(!1), O = M(""), k = M(!1), se = M(!1), j = M(!1), de = M(!1), fe = M(U().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), F = M(), I = M("draft"), L = M(!1), R = v(() => oe(["cms_news:publish"])), z = v(() => !oe([`cms_news:${f.articleId ? "edit" : "add"}`]) || !R.value && I.value !== "draft"), me = v(() => oe(["cms_news:delete"]) && (R.value || I.value === "draft"));
+		async function H() {
+			if (!(!me.value || E.value || T.value || D.value)) {
 				E.value = !0, O.value = "";
 				try {
-					await c("articles", q.id, q.row_version), ke = JSON.stringify(q), d.success("新闻已删除"), h("saved");
+					await c("articles", J.id, J.row_version), ke = JSON.stringify(J), d.success("新闻已删除"), h("saved");
 				} catch (e) {
-					O.value = a(e), fe.value = !1;
+					O.value = a(e), de.value = !1;
 				} finally {
 					E.value = !1;
 				}
 			}
 		}
-		let U = v(() => R.value || E.value), W = ye(te, (e) => {
-			P.value = e, e.categories.some((e) => e.id === q.category_id && e.parent_id && e.effective_enabled) || (q.category_id = "");
-		}), { pending: G, failure: K } = W, q = de({
+		let W = v(() => z.value || E.value), G = ve(te, (e) => {
+			F.value = e, e.categories.some((e) => e.id === J.category_id && e.parent_id && e.effective_enabled) || (J.category_id = "");
+		}), { pending: K, failure: q } = G, J = ue({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -1134,14 +1139,14 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 			sort_order: 10,
 			is_enabled: !0,
 			scheduled_local: ""
-		}), { editorRoot: J, seoInput: Y, fieldRules: be, fieldErrors: xe, pendingCount: Z, saveError: Ce, validateSave: we, setSaveFailure: Te, focusFirstError: Q, focusSeoError: Ee } = Me(q, () => P.value?.categories || [], "news", se), $ = v(() => (P.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
-			label: s(P.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
+		}), { editorRoot: Y, seoInput: X, fieldRules: ye, fieldErrors: be, pendingCount: xe, saveError: Ce, validateSave: we, setSaveFailure: Te, focusFirstError: Q, focusSeoError: Ee } = Me(J, () => F.value?.categories || [], "news", k), $ = v(() => (F.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
+			label: s(F.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
 			value: e.id,
 			disabled: !e.effective_enabled
-		}))), De = v(() => P.value?.categories.find((e) => e.id === q.category_id && e.parent_id == null)), Oe = v({
-			get: () => De.value ? "" : q.category_id,
+		}))), De = v(() => F.value?.categories.find((e) => e.id === J.category_id && e.parent_id == null)), Oe = v({
+			get: () => De.value ? "" : J.category_id,
 			set: (e) => {
-				q.category_id = e;
+				J.category_id = e;
 			}
 		}), ke = "", Ae;
 		function je(e) {
@@ -1150,21 +1155,21 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 			return Number.isNaN(t.getTime()) ? "" : `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}T${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
 		}
 		async function Je() {
-			W.reset(), Ae?.abort(), Ae = new AbortController();
+			G.reset(), Ae?.abort(), Ae = new AbortController();
 			let e = Ae;
 			T.value = !0, D.value = !1, O.value = "";
 			try {
-				if (P.value = await te(e.signal, W.scope(!f.articleId)), f.articleId) {
+				if (F.value = await te(e.signal, G.scope(!f.articleId)), f.articleId) {
 					let t = await ee("articles", f.articleId, e.signal);
-					if (P.value = await te(e.signal, { space_id: String(t.space_id) }), pe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
+					if (F.value = await te(e.signal, { space_id: String(t.space_id) }), fe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
 					for (let e of [
 						"id",
 						"row_version",
 						"title",
 						"sort_order",
 						"is_enabled"
-					]) Object.assign(q, { [e]: t[e] });
-					q.category_id = t.category_id || "";
+					]) Object.assign(J, { [e]: t[e] });
+					J.category_id = t.category_id || "";
 					for (let e of [
 						"summary",
 						"body_html",
@@ -1172,46 +1177,46 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 						"cover_url",
 						"content_source",
 						"author_name"
-					]) q[e] = t[e] || "";
-					q.scheduled_local = t.publish_status === "scheduled" ? je(t.scheduled_at) : "", F.value = t.publish_status;
+					]) J[e] = t[e] || "";
+					J.scheduled_local = t.publish_status === "scheduled" ? je(t.scheduled_at) : "", I.value = t.publish_status;
 				}
-				ke = JSON.stringify(q);
+				ke = JSON.stringify(J);
 			} catch (t) {
 				e.signal.aborted || (O.value = a(t), D.value = !0);
 			} finally {
 				e.signal.aborted || (T.value = !1);
 			}
 		}
-		let Ye = () => !T.value && !D.value && ke !== JSON.stringify(q);
+		let Ye = () => !T.value && !D.value && ke !== JSON.stringify(J);
 		function Xe() {
-			Ye() ? ce.value = !0 : h("close");
+			Ye() ? se.value = !0 : h("close");
 		}
 		function Ze() {
-			F.value === "draft" ? $e("draft") : A.value = !0;
+			I.value === "draft" ? $e("draft") : j.value = !0;
 		}
 		function Qe() {
-			A.value = !1, $e("draft");
+			j.value = !1, $e("draft");
 		}
 		async function $e(e) {
-			if (U.value || T.value || D.value || I.value || G.value || K.value || (O.value = "", !await we(e))) return;
-			let t = q.scheduled_local ? new Date(q.scheduled_local) : null;
+			if (W.value || T.value || D.value || L.value || K.value || q.value || (O.value = "", !await we(e))) return;
+			let t = J.scheduled_local ? new Date(J.scheduled_local) : null;
 			E.value = !0, O.value = "";
 			try {
 				await ie("articles", {
-					...q,
-					target_space_ids: !q.id && W.enabled ? q.target_space_ids : void 0,
-					id: q.id || void 0,
-					row_version: q.id ? q.row_version : void 0,
-					category_id: q.category_id || null,
+					...J,
+					target_space_ids: !J.id && G.enabled ? J.target_space_ids : void 0,
+					id: J.id || void 0,
+					row_version: J.id ? J.row_version : void 0,
+					category_id: J.category_id || null,
 					publish_status: e,
 					scheduled_at: e === "scheduled" ? t.toISOString() : null
-				}), ke = JSON.stringify(q), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "新闻已发布"), h("saved");
+				}), ke = JSON.stringify(J), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "新闻已发布"), h("saved");
 			} catch (e) {
 				Te(e);
 			} finally {
 				E.value = !1;
 			}
-			Z.value && await Q();
+			xe.value && await Q();
 		}
 		function et(e) {
 			O.value = a(e);
@@ -1219,114 +1224,114 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 		let tt = (e) => {
 			Ye() && (e.preventDefault(), e.returnValue = "");
 		};
-		return _e(() => !E.value && !I.value && (!Ye() || window.confirm("新闻有未保存的修改，确定离开？"))), ue(() => {
+		return ge(() => !E.value && !L.value && (!Ye() || window.confirm("新闻有未保存的修改，确定离开？"))), le(() => {
 			Je(), window.addEventListener("beforeunload", tt);
-		}), le(() => {
+		}), ce(() => {
 			Ae?.abort(), window.removeEventListener("beforeunload", tt);
-		}), (r, a) => (k(), x("section", {
+		}), (r, a) => (A(), x("section", {
 			ref_key: "editorRoot",
-			ref: J,
+			ref: Y,
 			class: "article-editor",
 			"aria-busy": T.value || E.value
 		}, [
 			S("header", Pe, [
-				w(N(p), {
+				w(P(p), {
 					"icon-only": "",
 					title: "返回新闻列表",
 					"aria-label": "返回新闻列表",
-					disabled: E.value || I.value,
+					disabled: E.value || L.value,
 					onClick: Xe
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: "arrow-left",
 						size: 16
 					})]),
 					_: 1
 				}, 8, ["disabled"]),
-				S("div", Fe, [S("h2", null, M(t.articleId ? "编辑新闻" : "新增新闻"), 1), S("span", null, M(P.value?.source_locale || "zh-CN") + " · " + M(pe.value), 1)]),
+				S("div", Fe, [S("h2", null, N(t.articleId ? "编辑新闻" : "新增新闻"), 1), S("span", null, N(F.value?.source_locale || "zh-CN") + " · " + N(fe.value), 1)]),
 				S("div", Ie, [
-					t.articleId && he.value ? (k(), y(N(p), {
+					t.articleId && me.value ? (A(), y(P(p), {
 						key: 0,
 						size: "sm",
-						disabled: T.value || D.value || E.value || I.value,
-						onClick: a[0] ||= (e) => fe.value = !0
+						disabled: T.value || D.value || E.value || L.value,
+						onClick: a[0] ||= (e) => de.value = !0
 					}, {
-						default: z(() => [...a[29] ||= [C("删除新闻", -1)]]),
+						default: B(() => [...a[29] ||= [C("删除新闻", -1)]]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						size: "sm",
 						disabled: T.value || D.value,
-						onClick: a[1] ||= (e) => se.value = !0
+						onClick: a[1] ||= (e) => k.value = !0
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "search",
 							size: 14
 						})]),
-						default: z(() => [a[30] ||= C("SEO 设置", -1)]),
+						default: B(() => [a[30] ||= C("SEO 设置", -1)]),
 						_: 1
 					}, 8, ["disabled"]),
-					R.value ? b("", !0) : (k(), y(N(p), {
+					z.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						size: "sm",
-						disabled: T.value || D.value || E.value || I.value || N(G) || !!N(K),
+						disabled: T.value || D.value || E.value || L.value || P(K) || !!P(q),
 						onClick: Ze
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "save",
 							size: 14
 						})]),
-						default: z(() => [a[31] ||= C("保存草稿", -1)]),
+						default: B(() => [a[31] ||= C("保存草稿", -1)]),
 						_: 1
 					}, 8, ["disabled"])),
-					N(Ce) ? (k(), x("span", Le, M(N(Ce)), 1)) : b("", !0),
-					!R.value && N(Z) ? (k(), x("span", Re, "还有 " + M(N(Z)) + " 项待完善", 1)) : b("", !0),
-					!R.value && L.value ? (k(), y(N(p), {
+					P(Ce) ? (A(), x("span", Le, N(P(Ce)), 1)) : b("", !0),
+					!z.value && P(xe) ? (A(), x("span", Re, "还有 " + N(P(xe)) + " 项待完善", 1)) : b("", !0),
+					!z.value && R.value ? (A(), y(P(p), {
 						key: 4,
 						variant: "primary",
 						size: "sm",
-						disabled: T.value || D.value || I.value || N(G) || !!N(K),
+						disabled: T.value || D.value || L.value || P(K) || !!P(q),
 						loading: E.value,
-						onClick: a[2] ||= (e) => $e(q.scheduled_local ? "scheduled" : "published")
+						onClick: a[2] ||= (e) => $e(J.scheduled_local ? "scheduled" : "published")
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "arrow-up-to-line",
 							size: 14
 						})]),
-						default: z(() => [C(M(q.scheduled_local ? "定时发布" : "发布"), 1)]),
+						default: B(() => [C(N(J.scheduled_local ? "定时发布" : "发布"), 1)]),
 						_: 1
 					}, 8, ["disabled", "loading"])) : b("", !0)
 				])
 			]),
-			T.value ? (k(), x("div", ze, [w(N(g), {
+			T.value ? (A(), x("div", ze, [w(P(g), {
 				name: "loader-circle",
 				class: "news-spin",
 				size: 28
-			}), a[32] ||= S("span", null, "正在读取新闻资料...", -1)])) : D.value ? (k(), x("div", Be, [w(N(n), {
+			}), a[32] ||= S("span", null, "正在读取新闻资料...", -1)])) : D.value ? (A(), x("div", Be, [w(P(n), {
 				type: "error",
 				description: O.value,
 				closable: !1
-			}, null, 8, ["description"]), w(N(p), { onClick: Je }, {
-				default: z(() => [...a[33] ||= [C("重新加载", -1)]]),
+			}, null, 8, ["description"]), w(P(p), { onClick: Je }, {
+				default: B(() => [...a[33] ||= [C("重新加载", -1)]]),
 				_: 1
-			})])) : (k(), x(_, { key: 2 }, [O.value ? (k(), x("div", Ve, [w(N(n), {
+			})])) : (A(), x(_, { key: 2 }, [O.value ? (A(), x("div", Ve, [w(P(n), {
 				type: "error",
 				description: O.value,
 				closable: !1
-			}, null, 8, ["description"])])) : b("", !0), S("div", He, [S("aside", Ue, [w(N(l), {
-				model: q,
-				rules: N(be),
+			}, null, 8, ["description"])])) : b("", !0), S("div", He, [S("aside", Ue, [w(P(l), {
+				model: J,
+				rules: P(ye),
 				"label-position": "top",
-				onSubmit: a[13] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[13] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					!f.articleId && N(W).enabled ? (k(), y(ve, {
+				default: B(() => [
+					!f.articleId && P(G).enabled ? (A(), y(_e, {
 						key: 0,
-						modelValue: q.target_space_ids,
-						"onUpdate:modelValue": [a[3] ||= (e) => q.target_space_ids = e, N(W).update],
-						options: P.value?.cms_create_targets,
-						disabled: U.value,
-						error: N(K)
+						modelValue: J.target_space_ids,
+						"onUpdate:modelValue": [a[3] ||= (e) => J.target_space_ids = e, P(G).update],
+						options: F.value?.cms_create_targets,
+						disabled: W.value,
+						error: P(q)
 					}, null, 8, [
 						"modelValue",
 						"options",
@@ -1334,19 +1339,19 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 						"error",
 						"onUpdate:modelValue"
 					])) : b("", !0),
-					w(N(o), {
+					w(P(o), {
 						label: "新闻分类",
 						prop: "category_id",
-						error: N(xe).category_id,
+						error: P(be).category_id,
 						required: ""
 					}, {
-						default: z(() => [w(N(re), {
+						default: B(() => [w(P(re), {
 							modelValue: Oe.value,
 							"onUpdate:modelValue": a[4] ||= (e) => Oe.value = e,
 							options: $.value,
 							placeholder: De.value ? "原分类：" + De.value.name + "（请选择二级分类）" : "请选择二级分类",
 							clearable: "",
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "新闻分类"
 						}, null, 8, [
 							"modelValue",
@@ -1357,18 +1362,18 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 						_: 1
 					}, 8, ["error"]),
 					a[34] ||= S("h3", null, "新闻设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "新闻封面",
 						prop: "cover_url",
-						error: N(xe).cover_url
+						error: P(be).cover_url
 					}, {
-						default: z(() => [w(e, {
-							modelValue: q.cover_url,
-							"onUpdate:modelValue": a[5] ||= (e) => q.cover_url = e,
+						default: B(() => [w(e, {
+							modelValue: J.cover_url,
+							"onUpdate:modelValue": a[5] ||= (e) => J.cover_url = e,
 							label: "新闻封面",
-							disabled: U.value,
-							upload: N(ae),
-							onBusyChange: a[6] ||= (e) => I.value = e,
+							disabled: W.value,
+							upload: P(ae),
+							onBusyChange: a[6] ||= (e) => L.value = e,
 							onStart: a[7] ||= (e) => O.value = "",
 							onError: et
 						}, null, 8, [
@@ -1378,75 +1383,75 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 						])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "内容来源",
 						prop: "content_source",
-						error: N(xe).content_source
+						error: P(be).content_source
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: q.content_source,
-							"onUpdate:modelValue": a[8] ||= (e) => q.content_source = e,
+						default: B(() => [w(P(m), {
+							modelValue: J.content_source,
+							"onUpdate:modelValue": a[8] ||= (e) => J.content_source = e,
 							maxlength: 160,
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "内容来源"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "作者署名",
 						prop: "author_name",
-						error: N(xe).author_name
+						error: P(be).author_name
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: q.author_name,
-							"onUpdate:modelValue": a[9] ||= (e) => q.author_name = e,
+						default: B(() => [w(P(m), {
+							modelValue: J.author_name,
+							"onUpdate:modelValue": a[9] ||= (e) => J.author_name = e,
 							maxlength: 120,
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "作者署名"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "前端排序",
 						prop: "sort_order",
-						error: N(xe).sort_order
+						error: P(be).sort_order
 					}, {
-						default: z(() => [w(N(ne), {
-							modelValue: q.sort_order,
-							"onUpdate:modelValue": a[10] ||= (e) => q.sort_order = e,
+						default: B(() => [w(P(ne), {
+							modelValue: J.sort_order,
+							"onUpdate:modelValue": a[10] ||= (e) => J.sort_order = e,
 							min: 0,
 							max: 2147483647,
 							precision: 0,
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "前端排序"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
 					a[35] ||= S("h3", null, "发布设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "启用状态",
 						prop: "is_enabled",
-						error: N(xe).is_enabled
+						error: P(be).is_enabled
 					}, {
-						default: z(() => [w(Se, {
-							modelValue: q.is_enabled,
-							"onUpdate:modelValue": a[11] ||= (e) => q.is_enabled = e,
-							disabled: U.value,
+						default: B(() => [w(Se, {
+							modelValue: J.is_enabled,
+							"onUpdate:modelValue": a[11] ||= (e) => J.is_enabled = e,
+							disabled: W.value,
 							label: "已启用",
 							"aria-label": "启用状态"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "计划发布时间（本地时区）",
 						prop: "scheduled_local",
-						error: N(xe).scheduled_local
+						error: P(be).scheduled_local
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: q.scheduled_local,
-							"onUpdate:modelValue": a[12] ||= (e) => q.scheduled_local = e,
+						default: B(() => [w(P(m), {
+							modelValue: J.scheduled_local,
+							"onUpdate:modelValue": a[12] ||= (e) => J.scheduled_local = e,
 							type: "datetime-local",
-							disabled: U.value || !L.value,
+							disabled: W.value || !R.value,
 							"aria-label": "计划发布时间"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
@@ -1454,63 +1459,63 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 					a[36] ||= S("p", { class: "article-editor__hint" }, " 不填时间则立即发布。源语言正文修改后，已有对应翻译将标记为待更新。 ", -1)
 				]),
 				_: 1
-			}, 8, ["model", "rules"])]), S("main", We, [w(N(l), {
-				model: q,
-				rules: N(be),
+			}, 8, ["model", "rules"])]), S("main", We, [w(P(l), {
+				model: J,
+				rules: P(ye),
 				"label-position": "top",
-				onSubmit: a[17] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[17] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					w(N(o), {
+				default: B(() => [
+					w(P(o), {
 						label: "标题",
 						prop: "title",
-						error: N(xe).title,
+						error: P(be).title,
 						required: ""
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: q.title,
-							"onUpdate:modelValue": a[14] ||= (e) => q.title = e,
+						default: B(() => [w(P(m), {
+							modelValue: J.title,
+							"onUpdate:modelValue": a[14] ||= (e) => J.title = e,
 							maxlength: 255,
-							disabled: U.value,
+							disabled: W.value,
 							placeholder: "输入新闻标题",
 							"aria-label": "新闻标题"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "摘要",
 						prop: "summary",
-						error: N(xe).summary
+						error: P(be).summary
 					}, {
-						default: z(() => [B(S("textarea", {
-							"onUpdate:modelValue": a[15] ||= (e) => q.summary = e,
-							"aria-invalid": !!N(xe).summary,
+						default: B(() => [V(S("textarea", {
+							"onUpdate:modelValue": a[15] ||= (e) => J.summary = e,
+							"aria-invalid": !!P(be).summary,
 							class: "article-editor__textarea",
 							rows: 3,
 							maxlength: 1e4,
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "新闻摘要"
-						}, null, 8, Ge), [[me, q.summary]])]),
+						}, null, 8, Ge), [[pe, J.summary]])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "正文",
 						prop: "body_html",
-						error: N(xe).body_html
+						error: P(be).body_html
 					}, {
-						default: z(() => [w(N(i), {
-							modelValue: q.body_html,
-							"onUpdate:modelValue": a[16] ||= (e) => q.body_html = e,
-							readonly: R.value,
+						default: B(() => [w(P(i), {
+							modelValue: J.body_html,
+							"onUpdate:modelValue": a[16] ||= (e) => J.body_html = e,
+							readonly: z.value,
 							disabled: E.value,
 							"min-height": 420,
 							"max-height": 760,
 							"aria-label": "新闻正文"
 						}, {
-							"image-upload": z(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
+							"image-upload": B(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
 								label: "正文图片",
 								"model-value": t,
-								upload: N(ae),
+								upload: P(ae),
 								"onUpdate:modelValue": n,
 								onBusyChange: r,
 								onError: et
@@ -1531,78 +1536,78 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 				]),
 				_: 1
 			}, 8, ["model", "rules"])])])], 64)),
-			w(N(u), {
-				modelValue: se.value,
-				"onUpdate:modelValue": a[21] ||= (e) => se.value = e,
+			w(P(u), {
+				modelValue: k.value,
+				"onUpdate:modelValue": a[21] ||= (e) => k.value = e,
 				title: "SEO 设置",
 				width: "540px",
 				"close-on-click-modal": !1
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					variant: "primary",
-					onClick: a[20] ||= (e) => se.value = !1
+					onClick: a[20] ||= (e) => k.value = !1
 				}, {
-					default: z(() => [...a[37] ||= [C("确定", -1)]]),
+					default: B(() => [...a[37] ||= [C("确定", -1)]]),
 					_: 1
 				})]),
-				default: z(() => [w(N(l), {
-					model: q,
-					rules: N(be),
+				default: B(() => [w(P(l), {
+					model: J,
+					rules: P(ye),
 					"label-position": "top",
-					onSubmit: a[19] ||= ge(() => {}, ["prevent"])
+					onSubmit: a[19] ||= he(() => {}, ["prevent"])
 				}, {
-					default: z(() => [w(N(o), {
+					default: B(() => [w(P(o), {
 						label: "SEO 描述",
 						prop: "seo_description",
-						error: N(xe).seo_description
+						error: P(be).seo_description
 					}, {
-						default: z(() => [B(S("textarea", {
+						default: B(() => [V(S("textarea", {
 							ref_key: "seoInput",
-							ref: Y,
-							"onUpdate:modelValue": a[18] ||= (e) => q.seo_description = e,
-							"aria-invalid": !!N(xe).seo_description,
+							ref: X,
+							"onUpdate:modelValue": a[18] ||= (e) => J.seo_description = e,
+							"aria-invalid": !!P(be).seo_description,
 							class: "article-editor__textarea",
 							rows: 5,
 							maxlength: 2e3,
-							disabled: U.value,
+							disabled: W.value,
 							"aria-label": "SEO 描述"
-						}, null, 8, Ke), [[me, q.seo_description]])]),
+						}, null, 8, Ke), [[pe, J.seo_description]])]),
 						_: 1
 					}, 8, ["error"])]),
 					_: 1
 				}, 8, ["model", "rules"])]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: fe.value,
-				"onUpdate:modelValue": a[23] ||= (e) => fe.value = e,
+			w(P(u), {
+				modelValue: de.value,
+				"onUpdate:modelValue": a[23] ||= (e) => de.value = e,
 				title: "确认删除",
-				subtitle: `操作对象：${q.title || "未命名新闻"}`,
+				subtitle: `操作对象：${J.title || "未命名新闻"}`,
 				width: "460px",
 				"panel-class": "news-delete-dialog",
 				"close-on-click-modal": !1,
 				"before-close": () => !E.value
 			}, {
-				"header-actions": z(() => [S("span", qe, [w(N(g), {
+				"header-actions": B(() => [S("span", qe, [w(P(g), {
 					name: "shield-alert",
 					size: 18,
 					color: "var(--mm-color-danger)"
 				})])]),
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					disabled: E.value,
-					onClick: a[22] ||= (e) => fe.value = !1
+					onClick: a[22] ||= (e) => de.value = !1
 				}, {
-					default: z(() => [...a[38] ||= [C("取消", -1)]]),
+					default: B(() => [...a[38] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "warning",
 					loading: E.value,
-					onClick: V
+					onClick: H
 				}, {
-					default: z(() => [...a[39] ||= [C("确认删除", -1)]]),
+					default: B(() => [...a[39] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [w(N(n), {
+				default: B(() => [w(P(n), {
 					class: "news-delete-dialog__notice",
 					type: "warning",
 					closable: !1,
@@ -1615,39 +1620,39 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 				"subtitle",
 				"before-close"
 			]),
-			w(N(u), {
-				modelValue: ce.value,
-				"onUpdate:modelValue": a[26] ||= (e) => ce.value = e,
+			w(P(u), {
+				modelValue: se.value,
+				"onUpdate:modelValue": a[26] ||= (e) => se.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[24] ||= (e) => ce.value = !1 }, {
-					default: z(() => [...a[40] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[24] ||= (e) => se.value = !1 }, {
+					default: B(() => [...a[40] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: a[25] ||= (e) => h("close")
 				}, {
-					default: z(() => [...a[41] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...a[41] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: A.value,
-				"onUpdate:modelValue": a[28] ||= (e) => A.value = e,
+			w(P(u), {
+				modelValue: j.value,
+				"onUpdate:modelValue": a[28] ||= (e) => j.value = e,
 				title: "将新闻转为草稿？",
 				subtitle: "当前发布或定时发布状态将被取消。",
 				width: "420px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[27] ||= (e) => A.value = !1 }, {
-					default: z(() => [...a[42] ||= [C("取消", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[27] ||= (e) => j.value = !1 }, {
+					default: B(() => [...a[42] ||= [C("取消", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Qe
 				}, {
-					default: z(() => [...a[43] ||= [C("转为草稿", -1)]]),
+					default: B(() => [...a[43] ||= [C("转为草稿", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -1657,10 +1662,10 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 }), [["__scopeId", "data-v-7c99dfcc"]]), Ye = { class: "news-articles" }, Xe = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { newsPublishStates: t, newsCategoryLabel: n, getNewsList: r, getNewsMetadata: i } = X(), { hasPermission: a } = H(), { formatDateTime: o } = H(), s = j(!1), c = j(), l = (e) => a([`cms_news:${e}`]), u = j(), d = be(i, (e) => {
+		let { newsPublishStates: t, newsCategoryLabel: n, getNewsList: r, getNewsMetadata: i } = Z(), { hasPermission: a } = U(), { formatDateTime: o } = U(), s = M(!1), c = M(), l = (e) => a([`cms_news:${e}`]), u = M(), d = ye(i, (e) => {
 			u.value = e;
 		}), ne = [
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -1818,12 +1823,12 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 		function h() {
 			s.value = !1, ae(), f();
 		}
-		return (e, n) => (k(), x("div", Ye, [s.value ? (k(), y(Je, {
+		return (e, n) => (A(), x("div", Ye, [s.value ? (A(), y(Je, {
 			key: 0,
 			"article-id": c.value,
 			onClose: n[0] ||= (e) => s.value = !1,
 			onSaved: h
-		}, null, 8, ["article-id"])) : b("", !0), B(w(N(ee), O(N(ie), {
+		}, null, 8, ["article-id"])) : b("", !0), V(w(P(ee), O(P(ie), {
 			"auto-refreshable": !1,
 			columns: ne,
 			"row-key": "id",
@@ -1837,45 +1842,45 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 				100
 			]
 		}), {
-			"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-			"toolbar-actions": z(() => [l("add") ? (k(), y(N(p), {
+			"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+			"toolbar-actions": B(() => [l("add") ? (A(), y(P(p), {
 				key: 0,
 				variant: "primary",
 				size: "sm",
 				onClick: n[1] ||= (e) => m()
 			}, {
-				icon: z(() => [w(N(g), {
+				icon: B(() => [w(P(g), {
 					name: "plus",
 					size: 14
 				})]),
-				default: z(() => [n[2] ||= C("新增新闻", -1)]),
+				default: B(() => [n[2] ||= C("新增新闻", -1)]),
 				_: 1
 			})) : b("", !0)]),
-			"cell-publish_status": z(({ row: e }) => [w(N(oe), {
+			"cell-publish_status": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.publish_status === "published" ? "success" : "warning"
 			}, {
-				default: z(() => [C(M(N(t).find((t) => t.value === e.publish_status)?.label), 1)]),
+				default: B(() => [C(N(P(t).find((t) => t.value === e.publish_status)?.label), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+			"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.is_enabled ? "success" : "danger"
 			}, {
-				default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+				default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-publish_time": z(({ row: e }) => [C(M(N(o)(e.published_at || e.scheduled_at)), 1)]),
-			"cell-actions": z(({ row: e }) => [w(N(p), {
+			"cell-publish_time": B(({ row: e }) => [C(N(P(o)(e.published_at || e.scheduled_at)), 1)]),
+			"cell-actions": B(({ row: e }) => [w(P(p), {
 				size: "sm",
 				"icon-only": "",
 				title: l("edit") ? "编辑新闻" : "新闻详情",
 				"aria-label": l("edit") ? "编辑新闻" : "新闻详情",
 				onClick: (t) => m(e.id)
 			}, {
-				default: z(() => [w(N(g), {
+				default: B(() => [w(P(g), {
 					name: l("edit") ? "square-pen" : "panel-right-open",
 					size: 15
 				}, null, 8, ["name"])]),
@@ -1886,13 +1891,13 @@ var Ne = ["aria-busy"], Pe = { class: "article-editor__header" }, Fe = { class: 
 				"onClick"
 			])]),
 			_: 1
-		}, 16), [[L, !s.value]])]));
+		}, 16), [[R, !s.value]])]));
 	}
 }), [["__scopeId", "data-v-8976149c"]]);
 //#endregion
 //#region src/cms/api/content/academy.ts
 function Ze() {
-	let e = H().request, t = "/cms/academy";
+	let e = U().request, t = "/cms/academy";
 	return {
 		getAcademyMetadata: (n, r = {}) => e.get({
 			url: `${t}/metadata`,
@@ -1968,8 +1973,8 @@ var Qe = ["aria-busy"], $e = {
 }, et = { class: "taxonomy-editor__row" }, tt = "分类", nt = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "CategoryTable",
 	setup(e) {
-		let { hasPermission: t } = H(), { formatDateTime: r } = H(), { academyDifficulties: i, academyError: a, getAcademyList: s, getAcademyMetadata: c, getAcademyDetail: re, saveAcademy: ie, deleteAcademyCategory: f } = Ze(), h = (e) => t([`cms_academy_category:${e}`]), T = be(c), E = [
-			...Y(),
+		let { hasPermission: t } = U(), { formatDateTime: r } = U(), { academyDifficulties: i, academyError: a, getAcademyList: s, getAcademyMetadata: c, getAcademyDetail: re, saveAcademy: ie, deleteAcademyCategory: f } = Ze(), h = (e) => t([`cms_academy_category:${e}`]), T = ye(c), E = [
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -2070,7 +2075,7 @@ var Qe = ["aria-busy"], $e = {
 					}
 				]
 			}
-		], { proTableBindings: se, reload: ce, currentPage: ue, pageSize: A, total: fe } = T.bindTable(te({
+		], { proTableBindings: k, reload: se, currentPage: le, pageSize: j, total: de } = T.bindTable(te({
 			initialAutoRefreshSeconds: 0,
 			initialPageSize: 20,
 			queryFields: D,
@@ -2085,7 +2090,7 @@ var Qe = ["aria-busy"], $e = {
 					total: a.count
 				};
 			}
-		})), pe = () => ({
+		})), fe = () => ({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -2097,21 +2102,21 @@ var Qe = ["aria-busy"], $e = {
 			],
 			sort_order: 10,
 			is_enabled: !0
-		}), P = de(pe()), F = j(), I = ye(c, (e) => {
-			F.value = e;
-		}), me = j(!1), L = j(!1), R = j(!1), B = j(!1), he = j(!1), V = j(""), _e = j(!1), U = j(""), W = j(!1), G = v(() => !h(P.id ? "edit" : "add")), K = v(() => R.value || B.value), q = "", J;
-		async function X(e) {
-			J?.abort(), J = new AbortController();
-			let t = J;
-			Object.assign(P, pe(), { id: e || "" }), U.value = "", he.value = !1, V.value = "", _e.value = !1, me.value = !0, L.value = !!e || I.enabled, q = JSON.stringify(P);
+		}), F = ue(fe()), I = M(), L = ve(c, (e) => {
+			I.value = e;
+		}), pe = M(!1), R = M(!1), z = M(!1), V = M(!1), me = M(!1), H = M(""), ge = M(!1), W = M(""), G = M(!1), K = v(() => !h(F.id ? "edit" : "add")), q = v(() => z.value || V.value), J = "", Y;
+		async function Z(e) {
+			Y?.abort(), Y = new AbortController();
+			let t = Y;
+			Object.assign(F, fe(), { id: e || "" }), W.value = "", me.value = !1, H.value = "", ge.value = !1, pe.value = !0, R.value = !!e || L.enabled, J = JSON.stringify(F);
 			try {
 				if (!e) {
-					I.enabled && (F.value = await c(t.signal, I.scope(!0)));
+					L.enabled && (I.value = await c(t.signal, L.scope(!0)));
 					return;
 				}
 				let n = await re("categories", e, t.signal);
 				if (t.signal.aborted) return;
-				Object.assign(P, {
+				Object.assign(F, {
 					id: n.id,
 					row_version: n.row_version,
 					name: n.name,
@@ -2122,63 +2127,63 @@ var Qe = ["aria-busy"], $e = {
 					],
 					sort_order: n.sort_order,
 					is_enabled: n.is_enabled
-				}), q = JSON.stringify(P);
+				}), J = JSON.stringify(F);
 			} catch (e) {
-				t.signal.aborted || (_e.value = !0, U.value = a(e));
+				t.signal.aborted || (ge.value = !0, W.value = a(e));
 			} finally {
-				t.signal.aborted || (L.value = !1);
+				t.signal.aborted || (R.value = !1);
 			}
 		}
-		function Z() {
-			return K.value ? !1 : !L.value && !_e.value && JSON.stringify(P) !== q ? (W.value = !0, !1) : (J?.abort(), !0);
+		function xe() {
+			return q.value ? !1 : !R.value && !ge.value && JSON.stringify(F) !== J ? (G.value = !0, !1) : (Y?.abort(), !0);
 		}
 		function Se() {
-			K.value || (J?.abort(), me.value = !1);
+			q.value || (Y?.abort(), pe.value = !1);
 		}
 		function Ce() {
-			W.value = !1, me.value = !1;
+			G.value = !1, pe.value = !1;
 		}
 		async function we() {
-			if (!(G.value || K.value || L.value || _e.value)) {
-				if (!P.name.trim() || P.sort_order === null) {
-					U.value = "请填写名称和排序";
+			if (!(K.value || q.value || R.value || ge.value)) {
+				if (!F.name.trim() || F.sort_order === null) {
+					W.value = "请填写名称和排序";
 					return;
 				}
-				R.value = !0, U.value = "";
+				z.value = !0, W.value = "";
 				try {
 					await ie("categories", {
-						...P,
-						target_space_ids: !P.id && I.enabled ? P.target_space_ids : void 0,
-						id: P.id || void 0,
-						row_version: P.id ? P.row_version : void 0
-					}), me.value = !1, d.success("保存成功"), await ce();
+						...F,
+						target_space_ids: !F.id && L.enabled ? F.target_space_ids : void 0,
+						id: F.id || void 0,
+						row_version: F.id ? F.row_version : void 0
+					}), pe.value = !1, d.success("保存成功"), await se();
 				} catch (e) {
-					U.value = a(e);
+					W.value = a(e);
 				} finally {
-					R.value = !1;
+					z.value = !1;
 				}
 			}
 		}
 		function Te() {
-			!P.id || !h("delete") || K.value || L.value || _e.value || (V.value = "", he.value = !0);
+			!F.id || !h("delete") || q.value || R.value || ge.value || (H.value = "", me.value = !0);
 		}
 		async function Q() {
-			if (!(!he.value || !P.id || !h("delete") || K.value || L.value || _e.value)) {
-				B.value = !0, V.value = "";
+			if (!(!me.value || !F.id || !h("delete") || q.value || R.value || ge.value)) {
+				V.value = !0, H.value = "";
 				try {
 					await f({
-						id: P.id,
-						row_version: P.row_version
-					}), he.value = !1, me.value = !1, d.success("分类已删除"), await ce(), ue.value = Math.min(ue.value, Math.max(1, Math.ceil(fe.value / A.value)));
+						id: F.id,
+						row_version: F.row_version
+					}), me.value = !1, pe.value = !1, d.success("分类已删除"), await se(), le.value = Math.min(le.value, Math.max(1, Math.ceil(de.value / j.value)));
 				} catch (e) {
-					V.value = a(e);
+					H.value = a(e);
 				} finally {
-					B.value = !1;
+					V.value = !1;
 				}
 			}
 		}
-		return le(() => J?.abort()), (e, t) => (k(), x(_, null, [
-			w(N(ee), O(N(se), {
+		return ce(() => Y?.abort()), (e, t) => (A(), x(_, null, [
+			w(P(ee), O(P(k), {
 				"auto-refreshable": !1,
 				columns: E,
 				"row-key": "id",
@@ -2192,36 +2197,36 @@ var Qe = ["aria-busy"], $e = {
 					100
 				]
 			}), {
-				"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-				"toolbar-actions": z(() => [h("add") ? (k(), y(N(p), {
+				"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+				"toolbar-actions": B(() => [h("add") ? (A(), y(P(p), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
-					onClick: t[0] ||= (e) => X()
+					onClick: t[0] ||= (e) => Z()
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "plus",
 						size: 14
 					})]),
-					default: z(() => [C("新增" + M(tt))]),
+					default: B(() => [C("新增" + N(tt))]),
 					_: 1
 				})) : b("", !0)]),
-				"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+				"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.is_enabled ? "success" : "danger"
 				}, {
-					default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+					default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-actions": z(({ row: e }) => [w(N(p), {
+				"cell-actions": B(({ row: e }) => [w(P(p), {
 					size: "sm",
 					"icon-only": "",
 					title: h("edit") ? `编辑${tt}` : `${tt}详情`,
 					"aria-label": `编辑${tt}`,
-					onClick: (t) => X(e.id)
+					onClick: (t) => Z(e.id)
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: h("edit") ? "square-pen" : "panel-right-open",
 						size: 15
 					}, null, 8, ["name"])]),
@@ -2233,88 +2238,88 @@ var Qe = ["aria-busy"], $e = {
 				])]),
 				_: 1
 			}, 16, ["aria-label"]),
-			w(N(u), {
-				modelValue: me.value,
-				"onUpdate:modelValue": t[5] ||= (e) => me.value = e,
-				title: `${P.id ? "编辑" : "新增"}课程${tt}`,
+			w(P(u), {
+				modelValue: pe.value,
+				"onUpdate:modelValue": t[5] ||= (e) => pe.value = e,
+				title: `${F.id ? "编辑" : "新增"}课程${tt}`,
 				width: "620px",
 				"close-on-click-modal": !1,
-				"before-close": Z
+				"before-close": xe
 			}, {
-				footer: z(() => [
-					P.id && h("delete") ? (k(), y(N(p), {
+				footer: B(() => [
+					F.id && h("delete") ? (A(), y(P(p), {
 						key: 0,
 						variant: "danger",
-						disabled: L.value || _e.value || K.value,
+						disabled: R.value || ge.value || q.value,
 						onClick: Te
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "trash-2",
 							size: 14
 						})]),
-						default: z(() => [t[10] ||= C("删除分类", -1)]),
+						default: B(() => [t[10] ||= C("删除分类", -1)]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
-						disabled: K.value,
+					w(P(p), {
+						disabled: q.value,
 						onClick: Se
 					}, {
-						default: z(() => [...t[11] ||= [C("取消", -1)]]),
+						default: B(() => [...t[11] ||= [C("取消", -1)]]),
 						_: 1
 					}, 8, ["disabled"]),
-					G.value ? b("", !0) : (k(), y(N(p), {
+					K.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						variant: "primary",
-						loading: R.value,
-						disabled: L.value || _e.value || B.value,
+						loading: z.value,
+						disabled: R.value || ge.value || V.value,
 						onClick: we
 					}, {
-						default: z(() => [C("保存" + M(tt))]),
+						default: B(() => [C("保存" + N(tt))]),
 						_: 1
 					}, 8, ["loading", "disabled"]))
 				]),
-				default: z(() => [S("div", {
+				default: B(() => [S("div", {
 					class: "taxonomy-editor",
-					"aria-busy": L.value
+					"aria-busy": R.value
 				}, [
-					L.value ? (k(), x("div", $e, [w(N(g), {
+					R.value ? (A(), x("div", $e, [w(P(g), {
 						name: "loader-circle",
 						class: "academy-spin",
 						size: 24
-					}), S("span", null, "正在读取" + M(tt) + "...")])) : b("", !0),
-					U.value ? (k(), y(N(n), {
+					}), S("span", null, "正在读取" + N(tt) + "...")])) : b("", !0),
+					W.value ? (A(), y(P(n), {
 						key: 1,
 						type: "error",
 						closable: !1,
-						description: U.value
+						description: W.value
 					}, null, 8, ["description"])) : b("", !0),
-					!L.value && !_e.value ? (k(), y(N(l), {
+					!R.value && !ge.value ? (A(), y(P(l), {
 						key: 2,
-						model: P,
+						model: F,
 						"label-position": "top",
-						onSubmit: ge(we, ["prevent"])
+						onSubmit: he(we, ["prevent"])
 					}, {
-						default: z(() => [
-							!P.id && N(I).enabled ? (k(), y(ve, {
+						default: B(() => [
+							!F.id && P(L).enabled ? (A(), y(_e, {
 								key: 0,
-								modelValue: P.target_space_ids,
-								"onUpdate:modelValue": t[1] ||= (e) => P.target_space_ids = e,
-								options: F.value?.cms_create_targets,
-								disabled: K.value || G.value
+								modelValue: F.target_space_ids,
+								"onUpdate:modelValue": t[1] ||= (e) => F.target_space_ids = e,
+								options: I.value?.cms_create_targets,
+								disabled: q.value || K.value
 							}, null, 8, [
 								"modelValue",
 								"options",
 								"disabled"
 							])) : b("", !0),
-							w(N(o), {
+							w(P(o), {
 								label: `${tt}名称`,
 								required: ""
 							}, {
-								default: z(() => [w(N(m), {
-									modelValue: P.name,
-									"onUpdate:modelValue": t[2] ||= (e) => P.name = e,
+								default: B(() => [w(P(m), {
+									modelValue: F.name,
+									"onUpdate:modelValue": t[2] ||= (e) => F.name = e,
 									maxlength: 120,
-									disabled: G.value || K.value,
+									disabled: K.value || q.value,
 									"aria-label": `${tt}名称`
 								}, null, 8, [
 									"modelValue",
@@ -2323,25 +2328,25 @@ var Qe = ["aria-busy"], $e = {
 								])]),
 								_: 1
 							}, 8, ["label"]),
-							S("div", et, [w(N(o), {
+							S("div", et, [w(P(o), {
 								label: "前端排序",
 								required: ""
 							}, {
-								default: z(() => [w(N(ne), {
-									modelValue: P.sort_order,
-									"onUpdate:modelValue": t[3] ||= (e) => P.sort_order = e,
+								default: B(() => [w(P(ne), {
+									modelValue: F.sort_order,
+									"onUpdate:modelValue": t[3] ||= (e) => F.sort_order = e,
 									min: 0,
 									max: 2147483647,
 									precision: 0,
-									disabled: G.value || K.value,
+									disabled: K.value || q.value,
 									"aria-label": "前端排序"
 								}, null, 8, ["modelValue", "disabled"])]),
 								_: 1
-							}), w(N(o), { label: "启用状态" }, {
-								default: z(() => [w(N(ae), {
-									modelValue: P.is_enabled,
-									"onUpdate:modelValue": t[4] ||= (e) => P.is_enabled = e,
-									disabled: G.value || K.value,
+							}), w(P(o), { label: "启用状态" }, {
+								default: B(() => [w(P(ae), {
+									modelValue: F.is_enabled,
+									"onUpdate:modelValue": t[4] ||= (e) => F.is_enabled = e,
+									disabled: K.value || q.value,
 									label: "已启用",
 									"aria-label": "启用状态"
 								}, null, 8, ["modelValue", "disabled"])]),
@@ -2353,50 +2358,50 @@ var Qe = ["aria-busy"], $e = {
 				], 8, Qe)]),
 				_: 1
 			}, 8, ["modelValue", "title"]),
-			w(N(u), {
-				modelValue: he.value,
-				"onUpdate:modelValue": t[7] ||= (e) => he.value = e,
+			w(P(u), {
+				modelValue: me.value,
+				"onUpdate:modelValue": t[7] ||= (e) => me.value = e,
 				title: "删除课程分类",
 				width: "420px",
 				"close-on-click-modal": !1,
-				"before-close": () => !B.value
+				"before-close": () => !V.value
 			}, {
-				footer: z(() => [w(N(p), {
-					disabled: B.value,
-					onClick: t[6] ||= (e) => he.value = !1
+				footer: B(() => [w(P(p), {
+					disabled: V.value,
+					onClick: t[6] ||= (e) => me.value = !1
 				}, {
-					default: z(() => [...t[12] ||= [C("取消", -1)]]),
+					default: B(() => [...t[12] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "danger",
-					loading: B.value,
+					loading: V.value,
 					onClick: Q
 				}, {
-					default: z(() => [...t[13] ||= [C("确认删除", -1)]]),
+					default: B(() => [...t[13] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [S("p", null, "确认删除分类“" + M(P.name) + "”？有关联课程的分类无法删除。", 1), V.value ? (k(), y(N(n), {
+				default: B(() => [S("p", null, "确认删除分类“" + N(F.name) + "”？有关联课程的分类无法删除。", 1), H.value ? (A(), y(P(n), {
 					key: 0,
 					type: "error",
 					closable: !1,
-					description: V.value
+					description: H.value
 				}, null, 8, ["description"])) : b("", !0)]),
 				_: 1
 			}, 8, ["modelValue", "before-close"]),
-			w(N(u), {
-				modelValue: W.value,
-				"onUpdate:modelValue": t[9] ||= (e) => W.value = e,
+			w(P(u), {
+				modelValue: G.value,
+				"onUpdate:modelValue": t[9] ||= (e) => G.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: t[8] ||= (e) => W.value = !1 }, {
-					default: z(() => [...t[14] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: t[8] ||= (e) => G.value = !1 }, {
+					default: B(() => [...t[14] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Ce
 				}, {
-					default: z(() => [...t[15] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...t[15] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -2406,7 +2411,7 @@ var Qe = ["aria-busy"], $e = {
 }), [["__scopeId", "data-v-264baa58"]]), rt = { class: "academy-categories" }, it = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		return (e, t) => (k(), x("div", rt, [w(nt)]));
+		return (e, t) => (A(), x("div", rt, [w(nt)]));
 	}
 }), [["__scopeId", "data-v-8f5e5114"]]), at = [
 	"category_ids",
@@ -2531,9 +2536,9 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 	props: { courseId: {} },
 	emits: ["close", "saved"],
 	setup(t, { emit: r }) {
-		let { hasPermission: a } = H(), { academyDifficulties: s, academyError: c, deleteAcademyCourse: ee, getAcademyDetail: te, getAcademyMetadata: ie, saveAcademy: oe, uploadAcademyCover: f } = Ze(), h = t, _ = r, T = j(!0), E = j(!1), D = j(!1), O = j(""), ce = j(!1), A = j(!1), fe = j(!1), pe = j(H().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), P = j(), F = j("draft"), I = j(!1), L = j(!1), he = j(""), V = v(() => a(["cms_academy:publish"])), U = v(() => !!h.courseId && a(["cms_academy:delete"]) && (V.value || F.value === "draft")), W = v(() => !a([`cms_academy:${h.courseId ? "edit" : "add"}`]) || !V.value && F.value !== "draft"), G = v(() => W.value || E.value), K = ye(ie, (e) => {
-			P.value = e, Y.category_ids = Y.category_ids.filter((t) => e.categories.some((e) => e.id === t && e.is_enabled));
-		}), { pending: q, failure: J } = K, Y = de({
+		let { hasPermission: a } = U(), { academyDifficulties: s, academyError: c, deleteAcademyCourse: ee, getAcademyDetail: te, getAcademyMetadata: ie, saveAcademy: oe, uploadAcademyCover: f } = Ze(), h = t, _ = r, T = M(!0), E = M(!1), D = M(!1), O = M(""), se = M(!1), j = M(!1), de = M(!1), fe = M(U().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), F = M(), I = M("draft"), L = M(!1), R = M(!1), me = M(""), H = v(() => a(["cms_academy:publish"])), W = v(() => !!h.courseId && a(["cms_academy:delete"]) && (H.value || I.value === "draft")), G = v(() => !a([`cms_academy:${h.courseId ? "edit" : "add"}`]) || !H.value && I.value !== "draft"), K = v(() => G.value || E.value), q = ve(ie, (e) => {
+			F.value = e, X.category_ids = X.category_ids.filter((t) => e.categories.some((e) => e.id === t && e.is_enabled));
+		}), { pending: J, failure: Y } = q, X = ue({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -2547,24 +2552,24 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 			sort_order: 10,
 			is_enabled: !0,
 			scheduled_local: ""
-		}), be = j(), xe = j(), X = j(null), Z = j(Date.now()), Se = de({}), Ce = j(""), we = Object.fromEntries(at.map((e) => [e, {
+		}), ye = M(), be = M(), Z = M(null), xe = M(Date.now()), Se = ue({}), Ce = M(""), we = Object.fromEntries(at.map((e) => [e, {
 			required: e === "title" || e === "category_ids",
 			trigger: "submit"
-		}])), Te = v(() => X.value ? ct(Y, P.value?.categories || [], X.value === "draft" ? "draft" : Y.scheduled_local ? "scheduled" : "published", Z.value) : {}), Q = v(() => ({
+		}])), Te = v(() => Z.value ? ct(X, F.value?.categories || [], Z.value === "draft" ? "draft" : X.scheduled_local ? "scheduled" : "published", xe.value) : {}), Q = v(() => ({
 			...Se,
 			...Te.value
 		})), Ee = v(() => Object.keys(Q.value).length);
-		for (let e of at) R(() => Y[e], () => {
-			delete Se[e], Ce.value = "", Z.value = Date.now();
+		for (let e of at) z(() => X[e], () => {
+			delete Se[e], Ce.value = "", xe.value = Date.now();
 		}, { deep: !0 });
 		function $() {
-			Q.value.seo_description && xe.value?.focus();
+			Q.value.seo_description && be.value?.focus();
 		}
 		async function De() {
-			await se();
-			let e = [...be.value?.querySelectorAll("[data-prop]") || []].find((e) => Q.value[e.dataset.prop]);
+			await k();
+			let e = [...ye.value?.querySelectorAll("[data-prop]") || []].find((e) => Q.value[e.dataset.prop]);
 			if (!e && Q.value.seo_description) {
-				ce.value ? $() : ce.value = !0;
+				se.value ? $() : se.value = !0;
 				return;
 			}
 			e && (e.scrollIntoView({
@@ -2572,7 +2577,7 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 				behavior: "auto"
 			}), (e.querySelector("[contenteditable=\"true\"], [role=\"combobox\"]:not([aria-disabled=\"true\"])") || e.querySelector("input:not(:disabled), textarea:not(:disabled), button:not(:disabled)"))?.focus({ preventScroll: !0 }));
 		}
-		let Oe = v(() => (P.value?.categories || []).map((e) => ({
+		let Oe = v(() => (F.value?.categories || []).map((e) => ({
 			label: e.name + (e.is_enabled ? "" : " (已停用)"),
 			value: e.id,
 			disabled: !e.is_enabled
@@ -2583,13 +2588,13 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 			return Number.isNaN(t.getTime()) ? "" : `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}T${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
 		}
 		async function Me() {
-			K.reset(), Ae?.abort(), Ae = new AbortController();
+			q.reset(), Ae?.abort(), Ae = new AbortController();
 			let e = Ae;
 			T.value = !0, D.value = !1, O.value = "";
 			try {
-				if (P.value = await ie(e.signal, K.scope(!h.courseId)), h.courseId) {
+				if (F.value = await ie(e.signal, q.scope(!h.courseId)), h.courseId) {
 					let t = await te("courses", h.courseId, e.signal);
-					if (P.value = await ie(e.signal, { space_id: String(t.space_id) }), pe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
+					if (F.value = await ie(e.signal, { space_id: String(t.space_id) }), fe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
 					for (let e of [
 						"id",
 						"row_version",
@@ -2597,53 +2602,53 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 						"category_ids",
 						"sort_order",
 						"is_enabled"
-					]) Object.assign(Y, { [e]: t[e] });
-					Y.difficulty_level = t.difficulty_level || "";
+					]) Object.assign(X, { [e]: t[e] });
+					X.difficulty_level = t.difficulty_level || "";
 					for (let e of [
 						"summary",
 						"body_html",
 						"seo_description",
 						"cover_url"
-					]) Y[e] = t[e] || "";
-					Y.scheduled_local = t.publish_status === "scheduled" ? je(t.scheduled_at) : "", F.value = t.publish_status;
+					]) X[e] = t[e] || "";
+					X.scheduled_local = t.publish_status === "scheduled" ? je(t.scheduled_at) : "", I.value = t.publish_status;
 				}
-				ke = JSON.stringify(Y);
+				ke = JSON.stringify(X);
 			} catch (t) {
 				e.signal.aborted || (O.value = c(t), D.value = !0);
 			} finally {
 				e.signal.aborted || (T.value = !1);
 			}
 		}
-		let Ne = () => !T.value && !D.value && ke !== JSON.stringify(Y);
+		let Ne = () => !T.value && !D.value && ke !== JSON.stringify(X);
 		function Pe() {
-			Ne() ? A.value = !0 : _("close");
+			Ne() ? j.value = !0 : _("close");
 		}
 		function Fe() {
-			F.value === "draft" ? Le("draft") : fe.value = !0;
+			I.value === "draft" ? Le("draft") : de.value = !0;
 		}
 		function Ie() {
-			fe.value = !1, Le("draft");
+			de.value = !1, Le("draft");
 		}
 		async function Le(e) {
-			if (G.value || T.value || D.value || I.value || q.value || J.value) return;
-			X.value = e === "draft" ? "draft" : "publish", Z.value = Date.now(), Ce.value = "";
+			if (K.value || T.value || D.value || L.value || J.value || Y.value) return;
+			Z.value = e === "draft" ? "draft" : "publish", xe.value = Date.now(), Ce.value = "";
 			for (let e of at) delete Se[e];
 			if (Ee.value) {
 				await De();
 				return;
 			}
-			let t = Y.scheduled_local ? new Date(Y.scheduled_local) : null;
+			let t = X.scheduled_local ? new Date(X.scheduled_local) : null;
 			E.value = !0, O.value = "";
 			try {
 				await oe("courses", {
-					...Y,
-					target_space_ids: !Y.id && K.enabled ? Y.target_space_ids : void 0,
-					id: Y.id || void 0,
-					row_version: Y.id ? Y.row_version : void 0,
-					difficulty_level: Y.difficulty_level || null,
+					...X,
+					target_space_ids: !X.id && q.enabled ? X.target_space_ids : void 0,
+					id: X.id || void 0,
+					row_version: X.id ? X.row_version : void 0,
+					difficulty_level: X.difficulty_level || null,
 					publish_status: e,
 					scheduled_at: e === "scheduled" ? t.toISOString() : null
-				}), ke = JSON.stringify(Y), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "课程已发布"), _("saved");
+				}), ke = JSON.stringify(X), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "课程已发布"), _("saved");
 			} catch (e) {
 				let t = ut(e);
 				Object.assign(Se, t.fields), Ce.value = t.general;
@@ -2653,18 +2658,18 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 			Ee.value && await De();
 		}
 		function Re() {
-			he.value = "", L.value = !0;
+			me.value = "", R.value = !0;
 		}
 		async function ze() {
-			if (!(!U.value || T.value || D.value || E.value || I.value)) {
-				E.value = !0, he.value = "";
+			if (!(!W.value || T.value || D.value || E.value || L.value)) {
+				E.value = !0, me.value = "";
 				try {
 					await ee({
-						id: Y.id,
-						row_version: Y.row_version
-					}), ke = JSON.stringify(Y), L.value = !1, d.success("课程已删除"), _("saved");
+						id: X.id,
+						row_version: X.row_version
+					}), ke = JSON.stringify(X), R.value = !1, d.success("课程已删除"), _("saved");
 				} catch (e) {
-					he.value = c(e);
+					me.value = c(e);
 				} finally {
 					E.value = !1;
 				}
@@ -2679,110 +2684,110 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 		let He = (e) => {
 			Ne() && (e.preventDefault(), e.returnValue = "");
 		};
-		return _e(() => !E.value && !I.value && (!Ne() || window.confirm("课程有未保存的修改，确定离开？"))), ue(() => {
+		return ge(() => !E.value && !L.value && (!Ne() || window.confirm("课程有未保存的修改，确定离开？"))), le(() => {
 			Me(), window.addEventListener("beforeunload", He);
-		}), le(() => {
+		}), ce(() => {
 			Ae?.abort(), window.removeEventListener("beforeunload", He);
-		}), (r, a) => (k(), x("section", {
+		}), (r, a) => (A(), x("section", {
 			ref_key: "editorRoot",
-			ref: be,
+			ref: ye,
 			class: "course-editor",
 			"aria-busy": T.value || E.value
 		}, [
 			S("header", ft, [
-				w(N(p), {
+				w(P(p), {
 					"icon-only": "",
 					title: "返回课程列表",
 					"aria-label": "返回课程列表",
-					disabled: E.value || I.value,
+					disabled: E.value || L.value,
 					onClick: Pe
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: "arrow-left",
 						size: 16
 					})]),
 					_: 1
 				}, 8, ["disabled"]),
-				S("div", pt, [S("h2", null, M(t.courseId ? "编辑课程" : "新增课程"), 1), S("span", null, M(P.value?.source_locale || "zh-CN") + " · " + M(pe.value), 1)]),
+				S("div", pt, [S("h2", null, N(t.courseId ? "编辑课程" : "新增课程"), 1), S("span", null, N(F.value?.source_locale || "zh-CN") + " · " + N(fe.value), 1)]),
 				S("div", mt, [
-					U.value ? (k(), y(N(p), {
+					W.value ? (A(), y(P(p), {
 						key: 0,
 						variant: "danger",
 						size: "sm",
-						disabled: T.value || D.value || E.value || I.value,
+						disabled: T.value || D.value || E.value || L.value,
 						onClick: Re
 					}, {
-						default: z(() => [...a[27] ||= [C("删除课程", -1)]]),
+						default: B(() => [...a[27] ||= [C("删除课程", -1)]]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						size: "sm",
 						disabled: T.value || D.value,
-						onClick: a[0] ||= (e) => ce.value = !0
+						onClick: a[0] ||= (e) => se.value = !0
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "search",
 							size: 14
 						})]),
-						default: z(() => [a[28] ||= C("SEO 设置", -1)]),
+						default: B(() => [a[28] ||= C("SEO 设置", -1)]),
 						_: 1
 					}, 8, ["disabled"]),
-					W.value ? b("", !0) : (k(), y(N(p), {
+					G.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						size: "sm",
-						disabled: T.value || D.value || E.value || I.value || N(q) || !!N(J),
+						disabled: T.value || D.value || E.value || L.value || P(J) || !!P(Y),
 						onClick: Fe
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "save",
 							size: 14
 						})]),
-						default: z(() => [a[29] ||= C("保存草稿", -1)]),
+						default: B(() => [a[29] ||= C("保存草稿", -1)]),
 						_: 1
 					}, 8, ["disabled"])),
-					Ce.value ? (k(), x("span", ht, M(Ce.value), 1)) : b("", !0),
-					W.value ? b("", !0) : (k(), x("div", gt, [Ee.value ? (k(), x("span", _t, "还有 " + M(Ee.value) + " 项待完善", 1)) : b("", !0), V.value ? (k(), y(N(p), {
+					Ce.value ? (A(), x("span", ht, N(Ce.value), 1)) : b("", !0),
+					G.value ? b("", !0) : (A(), x("div", gt, [Ee.value ? (A(), x("span", _t, "还有 " + N(Ee.value) + " 项待完善", 1)) : b("", !0), H.value ? (A(), y(P(p), {
 						key: 1,
 						variant: "primary",
 						size: "sm",
-						disabled: T.value || D.value || I.value || N(q) || !!N(J),
+						disabled: T.value || D.value || L.value || P(J) || !!P(Y),
 						loading: E.value,
-						onClick: a[1] ||= (e) => Le(Y.scheduled_local ? "scheduled" : "published")
+						onClick: a[1] ||= (e) => Le(X.scheduled_local ? "scheduled" : "published")
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "arrow-up-to-line",
 							size: 14
 						})]),
-						default: z(() => [C(M(Y.scheduled_local ? "定时发布" : "发布"), 1)]),
+						default: B(() => [C(N(X.scheduled_local ? "定时发布" : "发布"), 1)]),
 						_: 1
 					}, 8, ["disabled", "loading"])) : b("", !0)]))
 				])
 			]),
-			T.value ? (k(), x("div", vt, [w(N(g), {
+			T.value ? (A(), x("div", vt, [w(P(g), {
 				name: "loader-circle",
 				class: "academy-spin",
 				size: 28
-			}), a[30] ||= S("span", null, "正在读取课程资料...", -1)])) : D.value ? (k(), x("div", yt, [w(N(n), {
+			}), a[30] ||= S("span", null, "正在读取课程资料...", -1)])) : D.value ? (A(), x("div", yt, [w(P(n), {
 				type: "error",
 				description: O.value,
 				closable: !1
-			}, null, 8, ["description"]), w(N(p), { onClick: Me }, {
-				default: z(() => [...a[31] ||= [C("重新加载", -1)]]),
+			}, null, 8, ["description"]), w(P(p), { onClick: Me }, {
+				default: B(() => [...a[31] ||= [C("重新加载", -1)]]),
 				_: 1
-			})])) : (k(), x("div", bt, [S("aside", xt, [w(N(l), {
-				model: Y,
-				rules: N(we),
+			})])) : (A(), x("div", bt, [S("aside", xt, [w(P(l), {
+				model: X,
+				rules: P(we),
 				"label-position": "top",
-				onSubmit: a[11] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[11] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					!h.courseId && N(K).enabled ? (k(), y(ve, {
+				default: B(() => [
+					!h.courseId && P(q).enabled ? (A(), y(_e, {
 						key: 0,
-						modelValue: Y.target_space_ids,
-						"onUpdate:modelValue": [a[2] ||= (e) => Y.target_space_ids = e, N(K).update],
-						options: P.value?.cms_create_targets,
-						disabled: G.value,
-						error: N(J)
+						modelValue: X.target_space_ids,
+						"onUpdate:modelValue": [a[2] ||= (e) => X.target_space_ids = e, P(q).update],
+						options: F.value?.cms_create_targets,
+						disabled: K.value,
+						error: P(Y)
 					}, null, 8, [
 						"modelValue",
 						"options",
@@ -2790,20 +2795,20 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 						"error",
 						"onUpdate:modelValue"
 					])) : b("", !0),
-					w(N(o), {
+					w(P(o), {
 						label: "课程分类",
 						prop: "category_ids",
 						error: Q.value.category_ids,
 						required: ""
 					}, {
-						default: z(() => [w(N(re), {
-							modelValue: Y.category_ids,
-							"onUpdate:modelValue": a[3] ||= (e) => Y.category_ids = e,
+						default: B(() => [w(P(re), {
+							modelValue: X.category_ids,
+							"onUpdate:modelValue": a[3] ||= (e) => X.category_ids = e,
 							options: Oe.value,
 							multiple: "",
 							filterable: "",
 							clearable: "",
-							disabled: G.value,
+							disabled: K.value,
 							"aria-label": "课程分类"
 						}, null, 8, [
 							"modelValue",
@@ -2813,19 +2818,19 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 						_: 1
 					}, 8, ["error"]),
 					a[33] ||= S("h3", null, "课程设置", -1),
-					w(N(o), {
+					w(P(o), {
 						class: "course-editor__cover",
 						label: "课程封面",
 						prop: "cover_url",
 						error: Q.value.cover_url
 					}, {
-						default: z(() => [w(e, {
-							modelValue: Y.cover_url,
-							"onUpdate:modelValue": a[4] ||= (e) => Y.cover_url = e,
+						default: B(() => [w(e, {
+							modelValue: X.cover_url,
+							"onUpdate:modelValue": a[4] ||= (e) => X.cover_url = e,
 							label: "课程封面",
-							disabled: G.value,
-							upload: N(f),
-							onBusyChange: a[5] ||= (e) => I.value = e,
+							disabled: K.value,
+							upload: P(f),
+							onBusyChange: a[5] ||= (e) => L.value = e,
 							onStart: a[6] ||= (e) => O.value = "",
 							onError: Be,
 							onSuccess: Ve
@@ -2836,16 +2841,16 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 						]), a[32] ||= S("small", { class: "course-editor__cover-hint" }, "照片尺寸为864px*432px", -1)]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "课程难度",
 						prop: "difficulty_level",
 						error: Q.value.difficulty_level
 					}, {
-						default: z(() => [w(N(re), {
-							modelValue: Y.difficulty_level,
-							"onUpdate:modelValue": a[7] ||= (e) => Y.difficulty_level = e,
-							options: N(s),
-							disabled: G.value,
+						default: B(() => [w(P(re), {
+							modelValue: X.difficulty_level,
+							"onUpdate:modelValue": a[7] ||= (e) => X.difficulty_level = e,
+							options: P(s),
+							disabled: K.value,
 							"aria-label": "课程难度"
 						}, null, 8, [
 							"modelValue",
@@ -2854,110 +2859,110 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 						])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "前端排序",
 						prop: "sort_order",
 						error: Q.value.sort_order
 					}, {
-						default: z(() => [w(N(ne), {
-							modelValue: Y.sort_order,
-							"onUpdate:modelValue": a[8] ||= (e) => Y.sort_order = e,
+						default: B(() => [w(P(ne), {
+							modelValue: X.sort_order,
+							"onUpdate:modelValue": a[8] ||= (e) => X.sort_order = e,
 							min: 0,
 							max: 2147483647,
 							precision: 0,
-							disabled: G.value,
+							disabled: K.value,
 							"aria-label": "前端排序"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
 					a[34] ||= S("h3", null, "发布设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "启用状态",
 						prop: "is_enabled",
 						error: Q.value.is_enabled
 					}, {
-						default: z(() => [w(N(ae), {
-							modelValue: Y.is_enabled,
-							"onUpdate:modelValue": a[9] ||= (e) => Y.is_enabled = e,
-							disabled: G.value,
+						default: B(() => [w(P(ae), {
+							modelValue: X.is_enabled,
+							"onUpdate:modelValue": a[9] ||= (e) => X.is_enabled = e,
+							disabled: K.value,
 							label: "已启用",
 							"aria-label": "启用状态"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "计划发布时间",
 						prop: "scheduled_local",
 						error: Q.value.scheduled_local
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: Y.scheduled_local,
-							"onUpdate:modelValue": a[10] ||= (e) => Y.scheduled_local = e,
+						default: B(() => [w(P(m), {
+							modelValue: X.scheduled_local,
+							"onUpdate:modelValue": a[10] ||= (e) => X.scheduled_local = e,
 							type: "datetime-local",
-							disabled: G.value || !V.value,
+							disabled: K.value || !H.value,
 							"aria-label": "计划发布时间"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"])
 				]),
 				_: 1
-			}, 8, ["model", "rules"])]), S("main", St, [w(N(l), {
-				model: Y,
-				rules: N(we),
+			}, 8, ["model", "rules"])]), S("main", St, [w(P(l), {
+				model: X,
+				rules: P(we),
 				"label-position": "top",
-				onSubmit: a[15] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[15] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					w(N(o), {
+				default: B(() => [
+					w(P(o), {
 						label: "标题",
 						prop: "title",
 						error: Q.value.title,
 						required: ""
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: Y.title,
-							"onUpdate:modelValue": a[12] ||= (e) => Y.title = e,
+						default: B(() => [w(P(m), {
+							modelValue: X.title,
+							"onUpdate:modelValue": a[12] ||= (e) => X.title = e,
 							maxlength: 255,
-							disabled: G.value,
+							disabled: K.value,
 							placeholder: "输入课程标题",
 							"aria-label": "课程标题"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "摘要",
 						prop: "summary",
 						error: Q.value.summary
 					}, {
-						default: z(() => [B(S("textarea", {
-							"onUpdate:modelValue": a[13] ||= (e) => Y.summary = e,
+						default: B(() => [V(S("textarea", {
+							"onUpdate:modelValue": a[13] ||= (e) => X.summary = e,
 							class: "course-editor__textarea",
 							rows: 3,
 							maxlength: 1e4,
-							disabled: G.value,
+							disabled: K.value,
 							"aria-invalid": !!Q.value.summary,
 							"aria-label": "课程摘要"
-						}, null, 8, Ct), [[me, Y.summary]])]),
+						}, null, 8, Ct), [[pe, X.summary]])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "正文",
 						prop: "body_html",
 						error: Q.value.body_html
 					}, {
-						default: z(() => [w(N(i), {
-							modelValue: Y.body_html,
-							"onUpdate:modelValue": a[14] ||= (e) => Y.body_html = e,
-							readonly: W.value,
+						default: B(() => [w(P(i), {
+							modelValue: X.body_html,
+							"onUpdate:modelValue": a[14] ||= (e) => X.body_html = e,
+							readonly: G.value,
 							disabled: E.value,
 							"min-height": 420,
 							"max-height": 760,
 							"aria-label": "课程正文"
 						}, {
-							"image-upload": z(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
+							"image-upload": B(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
 								label: "正文图片",
 								"model-value": t,
-								upload: N(f),
+								upload: P(f),
 								"onUpdate:modelValue": n,
 								onBusyChange: r,
 								onError: Be
@@ -2978,89 +2983,89 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 				]),
 				_: 1
 			}, 8, ["model", "rules"])])])),
-			w(N(u), {
-				modelValue: ce.value,
-				"onUpdate:modelValue": a[19] ||= (e) => ce.value = e,
+			w(P(u), {
+				modelValue: se.value,
+				"onUpdate:modelValue": a[19] ||= (e) => se.value = e,
 				title: "SEO 设置",
 				width: "540px",
 				"close-on-click-modal": !1,
 				onOpened: $
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					variant: "primary",
-					onClick: a[18] ||= (e) => ce.value = !1
+					onClick: a[18] ||= (e) => se.value = !1
 				}, {
-					default: z(() => [...a[35] ||= [C("确定", -1)]]),
+					default: B(() => [...a[35] ||= [C("确定", -1)]]),
 					_: 1
 				})]),
-				default: z(() => [w(N(l), {
-					model: Y,
-					rules: N(we),
+				default: B(() => [w(P(l), {
+					model: X,
+					rules: P(we),
 					"label-position": "top",
-					onSubmit: a[17] ||= ge(() => {}, ["prevent"])
+					onSubmit: a[17] ||= he(() => {}, ["prevent"])
 				}, {
-					default: z(() => [w(N(o), {
+					default: B(() => [w(P(o), {
 						label: "SEO 描述",
 						prop: "seo_description",
 						error: Q.value.seo_description
 					}, {
-						default: z(() => [B(S("textarea", {
+						default: B(() => [V(S("textarea", {
 							ref_key: "seoInput",
-							ref: xe,
-							"onUpdate:modelValue": a[16] ||= (e) => Y.seo_description = e,
+							ref: be,
+							"onUpdate:modelValue": a[16] ||= (e) => X.seo_description = e,
 							class: "course-editor__textarea",
 							rows: 5,
 							maxlength: 2e3,
-							disabled: G.value,
+							disabled: K.value,
 							"aria-invalid": !!Q.value.seo_description,
 							"aria-label": "SEO 描述"
-						}, null, 8, wt), [[me, Y.seo_description]])]),
+						}, null, 8, wt), [[pe, X.seo_description]])]),
 						_: 1
 					}, 8, ["error"])]),
 					_: 1
 				}, 8, ["model", "rules"])]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: L.value,
-				"onUpdate:modelValue": a[21] ||= (e) => L.value = e,
+			w(P(u), {
+				modelValue: R.value,
+				"onUpdate:modelValue": a[21] ||= (e) => R.value = e,
 				title: "确认删除",
-				subtitle: `操作对象：${Y.title || "未命名课程"}`,
+				subtitle: `操作对象：${X.title || "未命名课程"}`,
 				width: "460px",
 				"panel-class": "course-delete-dialog",
 				"close-on-click-modal": !1,
 				"before-close": () => !E.value
 			}, {
-				"header-actions": z(() => [S("span", Tt, [w(N(g), {
+				"header-actions": B(() => [S("span", Tt, [w(P(g), {
 					name: "shield-alert",
 					size: 18,
 					color: "var(--mm-color-danger)"
 				})])]),
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					disabled: E.value,
-					onClick: a[20] ||= (e) => L.value = !1
+					onClick: a[20] ||= (e) => R.value = !1
 				}, {
-					default: z(() => [...a[36] ||= [C("取消", -1)]]),
+					default: B(() => [...a[36] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "warning",
 					loading: E.value,
 					onClick: ze
 				}, {
-					default: z(() => [...a[37] ||= [C("确认删除", -1)]]),
+					default: B(() => [...a[37] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [w(N(n), {
+				default: B(() => [w(P(n), {
 					class: "course-delete-dialog__notice",
 					type: "warning",
 					closable: !1,
 					"show-icon": !1,
 					description: "确定删除这门课程吗？删除后将不再展示，请谨慎操作。"
-				}), he.value ? (k(), y(N(n), {
+				}), me.value ? (A(), y(P(n), {
 					key: 0,
 					type: "error",
 					closable: !1,
-					description: he.value
+					description: me.value
 				}, null, 8, ["description"])) : b("", !0)]),
 				_: 1
 			}, 8, [
@@ -3068,39 +3073,39 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 				"subtitle",
 				"before-close"
 			]),
-			w(N(u), {
-				modelValue: A.value,
-				"onUpdate:modelValue": a[24] ||= (e) => A.value = e,
+			w(P(u), {
+				modelValue: j.value,
+				"onUpdate:modelValue": a[24] ||= (e) => j.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[22] ||= (e) => A.value = !1 }, {
-					default: z(() => [...a[38] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[22] ||= (e) => j.value = !1 }, {
+					default: B(() => [...a[38] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: a[23] ||= (e) => _("close")
 				}, {
-					default: z(() => [...a[39] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...a[39] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: fe.value,
-				"onUpdate:modelValue": a[26] ||= (e) => fe.value = e,
+			w(P(u), {
+				modelValue: de.value,
+				"onUpdate:modelValue": a[26] ||= (e) => de.value = e,
 				title: "将课程转为草稿？",
 				subtitle: "当前发布或定时发布状态将被取消。",
 				width: "420px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[25] ||= (e) => fe.value = !1 }, {
-					default: z(() => [...a[40] ||= [C("取消", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[25] ||= (e) => de.value = !1 }, {
+					default: B(() => [...a[40] ||= [C("取消", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Ie
 				}, {
-					default: z(() => [...a[41] ||= [C("转为草稿", -1)]]),
+					default: B(() => [...a[41] ||= [C("转为草稿", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -3110,10 +3115,10 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 }), [["__scopeId", "data-v-dc249d8c"]]), Dt = { class: "academy-courses" }, Ot = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { hasPermission: t } = H(), { formatDateTime: n } = H(), { academyDifficulties: r, academyPublishStates: i, getAcademyList: a, getAcademyMetadata: o } = Ze(), s = j(!1), c = j(), l = (e) => t([`cms_academy:${e}`]), u = j(), d = be(o, (e) => {
+		let { hasPermission: t } = U(), { formatDateTime: n } = U(), { academyDifficulties: r, academyPublishStates: i, getAcademyList: a, getAcademyMetadata: o } = Ze(), s = M(!1), c = M(), l = (e) => t([`cms_academy:${e}`]), u = M(), d = ye(o, (e) => {
 			u.value = e;
 		}), ne = [
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -3289,12 +3294,12 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 		function h() {
 			s.value = !1, ae(), f();
 		}
-		return (e, t) => (k(), x("div", Dt, [s.value ? (k(), y(Et, {
+		return (e, t) => (A(), x("div", Dt, [s.value ? (A(), y(Et, {
 			key: 0,
 			"course-id": c.value,
 			onClose: t[0] ||= (e) => s.value = !1,
 			onSaved: h
-		}, null, 8, ["course-id"])) : b("", !0), B(w(N(ee), O(N(ie), {
+		}, null, 8, ["course-id"])) : b("", !0), V(w(P(ee), O(P(ie), {
 			"auto-refreshable": !1,
 			columns: ne,
 			"row-key": "id",
@@ -3308,45 +3313,45 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 				100
 			]
 		}), {
-			"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-			"toolbar-actions": z(() => [l("add") ? (k(), y(N(p), {
+			"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+			"toolbar-actions": B(() => [l("add") ? (A(), y(P(p), {
 				key: 0,
 				variant: "primary",
 				size: "sm",
 				onClick: t[1] ||= (e) => m()
 			}, {
-				icon: z(() => [w(N(g), {
+				icon: B(() => [w(P(g), {
 					name: "plus",
 					size: 14
 				})]),
-				default: z(() => [t[2] ||= C("新增课程", -1)]),
+				default: B(() => [t[2] ||= C("新增课程", -1)]),
 				_: 1
 			})) : b("", !0)]),
-			"cell-publish_status": z(({ row: e }) => [w(N(oe), {
+			"cell-publish_status": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.publish_status === "published" ? "success" : "warning"
 			}, {
-				default: z(() => [C(M(N(i).find((t) => t.value === e.publish_status)?.label), 1)]),
+				default: B(() => [C(N(P(i).find((t) => t.value === e.publish_status)?.label), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+			"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.is_enabled ? "success" : "danger"
 			}, {
-				default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+				default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-publish_time": z(({ row: e }) => [C(M(N(n)(e.published_at || e.scheduled_at)), 1)]),
-			"cell-actions": z(({ row: e }) => [w(N(p), {
+			"cell-publish_time": B(({ row: e }) => [C(N(P(n)(e.published_at || e.scheduled_at)), 1)]),
+			"cell-actions": B(({ row: e }) => [w(P(p), {
 				size: "sm",
 				"icon-only": "",
 				title: l("edit") ? "编辑课程" : "课程详情",
 				"aria-label": l("edit") ? "编辑课程" : "课程详情",
 				onClick: (t) => m(e.id)
 			}, {
-				default: z(() => [w(N(g), {
+				default: B(() => [w(P(g), {
 					name: l("edit") ? "square-pen" : "panel-right-open",
 					size: 15
 				}, null, 8, ["name"])]),
@@ -3357,7 +3362,7 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 				"onClick"
 			])]),
 			_: 1
-		}, 16), [[L, !s.value]])]));
+		}, 16), [[R, !s.value]])]));
 	}
 }), [["__scopeId", "data-v-8efe9924"]]), kt = {
 	class: "taxonomy-editor__images",
@@ -3382,27 +3387,27 @@ var dt = ["aria-busy"], ft = { class: "course-editor__header" }, pt = { class: "
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = P(e, "modelValue");
-		return (n, r) => (k(), x("div", kt, [(k(!0), x(_, null, fe(e.options, (n) => (k(), x("label", { key: n.media_id }, [
-			B(S("input", {
+		let t = F(e, "modelValue");
+		return (n, r) => (A(), x("div", kt, [(A(!0), x(_, null, de(e.options, (n) => (A(), x("label", { key: n.media_id }, [
+			V(S("input", {
 				"onUpdate:modelValue": r[0] ||= (e) => t.value = e,
 				type: "radio",
 				name: e.groupName,
 				value: n.media_id,
 				disabled: e.disabled
-			}, null, 8, At), [[F, t.value]]),
+			}, null, 8, At), [[I, t.value]]),
 			S("img", {
 				src: n.url,
 				alt: ""
 			}, null, 8, jt),
-			S("span", null, M(n.name), 1)
-		]))), 128)), e.options.length ? b("", !0) : (k(), x("span", Mt, "暂无可选图片"))]));
+			S("span", null, N(n.name), 1)
+		]))), 128)), e.options.length ? b("", !0) : (A(), x("span", Mt, "暂无可选图片"))]));
 	}
 }), [["__scopeId", "data-v-df4d9618"]]);
 //#endregion
 //#region src/cms/api/content/help.ts
 function Pt() {
-	let e = H().request, t = "/cms/help", n = (n, r = {}) => e.get({
+	let e = U().request, t = "/cms/help", n = (n, r = {}) => e.get({
 		url: `${t}/metadata`,
 		params: r,
 		signal: n
@@ -3473,10 +3478,10 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	},
 	emits: ["update:modelValue"],
 	setup(e) {
-		return (t, n) => (k(), x("button", {
+		return (t, n) => (A(), x("button", {
 			type: "button",
 			role: "switch",
-			class: ce(["help-toggle", { "is-on": e.modelValue }]),
+			class: se(["help-toggle", { "is-on": e.modelValue }]),
 			"aria-checked": e.modelValue,
 			"aria-label": "启用状态",
 			disabled: e.disabled,
@@ -3484,7 +3489,7 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 		}, [n[1] ||= S("span", {
 			class: "help-toggle__track",
 			"aria-hidden": "true"
-		}, [S("span")], -1), S("span", null, M(e.modelValue ? "已启用" : "已停用"), 1)], 10, Ft));
+		}, [S("span")], -1), S("span", null, N(e.modelValue ? "已启用" : "已停用"), 1)], 10, Ft));
 	}
 }), [["__scopeId", "data-v-5cfe8693"]]), Lt = { class: "help-categories" }, Rt = ["aria-busy"], zt = {
 	key: 0,
@@ -3493,7 +3498,7 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 }, Bt = { class: "taxonomy-editor__field" }, Vt = { class: "taxonomy-editor__row" }, Ht = "分类", Ut = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { helpError: t, deleteHelp: r, getHelpMetadata: i, getHelpList: a, getHelpDetail: s, saveHelp: c } = Pt(), { hasPermission: ie } = H(), { formatDateTime: ae } = H(), f = (e) => ie([`cms_help_category:${e}`]), h = j(), _ = j(), T = be(i, (e) => {
+		let { helpError: t, deleteHelp: r, getHelpMetadata: i, getHelpList: a, getHelpDetail: s, saveHelp: c } = Pt(), { hasPermission: ie } = U(), { formatDateTime: ae } = U(), f = (e) => ie([`cms_help_category:${e}`]), h = M(), _ = M(), T = ye(i, (e) => {
 			h.value = e;
 		}), E = [
 			{
@@ -3503,7 +3508,7 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				width: 210,
 				hideable: !1
 			},
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -3608,25 +3613,25 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					}
 				]
 			}
-		]), { proTableBindings: se, rows: ce, reload: ue, currentPage: A } = T.bindTable(te({
+		]), { proTableBindings: k, rows: se, reload: le, currentPage: j } = T.bindTable(te({
 			initialAutoRefreshSeconds: 0,
 			initialPageSize: 20,
 			queryFields: D,
 			request: async ({ filters: e, page: t, pageSize: n, signal: r, reason: i }) => {
-				let o = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), s = await q(() => a("categories", {
+				let o = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), s = await J(() => a("categories", {
 					...o,
 					category_paging: "roots",
 					page_no: t,
 					page_size: n
 				}, r), r), c = Math.max(1, Math.ceil(s.total / n));
-				return t > c && (A.value = c), !r.aborted && [
+				return t > c && (j.value = c), !r.aborted && [
 					"initial",
 					"query",
 					"reset",
 					"state-change"
-				].includes(i) && (pe.value = Object.keys(o).length ? new Set(s.rows.filter((e) => e.parent_id != null).map((e) => String(e.parent_id))) : /* @__PURE__ */ new Set()), s;
+				].includes(i) && (fe.value = Object.keys(o).length ? new Set(s.rows.filter((e) => e.parent_id != null).map((e) => String(e.parent_id))) : /* @__PURE__ */ new Set()), s;
 			}
-		})), { visibleRows: fe, expanded: pe, groups: P, allExpanded: F, toggle: I, toggleAll: me } = J(ce), L = () => ({
+		})), { visibleRows: de, expanded: fe, groups: F, allExpanded: I, toggle: L, toggleAll: pe } = Y(se), R = () => ({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -3636,18 +3641,18 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 			image_media_id: "",
 			sort_order: 10,
 			is_enabled: !0
-		}), R = de(L()), B = ye(i, (e) => {
-			_.value = e, e.categories.some((e) => e.id === R.parent_id && !e.parent_id) || (R.parent_id = "");
-		}), { pending: he, failure: V } = B, _e = j(!1), U = j(!1), W = j(!1), G = j(!1), X = j(!1), Z = j(""), Se = j(!1), Ce = j(""), we = v(() => !f(R.id ? "edit" : "add")), Te = v(() => W.value || G.value), Q = "", Ee;
+		}), z = ue(R()), V = ve(i, (e) => {
+			_.value = e, e.categories.some((e) => e.id === z.parent_id && !e.parent_id) || (z.parent_id = "");
+		}), { pending: me, failure: H } = V, ge = M(!1), W = M(!1), G = M(!1), K = M(!1), Z = M(!1), xe = M(""), Se = M(!1), Ce = M(""), we = v(() => !f(z.id ? "edit" : "add")), Te = v(() => G.value || K.value), Q = "", Ee;
 		async function $(e) {
-			B.reset(), Ee?.abort(), Ee = new AbortController();
+			V.reset(), Ee?.abort(), Ee = new AbortController();
 			let n = Ee;
-			Q = "", Object.assign(R, L(), { id: e || "" }), Ce.value = "", X.value = !1, Z.value = "", Se.value = !1, _e.value = !0, U.value = !0;
+			Q = "", Object.assign(z, R(), { id: e || "" }), Ce.value = "", Z.value = !1, xe.value = "", Se.value = !1, ge.value = !0, W.value = !0;
 			try {
-				if (_.value = await i(n.signal, B.scope(!e)), !e || n.signal.aborted) return;
+				if (_.value = await i(n.signal, V.scope(!e)), !e || n.signal.aborted) return;
 				let t = await s("categories", e, n.signal);
 				if (_.value = await i(n.signal, { space_id: String(t.space_id) }), n.signal.aborted) return;
-				Q = t.image_media_id || "", Object.assign(R, {
+				Q = t.image_media_id || "", Object.assign(z, {
 					image_media_id: Q,
 					id: t.id,
 					row_version: t.row_version,
@@ -3660,66 +3665,66 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 			} catch (e) {
 				n.signal.aborted || (Se.value = !0, Ce.value = t(e));
 			} finally {
-				n.signal.aborted || (U.value = !1);
+				n.signal.aborted || (W.value = !1);
 			}
 		}
 		function De() {
 			return Te.value ? !1 : (Ee?.abort(), !0);
 		}
 		function Oe() {
-			De() && (_e.value = !1);
+			De() && (ge.value = !1);
 		}
 		async function ke() {
-			if (!(we.value || Te.value || U.value || Se.value || he.value || V.value)) {
-				if (!R.name.trim() || R.sort_order === null) {
+			if (!(we.value || Te.value || W.value || Se.value || me.value || H.value)) {
+				if (!z.name.trim() || z.sort_order === null) {
 					Ce.value = "请填写分类名称和排序";
 					return;
 				}
-				W.value = !0, Ce.value = "";
+				G.value = !0, Ce.value = "";
 				try {
 					await c("categories", {
-						target_space_ids: !R.id && B.enabled ? R.target_space_ids : void 0,
-						name: R.name,
-						parent_id: R.parent_id || null,
-						...!R.parent_id && R.image_media_id && R.image_media_id !== Q ? { image_media_id: R.image_media_id } : {},
-						sort_order: R.sort_order,
-						is_enabled: R.is_enabled,
-						id: R.id || void 0,
-						row_version: R.id ? R.row_version : void 0
-					}), _e.value = !1, d.success("保存成功"), await Promise.all([ue(), Ne()]);
+						target_space_ids: !z.id && V.enabled ? z.target_space_ids : void 0,
+						name: z.name,
+						parent_id: z.parent_id || null,
+						...!z.parent_id && z.image_media_id && z.image_media_id !== Q ? { image_media_id: z.image_media_id } : {},
+						sort_order: z.sort_order,
+						is_enabled: z.is_enabled,
+						id: z.id || void 0,
+						row_version: z.id ? z.row_version : void 0
+					}), ge.value = !1, d.success("保存成功"), await Promise.all([le(), Ne()]);
 				} catch (e) {
 					Ce.value = t(e);
 				} finally {
-					W.value = !1;
+					G.value = !1;
 				}
 			}
 		}
 		function Ae() {
-			!R.id || !f("delete") || Te.value || U.value || Se.value || (Z.value = "", X.value = !0);
+			!z.id || !f("delete") || Te.value || W.value || Se.value || (xe.value = "", Z.value = !0);
 		}
 		async function je() {
-			if (!(!X.value || !R.id || !f("delete") || Te.value || U.value || Se.value)) {
-				G.value = !0, Z.value = "";
+			if (!(!Z.value || !z.id || !f("delete") || Te.value || W.value || Se.value)) {
+				K.value = !0, xe.value = "";
 				try {
-					await r("categories", R.id, R.row_version), X.value = !1, _e.value = !1, d.success("分类已删除"), await Promise.all([ue(), Ne()]);
+					await r("categories", z.id, z.row_version), Z.value = !1, ge.value = !1, d.success("分类已删除"), await Promise.all([le(), Ne()]);
 				} catch (e) {
-					Z.value = t(e);
+					xe.value = t(e);
 				} finally {
-					G.value = !1;
+					K.value = !1;
 				}
 			}
 		}
 		let Me = v(() => [{
 			label: "无（一级分类）",
 			value: ""
-		}, ...(_.value?.categories || []).filter((e) => !e.parent_id && e.id !== R.id).map((e) => ({
+		}, ...(_.value?.categories || []).filter((e) => !e.parent_id && e.id !== z.id).map((e) => ({
 			label: e.name + (e.is_enabled ? "" : "（已停用）"),
 			value: e.id
 		}))]), Ne = T.loadMetadata;
-		return le(() => {
+		return ce(() => {
 			Ee?.abort();
-		}), (e, t) => (k(), x("div", Lt, [
-			w(N(ee), O(N(se), {
+		}), (e, t) => (A(), x("div", Lt, [
+			w(P(ee), O(P(k), {
 				"auto-refreshable": !1,
 				columns: E,
 				"row-key": "id",
@@ -3727,39 +3732,39 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				"columns-configurable": "",
 				"show-cell-title": "",
 				"aria-label": `${Ht}管理`,
-				data: N(fe)
+				data: P(de)
 			}), {
-				"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-				"toolbar-actions": z(() => [f("add") ? (k(), y(N(p), {
+				"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+				"toolbar-actions": B(() => [f("add") ? (A(), y(P(p), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
 					onClick: t[0] ||= (e) => $()
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "plus",
 						size: 14
 					})]),
-					default: z(() => [C("新增" + M(Ht))]),
+					default: B(() => [C("新增" + N(Ht))]),
 					_: 1
-				})) : b("", !0), w(N(p), {
+				})) : b("", !0), w(P(p), {
 					size: "sm",
-					disabled: !N(P).children.size,
-					onClick: N(me)
+					disabled: !P(F).children.size,
+					onClick: P(pe)
 				}, {
-					icon: z(() => [w(N(g), {
-						name: N(F) ? "chevron-up" : "chevron-down",
+					icon: B(() => [w(P(g), {
+						name: P(I) ? "chevron-up" : "chevron-down",
 						size: 14
 					}, null, 8, ["name"])]),
-					default: z(() => [C(" " + M(N(F) ? "全部收起" : "全部展开"), 1)]),
+					default: B(() => [C(" " + N(P(I) ? "全部收起" : "全部展开"), 1)]),
 					_: 1
 				}, 8, ["disabled", "onClick"])]),
-				"cell-name": z(({ row: e }) => [w(K, {
+				"cell-name": B(({ row: e }) => [w(q, {
 					name: e.name,
 					child: e.parent_id != null,
-					branch: N(P).children.has(e.id),
-					expanded: N(pe).has(e.id),
-					onToggle: (t) => N(I)(e.id)
+					branch: P(F).children.has(e.id),
+					expanded: P(fe).has(e.id),
+					onToggle: (t) => P(L)(e.id)
 				}, null, 8, [
 					"name",
 					"child",
@@ -3767,22 +3772,22 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					"expanded",
 					"onToggle"
 				])]),
-				"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+				"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.is_enabled ? "success" : "danger"
 				}, {
-					default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+					default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-actions": z(({ row: e }) => [w(N(p), {
+				"cell-actions": B(({ row: e }) => [w(P(p), {
 					size: "sm",
 					"icon-only": "",
 					title: f("edit") ? `编辑${Ht}` : `${Ht}详情`,
 					"aria-label": `编辑${Ht}`,
 					onClick: (t) => $(e.id)
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: f("edit") ? "square-pen" : "panel-right-open",
 						size: 15
 					}, null, 8, ["name"])]),
@@ -3794,76 +3799,76 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				])]),
 				_: 1
 			}, 16, ["aria-label", "data"]),
-			w(N(u), {
-				modelValue: _e.value,
-				"onUpdate:modelValue": t[7] ||= (e) => _e.value = e,
-				title: `${R.id ? "编辑" : "新增"}帮助${Ht}`,
+			w(P(u), {
+				modelValue: ge.value,
+				"onUpdate:modelValue": t[7] ||= (e) => ge.value = e,
+				title: `${z.id ? "编辑" : "新增"}帮助${Ht}`,
 				width: "680px",
 				subtitle: "帮助分类用于前端导航与内容归档，最多支持两级",
 				"close-on-click-modal": !1,
 				"before-close": De
 			}, {
-				footer: z(() => [
-					R.id && f("delete") ? (k(), y(N(p), {
+				footer: B(() => [
+					z.id && f("delete") ? (A(), y(P(p), {
 						key: 0,
 						variant: "danger",
-						disabled: U.value || Se.value || Te.value,
+						disabled: W.value || Se.value || Te.value,
 						onClick: Ae
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "trash-2",
 							size: 14
 						})]),
-						default: z(() => [t[11] ||= C("删除分类", -1)]),
+						default: B(() => [t[11] ||= C("删除分类", -1)]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						disabled: Te.value,
 						onClick: Oe
 					}, {
-						default: z(() => [...t[12] ||= [C("取消", -1)]]),
+						default: B(() => [...t[12] ||= [C("取消", -1)]]),
 						_: 1
 					}, 8, ["disabled"]),
-					we.value ? b("", !0) : (k(), y(N(p), {
+					we.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						variant: "primary",
-						loading: W.value,
-						disabled: U.value || Se.value || G.value || N(he) || !!N(V),
+						loading: G.value,
+						disabled: W.value || Se.value || K.value || P(me) || !!P(H),
 						onClick: ke
 					}, {
-						default: z(() => [C("保存" + M(Ht))]),
+						default: B(() => [C("保存" + N(Ht))]),
 						_: 1
 					}, 8, ["loading", "disabled"]))
 				]),
-				default: z(() => [S("div", {
+				default: B(() => [S("div", {
 					class: "taxonomy-editor",
-					"aria-busy": U.value
+					"aria-busy": W.value
 				}, [
-					U.value ? (k(), x("div", zt, [w(N(g), {
+					W.value ? (A(), x("div", zt, [w(P(g), {
 						name: "loader-circle",
 						class: "help-spin",
 						size: 24
-					}), S("span", null, "正在读取" + M(Ht) + "...")])) : b("", !0),
-					Ce.value ? (k(), y(N(n), {
+					}), S("span", null, "正在读取" + N(Ht) + "...")])) : b("", !0),
+					Ce.value ? (A(), y(P(n), {
 						key: 1,
 						type: "error",
 						closable: !1,
 						description: Ce.value
 					}, null, 8, ["description"])) : b("", !0),
-					!U.value && !Se.value ? (k(), y(N(l), {
+					!W.value && !Se.value ? (A(), y(P(l), {
 						key: 2,
-						model: R,
+						model: z,
 						"label-position": "top",
-						onSubmit: ge(ke, ["prevent"])
+						onSubmit: he(ke, ["prevent"])
 					}, {
-						default: z(() => [
-							!R.id && N(B).enabled ? (k(), y(ve, {
+						default: B(() => [
+							!z.id && P(V).enabled ? (A(), y(_e, {
 								key: 0,
-								modelValue: R.target_space_ids,
-								"onUpdate:modelValue": [t[1] ||= (e) => R.target_space_ids = e, N(B).update],
+								modelValue: z.target_space_ids,
+								"onUpdate:modelValue": [t[1] ||= (e) => z.target_space_ids = e, P(V).update],
 								options: _.value?.cms_create_targets,
 								disabled: Te.value || we.value,
-								error: N(V)
+								error: P(H)
 							}, null, 8, [
 								"modelValue",
 								"options",
@@ -3871,23 +3876,23 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								"error",
 								"onUpdate:modelValue"
 							])) : b("", !0),
-							R.id ? (k(), y(N(o), {
+							z.id ? (A(), y(P(o), {
 								key: 1,
 								label: "分类ID"
 							}, {
-								default: z(() => [w(N(m), {
-									"model-value": R.code,
+								default: B(() => [w(P(m), {
+									"model-value": z.code,
 									disabled: ""
 								}, null, 8, ["model-value"])]),
 								_: 1
 							})) : b("", !0),
-							w(N(o), {
+							w(P(o), {
 								label: `${Ht}名称`,
 								required: ""
 							}, {
-								default: z(() => [w(N(m), {
-									modelValue: R.name,
-									"onUpdate:modelValue": t[2] ||= (e) => R.name = e,
+								default: B(() => [w(P(m), {
+									modelValue: z.name,
+									"onUpdate:modelValue": t[2] ||= (e) => z.name = e,
 									maxlength: 120,
 									disabled: we.value || Te.value,
 									"aria-label": `${Ht}名称`
@@ -3898,10 +3903,10 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								])]),
 								_: 1
 							}, 8, ["label"]),
-							w(N(o), { label: "父分类" }, {
-								default: z(() => [S("div", Bt, [w(N(re), {
-									modelValue: R.parent_id,
-									"onUpdate:modelValue": t[3] ||= (e) => R.parent_id = e,
+							w(P(o), { label: "父分类" }, {
+								default: B(() => [S("div", Bt, [w(P(re), {
+									modelValue: z.parent_id,
+									"onUpdate:modelValue": t[3] ||= (e) => z.parent_id = e,
 									options: Me.value,
 									disabled: we.value || Te.value,
 									"aria-label": "父分类"
@@ -3912,13 +3917,13 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								]), t[10] ||= S("p", { class: "help-hint" }, " 选择“无”创建一级分类；一级分类数量包含其子分类文章。 ", -1)])]),
 								_: 1
 							}),
-							R.parent_id ? b("", !0) : (k(), y(N(o), {
+							z.parent_id ? b("", !0) : (A(), y(P(o), {
 								key: 2,
 								label: "分类图片"
 							}, {
-								default: z(() => [w(Nt, {
-									modelValue: R.image_media_id,
-									"onUpdate:modelValue": t[4] ||= (e) => R.image_media_id = e,
+								default: B(() => [w(Nt, {
+									modelValue: z.image_media_id,
+									"onUpdate:modelValue": t[4] ||= (e) => z.image_media_id = e,
 									options: _.value?.category_image_presets || [],
 									"group-name": "help-category-image",
 									disabled: we.value || Te.value
@@ -3929,13 +3934,13 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 								])]),
 								_: 1
 							})),
-							S("div", Vt, [w(N(o), {
+							S("div", Vt, [w(P(o), {
 								label: "前端排序",
 								required: ""
 							}, {
-								default: z(() => [w(N(ne), {
-									modelValue: R.sort_order,
-									"onUpdate:modelValue": t[5] ||= (e) => R.sort_order = e,
+								default: B(() => [w(P(ne), {
+									modelValue: z.sort_order,
+									"onUpdate:modelValue": t[5] ||= (e) => z.sort_order = e,
 									min: 0,
 									max: 2147483647,
 									precision: 0,
@@ -3943,10 +3948,10 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 									"aria-label": "前端排序"
 								}, null, 8, ["modelValue", "disabled"])]),
 								_: 1
-							}), w(N(o), { label: "启用状态" }, {
-								default: z(() => [w(It, {
-									modelValue: R.is_enabled,
-									"onUpdate:modelValue": t[6] ||= (e) => R.is_enabled = e,
+							}), w(P(o), { label: "启用状态" }, {
+								default: B(() => [w(It, {
+									modelValue: z.is_enabled,
+									"onUpdate:modelValue": t[6] ||= (e) => z.is_enabled = e,
 									disabled: we.value || Te.value,
 									label: "已启用",
 									"aria-label": "启用状态"
@@ -3959,33 +3964,33 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				], 8, Rt)]),
 				_: 1
 			}, 8, ["modelValue", "title"]),
-			w(N(u), {
-				modelValue: X.value,
-				"onUpdate:modelValue": t[9] ||= (e) => X.value = e,
+			w(P(u), {
+				modelValue: Z.value,
+				"onUpdate:modelValue": t[9] ||= (e) => Z.value = e,
 				title: "删除帮助分类",
 				width: "420px",
 				"close-on-click-modal": !1,
-				"before-close": () => !G.value
+				"before-close": () => !K.value
 			}, {
-				footer: z(() => [w(N(p), {
-					disabled: G.value,
-					onClick: t[8] ||= (e) => X.value = !1
+				footer: B(() => [w(P(p), {
+					disabled: K.value,
+					onClick: t[8] ||= (e) => Z.value = !1
 				}, {
-					default: z(() => [...t[13] ||= [C("取消", -1)]]),
+					default: B(() => [...t[13] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "danger",
-					loading: G.value,
+					loading: K.value,
 					onClick: je
 				}, {
-					default: z(() => [...t[14] ||= [C("确认删除", -1)]]),
+					default: B(() => [...t[14] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [S("p", null, "确认删除分类“" + M(R.name) + "”？有关联文章或子分类的分类无法删除。", 1), Z.value ? (k(), y(N(n), {
+				default: B(() => [S("p", null, "确认删除分类“" + N(z.name) + "”？有关联文章或子分类的分类无法删除。", 1), xe.value ? (A(), y(P(n), {
 					key: 0,
 					type: "error",
 					closable: !1,
-					description: Z.value
+					description: xe.value
 				}, null, 8, ["description"])) : b("", !0)]),
 				_: 1
 			}, 8, ["modelValue", "before-close"])
@@ -4018,22 +4023,22 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	props: { articleId: {} },
 	emits: ["close", "saved"],
 	setup(t, { emit: r }) {
-		let { helpError: a, helpCategoryLabel: s, deleteHelp: c, getHelpDetail: ee, getHelpMetadata: te, getHelpList: ie, saveHelp: ae, uploadHelpCover: oe } = Pt(), { hasPermission: f } = H(), h = t, T = r, E = j(!0), D = j(!1), O = j(!1), se = j(""), ce = j(!1), A = j(!1), fe = j(!1), pe = j(!1), P = j(H().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), F = j(), I = j("draft"), L = v(() => f(["cms_help:publish"])), R = v(() => !f([`cms_help:${h.articleId ? "edit" : "add"}`]) || !L.value && I.value !== "draft"), V = v(() => f(["cms_help:delete"]) && (L.value || I.value === "draft"));
-		async function U() {
-			if (!(!V.value || D.value || E.value || O.value)) {
-				D.value = !0, se.value = "";
+		let { helpError: a, helpCategoryLabel: s, deleteHelp: c, getHelpDetail: ee, getHelpMetadata: te, getHelpList: ie, saveHelp: ae, uploadHelpCover: oe } = Pt(), { hasPermission: f } = U(), h = t, T = r, E = M(!0), D = M(!1), O = M(!1), k = M(""), se = M(!1), j = M(!1), de = M(!1), fe = M(!1), F = M(U().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), I = M(), L = M("draft"), R = v(() => f(["cms_help:publish"])), z = v(() => !f([`cms_help:${h.articleId ? "edit" : "add"}`]) || !R.value && L.value !== "draft"), H = v(() => f(["cms_help:delete"]) && (R.value || L.value === "draft"));
+		async function W() {
+			if (!(!H.value || D.value || E.value || O.value)) {
+				D.value = !0, k.value = "";
 				try {
-					await c("articles", J.id, J.row_version), Pe = JSON.stringify(J), d.success("文章已删除"), T("saved");
+					await c("articles", Y.id, Y.row_version), Pe = JSON.stringify(Y), d.success("文章已删除"), T("saved");
 				} catch (e) {
-					se.value = a(e), pe.value = !1;
+					k.value = a(e), fe.value = !1;
 				} finally {
 					D.value = !1;
 				}
 			}
 		}
-		let W = v(() => R.value || D.value), G = ye(te, (e) => {
-			F.value = e, e.categories.some((e) => e.id === J.category_id && e.parent_id && e.effective_enabled) || (J.category_id = "");
-		}), { pending: K, failure: q } = G, J = de({
+		let G = v(() => z.value || D.value), K = ve(te, (e) => {
+			I.value = e, e.categories.some((e) => e.id === Y.category_id && e.parent_id && e.effective_enabled) || (Y.category_id = "");
+		}), { pending: q, failure: J } = K, Y = ue({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -4051,34 +4056,34 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 			helpful_enabled: !0,
 			related_content_ids: [],
 			scheduled_local: ""
-		}), { editorRoot: Y, seoInput: be, fieldRules: xe, fieldErrors: X, pendingCount: Z, saveError: Se, validateSave: Ce, setSaveFailure: we, focusFirstError: Te, focusSeoError: Q } = Me(J, () => F.value?.categories || [], "help", ce), Ee = j(""), $ = j(!1), De = j([]), Oe = v(() => De.value.filter((e) => e.id !== h.articleId).map((e) => ({
+		}), { editorRoot: X, seoInput: ye, fieldRules: be, fieldErrors: Z, pendingCount: xe, saveError: Se, validateSave: Ce, setSaveFailure: we, focusFirstError: Te, focusSeoError: Q } = Me(Y, () => I.value?.categories || [], "help", se), Ee = M(""), $ = M(!1), De = M([]), Oe = v(() => De.value.filter((e) => e.id !== h.articleId).map((e) => ({
 			label: `${e.title} · ${e.code}`,
 			value: e.id
 		})));
 		async function ke() {
-			if (!(W.value || $.value)) {
+			if (!(G.value || $.value)) {
 				$.value = !0;
 				try {
 					let e = await ie("articles", {
 						keyword: Ee.value,
 						page_size: 100
-					}, Fe?.signal), t = De.value.filter((e) => J.related_content_ids.includes(e.id));
+					}, Fe?.signal), t = De.value.filter((e) => Y.related_content_ids.includes(e.id));
 					De.value = [...new Map([...t, ...e.lists].map((e) => [e.id, e])).values()];
 				} catch (e) {
-					Fe?.signal.aborted || (se.value = a(e));
+					Fe?.signal.aborted || (k.value = a(e));
 				} finally {
 					$.value = !1;
 				}
 			}
 		}
-		let Ae = v(() => (F.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
-			label: s(F.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
+		let Ae = v(() => (I.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
+			label: s(I.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
 			value: e.id,
 			disabled: !e.effective_enabled
-		}))), je = v(() => F.value?.categories.find((e) => e.id === J.category_id && e.parent_id == null)), Ne = v({
-			get: () => je.value ? "" : J.category_id,
+		}))), je = v(() => I.value?.categories.find((e) => e.id === Y.category_id && e.parent_id == null)), Ne = v({
+			get: () => je.value ? "" : Y.category_id,
 			set: (e) => {
-				J.category_id = e;
+				Y.category_id = e;
 			}
 		}), Pe = "", Fe;
 		function Ie(e) {
@@ -4087,21 +4092,21 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 			return Number.isNaN(t.getTime()) ? "" : `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}T${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
 		}
 		async function Le() {
-			G.reset(), Fe?.abort(), Fe = new AbortController();
+			K.reset(), Fe?.abort(), Fe = new AbortController();
 			let e = Fe;
-			E.value = !0, O.value = !1, se.value = "";
+			E.value = !0, O.value = !1, k.value = "";
 			try {
-				if (F.value = await te(e.signal, G.scope(!h.articleId)), h.articleId) {
+				if (I.value = await te(e.signal, K.scope(!h.articleId)), h.articleId) {
 					let t = await ee("articles", h.articleId, e.signal);
-					if (F.value = await te(e.signal, { space_id: String(t.space_id) }), P.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
+					if (I.value = await te(e.signal, { space_id: String(t.space_id) }), F.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
 					for (let e of [
 						"id",
 						"row_version",
 						"title",
 						"sort_order",
 						"is_enabled"
-					]) Object.assign(J, { [e]: t[e] });
-					J.category_id = t.category_id || "", J.search_keywords = t.search_keywords || "", J.helpful_enabled = t.helpful_enabled ?? !0, J.related_content_ids = t.related_content_ids || [], De.value = t.related_articles || [];
+					]) Object.assign(Y, { [e]: t[e] });
+					Y.category_id = t.category_id || "", Y.search_keywords = t.search_keywords || "", Y.helpful_enabled = t.helpful_enabled ?? !0, Y.related_content_ids = t.related_content_ids || [], De.value = t.related_articles || [];
 					for (let e of [
 						"summary",
 						"body_html",
@@ -4109,161 +4114,161 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 						"cover_url",
 						"content_source",
 						"author_name"
-					]) J[e] = t[e] || "";
-					J.scheduled_local = t.publish_status === "scheduled" ? Ie(t.scheduled_at) : "", I.value = t.publish_status;
+					]) Y[e] = t[e] || "";
+					Y.scheduled_local = t.publish_status === "scheduled" ? Ie(t.scheduled_at) : "", L.value = t.publish_status;
 				}
-				Pe = JSON.stringify(J);
+				Pe = JSON.stringify(Y);
 			} catch (t) {
-				e.signal.aborted || (se.value = a(t), O.value = !0);
+				e.signal.aborted || (k.value = a(t), O.value = !0);
 			} finally {
 				e.signal.aborted || (E.value = !1);
 			}
 		}
-		let Re = () => !E.value && !O.value && Pe !== JSON.stringify(J);
+		let Re = () => !E.value && !O.value && Pe !== JSON.stringify(Y);
 		function ze() {
-			Re() ? A.value = !0 : T("close");
+			Re() ? j.value = !0 : T("close");
 		}
 		function Be() {
-			I.value === "draft" ? He("draft") : fe.value = !0;
+			L.value === "draft" ? He("draft") : de.value = !0;
 		}
 		function Ve() {
-			fe.value = !1, He("draft");
+			de.value = !1, He("draft");
 		}
 		async function He(e) {
-			if (W.value || E.value || O.value || K.value || q.value || (se.value = "", !await Ce(e))) return;
-			let t = J.scheduled_local ? new Date(J.scheduled_local) : null;
-			D.value = !0, se.value = "";
+			if (G.value || E.value || O.value || q.value || J.value || (k.value = "", !await Ce(e))) return;
+			let t = Y.scheduled_local ? new Date(Y.scheduled_local) : null;
+			D.value = !0, k.value = "";
 			try {
 				await ae("articles", {
-					...J,
-					target_space_ids: !J.id && G.enabled ? J.target_space_ids : void 0,
-					id: J.id || void 0,
-					row_version: J.id ? J.row_version : void 0,
-					category_id: J.category_id || null,
+					...Y,
+					target_space_ids: !Y.id && K.enabled ? Y.target_space_ids : void 0,
+					id: Y.id || void 0,
+					row_version: Y.id ? Y.row_version : void 0,
+					category_id: Y.category_id || null,
 					publish_status: e,
 					scheduled_at: e === "scheduled" ? t.toISOString() : null
-				}), Pe = JSON.stringify(J), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "文章已发布"), T("saved");
+				}), Pe = JSON.stringify(Y), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "文章已发布"), T("saved");
 			} catch (e) {
 				we(e);
 			} finally {
 				D.value = !1;
 			}
-			Z.value && await Te();
+			xe.value && await Te();
 		}
 		function Ue(e) {
-			se.value = a(e);
+			k.value = a(e);
 		}
 		let We = (e) => {
 			Re() && (e.preventDefault(), e.returnValue = "");
 		};
-		return _e(() => !D.value && (!Re() || window.confirm("文章有未保存的修改，确定离开？"))), ue(() => {
+		return ge(() => !D.value && (!Re() || window.confirm("文章有未保存的修改，确定离开？"))), le(() => {
 			Le(), window.addEventListener("beforeunload", We);
-		}), le(() => {
+		}), ce(() => {
 			Fe?.abort(), window.removeEventListener("beforeunload", We);
-		}), (r, a) => (k(), x("section", {
+		}), (r, a) => (A(), x("section", {
 			ref_key: "editorRoot",
-			ref: Y,
+			ref: X,
 			class: "article-editor",
 			"aria-busy": E.value || D.value
 		}, [
 			S("header", Gt, [
-				w(N(p), {
+				w(P(p), {
 					"icon-only": "",
 					title: "返回文章列表",
 					"aria-label": "返回文章列表",
 					disabled: D.value,
 					onClick: ze
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: "arrow-left",
 						size: 16
 					})]),
 					_: 1
 				}, 8, ["disabled"]),
-				S("div", Kt, [S("h2", null, M(t.articleId ? "编辑文章" : "新增文章"), 1), S("span", null, M(F.value?.source_locale || "zh-CN") + " · " + M(P.value), 1)]),
+				S("div", Kt, [S("h2", null, N(t.articleId ? "编辑文章" : "新增文章"), 1), S("span", null, N(I.value?.source_locale || "zh-CN") + " · " + N(F.value), 1)]),
 				S("div", qt, [
-					t.articleId && V.value ? (k(), y(N(p), {
+					t.articleId && H.value ? (A(), y(P(p), {
 						key: 0,
 						size: "sm",
 						disabled: E.value || O.value || D.value,
-						onClick: a[0] ||= (e) => pe.value = !0
+						onClick: a[0] ||= (e) => fe.value = !0
 					}, {
-						default: z(() => [...a[30] ||= [C("删除文章", -1)]]),
+						default: B(() => [...a[30] ||= [C("删除文章", -1)]]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						size: "sm",
 						disabled: E.value || O.value,
-						onClick: a[1] ||= (e) => ce.value = !0
+						onClick: a[1] ||= (e) => se.value = !0
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "search",
 							size: 14
 						})]),
-						default: z(() => [a[31] ||= C("SEO 设置", -1)]),
+						default: B(() => [a[31] ||= C("SEO 设置", -1)]),
 						_: 1
 					}, 8, ["disabled"]),
-					R.value ? b("", !0) : (k(), y(N(p), {
+					z.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						size: "sm",
-						disabled: E.value || O.value || D.value || N(K) || !!N(q),
+						disabled: E.value || O.value || D.value || P(q) || !!P(J),
 						onClick: Be
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "save",
 							size: 14
 						})]),
-						default: z(() => [a[32] ||= C("保存草稿", -1)]),
+						default: B(() => [a[32] ||= C("保存草稿", -1)]),
 						_: 1
 					}, 8, ["disabled"])),
-					N(Se) ? (k(), x("span", Jt, M(N(Se)), 1)) : b("", !0),
-					!R.value && N(Z) ? (k(), x("span", Yt, "还有 " + M(N(Z)) + " 项待完善", 1)) : b("", !0),
-					!R.value && L.value ? (k(), y(N(p), {
+					P(Se) ? (A(), x("span", Jt, N(P(Se)), 1)) : b("", !0),
+					!z.value && P(xe) ? (A(), x("span", Yt, "还有 " + N(P(xe)) + " 项待完善", 1)) : b("", !0),
+					!z.value && R.value ? (A(), y(P(p), {
 						key: 4,
 						variant: "primary",
 						size: "sm",
-						disabled: E.value || O.value || N(K) || !!N(q),
+						disabled: E.value || O.value || P(q) || !!P(J),
 						loading: D.value,
-						onClick: a[2] ||= (e) => He(J.scheduled_local ? "scheduled" : "published")
+						onClick: a[2] ||= (e) => He(Y.scheduled_local ? "scheduled" : "published")
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "arrow-up-to-line",
 							size: 14
 						})]),
-						default: z(() => [C(M(J.scheduled_local ? "定时发布" : "发布"), 1)]),
+						default: B(() => [C(N(Y.scheduled_local ? "定时发布" : "发布"), 1)]),
 						_: 1
 					}, 8, ["disabled", "loading"])) : b("", !0)
 				])
 			]),
-			E.value ? (k(), x("div", Xt, [w(N(g), {
+			E.value ? (A(), x("div", Xt, [w(P(g), {
 				name: "loader-circle",
 				class: "help-spin",
 				size: 28
-			}), a[33] ||= S("span", null, "正在读取文章资料...", -1)])) : O.value ? (k(), x("div", Zt, [w(N(n), {
+			}), a[33] ||= S("span", null, "正在读取文章资料...", -1)])) : O.value ? (A(), x("div", Zt, [w(P(n), {
 				type: "error",
-				description: se.value,
+				description: k.value,
 				closable: !1
-			}, null, 8, ["description"]), w(N(p), { onClick: Le }, {
-				default: z(() => [...a[34] ||= [C("重新加载", -1)]]),
+			}, null, 8, ["description"]), w(P(p), { onClick: Le }, {
+				default: B(() => [...a[34] ||= [C("重新加载", -1)]]),
 				_: 1
-			})])) : (k(), x(_, { key: 2 }, [se.value ? (k(), x("div", Qt, [w(N(n), {
+			})])) : (A(), x(_, { key: 2 }, [k.value ? (A(), x("div", Qt, [w(P(n), {
 				type: "error",
-				description: se.value,
+				description: k.value,
 				closable: !1
-			}, null, 8, ["description"])])) : b("", !0), S("div", $t, [S("aside", en, [w(N(l), {
-				model: J,
-				rules: N(xe),
+			}, null, 8, ["description"])])) : b("", !0), S("div", $t, [S("aside", en, [w(P(l), {
+				model: Y,
+				rules: P(be),
 				"label-position": "top",
-				onSubmit: a[14] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[14] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					!h.articleId && N(G).enabled ? (k(), y(ve, {
+				default: B(() => [
+					!h.articleId && P(K).enabled ? (A(), y(_e, {
 						key: 0,
-						modelValue: J.target_space_ids,
-						"onUpdate:modelValue": [a[3] ||= (e) => J.target_space_ids = e, N(G).update],
-						options: F.value?.cms_create_targets,
-						disabled: W.value,
-						error: N(q)
+						modelValue: Y.target_space_ids,
+						"onUpdate:modelValue": [a[3] ||= (e) => Y.target_space_ids = e, P(K).update],
+						options: I.value?.cms_create_targets,
+						disabled: G.value,
+						error: P(J)
 					}, null, 8, [
 						"modelValue",
 						"options",
@@ -4271,19 +4276,19 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 						"error",
 						"onUpdate:modelValue"
 					])) : b("", !0),
-					w(N(o), {
+					w(P(o), {
 						label: "文章分类",
 						prop: "category_id",
-						error: N(X).category_id,
+						error: P(Z).category_id,
 						required: ""
 					}, {
-						default: z(() => [w(N(re), {
+						default: B(() => [w(P(re), {
 							modelValue: Ne.value,
 							"onUpdate:modelValue": a[4] ||= (e) => Ne.value = e,
 							options: Ae.value,
 							placeholder: je.value ? "原分类：" + je.value.name + "（请选择二级分类）" : "请选择二级分类",
 							clearable: "",
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "文章分类"
 						}, null, 8, [
 							"modelValue",
@@ -4294,114 +4299,114 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 						_: 1
 					}, 8, ["error"]),
 					a[37] ||= S("h3", null, "文章设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "内容来源",
 						prop: "content_source",
-						error: N(X).content_source
+						error: P(Z).content_source
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: J.content_source,
-							"onUpdate:modelValue": a[5] ||= (e) => J.content_source = e,
+						default: B(() => [w(P(m), {
+							modelValue: Y.content_source,
+							"onUpdate:modelValue": a[5] ||= (e) => Y.content_source = e,
 							maxlength: 160,
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "内容来源"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "作者署名",
 						prop: "author_name",
-						error: N(X).author_name
+						error: P(Z).author_name
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: J.author_name,
-							"onUpdate:modelValue": a[6] ||= (e) => J.author_name = e,
+						default: B(() => [w(P(m), {
+							modelValue: Y.author_name,
+							"onUpdate:modelValue": a[6] ||= (e) => Y.author_name = e,
 							maxlength: 120,
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "作者署名"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "前端排序",
 						prop: "sort_order",
-						error: N(X).sort_order
+						error: P(Z).sort_order
 					}, {
-						default: z(() => [w(N(ne), {
-							modelValue: J.sort_order,
-							"onUpdate:modelValue": a[7] ||= (e) => J.sort_order = e,
+						default: B(() => [w(P(ne), {
+							modelValue: Y.sort_order,
+							"onUpdate:modelValue": a[7] ||= (e) => Y.sort_order = e,
 							min: 0,
 							max: 2147483647,
 							precision: 0,
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "前端排序"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
 					a[38] ||= S("h3", null, "发布设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "搜索关键词",
 						prop: "search_keywords",
-						error: N(X).search_keywords
+						error: P(Z).search_keywords
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: J.search_keywords,
-							"onUpdate:modelValue": a[8] ||= (e) => J.search_keywords = e,
+						default: B(() => [w(P(m), {
+							modelValue: Y.search_keywords,
+							"onUpdate:modelValue": a[8] ||= (e) => Y.search_keywords = e,
 							maxlength: 2e3,
-							disabled: W.value,
+							disabled: G.value,
 							placeholder: "使用空格或逗号分隔",
 							"aria-label": "搜索关键词"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "允许有帮助评价",
 						prop: "helpful_enabled",
-						error: N(X).helpful_enabled
+						error: P(Z).helpful_enabled
 					}, {
-						default: z(() => [w(It, {
-							modelValue: J.helpful_enabled,
-							"onUpdate:modelValue": a[9] ||= (e) => J.helpful_enabled = e,
-							disabled: W.value,
+						default: B(() => [w(It, {
+							modelValue: Y.helpful_enabled,
+							"onUpdate:modelValue": a[9] ||= (e) => Y.helpful_enabled = e,
+							disabled: G.value,
 							label: "允许评价",
 							"aria-label": "允许有帮助评价"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "相关文章",
 						prop: "related_content_ids",
-						error: N(X).related_content_ids
+						error: P(Z).related_content_ids
 					}, {
-						default: z(() => [S("div", tn, [
-							w(N(m), {
+						default: B(() => [S("div", tn, [
+							w(P(m), {
 								modelValue: Ee.value,
 								"onUpdate:modelValue": a[10] ||= (e) => Ee.value = e,
-								disabled: W.value,
+								disabled: G.value,
 								placeholder: "搜索文章标题",
 								"aria-label": "搜索相关文章",
-								onKeydown: he(ge(ke, ["prevent"]), ["enter"])
+								onKeydown: me(he(ke, ["prevent"]), ["enter"])
 							}, null, 8, [
 								"modelValue",
 								"disabled",
 								"onKeydown"
 							]),
-							w(N(p), {
+							w(P(p), {
 								size: "sm",
-								disabled: W.value,
+								disabled: G.value,
 								loading: $.value,
 								onClick: ke
 							}, {
-								default: z(() => [...a[35] ||= [C("查找文章", -1)]]),
+								default: B(() => [...a[35] ||= [C("查找文章", -1)]]),
 								_: 1
 							}, 8, ["disabled", "loading"]),
-							w(N(re), {
-								modelValue: J.related_content_ids,
-								"onUpdate:modelValue": a[11] ||= (e) => J.related_content_ids = e,
+							w(P(re), {
+								modelValue: Y.related_content_ids,
+								"onUpdate:modelValue": a[11] ||= (e) => Y.related_content_ids = e,
 								options: Oe.value,
 								multiple: "",
 								clearable: "",
-								disabled: W.value,
+								disabled: G.value,
 								"aria-label": "相关文章"
 							}, null, 8, [
 								"modelValue",
@@ -4412,30 +4417,30 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 						])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "启用状态",
 						prop: "is_enabled",
-						error: N(X).is_enabled
+						error: P(Z).is_enabled
 					}, {
-						default: z(() => [w(It, {
-							modelValue: J.is_enabled,
-							"onUpdate:modelValue": a[12] ||= (e) => J.is_enabled = e,
-							disabled: W.value,
+						default: B(() => [w(It, {
+							modelValue: Y.is_enabled,
+							"onUpdate:modelValue": a[12] ||= (e) => Y.is_enabled = e,
+							disabled: G.value,
 							label: "已启用",
 							"aria-label": "启用状态"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "计划发布时间（本地时区）",
 						prop: "scheduled_local",
-						error: N(X).scheduled_local
+						error: P(Z).scheduled_local
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: J.scheduled_local,
-							"onUpdate:modelValue": a[13] ||= (e) => J.scheduled_local = e,
+						default: B(() => [w(P(m), {
+							modelValue: Y.scheduled_local,
+							"onUpdate:modelValue": a[13] ||= (e) => Y.scheduled_local = e,
 							type: "datetime-local",
-							disabled: W.value || !L.value,
+							disabled: G.value || !R.value,
 							"aria-label": "计划发布时间"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
@@ -4443,63 +4448,63 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					a[39] ||= S("p", { class: "article-editor__hint" }, " 不填时间则立即发布。源语言正文修改后，已有对应翻译将标记为待更新。 ", -1)
 				]),
 				_: 1
-			}, 8, ["model", "rules"])]), S("main", nn, [w(N(l), {
-				model: J,
-				rules: N(xe),
+			}, 8, ["model", "rules"])]), S("main", nn, [w(P(l), {
+				model: Y,
+				rules: P(be),
 				"label-position": "top",
-				onSubmit: a[18] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[18] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					w(N(o), {
+				default: B(() => [
+					w(P(o), {
 						label: "标题",
 						prop: "title",
-						error: N(X).title,
+						error: P(Z).title,
 						required: ""
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: J.title,
-							"onUpdate:modelValue": a[15] ||= (e) => J.title = e,
+						default: B(() => [w(P(m), {
+							modelValue: Y.title,
+							"onUpdate:modelValue": a[15] ||= (e) => Y.title = e,
 							maxlength: 255,
-							disabled: W.value,
+							disabled: G.value,
 							placeholder: "输入文章标题",
 							"aria-label": "文章标题"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "摘要",
 						prop: "summary",
-						error: N(X).summary
+						error: P(Z).summary
 					}, {
-						default: z(() => [B(S("textarea", {
-							"onUpdate:modelValue": a[16] ||= (e) => J.summary = e,
-							"aria-invalid": !!N(X).summary,
+						default: B(() => [V(S("textarea", {
+							"onUpdate:modelValue": a[16] ||= (e) => Y.summary = e,
+							"aria-invalid": !!P(Z).summary,
 							class: "article-editor__textarea",
 							rows: 3,
 							maxlength: 1e4,
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "文章摘要"
-						}, null, 8, rn), [[me, J.summary]])]),
+						}, null, 8, rn), [[pe, Y.summary]])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "正文",
 						prop: "body_html",
-						error: N(X).body_html
+						error: P(Z).body_html
 					}, {
-						default: z(() => [w(N(i), {
-							modelValue: J.body_html,
-							"onUpdate:modelValue": a[17] ||= (e) => J.body_html = e,
-							readonly: R.value,
+						default: B(() => [w(P(i), {
+							modelValue: Y.body_html,
+							"onUpdate:modelValue": a[17] ||= (e) => Y.body_html = e,
+							readonly: z.value,
 							disabled: D.value,
 							"min-height": 420,
 							"max-height": 760,
 							"aria-label": "文章正文"
 						}, {
-							"image-upload": z(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
+							"image-upload": B(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
 								label: "正文图片",
 								"model-value": t,
-								upload: N(oe),
+								upload: P(oe),
 								"onUpdate:modelValue": n,
 								onBusyChange: r,
 								onError: Ue
@@ -4520,78 +4525,78 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				]),
 				_: 1
 			}, 8, ["model", "rules"])])])], 64)),
-			w(N(u), {
-				modelValue: ce.value,
-				"onUpdate:modelValue": a[22] ||= (e) => ce.value = e,
+			w(P(u), {
+				modelValue: se.value,
+				"onUpdate:modelValue": a[22] ||= (e) => se.value = e,
 				title: "SEO 设置",
 				width: "540px",
 				"close-on-click-modal": !1
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					variant: "primary",
-					onClick: a[21] ||= (e) => ce.value = !1
+					onClick: a[21] ||= (e) => se.value = !1
 				}, {
-					default: z(() => [...a[40] ||= [C("确定", -1)]]),
+					default: B(() => [...a[40] ||= [C("确定", -1)]]),
 					_: 1
 				})]),
-				default: z(() => [w(N(l), {
-					model: J,
-					rules: N(xe),
+				default: B(() => [w(P(l), {
+					model: Y,
+					rules: P(be),
 					"label-position": "top",
-					onSubmit: a[20] ||= ge(() => {}, ["prevent"])
+					onSubmit: a[20] ||= he(() => {}, ["prevent"])
 				}, {
-					default: z(() => [w(N(o), {
+					default: B(() => [w(P(o), {
 						label: "SEO 描述",
 						prop: "seo_description",
-						error: N(X).seo_description
+						error: P(Z).seo_description
 					}, {
-						default: z(() => [B(S("textarea", {
+						default: B(() => [V(S("textarea", {
 							ref_key: "seoInput",
-							ref: be,
-							"onUpdate:modelValue": a[19] ||= (e) => J.seo_description = e,
-							"aria-invalid": !!N(X).seo_description,
+							ref: ye,
+							"onUpdate:modelValue": a[19] ||= (e) => Y.seo_description = e,
+							"aria-invalid": !!P(Z).seo_description,
 							class: "article-editor__textarea",
 							rows: 5,
 							maxlength: 2e3,
-							disabled: W.value,
+							disabled: G.value,
 							"aria-label": "SEO 描述"
-						}, null, 8, an), [[me, J.seo_description]])]),
+						}, null, 8, an), [[pe, Y.seo_description]])]),
 						_: 1
 					}, 8, ["error"])]),
 					_: 1
 				}, 8, ["model", "rules"])]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: pe.value,
-				"onUpdate:modelValue": a[24] ||= (e) => pe.value = e,
+			w(P(u), {
+				modelValue: fe.value,
+				"onUpdate:modelValue": a[24] ||= (e) => fe.value = e,
 				title: "确认删除",
-				subtitle: `操作对象：${J.title || "未命名文章"}`,
+				subtitle: `操作对象：${Y.title || "未命名文章"}`,
 				width: "460px",
 				"panel-class": "help-delete-dialog",
 				"close-on-click-modal": !1,
 				"before-close": () => !D.value
 			}, {
-				"header-actions": z(() => [S("span", on, [w(N(g), {
+				"header-actions": B(() => [S("span", on, [w(P(g), {
 					name: "shield-alert",
 					size: 18,
 					color: "var(--mm-color-danger)"
 				})])]),
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					disabled: D.value,
-					onClick: a[23] ||= (e) => pe.value = !1
+					onClick: a[23] ||= (e) => fe.value = !1
 				}, {
-					default: z(() => [...a[41] ||= [C("取消", -1)]]),
+					default: B(() => [...a[41] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "warning",
 					loading: D.value,
-					onClick: U
+					onClick: W
 				}, {
-					default: z(() => [...a[42] ||= [C("确认删除", -1)]]),
+					default: B(() => [...a[42] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [w(N(n), {
+				default: B(() => [w(P(n), {
 					class: "help-delete-dialog__notice",
 					type: "warning",
 					closable: !1,
@@ -4604,39 +4609,39 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 				"subtitle",
 				"before-close"
 			]),
-			w(N(u), {
-				modelValue: A.value,
-				"onUpdate:modelValue": a[27] ||= (e) => A.value = e,
+			w(P(u), {
+				modelValue: j.value,
+				"onUpdate:modelValue": a[27] ||= (e) => j.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[25] ||= (e) => A.value = !1 }, {
-					default: z(() => [...a[43] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[25] ||= (e) => j.value = !1 }, {
+					default: B(() => [...a[43] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: a[26] ||= (e) => T("close")
 				}, {
-					default: z(() => [...a[44] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...a[44] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: fe.value,
-				"onUpdate:modelValue": a[29] ||= (e) => fe.value = e,
+			w(P(u), {
+				modelValue: de.value,
+				"onUpdate:modelValue": a[29] ||= (e) => de.value = e,
 				title: "将文章转为草稿？",
 				subtitle: "当前发布或定时发布状态将被取消。",
 				width: "420px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[28] ||= (e) => fe.value = !1 }, {
-					default: z(() => [...a[45] ||= [C("取消", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[28] ||= (e) => de.value = !1 }, {
+					default: B(() => [...a[45] ||= [C("取消", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Ve
 				}, {
-					default: z(() => [...a[46] ||= [C("转为草稿", -1)]]),
+					default: B(() => [...a[46] ||= [C("转为草稿", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -4649,10 +4654,10 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 }, un = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let t = H(), { helpPublishStates: n, helpCategoryLabel: r, getHelpList: i, getHelpMetadata: a } = Pt(), { hasPermission: o } = H(), { formatDateTime: s } = H(), c = j(!1), l = j(), u = (e) => o([`cms_help:${e}`]), d = j(), ne = be(a, (e) => {
+		let t = U(), { helpPublishStates: n, helpCategoryLabel: r, getHelpList: i, getHelpMetadata: a } = Pt(), { hasPermission: o } = U(), { formatDateTime: s } = U(), c = M(!1), l = M(), u = (e) => o([`cms_help:${e}`]), d = M(), ne = ye(a, (e) => {
 			d.value = e;
 		}), re = [
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -4831,15 +4836,15 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 		function _() {
 			c.value = !1, f(), m();
 		}
-		return (e, r) => (k(), x("div", cn, [
-			!c.value && N(t).mode === "platform" ? (k(), x("p", ln, " 当前管理平台默认模板。浏览量、评价数及有帮助率属于站点运行数据，此处显示“—”，不汇总白标站点。 ")) : b("", !0),
-			c.value ? (k(), y(sn, {
+		return (e, r) => (A(), x("div", cn, [
+			!c.value && P(t).mode === "platform" ? (A(), x("p", ln, " 当前管理平台默认模板。浏览量、评价数及有帮助率属于站点运行数据，此处显示“—”，不汇总白标站点。 ")) : b("", !0),
+			c.value ? (A(), y(sn, {
 				key: 1,
 				"article-id": l.value,
 				onClose: r[0] ||= (e) => c.value = !1,
 				onSaved: _
 			}, null, 8, ["article-id"])) : b("", !0),
-			B(w(N(ee), O(N(ae), {
+			V(w(P(ee), O(P(ae), {
 				"auto-refreshable": !1,
 				columns: re,
 				"row-key": "id",
@@ -4853,45 +4858,45 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					100
 				]
 			}), {
-				"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-				"toolbar-actions": z(() => [u("add") ? (k(), y(N(p), {
+				"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+				"toolbar-actions": B(() => [u("add") ? (A(), y(P(p), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
 					onClick: r[1] ||= (e) => h()
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "plus",
 						size: 14
 					})]),
-					default: z(() => [r[2] ||= C("新增文章", -1)]),
+					default: B(() => [r[2] ||= C("新增文章", -1)]),
 					_: 1
 				})) : b("", !0)]),
-				"cell-publish_status": z(({ row: e }) => [w(N(oe), {
+				"cell-publish_status": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.publish_status === "published" ? "success" : "warning"
 				}, {
-					default: z(() => [C(M(N(n).find((t) => t.value === e.publish_status)?.label), 1)]),
+					default: B(() => [C(N(P(n).find((t) => t.value === e.publish_status)?.label), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+				"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.is_enabled ? "success" : "danger"
 				}, {
-					default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+					default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-publish_time": z(({ row: e }) => [C(M(N(s)(e.published_at || e.scheduled_at)), 1)]),
-				"cell-actions": z(({ row: e }) => [w(N(p), {
+				"cell-publish_time": B(({ row: e }) => [C(N(P(s)(e.published_at || e.scheduled_at)), 1)]),
+				"cell-actions": B(({ row: e }) => [w(P(p), {
 					size: "sm",
 					"icon-only": "",
 					title: u("edit") ? "编辑文章" : "文章详情",
 					"aria-label": u("edit") ? "编辑文章" : "文章详情",
 					onClick: (t) => h(e.id)
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: u("edit") ? "square-pen" : "panel-right-open",
 						size: 15
 					}, null, 8, ["name"])]),
@@ -4902,14 +4907,14 @@ var Ft = ["aria-checked", "disabled"], It = /*#__PURE__*/ h(/* @__PURE__ */ T({
 					"onClick"
 				])]),
 				_: 1
-			}, 16), [[L, !c.value]])
+			}, 16), [[R, !c.value]])
 		]));
 	}
 }), [["__scopeId", "data-v-44de6b83"]]);
 //#endregion
 //#region src/cms/api/content/feedback.ts
 function dn() {
-	let e = H().request, t = "/cms/feedback", n = (n, r) => e.get({
+	let e = U().request, t = "/cms/feedback", n = (n, r) => e.get({
 		url: `${t}/list`,
 		params: n,
 		signal: r
@@ -4967,13 +4972,13 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 }, vn = { class: "attachment-title" }, yn = ["src", "alt"], bn = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { getFeedbackList: t, getFeedbackMetadata: r, getFeedbackDetail: i, getFeedbackAttachment: a, feedbackSourceTypes: o, feedbackSourceLabel: s, feedbackError: c } = dn(), { formatDateTime: l } = H(), d = j({
+		let { getFeedbackList: t, getFeedbackMetadata: r, getFeedbackDetail: i, getFeedbackAttachment: a, feedbackSourceTypes: o, feedbackSourceLabel: s, feedbackError: c } = dn(), { formatDateTime: l } = U(), d = M({
 			scenes: [],
 			issues: []
-		}), ne = be(r, (e) => {
+		}), ne = ye(r, (e) => {
 			d.value = e;
 		}), re = [
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -5125,11 +5130,11 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 					total: s.count
 				};
 			}
-		})), f = j(!1), m = j(!1), h = j(""), T = j(), E = j({}), D = j(""), se;
-		async function ce(e) {
-			se?.abort();
+		})), f = M(!1), m = M(!1), h = M(""), T = M(), E = M({}), D = M(""), k;
+		async function se(e) {
+			k?.abort();
 			let t = new AbortController();
-			se = t, T.value = void 0, E.value = {}, h.value = "", D.value = "", f.value = !0, m.value = !0;
+			k = t, T.value = void 0, E.value = {}, h.value = "", D.value = "", f.value = !0, m.value = !0;
 			try {
 				let n = await i(e, t.signal);
 				t.signal.aborted || (T.value = n);
@@ -5139,8 +5144,8 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 				t.signal.aborted || (m.value = !1);
 			}
 		}
-		async function ue(e) {
-			let t = se, n = T.value?.id;
+		async function le(e) {
+			let t = k, n = T.value?.id;
 			if (!(!t || !n || D.value)) {
 				D.value = e, h.value = "";
 				try {
@@ -5153,11 +5158,11 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 				}
 			}
 		}
-		return R(f, (e) => {
-			e || (se?.abort(), T.value = void 0, E.value = {}, h.value = "");
-		}), le(() => {
-			se?.abort();
-		}), (e, t) => (k(), x("div", fn, [w(N(ee), O(N(ae), {
+		return z(f, (e) => {
+			e || (k?.abort(), T.value = void 0, E.value = {}, h.value = "");
+		}), ce(() => {
+			k?.abort();
+		}), (e, t) => (A(), x("div", fn, [w(P(ee), O(P(ae), {
 			"auto-refreshable": !1,
 			columns: re,
 			"row-key": "id",
@@ -5171,33 +5176,33 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 				100
 			]
 		}), {
-			"cell-cms_source_type": z(({ row: e }) => [w(xe, {
+			"cell-cms_source_type": B(({ row: e }) => [w(be, {
 				"platform-label": "平台",
 				"source-type": e.cms_source_type ?? null
 			}, null, 8, ["source-type"])]),
-			"cell-source_type": z(({ row: e }) => [w(N(oe), {
+			"cell-source_type": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.source_type === "merchant" ? "warning" : e.source_type === "platform" ? "success" : "primary"
 			}, {
-				default: z(() => [C(M(N(s)(e.source_type)), 1)]),
+				default: B(() => [C(N(P(s)(e.source_type)), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-actions": z(({ row: e }) => [w(N(p), {
+			"cell-actions": B(({ row: e }) => [w(P(p), {
 				size: "sm",
 				"icon-only": "",
 				title: "查看反馈",
 				"aria-label": "查看反馈",
-				onClick: (t) => ce(e.id)
+				onClick: (t) => se(e.id)
 			}, {
-				default: z(() => [w(N(g), {
+				default: B(() => [w(P(g), {
 					name: "eye",
 					size: 15
 				})]),
 				_: 1
 			}, 8, ["onClick"])]),
 			_: 1
-		}, 16), w(N(u), {
+		}, 16), w(P(u), {
 			modelValue: f.value,
 			"onUpdate:modelValue": t[1] ||= (e) => f.value = e,
 			title: "反馈详情",
@@ -5205,47 +5210,47 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 			width: "760px",
 			"close-on-click-modal": !1
 		}, {
-			footer: z(() => [w(N(p), { onClick: t[0] ||= (e) => f.value = !1 }, {
-				default: z(() => [...t[14] ||= [C("关闭", -1)]]),
+			footer: B(() => [w(P(p), { onClick: t[0] ||= (e) => f.value = !1 }, {
+				default: B(() => [...t[14] ||= [C("关闭", -1)]]),
 				_: 1
 			})]),
-			default: z(() => [S("div", {
+			default: B(() => [S("div", {
 				class: "feedback-detail",
 				"aria-busy": m.value
 			}, [
-				m.value ? (k(), x("p", mn, "正在读取反馈…")) : b("", !0),
-				h.value ? (k(), y(N(n), {
+				m.value ? (A(), x("p", mn, "正在读取反馈…")) : b("", !0),
+				h.value ? (A(), y(P(n), {
 					key: 1,
 					type: "error",
 					closable: !1,
 					description: h.value
 				}, null, 8, ["description"])) : b("", !0),
-				T.value && !m.value ? (k(), x(_, { key: 2 }, [
+				T.value && !m.value ? (A(), x(_, { key: 2 }, [
 					S("dl", hn, [
-						S("div", null, [t[2] ||= S("dt", null, "UID", -1), S("dd", null, M(T.value.public_user_id_snapshot), 1)]),
-						S("div", null, [t[3] ||= S("dt", null, "用户账号", -1), S("dd", null, M(T.value.username_snapshot || "—"), 1)]),
-						S("div", null, [t[4] ||= S("dt", null, "来源类型", -1), S("dd", null, M(N(s)(T.value.source_type)), 1)]),
-						S("div", null, [t[5] ||= S("dt", null, "来源名称", -1), S("dd", null, M(T.value.source_name_snapshot || "—"), 1)]),
-						S("div", null, [t[6] ||= S("dt", null, "业务场景", -1), S("dd", null, M(T.value.scene_name_snapshot), 1)]),
-						S("div", null, [t[7] ||= S("dt", null, "问题分类", -1), S("dd", null, M(T.value.issue_category_name_snapshot), 1)]),
-						S("div", null, [t[8] ||= S("dt", null, "联系方式（脱敏）", -1), S("dd", null, M(T.value.contact_display), 1)]),
-						S("div", null, [t[9] ||= S("dt", null, "提交时间", -1), S("dd", null, M(N(l)(T.value.submitted_at)), 1)])
+						S("div", null, [t[2] ||= S("dt", null, "UID", -1), S("dd", null, N(T.value.public_user_id_snapshot), 1)]),
+						S("div", null, [t[3] ||= S("dt", null, "用户账号", -1), S("dd", null, N(T.value.username_snapshot || "—"), 1)]),
+						S("div", null, [t[4] ||= S("dt", null, "来源类型", -1), S("dd", null, N(P(s)(T.value.source_type)), 1)]),
+						S("div", null, [t[5] ||= S("dt", null, "来源名称", -1), S("dd", null, N(T.value.source_name_snapshot || "—"), 1)]),
+						S("div", null, [t[6] ||= S("dt", null, "业务场景", -1), S("dd", null, N(T.value.scene_name_snapshot), 1)]),
+						S("div", null, [t[7] ||= S("dt", null, "问题分类", -1), S("dd", null, N(T.value.issue_category_name_snapshot), 1)]),
+						S("div", null, [t[8] ||= S("dt", null, "联系方式（脱敏）", -1), S("dd", null, N(T.value.contact_display), 1)]),
+						S("div", null, [t[9] ||= S("dt", null, "提交时间", -1), S("dd", null, N(P(l)(T.value.submitted_at)), 1)])
 					]),
-					S("section", null, [t[10] ||= S("h3", null, "反馈内容", -1), S("div", gn, M(T.value.content), 1)]),
+					S("section", null, [t[10] ||= S("h3", null, "反馈内容", -1), S("div", gn, N(T.value.content), 1)]),
 					S("section", null, [
-						S("h3", null, [t[11] ||= C(" 附件 ", -1), S("span", null, M(T.value.attachments?.length || 0), 1)]),
-						T.value.attachments?.length ? b("", !0) : (k(), x("p", _n, "暂无附件")),
-						(k(!0), x(_, null, fe(T.value.attachments, (e) => (k(), x("div", {
+						S("h3", null, [t[11] ||= C(" 附件 ", -1), S("span", null, N(T.value.attachments?.length || 0), 1)]),
+						T.value.attachments?.length ? b("", !0) : (A(), x("p", _n, "暂无附件")),
+						(A(!0), x(_, null, de(T.value.attachments, (e) => (A(), x("div", {
 							key: e.id,
 							class: "feedback-attachment"
-						}, [S("div", vn, [S("span", null, M(e.original_name || "图片附件") + " · " + M(Math.ceil(e.byte_size / 1024)) + " KB", 1), w(N(p), {
+						}, [S("div", vn, [S("span", null, N(e.original_name || "图片附件") + " · " + N(Math.ceil(e.byte_size / 1024)) + " KB", 1), w(P(p), {
 							size: "sm",
 							loading: D.value === e.id,
-							onClick: (t) => ue(e.id)
+							onClick: (t) => le(e.id)
 						}, {
-							default: z(() => [...t[12] ||= [C("查看图片", -1)]]),
+							default: B(() => [...t[12] ||= [C("查看图片", -1)]]),
 							_: 1
-						}, 8, ["loading", "onClick"])]), E.value[e.id] ? (k(), x("img", {
+						}, 8, ["loading", "onClick"])]), E.value[e.id] ? (A(), x("img", {
 							key: 0,
 							src: E.value[e.id],
 							alt: e.original_name || "反馈图片"
@@ -5261,7 +5266,7 @@ var fn = { class: "feedback-page" }, pn = ["aria-busy"], mn = {
 //#endregion
 //#region src/cms/api/content/announcement.ts
 function xn() {
-	let e = H().request, t = "/cms/announcement", n = (n, r = {}) => e.get({
+	let e = U().request, t = "/cms/announcement", n = (n, r = {}) => e.get({
 		url: `${t}/metadata`,
 		params: r,
 		signal: n
@@ -5331,7 +5336,7 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 }, Tn = { class: "taxonomy-editor__field" }, En = { class: "taxonomy-editor__row" }, Dn = "分类", On = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { hasPermission: t } = H(), { formatDateTime: r } = H(), { announcementError: i, deleteAnnouncement: a, getAnnouncementMetadata: s, getAnnouncementList: c, getAnnouncementDetail: ie, saveAnnouncement: ae } = xn(), f = (e) => t([`cms_announcement_category:${e}`]), h = j(), _ = j(), T = be(s, (e) => {
+		let { hasPermission: t } = U(), { formatDateTime: r } = U(), { announcementError: i, deleteAnnouncement: a, getAnnouncementMetadata: s, getAnnouncementList: c, getAnnouncementDetail: ie, saveAnnouncement: ae } = xn(), f = (e) => t([`cms_announcement_category:${e}`]), h = M(), _ = M(), T = ye(s, (e) => {
 			h.value = e;
 		}), E = [
 			{
@@ -5341,7 +5346,7 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				width: 210,
 				hideable: !1
 			},
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -5432,25 +5437,25 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 					}
 				]
 			}
-		], { proTableBindings: se, rows: ce, reload: ue, currentPage: A } = T.bindTable(te({
+		], { proTableBindings: k, rows: se, reload: le, currentPage: j } = T.bindTable(te({
 			initialAutoRefreshSeconds: 0,
 			initialPageSize: 20,
 			queryFields: D,
 			request: async ({ filters: e, page: t, pageSize: n, signal: r, reason: i }) => {
-				let a = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), o = await q(() => c("categories", {
+				let a = Object.fromEntries(Object.entries(e).filter(([, e]) => e !== "" && e != null)), o = await J(() => c("categories", {
 					...a,
 					category_paging: "roots",
 					page_no: t,
 					page_size: n
 				}, r), r), s = Math.max(1, Math.ceil(o.total / n));
-				return t > s && (A.value = s), !r.aborted && [
+				return t > s && (j.value = s), !r.aborted && [
 					"initial",
 					"query",
 					"reset",
 					"state-change"
-				].includes(i) && (pe.value = Object.keys(a).length ? new Set(o.rows.filter((e) => e.parent_id != null).map((e) => String(e.parent_id))) : /* @__PURE__ */ new Set()), o;
+				].includes(i) && (fe.value = Object.keys(a).length ? new Set(o.rows.filter((e) => e.parent_id != null).map((e) => String(e.parent_id))) : /* @__PURE__ */ new Set()), o;
 			}
-		})), { visibleRows: fe, expanded: pe, groups: P, allExpanded: F, toggle: I, toggleAll: me } = J(ce), L = () => ({
+		})), { visibleRows: de, expanded: fe, groups: F, allExpanded: I, toggle: L, toggleAll: pe } = Y(se), R = () => ({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -5460,19 +5465,19 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 			image_media_id: "",
 			sort_order: 10,
 			is_enabled: !0
-		}), R = de(L()), B = ye(s, (e) => {
-			_.value = e, e.categories.some((e) => e.id === R.parent_id && !e.parent_id) || (R.parent_id = "");
-		}), { pending: he, failure: V } = B, _e = "", U = j(!1), W = j(!1), G = j(!1), X = j(!1), Z = j(!1), Ce = j(""), we = j(!1), Te = j(""), Q = j(!1), Ee = v(() => !f(R.id ? "edit" : "add")), $ = v(() => G.value || X.value), De = "", Oe;
+		}), z = ue(R()), V = ve(s, (e) => {
+			_.value = e, e.categories.some((e) => e.id === z.parent_id && !e.parent_id) || (z.parent_id = "");
+		}), { pending: me, failure: H } = V, ge = "", W = M(!1), G = M(!1), K = M(!1), Z = M(!1), xe = M(!1), Ce = M(""), we = M(!1), Te = M(""), Q = M(!1), Ee = v(() => !f(z.id ? "edit" : "add")), $ = v(() => K.value || Z.value), De = "", Oe;
 		async function ke(e) {
-			B.reset(), Oe?.abort(), Oe = new AbortController();
+			V.reset(), Oe?.abort(), Oe = new AbortController();
 			let t = Oe;
-			_e = "", Object.assign(R, L(), { id: e || "" }), Te.value = "", Z.value = !1, Ce.value = "", we.value = !1, U.value = !0, W.value = !0, De = JSON.stringify(R);
+			ge = "", Object.assign(z, R(), { id: e || "" }), Te.value = "", xe.value = !1, Ce.value = "", we.value = !1, W.value = !0, G.value = !0, De = JSON.stringify(z);
 			try {
-				if (_.value = await s(t.signal, B.scope(!e)), !e || t.signal.aborted) return;
+				if (_.value = await s(t.signal, V.scope(!e)), !e || t.signal.aborted) return;
 				let n = await ie("categories", e, t.signal);
 				if (_.value = await s(t.signal, { space_id: String(n.space_id) }), t.signal.aborted) return;
-				_e = n.image_media_id || "", Object.assign(R, {
-					image_media_id: _e,
+				ge = n.image_media_id || "", Object.assign(z, {
+					image_media_id: ge,
 					id: n.id,
 					row_version: n.row_version,
 					name: n.name,
@@ -5480,73 +5485,73 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 					parent_id: n.parent_id || "",
 					sort_order: n.sort_order,
 					is_enabled: n.is_enabled
-				}), De = JSON.stringify(R);
+				}), De = JSON.stringify(z);
 			} catch (e) {
 				t.signal.aborted || (we.value = !0, Te.value = i(e));
 			} finally {
-				t.signal.aborted || (W.value = !1);
+				t.signal.aborted || (G.value = !1);
 			}
 		}
 		function Ae() {
-			return $.value ? !1 : !W.value && !we.value && JSON.stringify(R) !== De ? (Q.value = !0, !1) : (Oe?.abort(), !0);
+			return $.value ? !1 : !G.value && !we.value && JSON.stringify(z) !== De ? (Q.value = !0, !1) : (Oe?.abort(), !0);
 		}
 		function je() {
-			Ae() && (U.value = !1);
+			Ae() && (W.value = !1);
 		}
 		function Me() {
-			Oe?.abort(), Q.value = !1, U.value = !1;
+			Oe?.abort(), Q.value = !1, W.value = !1;
 		}
 		async function Ne() {
-			if (!(Ee.value || $.value || W.value || we.value || he.value || V.value)) {
-				if (!R.name.trim() || R.sort_order === null) {
+			if (!(Ee.value || $.value || G.value || we.value || me.value || H.value)) {
+				if (!z.name.trim() || z.sort_order === null) {
 					Te.value = "请填写分类名称和排序";
 					return;
 				}
-				G.value = !0, Te.value = "";
+				K.value = !0, Te.value = "";
 				try {
 					await ae("categories", {
-						target_space_ids: !R.id && B.enabled ? R.target_space_ids : void 0,
-						name: R.name,
-						parent_id: R.parent_id || null,
-						...!R.parent_id && R.image_media_id && R.image_media_id !== _e ? { image_media_id: R.image_media_id } : {},
-						sort_order: R.sort_order,
-						is_enabled: R.is_enabled,
-						id: R.id || void 0,
-						row_version: R.id ? R.row_version : void 0
-					}), U.value = !1, d.success("保存成功"), await Promise.all([ue(), Le()]);
+						target_space_ids: !z.id && V.enabled ? z.target_space_ids : void 0,
+						name: z.name,
+						parent_id: z.parent_id || null,
+						...!z.parent_id && z.image_media_id && z.image_media_id !== ge ? { image_media_id: z.image_media_id } : {},
+						sort_order: z.sort_order,
+						is_enabled: z.is_enabled,
+						id: z.id || void 0,
+						row_version: z.id ? z.row_version : void 0
+					}), W.value = !1, d.success("保存成功"), await Promise.all([le(), Le()]);
 				} catch (e) {
 					Te.value = i(e);
 				} finally {
-					G.value = !1;
+					K.value = !1;
 				}
 			}
 		}
 		function Pe() {
-			!R.id || !f("delete") || $.value || W.value || we.value || (Ce.value = "", Z.value = !0);
+			!z.id || !f("delete") || $.value || G.value || we.value || (Ce.value = "", xe.value = !0);
 		}
 		async function Fe() {
-			if (!(!Z.value || !R.id || !f("delete") || $.value || W.value || we.value)) {
-				X.value = !0, Ce.value = "";
+			if (!(!xe.value || !z.id || !f("delete") || $.value || G.value || we.value)) {
+				Z.value = !0, Ce.value = "";
 				try {
-					await a("categories", R.id, R.row_version), Z.value = !1, U.value = !1, d.success("分类已删除"), await Promise.all([ue(), Le()]);
+					await a("categories", z.id, z.row_version), xe.value = !1, W.value = !1, d.success("分类已删除"), await Promise.all([le(), Le()]);
 				} catch (e) {
 					Ce.value = i(e);
 				} finally {
-					X.value = !1;
+					Z.value = !1;
 				}
 			}
 		}
 		let Ie = v(() => [{
 			label: "无（一级分类）",
 			value: ""
-		}, ...(_.value?.categories || []).filter((e) => !e.parent_id && e.id !== R.id).map((e) => ({
+		}, ...(_.value?.categories || []).filter((e) => !e.parent_id && e.id !== z.id).map((e) => ({
 			label: e.name + (e.is_enabled ? "" : "（已停用）"),
 			value: e.id
 		}))]), Le = T.loadMetadata;
-		return le(() => {
+		return ce(() => {
 			Oe?.abort();
-		}), (e, t) => (k(), x("div", Sn, [
-			w(N(ee), O(N(se), {
+		}), (e, t) => (A(), x("div", Sn, [
+			w(P(ee), O(P(k), {
 				"auto-refreshable": !1,
 				columns: E,
 				"row-key": "id",
@@ -5554,39 +5559,39 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				"columns-configurable": "",
 				"show-cell-title": "",
 				"aria-label": `${Dn}管理`,
-				data: N(fe)
+				data: P(de)
 			}), {
-				"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-				"toolbar-actions": z(() => [f("add") ? (k(), y(N(p), {
+				"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+				"toolbar-actions": B(() => [f("add") ? (A(), y(P(p), {
 					key: 0,
 					variant: "primary",
 					size: "sm",
 					onClick: t[0] ||= (e) => ke()
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "plus",
 						size: 14
 					})]),
-					default: z(() => [C("新增" + M(Dn))]),
+					default: B(() => [C("新增" + N(Dn))]),
 					_: 1
-				})) : b("", !0), w(N(p), {
+				})) : b("", !0), w(P(p), {
 					size: "sm",
-					disabled: !N(P).children.size,
-					onClick: N(me)
+					disabled: !P(F).children.size,
+					onClick: P(pe)
 				}, {
-					icon: z(() => [w(N(g), {
-						name: N(F) ? "chevron-up" : "chevron-down",
+					icon: B(() => [w(P(g), {
+						name: P(I) ? "chevron-up" : "chevron-down",
 						size: 14
 					}, null, 8, ["name"])]),
-					default: z(() => [C(" " + M(N(F) ? "全部收起" : "全部展开"), 1)]),
+					default: B(() => [C(" " + N(P(I) ? "全部收起" : "全部展开"), 1)]),
 					_: 1
 				}, 8, ["disabled", "onClick"])]),
-				"cell-name": z(({ row: e }) => [w(K, {
+				"cell-name": B(({ row: e }) => [w(q, {
 					name: e.name,
 					child: e.parent_id != null,
-					branch: N(P).children.has(e.id),
-					expanded: N(pe).has(e.id),
-					onToggle: (t) => N(I)(e.id)
+					branch: P(F).children.has(e.id),
+					expanded: P(fe).has(e.id),
+					onToggle: (t) => P(L)(e.id)
 				}, null, 8, [
 					"name",
 					"child",
@@ -5594,22 +5599,22 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 					"expanded",
 					"onToggle"
 				])]),
-				"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+				"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 					size: "sm",
 					effect: "soft",
 					type: e.is_enabled ? "success" : "danger"
 				}, {
-					default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+					default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
-				"cell-actions": z(({ row: e }) => [w(N(p), {
+				"cell-actions": B(({ row: e }) => [w(P(p), {
 					size: "sm",
 					"icon-only": "",
 					title: f("edit") ? `编辑${Dn}` : `${Dn}详情`,
 					"aria-label": f("edit") ? `编辑${Dn}` : `${Dn}详情`,
 					onClick: (t) => ke(e.id)
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: f("edit") ? "square-pen" : "panel-right-open",
 						size: 15
 					}, null, 8, ["name"])]),
@@ -5621,76 +5626,76 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				])]),
 				_: 1
 			}, 16, ["aria-label", "data"]),
-			w(N(u), {
-				modelValue: U.value,
-				"onUpdate:modelValue": t[7] ||= (e) => U.value = e,
-				title: `${R.id ? "编辑" : "新增"}公告${Dn}`,
+			w(P(u), {
+				modelValue: W.value,
+				"onUpdate:modelValue": t[7] ||= (e) => W.value = e,
+				title: `${z.id ? "编辑" : "新增"}公告${Dn}`,
 				width: "680px",
 				subtitle: "公告分类用于前端导航与内容归档，最多支持两级",
 				"close-on-click-modal": !1,
 				"before-close": Ae
 			}, {
-				footer: z(() => [
-					R.id && f("delete") ? (k(), y(N(p), {
+				footer: B(() => [
+					z.id && f("delete") ? (A(), y(P(p), {
 						key: 0,
 						variant: "danger",
-						disabled: W.value || we.value || $.value,
+						disabled: G.value || we.value || $.value,
 						onClick: Pe
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "trash-2",
 							size: 14
 						})]),
-						default: z(() => [t[13] ||= C("删除分类", -1)]),
+						default: B(() => [t[13] ||= C("删除分类", -1)]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						disabled: $.value,
 						onClick: je
 					}, {
-						default: z(() => [...t[14] ||= [C("取消", -1)]]),
+						default: B(() => [...t[14] ||= [C("取消", -1)]]),
 						_: 1
 					}, 8, ["disabled"]),
-					Ee.value ? b("", !0) : (k(), y(N(p), {
+					Ee.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						variant: "primary",
-						loading: G.value,
-						disabled: W.value || we.value || X.value || N(he) || !!N(V),
+						loading: K.value,
+						disabled: G.value || we.value || Z.value || P(me) || !!P(H),
 						onClick: Ne
 					}, {
-						default: z(() => [C("保存" + M(Dn))]),
+						default: B(() => [C("保存" + N(Dn))]),
 						_: 1
 					}, 8, ["loading", "disabled"]))
 				]),
-				default: z(() => [S("div", {
+				default: B(() => [S("div", {
 					class: "taxonomy-editor",
-					"aria-busy": W.value
+					"aria-busy": G.value
 				}, [
-					W.value ? (k(), x("div", wn, [w(N(g), {
+					G.value ? (A(), x("div", wn, [w(P(g), {
 						name: "loader-circle",
 						class: "announcement-spin",
 						size: 24
-					}), S("span", null, "正在读取" + M(Dn) + "...")])) : b("", !0),
-					Te.value ? (k(), y(N(n), {
+					}), S("span", null, "正在读取" + N(Dn) + "...")])) : b("", !0),
+					Te.value ? (A(), y(P(n), {
 						key: 1,
 						type: "error",
 						closable: !1,
 						description: Te.value
 					}, null, 8, ["description"])) : b("", !0),
-					!W.value && !we.value ? (k(), y(N(l), {
+					!G.value && !we.value ? (A(), y(P(l), {
 						key: 2,
-						model: R,
+						model: z,
 						"label-position": "top",
-						onSubmit: ge(Ne, ["prevent"])
+						onSubmit: he(Ne, ["prevent"])
 					}, {
-						default: z(() => [
-							!R.id && N(B).enabled ? (k(), y(ve, {
+						default: B(() => [
+							!z.id && P(V).enabled ? (A(), y(_e, {
 								key: 0,
-								modelValue: R.target_space_ids,
-								"onUpdate:modelValue": [t[1] ||= (e) => R.target_space_ids = e, N(B).update],
+								modelValue: z.target_space_ids,
+								"onUpdate:modelValue": [t[1] ||= (e) => z.target_space_ids = e, P(V).update],
 								options: _.value?.cms_create_targets,
 								disabled: $.value || Ee.value,
-								error: N(V)
+								error: P(H)
 							}, null, 8, [
 								"modelValue",
 								"options",
@@ -5698,23 +5703,23 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 								"error",
 								"onUpdate:modelValue"
 							])) : b("", !0),
-							R.id ? (k(), y(N(o), {
+							z.id ? (A(), y(P(o), {
 								key: 1,
 								label: "分类ID"
 							}, {
-								default: z(() => [w(N(m), {
-									"model-value": R.code,
+								default: B(() => [w(P(m), {
+									"model-value": z.code,
 									disabled: ""
 								}, null, 8, ["model-value"])]),
 								_: 1
 							})) : b("", !0),
-							w(N(o), {
+							w(P(o), {
 								label: `${Dn}名称`,
 								required: ""
 							}, {
-								default: z(() => [w(N(m), {
-									modelValue: R.name,
-									"onUpdate:modelValue": t[2] ||= (e) => R.name = e,
+								default: B(() => [w(P(m), {
+									modelValue: z.name,
+									"onUpdate:modelValue": t[2] ||= (e) => z.name = e,
 									maxlength: 120,
 									disabled: Ee.value || $.value,
 									"aria-label": `${Dn}名称`
@@ -5725,10 +5730,10 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 								])]),
 								_: 1
 							}, 8, ["label"]),
-							w(N(o), { label: "父分类" }, {
-								default: z(() => [S("div", Tn, [w(N(re), {
-									modelValue: R.parent_id,
-									"onUpdate:modelValue": t[3] ||= (e) => R.parent_id = e,
+							w(P(o), { label: "父分类" }, {
+								default: B(() => [S("div", Tn, [w(P(re), {
+									modelValue: z.parent_id,
+									"onUpdate:modelValue": t[3] ||= (e) => z.parent_id = e,
 									options: Ie.value,
 									disabled: Ee.value || $.value,
 									"aria-label": "父分类"
@@ -5739,13 +5744,13 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 								]), t[12] ||= S("p", { class: "announcement-hint" }, " 选择“无”创建一级分类；一级分类数量包含其子分类公告。 ", -1)])]),
 								_: 1
 							}),
-							R.parent_id ? b("", !0) : (k(), y(N(o), {
+							z.parent_id ? b("", !0) : (A(), y(P(o), {
 								key: 2,
 								label: "分类图片"
 							}, {
-								default: z(() => [w(Nt, {
-									modelValue: R.image_media_id,
-									"onUpdate:modelValue": t[4] ||= (e) => R.image_media_id = e,
+								default: B(() => [w(Nt, {
+									modelValue: z.image_media_id,
+									"onUpdate:modelValue": t[4] ||= (e) => z.image_media_id = e,
 									options: _.value?.category_image_presets || [],
 									"group-name": "announcement-category-image",
 									disabled: Ee.value || $.value
@@ -5756,13 +5761,13 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 								])]),
 								_: 1
 							})),
-							S("div", En, [w(N(o), {
+							S("div", En, [w(P(o), {
 								label: "前端排序",
 								required: ""
 							}, {
-								default: z(() => [w(N(ne), {
-									modelValue: R.sort_order,
-									"onUpdate:modelValue": t[5] ||= (e) => R.sort_order = e,
+								default: B(() => [w(P(ne), {
+									modelValue: z.sort_order,
+									"onUpdate:modelValue": t[5] ||= (e) => z.sort_order = e,
 									min: 0,
 									max: 2147483647,
 									precision: 0,
@@ -5770,10 +5775,10 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 									"aria-label": "前端排序"
 								}, null, 8, ["modelValue", "disabled"])]),
 								_: 1
-							}), w(N(o), { label: "启用状态" }, {
-								default: z(() => [w(Se, {
-									modelValue: R.is_enabled,
-									"onUpdate:modelValue": t[6] ||= (e) => R.is_enabled = e,
+							}), w(P(o), { label: "启用状态" }, {
+								default: B(() => [w(Se, {
+									modelValue: z.is_enabled,
+									"onUpdate:modelValue": t[6] ||= (e) => z.is_enabled = e,
 									disabled: Ee.value || $.value,
 									label: "已启用",
 									"aria-label": "启用状态"
@@ -5786,29 +5791,29 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				], 8, Cn)]),
 				_: 1
 			}, 8, ["modelValue", "title"]),
-			w(N(u), {
-				modelValue: Z.value,
-				"onUpdate:modelValue": t[9] ||= (e) => Z.value = e,
+			w(P(u), {
+				modelValue: xe.value,
+				"onUpdate:modelValue": t[9] ||= (e) => xe.value = e,
 				title: "删除公告分类",
 				width: "420px",
 				"close-on-click-modal": !1,
-				"before-close": () => !X.value
+				"before-close": () => !Z.value
 			}, {
-				footer: z(() => [w(N(p), {
-					disabled: X.value,
-					onClick: t[8] ||= (e) => Z.value = !1
+				footer: B(() => [w(P(p), {
+					disabled: Z.value,
+					onClick: t[8] ||= (e) => xe.value = !1
 				}, {
-					default: z(() => [...t[15] ||= [C("取消", -1)]]),
+					default: B(() => [...t[15] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "danger",
-					loading: X.value,
+					loading: Z.value,
 					onClick: Fe
 				}, {
-					default: z(() => [...t[16] ||= [C("确认删除", -1)]]),
+					default: B(() => [...t[16] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [S("p", null, "确认删除分类“" + M(R.name) + "”？有关联公告或子分类的分类无法删除。", 1), Ce.value ? (k(), y(N(n), {
+				default: B(() => [S("p", null, "确认删除分类“" + N(z.name) + "”？有关联公告或子分类的分类无法删除。", 1), Ce.value ? (A(), y(P(n), {
 					key: 0,
 					type: "error",
 					closable: !1,
@@ -5816,20 +5821,20 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				}, null, 8, ["description"])) : b("", !0)]),
 				_: 1
 			}, 8, ["modelValue", "before-close"]),
-			w(N(u), {
+			w(P(u), {
 				modelValue: Q.value,
 				"onUpdate:modelValue": t[11] ||= (e) => Q.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: t[10] ||= (e) => Q.value = !1 }, {
-					default: z(() => [...t[17] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: t[10] ||= (e) => Q.value = !1 }, {
+					default: B(() => [...t[17] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Me
 				}, {
-					default: z(() => [...t[18] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...t[18] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -5863,22 +5868,22 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 	props: { articleId: {} },
 	emits: ["close", "saved"],
 	setup(t, { emit: r }) {
-		let { hasPermission: a } = H(), { announcementError: s, announcementCategoryLabel: c, deleteAnnouncement: ee, getAnnouncementDetail: te, getAnnouncementMetadata: ie, saveAnnouncement: ae, uploadAnnouncementCover: oe } = xn(), f = t, h = r, T = j(!0), E = j(!1), D = j(!1), O = j(""), se = j(!1), ce = j(!1), A = j(!1), fe = j(!1), pe = j(H().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), P = j(), F = j("draft"), I = v(() => a(["cms_announcement:publish"])), L = v(() => !a([`cms_announcement:${f.articleId ? "edit" : "add"}`]) || !I.value && F.value !== "draft"), R = v(() => a(["cms_announcement:delete"]) && (I.value || F.value === "draft"));
-		async function he() {
-			if (!(!R.value || E.value || T.value || D.value)) {
+		let { hasPermission: a } = U(), { announcementError: s, announcementCategoryLabel: c, deleteAnnouncement: ee, getAnnouncementDetail: te, getAnnouncementMetadata: ie, saveAnnouncement: ae, uploadAnnouncementCover: oe } = xn(), f = t, h = r, T = M(!0), E = M(!1), D = M(!1), O = M(""), k = M(!1), se = M(!1), j = M(!1), de = M(!1), fe = M(U().mode === "white_label" ? "当前站点内容" : "平台默认内容模板"), F = M(), I = M("draft"), L = v(() => a(["cms_announcement:publish"])), R = v(() => !a([`cms_announcement:${f.articleId ? "edit" : "add"}`]) || !L.value && I.value !== "draft"), z = v(() => a(["cms_announcement:delete"]) && (L.value || I.value === "draft"));
+		async function me() {
+			if (!(!z.value || E.value || T.value || D.value)) {
 				E.value = !0, O.value = "";
 				try {
-					await ee("articles", K.id, K.row_version), $ = JSON.stringify(K), d.success("公告已删除"), h("saved");
+					await ee("articles", q.id, q.row_version), $ = JSON.stringify(q), d.success("公告已删除"), h("saved");
 				} catch (e) {
-					O.value = s(e), fe.value = !1;
+					O.value = s(e), de.value = !1;
 				} finally {
 					E.value = !1;
 				}
 			}
 		}
-		let V = v(() => L.value || E.value), U = ye(ie, (e) => {
-			P.value = e, e.categories.some((e) => e.id === K.category_id && e.parent_id && e.effective_enabled) || (K.category_id = "");
-		}), { pending: W, failure: G } = U, K = de({
+		let H = v(() => R.value || E.value), W = ve(ie, (e) => {
+			F.value = e, e.categories.some((e) => e.id === q.category_id && e.parent_id && e.effective_enabled) || (q.category_id = "");
+		}), { pending: G, failure: K } = W, q = ue({
 			target_space_ids: [],
 			id: "",
 			row_version: "",
@@ -5894,14 +5899,14 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 			is_enabled: !0,
 			helpful_enabled: !0,
 			scheduled_local: ""
-		}), { editorRoot: q, seoInput: J, fieldRules: Y, fieldErrors: be, pendingCount: xe, saveError: X, validateSave: Z, setSaveFailure: Se, focusFirstError: Ce, focusSeoError: we } = Me(K, () => P.value?.categories || [], "announcement", se), Te = v(() => (P.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
-			label: c(P.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
+		}), { editorRoot: J, seoInput: Y, fieldRules: X, fieldErrors: ye, pendingCount: be, saveError: Z, validateSave: xe, setSaveFailure: Se, focusFirstError: Ce, focusSeoError: we } = Me(q, () => F.value?.categories || [], "announcement", k), Te = v(() => (F.value?.categories || []).filter((e) => e.parent_id != null).map((e) => ({
+			label: c(F.value, e.id) + (e.effective_enabled ? "" : " (已停用)"),
 			value: e.id,
 			disabled: !e.effective_enabled
-		}))), Q = v(() => P.value?.categories.find((e) => e.id === K.category_id && e.parent_id == null)), Ee = v({
-			get: () => Q.value ? "" : K.category_id,
+		}))), Q = v(() => F.value?.categories.find((e) => e.id === q.category_id && e.parent_id == null)), Ee = v({
+			get: () => Q.value ? "" : q.category_id,
 			set: (e) => {
-				K.category_id = e;
+				q.category_id = e;
 			}
 		}), $ = "", De;
 		function Oe(e) {
@@ -5910,21 +5915,21 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 			return Number.isNaN(t.getTime()) ? "" : `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}T${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
 		}
 		async function ke() {
-			U.reset(), De?.abort(), De = new AbortController();
+			W.reset(), De?.abort(), De = new AbortController();
 			let e = De;
 			T.value = !0, D.value = !1, O.value = "";
 			try {
-				if (P.value = await ie(e.signal, U.scope(!f.articleId)), f.articleId) {
+				if (F.value = await ie(e.signal, W.scope(!f.articleId)), f.articleId) {
 					let t = await te("articles", f.articleId, e.signal);
-					if (P.value = await ie(e.signal, { space_id: String(t.space_id) }), pe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
+					if (F.value = await ie(e.signal, { space_id: String(t.space_id) }), fe.value = String(t.cms_source_name || "—"), e.signal.aborted) return;
 					for (let e of [
 						"id",
 						"row_version",
 						"title",
 						"sort_order",
 						"is_enabled"
-					]) Object.assign(K, { [e]: t[e] });
-					K.category_id = t.category_id || "", K.helpful_enabled = t.helpful_enabled ?? !0;
+					]) Object.assign(q, { [e]: t[e] });
+					q.category_id = t.category_id || "", q.helpful_enabled = t.helpful_enabled ?? !0;
 					for (let e of [
 						"summary",
 						"body_html",
@@ -5932,46 +5937,46 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 						"cover_url",
 						"content_source",
 						"author_name"
-					]) K[e] = t[e] || "";
-					K.scheduled_local = t.publish_status === "scheduled" ? Oe(t.scheduled_at) : "", F.value = t.publish_status;
+					]) q[e] = t[e] || "";
+					q.scheduled_local = t.publish_status === "scheduled" ? Oe(t.scheduled_at) : "", I.value = t.publish_status;
 				}
-				$ = JSON.stringify(K);
+				$ = JSON.stringify(q);
 			} catch (t) {
 				e.signal.aborted || (O.value = s(t), D.value = !0);
 			} finally {
 				e.signal.aborted || (T.value = !1);
 			}
 		}
-		let Ae = () => !T.value && !D.value && $ !== JSON.stringify(K);
+		let Ae = () => !T.value && !D.value && $ !== JSON.stringify(q);
 		function je() {
-			Ae() ? ce.value = !0 : h("close");
+			Ae() ? se.value = !0 : h("close");
 		}
 		function Ne() {
-			F.value === "draft" ? Fe("draft") : A.value = !0;
+			I.value === "draft" ? Fe("draft") : j.value = !0;
 		}
 		function Pe() {
-			A.value = !1, Fe("draft");
+			j.value = !1, Fe("draft");
 		}
 		async function Fe(e) {
-			if (V.value || T.value || D.value || W.value || G.value || (O.value = "", !await Z(e))) return;
-			let t = K.scheduled_local ? new Date(K.scheduled_local) : null;
+			if (H.value || T.value || D.value || G.value || K.value || (O.value = "", !await xe(e))) return;
+			let t = q.scheduled_local ? new Date(q.scheduled_local) : null;
 			E.value = !0, O.value = "";
 			try {
 				await ae("articles", {
-					...K,
-					target_space_ids: !K.id && U.enabled ? K.target_space_ids : void 0,
-					id: K.id || void 0,
-					row_version: K.id ? K.row_version : void 0,
-					category_id: K.category_id || null,
+					...q,
+					target_space_ids: !q.id && W.enabled ? q.target_space_ids : void 0,
+					id: q.id || void 0,
+					row_version: q.id ? q.row_version : void 0,
+					category_id: q.category_id || null,
 					publish_status: e,
 					scheduled_at: e === "scheduled" ? t.toISOString() : null
-				}), $ = JSON.stringify(K), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "公告已发布"), h("saved");
+				}), $ = JSON.stringify(q), d.success(e === "draft" ? "草稿已保存" : e === "scheduled" ? "已安排定时发布" : "公告已发布"), h("saved");
 			} catch (e) {
 				Se(e);
 			} finally {
 				E.value = !1;
 			}
-			xe.value && await Ce();
+			be.value && await Ce();
 		}
 		function Ie(e) {
 			O.value = s(e);
@@ -5979,114 +5984,114 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 		let Le = (e) => {
 			Ae() && (e.preventDefault(), e.returnValue = "");
 		};
-		return _e(() => !E.value && (!Ae() || window.confirm("公告有未保存的修改，确定离开？"))), ue(() => {
+		return ge(() => !E.value && (!Ae() || window.confirm("公告有未保存的修改，确定离开？"))), le(() => {
 			ke(), window.addEventListener("beforeunload", Le);
-		}), le(() => {
+		}), ce(() => {
 			De?.abort(), window.removeEventListener("beforeunload", Le);
-		}), (r, a) => (k(), x("section", {
+		}), (r, a) => (A(), x("section", {
 			ref_key: "editorRoot",
-			ref: q,
+			ref: J,
 			class: "article-editor",
 			"aria-busy": T.value || E.value
 		}, [
 			S("header", An, [
-				w(N(p), {
+				w(P(p), {
 					"icon-only": "",
 					title: "返回公告列表",
 					"aria-label": "返回公告列表",
 					disabled: E.value,
 					onClick: je
 				}, {
-					default: z(() => [w(N(g), {
+					default: B(() => [w(P(g), {
 						name: "arrow-left",
 						size: 16
 					})]),
 					_: 1
 				}, 8, ["disabled"]),
-				S("div", jn, [S("h2", null, M(t.articleId ? "编辑公告" : "新增公告"), 1), S("span", null, M(P.value?.source_locale || "zh-CN") + " · " + M(pe.value), 1)]),
+				S("div", jn, [S("h2", null, N(t.articleId ? "编辑公告" : "新增公告"), 1), S("span", null, N(F.value?.source_locale || "zh-CN") + " · " + N(fe.value), 1)]),
 				S("div", Mn, [
-					t.articleId && R.value ? (k(), y(N(p), {
+					t.articleId && z.value ? (A(), y(P(p), {
 						key: 0,
 						size: "sm",
 						disabled: T.value || D.value || E.value,
-						onClick: a[0] ||= (e) => fe.value = !0
+						onClick: a[0] ||= (e) => de.value = !0
 					}, {
-						default: z(() => [...a[27] ||= [C("删除公告", -1)]]),
+						default: B(() => [...a[27] ||= [C("删除公告", -1)]]),
 						_: 1
 					}, 8, ["disabled"])) : b("", !0),
-					w(N(p), {
+					w(P(p), {
 						size: "sm",
 						disabled: T.value || D.value,
-						onClick: a[1] ||= (e) => se.value = !0
+						onClick: a[1] ||= (e) => k.value = !0
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "search",
 							size: 14
 						})]),
-						default: z(() => [a[28] ||= C("SEO 设置", -1)]),
+						default: B(() => [a[28] ||= C("SEO 设置", -1)]),
 						_: 1
 					}, 8, ["disabled"]),
-					L.value ? b("", !0) : (k(), y(N(p), {
+					R.value ? b("", !0) : (A(), y(P(p), {
 						key: 1,
 						size: "sm",
-						disabled: T.value || D.value || E.value || N(W) || !!N(G),
+						disabled: T.value || D.value || E.value || P(G) || !!P(K),
 						onClick: Ne
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "save",
 							size: 14
 						})]),
-						default: z(() => [a[29] ||= C("保存草稿", -1)]),
+						default: B(() => [a[29] ||= C("保存草稿", -1)]),
 						_: 1
 					}, 8, ["disabled"])),
-					N(X) ? (k(), x("span", Nn, M(N(X)), 1)) : b("", !0),
-					!L.value && N(xe) ? (k(), x("span", Pn, "还有 " + M(N(xe)) + " 项待完善", 1)) : b("", !0),
-					!L.value && I.value ? (k(), y(N(p), {
+					P(Z) ? (A(), x("span", Nn, N(P(Z)), 1)) : b("", !0),
+					!R.value && P(be) ? (A(), x("span", Pn, "还有 " + N(P(be)) + " 项待完善", 1)) : b("", !0),
+					!R.value && L.value ? (A(), y(P(p), {
 						key: 4,
 						variant: "primary",
 						size: "sm",
-						disabled: T.value || D.value || N(W) || !!N(G),
+						disabled: T.value || D.value || P(G) || !!P(K),
 						loading: E.value,
-						onClick: a[2] ||= (e) => Fe(K.scheduled_local ? "scheduled" : "published")
+						onClick: a[2] ||= (e) => Fe(q.scheduled_local ? "scheduled" : "published")
 					}, {
-						icon: z(() => [w(N(g), {
+						icon: B(() => [w(P(g), {
 							name: "arrow-up-to-line",
 							size: 14
 						})]),
-						default: z(() => [C(M(K.scheduled_local ? "定时发布" : "发布"), 1)]),
+						default: B(() => [C(N(q.scheduled_local ? "定时发布" : "发布"), 1)]),
 						_: 1
 					}, 8, ["disabled", "loading"])) : b("", !0)
 				])
 			]),
-			T.value ? (k(), x("div", Fn, [w(N(g), {
+			T.value ? (A(), x("div", Fn, [w(P(g), {
 				name: "loader-circle",
 				class: "announcement-spin",
 				size: 28
-			}), a[30] ||= S("span", null, "正在读取公告资料...", -1)])) : D.value ? (k(), x("div", In, [w(N(n), {
+			}), a[30] ||= S("span", null, "正在读取公告资料...", -1)])) : D.value ? (A(), x("div", In, [w(P(n), {
 				type: "error",
 				description: O.value,
 				closable: !1
-			}, null, 8, ["description"]), w(N(p), { onClick: ke }, {
-				default: z(() => [...a[31] ||= [C("重新加载", -1)]]),
+			}, null, 8, ["description"]), w(P(p), { onClick: ke }, {
+				default: B(() => [...a[31] ||= [C("重新加载", -1)]]),
 				_: 1
-			})])) : (k(), x(_, { key: 2 }, [O.value ? (k(), x("div", Ln, [w(N(n), {
+			})])) : (A(), x(_, { key: 2 }, [O.value ? (A(), x("div", Ln, [w(P(n), {
 				type: "error",
 				description: O.value,
 				closable: !1
-			}, null, 8, ["description"])])) : b("", !0), S("div", Rn, [S("aside", zn, [w(N(l), {
-				model: K,
-				rules: N(Y),
+			}, null, 8, ["description"])])) : b("", !0), S("div", Rn, [S("aside", zn, [w(P(l), {
+				model: q,
+				rules: P(X),
 				"label-position": "top",
-				onSubmit: a[11] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[11] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					!f.articleId && N(U).enabled ? (k(), y(ve, {
+				default: B(() => [
+					!f.articleId && P(W).enabled ? (A(), y(_e, {
 						key: 0,
-						modelValue: K.target_space_ids,
-						"onUpdate:modelValue": [a[3] ||= (e) => K.target_space_ids = e, N(U).update],
-						options: P.value?.cms_create_targets,
-						disabled: V.value,
-						error: N(G)
+						modelValue: q.target_space_ids,
+						"onUpdate:modelValue": [a[3] ||= (e) => q.target_space_ids = e, P(W).update],
+						options: F.value?.cms_create_targets,
+						disabled: H.value,
+						error: P(K)
 					}, null, 8, [
 						"modelValue",
 						"options",
@@ -6094,19 +6099,19 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 						"error",
 						"onUpdate:modelValue"
 					])) : b("", !0),
-					w(N(o), {
+					w(P(o), {
 						label: "公告分类",
 						prop: "category_id",
-						error: N(be).category_id,
+						error: P(ye).category_id,
 						required: ""
 					}, {
-						default: z(() => [w(N(re), {
+						default: B(() => [w(P(re), {
 							modelValue: Ee.value,
 							"onUpdate:modelValue": a[4] ||= (e) => Ee.value = e,
 							options: Te.value,
 							placeholder: Q.value ? "原分类：" + Q.value.name + "（一级）" : "请选择二级分类",
 							clearable: "",
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "公告分类"
 						}, null, 8, [
 							"modelValue",
@@ -6117,89 +6122,89 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 						_: 1
 					}, 8, ["error"]),
 					a[32] ||= S("h3", null, "公告设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "内容来源",
 						prop: "content_source",
-						error: N(be).content_source
+						error: P(ye).content_source
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: K.content_source,
-							"onUpdate:modelValue": a[5] ||= (e) => K.content_source = e,
+						default: B(() => [w(P(m), {
+							modelValue: q.content_source,
+							"onUpdate:modelValue": a[5] ||= (e) => q.content_source = e,
 							maxlength: 160,
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "内容来源"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "作者署名",
 						prop: "author_name",
-						error: N(be).author_name
+						error: P(ye).author_name
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: K.author_name,
-							"onUpdate:modelValue": a[6] ||= (e) => K.author_name = e,
+						default: B(() => [w(P(m), {
+							modelValue: q.author_name,
+							"onUpdate:modelValue": a[6] ||= (e) => q.author_name = e,
 							maxlength: 120,
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "作者署名"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "前端排序",
 						prop: "sort_order",
-						error: N(be).sort_order
+						error: P(ye).sort_order
 					}, {
-						default: z(() => [w(N(ne), {
-							modelValue: K.sort_order,
-							"onUpdate:modelValue": a[7] ||= (e) => K.sort_order = e,
+						default: B(() => [w(P(ne), {
+							modelValue: q.sort_order,
+							"onUpdate:modelValue": a[7] ||= (e) => q.sort_order = e,
 							min: 0,
 							max: 2147483647,
 							precision: 0,
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "前端排序"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
 					a[33] ||= S("h3", null, "发布设置", -1),
-					w(N(o), {
+					w(P(o), {
 						label: "允许有帮助评价",
 						prop: "helpful_enabled",
-						error: N(be).helpful_enabled
+						error: P(ye).helpful_enabled
 					}, {
-						default: z(() => [w(It, {
-							modelValue: K.helpful_enabled,
-							"onUpdate:modelValue": a[8] ||= (e) => K.helpful_enabled = e,
-							disabled: V.value,
+						default: B(() => [w(It, {
+							modelValue: q.helpful_enabled,
+							"onUpdate:modelValue": a[8] ||= (e) => q.helpful_enabled = e,
+							disabled: H.value,
 							label: "允许评价",
 							"aria-label": "允许有帮助评价"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "启用状态",
 						prop: "is_enabled",
-						error: N(be).is_enabled
+						error: P(ye).is_enabled
 					}, {
-						default: z(() => [w(It, {
-							modelValue: K.is_enabled,
-							"onUpdate:modelValue": a[9] ||= (e) => K.is_enabled = e,
-							disabled: V.value,
+						default: B(() => [w(It, {
+							modelValue: q.is_enabled,
+							"onUpdate:modelValue": a[9] ||= (e) => q.is_enabled = e,
+							disabled: H.value,
 							label: "已启用",
 							"aria-label": "启用状态"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "计划发布时间（本地时区）",
 						prop: "scheduled_local",
-						error: N(be).scheduled_local
+						error: P(ye).scheduled_local
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: K.scheduled_local,
-							"onUpdate:modelValue": a[10] ||= (e) => K.scheduled_local = e,
+						default: B(() => [w(P(m), {
+							modelValue: q.scheduled_local,
+							"onUpdate:modelValue": a[10] ||= (e) => q.scheduled_local = e,
 							type: "datetime-local",
-							disabled: V.value || !I.value,
+							disabled: H.value || !L.value,
 							"aria-label": "计划发布时间"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
@@ -6207,63 +6212,63 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 					a[34] ||= S("p", { class: "article-editor__hint" }, " 不填时间则立即发布。源语言正文修改后，已有对应翻译将标记为待更新。 ", -1)
 				]),
 				_: 1
-			}, 8, ["model", "rules"])]), S("main", Bn, [w(N(l), {
-				model: K,
-				rules: N(Y),
+			}, 8, ["model", "rules"])]), S("main", Bn, [w(P(l), {
+				model: q,
+				rules: P(X),
 				"label-position": "top",
-				onSubmit: a[15] ||= ge(() => {}, ["prevent"])
+				onSubmit: a[15] ||= he(() => {}, ["prevent"])
 			}, {
-				default: z(() => [
-					w(N(o), {
+				default: B(() => [
+					w(P(o), {
 						label: "标题",
 						prop: "title",
-						error: N(be).title,
+						error: P(ye).title,
 						required: ""
 					}, {
-						default: z(() => [w(N(m), {
-							modelValue: K.title,
-							"onUpdate:modelValue": a[12] ||= (e) => K.title = e,
+						default: B(() => [w(P(m), {
+							modelValue: q.title,
+							"onUpdate:modelValue": a[12] ||= (e) => q.title = e,
 							maxlength: 255,
-							disabled: V.value,
+							disabled: H.value,
 							placeholder: "输入公告标题",
 							"aria-label": "公告标题"
 						}, null, 8, ["modelValue", "disabled"])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "摘要",
 						prop: "summary",
-						error: N(be).summary
+						error: P(ye).summary
 					}, {
-						default: z(() => [B(S("textarea", {
-							"onUpdate:modelValue": a[13] ||= (e) => K.summary = e,
-							"aria-invalid": !!N(be).summary,
+						default: B(() => [V(S("textarea", {
+							"onUpdate:modelValue": a[13] ||= (e) => q.summary = e,
+							"aria-invalid": !!P(ye).summary,
 							class: "article-editor__textarea",
 							rows: 3,
 							maxlength: 1e4,
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "公告摘要"
-						}, null, 8, Vn), [[me, K.summary]])]),
+						}, null, 8, Vn), [[pe, q.summary]])]),
 						_: 1
 					}, 8, ["error"]),
-					w(N(o), {
+					w(P(o), {
 						label: "正文",
 						prop: "body_html",
-						error: N(be).body_html
+						error: P(ye).body_html
 					}, {
-						default: z(() => [w(N(i), {
-							modelValue: K.body_html,
-							"onUpdate:modelValue": a[14] ||= (e) => K.body_html = e,
-							readonly: L.value,
+						default: B(() => [w(P(i), {
+							modelValue: q.body_html,
+							"onUpdate:modelValue": a[14] ||= (e) => q.body_html = e,
+							readonly: R.value,
 							disabled: E.value,
 							"min-height": 420,
 							"max-height": 760,
 							"aria-label": "公告正文"
 						}, {
-							"image-upload": z(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
+							"image-upload": B(({ url: t, setUrl: n, setBusy: r }) => [w(e, {
 								label: "正文图片",
 								"model-value": t,
-								upload: N(oe),
+								upload: P(oe),
 								"onUpdate:modelValue": n,
 								onBusyChange: r,
 								onError: Ie
@@ -6284,78 +6289,78 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				]),
 				_: 1
 			}, 8, ["model", "rules"])])])], 64)),
-			w(N(u), {
-				modelValue: se.value,
-				"onUpdate:modelValue": a[19] ||= (e) => se.value = e,
+			w(P(u), {
+				modelValue: k.value,
+				"onUpdate:modelValue": a[19] ||= (e) => k.value = e,
 				title: "SEO 设置",
 				width: "540px",
 				"close-on-click-modal": !1
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					variant: "primary",
-					onClick: a[18] ||= (e) => se.value = !1
+					onClick: a[18] ||= (e) => k.value = !1
 				}, {
-					default: z(() => [...a[35] ||= [C("确定", -1)]]),
+					default: B(() => [...a[35] ||= [C("确定", -1)]]),
 					_: 1
 				})]),
-				default: z(() => [w(N(l), {
-					model: K,
-					rules: N(Y),
+				default: B(() => [w(P(l), {
+					model: q,
+					rules: P(X),
 					"label-position": "top",
-					onSubmit: a[17] ||= ge(() => {}, ["prevent"])
+					onSubmit: a[17] ||= he(() => {}, ["prevent"])
 				}, {
-					default: z(() => [w(N(o), {
+					default: B(() => [w(P(o), {
 						label: "SEO 描述",
 						prop: "seo_description",
-						error: N(be).seo_description
+						error: P(ye).seo_description
 					}, {
-						default: z(() => [B(S("textarea", {
+						default: B(() => [V(S("textarea", {
 							ref_key: "seoInput",
-							ref: J,
-							"onUpdate:modelValue": a[16] ||= (e) => K.seo_description = e,
-							"aria-invalid": !!N(be).seo_description,
+							ref: Y,
+							"onUpdate:modelValue": a[16] ||= (e) => q.seo_description = e,
+							"aria-invalid": !!P(ye).seo_description,
 							class: "article-editor__textarea",
 							rows: 5,
 							maxlength: 2e3,
-							disabled: V.value,
+							disabled: H.value,
 							"aria-label": "SEO 描述"
-						}, null, 8, Hn), [[me, K.seo_description]])]),
+						}, null, 8, Hn), [[pe, q.seo_description]])]),
 						_: 1
 					}, 8, ["error"])]),
 					_: 1
 				}, 8, ["model", "rules"])]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: fe.value,
-				"onUpdate:modelValue": a[21] ||= (e) => fe.value = e,
+			w(P(u), {
+				modelValue: de.value,
+				"onUpdate:modelValue": a[21] ||= (e) => de.value = e,
 				title: "确认删除",
-				subtitle: `操作对象：${K.title || "未命名公告"}`,
+				subtitle: `操作对象：${q.title || "未命名公告"}`,
 				width: "460px",
 				"panel-class": "announcement-delete-dialog",
 				"close-on-click-modal": !1,
 				"before-close": () => !E.value
 			}, {
-				"header-actions": z(() => [S("span", Un, [w(N(g), {
+				"header-actions": B(() => [S("span", Un, [w(P(g), {
 					name: "shield-alert",
 					size: 18,
 					color: "var(--mm-color-danger)"
 				})])]),
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					disabled: E.value,
-					onClick: a[20] ||= (e) => fe.value = !1
+					onClick: a[20] ||= (e) => de.value = !1
 				}, {
-					default: z(() => [...a[36] ||= [C("取消", -1)]]),
+					default: B(() => [...a[36] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "warning",
 					loading: E.value,
-					onClick: he
+					onClick: me
 				}, {
-					default: z(() => [...a[37] ||= [C("确认删除", -1)]]),
+					default: B(() => [...a[37] ||= [C("确认删除", -1)]]),
 					_: 1
 				}, 8, ["loading"])]),
-				default: z(() => [w(N(n), {
+				default: B(() => [w(P(n), {
 					class: "announcement-delete-dialog__notice",
 					type: "warning",
 					closable: !1,
@@ -6368,39 +6373,39 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				"subtitle",
 				"before-close"
 			]),
-			w(N(u), {
-				modelValue: ce.value,
-				"onUpdate:modelValue": a[24] ||= (e) => ce.value = e,
+			w(P(u), {
+				modelValue: se.value,
+				"onUpdate:modelValue": a[24] ||= (e) => se.value = e,
 				title: "放弃未保存的修改？",
 				width: "360px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[22] ||= (e) => ce.value = !1 }, {
-					default: z(() => [...a[38] ||= [C("继续编辑", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[22] ||= (e) => se.value = !1 }, {
+					default: B(() => [...a[38] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: a[23] ||= (e) => h("close")
 				}, {
-					default: z(() => [...a[39] ||= [C("放弃修改", -1)]]),
+					default: B(() => [...a[39] ||= [C("放弃修改", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, ["modelValue"]),
-			w(N(u), {
-				modelValue: A.value,
-				"onUpdate:modelValue": a[26] ||= (e) => A.value = e,
+			w(P(u), {
+				modelValue: j.value,
+				"onUpdate:modelValue": a[26] ||= (e) => j.value = e,
 				title: "将公告转为草稿？",
 				subtitle: "当前发布或定时发布状态将被取消。",
 				width: "420px"
 			}, {
-				footer: z(() => [w(N(p), { onClick: a[25] ||= (e) => A.value = !1 }, {
-					default: z(() => [...a[40] ||= [C("取消", -1)]]),
+				footer: B(() => [w(P(p), { onClick: a[25] ||= (e) => j.value = !1 }, {
+					default: B(() => [...a[40] ||= [C("取消", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					variant: "primary",
 					onClick: Pe
 				}, {
-					default: z(() => [...a[41] ||= [C("转为草稿", -1)]]),
+					default: B(() => [...a[41] ||= [C("转为草稿", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -6410,10 +6415,10 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 }), [["__scopeId", "data-v-84a74579"]]), Gn = { class: "announcement-articles" }, Kn = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { hasPermission: t } = H(), { formatDateTime: n } = H(), { announcementPublishStates: r, announcementCategoryLabel: i, getAnnouncementList: a, getAnnouncementMetadata: o } = xn(), s = j(!1), c = j(), l = (e) => t([`cms_announcement:${e}`]), u = j(), d = be(o, (e) => {
+		let { hasPermission: t } = U(), { formatDateTime: n } = U(), { announcementPublishStates: r, announcementCategoryLabel: i, getAnnouncementList: a, getAnnouncementMetadata: o } = xn(), s = M(!1), c = M(), l = (e) => t([`cms_announcement:${e}`]), u = M(), d = ye(o, (e) => {
 			u.value = e;
 		}), ne = [
-			...Y(),
+			...X(),
 			{
 				key: "code",
 				dataIndex: "code",
@@ -6565,12 +6570,12 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 		function h() {
 			s.value = !1, ae(), f();
 		}
-		return (e, t) => (k(), x("div", Gn, [s.value ? (k(), y(Wn, {
+		return (e, t) => (A(), x("div", Gn, [s.value ? (A(), y(Wn, {
 			key: 0,
 			"article-id": c.value,
 			onClose: t[0] ||= (e) => s.value = !1,
 			onSaved: h
-		}, null, 8, ["article-id"])) : b("", !0), B(w(N(ee), O(N(ie), {
+		}, null, 8, ["article-id"])) : b("", !0), V(w(P(ee), O(P(ie), {
 			"auto-refreshable": !1,
 			columns: ne,
 			"row-key": "id",
@@ -6584,45 +6589,45 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				100
 			]
 		}), {
-			"cell-cms_source_type": z(({ row: e }) => [w(xe, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
-			"toolbar-actions": z(() => [l("add") ? (k(), y(N(p), {
+			"cell-cms_source_type": B(({ row: e }) => [w(be, { "source-type": e.cms_source_type ?? null }, null, 8, ["source-type"])]),
+			"toolbar-actions": B(() => [l("add") ? (A(), y(P(p), {
 				key: 0,
 				variant: "primary",
 				size: "sm",
 				onClick: t[1] ||= (e) => m()
 			}, {
-				icon: z(() => [w(N(g), {
+				icon: B(() => [w(P(g), {
 					name: "plus",
 					size: 14
 				})]),
-				default: z(() => [t[2] ||= C("新增公告", -1)]),
+				default: B(() => [t[2] ||= C("新增公告", -1)]),
 				_: 1
 			})) : b("", !0)]),
-			"cell-publish_status": z(({ row: e }) => [w(N(oe), {
+			"cell-publish_status": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.publish_status === "published" ? "success" : "warning"
 			}, {
-				default: z(() => [C(M(N(r).find((t) => t.value === e.publish_status)?.label), 1)]),
+				default: B(() => [C(N(P(r).find((t) => t.value === e.publish_status)?.label), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-is_enabled": z(({ row: e }) => [w(N(oe), {
+			"cell-is_enabled": B(({ row: e }) => [w(P(oe), {
 				size: "sm",
 				effect: "soft",
 				type: e.is_enabled ? "success" : "danger"
 			}, {
-				default: z(() => [C(M(e.is_enabled ? "已启用" : "已停用"), 1)]),
+				default: B(() => [C(N(e.is_enabled ? "已启用" : "已停用"), 1)]),
 				_: 2
 			}, 1032, ["type"])]),
-			"cell-publish_time": z(({ row: e }) => [C(M(N(n)(e.published_at || e.scheduled_at)), 1)]),
-			"cell-actions": z(({ row: e }) => [w(N(p), {
+			"cell-publish_time": B(({ row: e }) => [C(N(P(n)(e.published_at || e.scheduled_at)), 1)]),
+			"cell-actions": B(({ row: e }) => [w(P(p), {
 				size: "sm",
 				"icon-only": "",
 				title: l("edit") ? "编辑公告" : "公告详情",
 				"aria-label": l("edit") ? "编辑公告" : "公告详情",
 				onClick: (t) => m(e.id)
 			}, {
-				default: z(() => [w(N(g), {
+				default: B(() => [w(P(g), {
 					name: l("edit") ? "square-pen" : "panel-right-open",
 					size: 15
 				}, null, 8, ["name"])]),
@@ -6633,13 +6638,13 @@ var Sn = { class: "announcement-categories" }, Cn = ["aria-busy"], wn = {
 				"onClick"
 			])]),
 			_: 1
-		}, 16), [[L, !s.value]])]));
+		}, 16), [[R, !s.value]])]));
 	}
 }), [["__scopeId", "data-v-49e169a2"]]);
 //#endregion
 //#region src/cms/api/content/translations.ts
 function qn() {
-	let e = H().request, t = "/cms/translations";
+	let e = U().request, t = "/cms/translations";
 	return {
 		getTranslationMetadata: (n, r) => e.get({
 			url: `${t}/metadata`,
@@ -6820,17 +6825,17 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 }, Yr = { class: "job-confirm" }, Xr = /*#__PURE__*/ h(/* @__PURE__ */ T({
 	__name: "index",
 	setup(e) {
-		let { cancelTranslationJob: i, createTranslationJob: l, getTranslationDetail: ee, getTranslationJob: te, getTranslationList: ne, getTranslationMetadata: ae, getTranslationSettings: f, saveTranslations: h, saveTranslationSettings: T, testTranslationConnection: E } = qn(), { hasPermission: D } = H(), O = j(), A = j(""), de = j("news:content"), pe = j([]), P = j(), F = j(""), I = j("title"), L = j(""), R = j(""), ge = j(1), V = j(0), U = j({}), ve = j(!1), ye = j(!1), W = j(!1), G = j(!1), K = j(""), q = j(""), J = j(), Y = j(null), be = j(!1), xe = j(!1), X = {
-			load: () => f(A.value, Ae.signal),
+		let { cancelTranslationJob: i, createTranslationJob: l, getTranslationDetail: ee, getTranslationJob: te, getTranslationList: ne, getTranslationMetadata: ae, getTranslationSettings: f, saveTranslations: h, saveTranslationSettings: T, testTranslationConnection: E } = qn(), { hasPermission: D } = U(), O = M(), j = M(""), ue = M("news:content"), fe = M([]), F = M(), I = M(""), L = M("title"), R = M(""), z = M(""), he = M(1), H = M(0), W = M({}), _e = M(!1), ve = M(!1), G = M(!1), K = M(!1), q = M(""), J = M(""), Y = M(), X = M(null), ye = M(!1), be = M(!1), Z = {
+			load: () => f(j.value, Ae.signal),
 			save: (e, t) => {
 				if (Le.value) throw Error("请先保存或放弃当前译文修改，再修改配置。");
 				return T(e, t);
 			},
 			testConnection: (e, t) => E(e.space_id, e.space_revision, t)
-		}, Z = j(!1), Se = j("field"), Ce = j([]), we = j(""), Te = j(!1), Q = j(!1), Ee, $, De, Oe, ke, Ae = new AbortController(), je, Me = "", Ne = v(() => D(["cms_translation:edit"])), Pe = v(() => D(["cms_translation:config"])), Fe = v(() => D(["cms_translation:translate"])), Ie = v(() => G.value || xe.value || Te.value), Le = v(() => Zn(P.value, U.value).length > 0), Re = v(() => Yn(O.value?.done || 0, O.value?.total || 0)), ze = v(() => ({
-			space_id: A.value,
-			module: de.value.split(":")[0],
-			kind: de.value.endsWith(":category") ? "category" : "content"
+		}, xe = M(!1), Se = M("field"), Ce = M([]), we = M(""), Te = M(!1), Q = M(!1), Ee, $, De, Oe, ke, Ae = new AbortController(), je, Me = "", Ne = v(() => D(["cms_translation:edit"])), Pe = v(() => D(["cms_translation:config"])), Fe = v(() => D(["cms_translation:translate"])), Ie = v(() => K.value || be.value || Te.value), Le = v(() => Zn(F.value, W.value).length > 0), Re = v(() => Yn(O.value?.done || 0, O.value?.total || 0)), ze = v(() => ({
+			space_id: j.value,
+			module: ue.value.split(":")[0],
+			kind: ue.value.endsWith(":category") ? "category" : "content"
 		})), Be = v(() => O.value?.spaces.map((e) => ({
 			label: e.label + (e.is_enabled ? "" : "（已停用）"),
 			value: e.id
@@ -6840,8 +6845,8 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 		}))), Ue = v(() => O.value?.locales.map((e) => ({
 			label: `${e.label} · ${e.code}`,
 			value: e.code
-		})) || []), We = v(() => He.value.filter((e) => Ze(String(e.value)))), Ge = v(() => O.value?.locales.find((e) => e.code === O.value?.source_locale)?.label || O.value?.source_locale || "简体中文"), Ke = v(() => P.value?.fields.find((e) => e.key === I.value)), qe = v(() => {
-			let e = O.value?.modules.find((e) => e.key === de.value);
+		})) || []), We = v(() => He.value.filter((e) => Ze(String(e.value)))), Ge = v(() => O.value?.locales.find((e) => e.code === O.value?.source_locale)?.label || O.value?.source_locale || "简体中文"), Ke = v(() => F.value?.fields.find((e) => e.key === L.value)), qe = v(() => {
+			let e = O.value?.modules.find((e) => e.key === ue.value);
 			return e?.kind === "category" ? `${O.value?.modules.find((t) => t.module === e.module && t.kind === "content")?.label || ""}分类` : e?.label || "新闻";
 		}), Je = v(() => {
 			let e = [];
@@ -6850,11 +6855,11 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				n ? n.push(t) : e.push([t]);
 			}
 			return e;
-		}), Ye = v(() => !!A.value && O.value?.space_enabled && !!O.value.target_locales.length && !er(Y.value) && !Ie.value && !Le.value && !ve.value && !ye.value), Xe = v(() => Y.value ? Yn([
+		}), Ye = v(() => !!j.value && O.value?.space_enabled && !!O.value.target_locales.length && !er(X.value) && !Ie.value && !Le.value && !_e.value && !ve.value), Xe = v(() => X.value ? Yn([
 			"succeeded",
 			"skipped",
 			"cancelled"
-		].reduce((e, t) => e + (Y.value?.counts[t] || 0), 0) + (er(Y.value) ? 0 : Y.value.counts.failed || 0), Y.value.total) : 0), Ze = (e) => O.value?.target_locales.includes(e) ?? !1, Qe = (e) => O.value?.locales.find((t) => t.code === e), $e = (e) => ({
+		].reduce((e, t) => e + (X.value?.counts[t] || 0), 0) + (er(X.value) ? 0 : X.value.counts.failed || 0), X.value.total) : 0), Ze = (e) => O.value?.target_locales.includes(e) ?? !1, Qe = (e) => O.value?.locales.find((t) => t.code === e), $e = (e) => ({
 			news: "file-text",
 			academy: "landmark",
 			help: "info",
@@ -6865,123 +6870,123 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 		}
 		function tt() {
 			let e = Ee;
-			Ee = void 0, Q.value = !1, U.value = P.value ? Qn(P.value) : {}, e?.();
+			Ee = void 0, Q.value = !1, W.value = F.value ? Qn(F.value) : {}, e?.();
 		}
 		function nt() {
 			Q.value = !1, Ee = void 0, ke?.(!1), ke = void 0;
 		}
 		function rt(e) {
-			e !== A.value && et(() => {
-				A.value = e, L.value = "", R.value = "", ge.value = 1, Y.value = null, ct();
+			e !== j.value && et(() => {
+				j.value = e, R.value = "", z.value = "", he.value = 1, X.value = null, ct();
 			});
 		}
 		function it(e) {
-			e.available && de.value !== e.key && et(() => {
-				de.value = e.key, L.value = "", R.value = "", ge.value = 1, ut();
+			e.available && ue.value !== e.key && et(() => {
+				ue.value = e.key, R.value = "", z.value = "", he.value = 1, ut();
 			});
 		}
 		function at(e) {
 			et(() => {
-				ge.value = e, ut();
+				he.value = e, ut();
 			});
 		}
 		function ot() {
 			et(() => {
-				R.value = L.value.trim(), ge.value = 1, ut();
+				z.value = R.value.trim(), he.value = 1, ut();
 			});
 		}
 		function st(e) {
-			e !== F.value && et(() => {
+			e !== I.value && et(() => {
 				dt(e);
 			});
 		}
 		async function ct() {
 			Oe?.abort();
 			let e = Oe = new AbortController();
-			ve.value = !0, K.value = "";
+			_e.value = !0, q.value = "";
 			try {
-				let t = await ae(A.value || void 0, e.signal);
+				let t = await ae(j.value || void 0, e.signal);
 				if (e.signal.aborted) return;
-				O.value = t, A.value = t.space_id || "", await ut(), vt();
+				O.value = t, j.value = t.space_id || "", await ut(), vt();
 			} catch (t) {
-				e.signal.aborted || (K.value = rr(t));
+				e.signal.aborted || (q.value = rr(t));
 			} finally {
-				e.signal.aborted || (ve.value = !1);
+				e.signal.aborted || (_e.value = !1);
 			}
 		}
 		async function lt() {
-			let e = A.value;
+			let e = j.value;
 			if (e) try {
 				let t = await ae(e, Ae.signal);
-				e === A.value && (O.value = t);
+				e === j.value && (O.value = t);
 			} catch {}
 		}
 		async function ut() {
 			$?.abort(), De?.abort();
 			let e = $ = new AbortController();
-			if (ye.value = !0, W.value = !1, P.value = void 0, F.value = "", U.value = {}, K.value = "", !A.value) {
-				pe.value = [], V.value = 0, ye.value = !1;
+			if (ve.value = !0, G.value = !1, F.value = void 0, I.value = "", W.value = {}, q.value = "", !j.value) {
+				fe.value = [], H.value = 0, ve.value = !1;
 				return;
 			}
 			let t = { ...ze.value };
 			try {
-				let n = await ne(t, R.value, ge.value, e.signal);
+				let n = await ne(t, z.value, he.value, e.signal);
 				if (e.signal.aborted) return;
-				pe.value = n.lists, V.value = n.count, pe.value[0] && await dt(pe.value[0].id);
+				fe.value = n.lists, H.value = n.count, fe.value[0] && await dt(fe.value[0].id);
 			} catch (t) {
-				e.signal.aborted || (pe.value = [], V.value = 0, K.value = rr(t));
+				e.signal.aborted || (fe.value = [], H.value = 0, q.value = rr(t));
 			} finally {
-				e.signal.aborted || (ye.value = !1);
+				e.signal.aborted || (ve.value = !1);
 			}
 		}
 		async function dt(e) {
 			De?.abort();
 			let t = De = new AbortController();
-			W.value = !0, F.value = e, P.value = void 0, U.value = {}, K.value = "";
+			G.value = !0, I.value = e, F.value = void 0, W.value = {}, q.value = "";
 			try {
 				let n = await ee({ ...ze.value }, e, t.signal);
 				if (t.signal.aborted) return;
-				P.value = n, U.value = Qn(n), n.fields.some((e) => e.key === I.value) || (I.value = n.fields[0]?.key || ""), J.value?.scrollTo({ top: 0 });
+				F.value = n, W.value = Qn(n), n.fields.some((e) => e.key === L.value) || (L.value = n.fields[0]?.key || ""), Y.value?.scrollTo({ top: 0 });
 			} catch (e) {
-				t.signal.aborted || (K.value = rr(e));
+				t.signal.aborted || (q.value = rr(e));
 			} finally {
-				t.signal.aborted || (W.value = !1);
+				t.signal.aborted || (G.value = !1);
 			}
 		}
 		async function ft() {
-			if (!P.value || !Ne.value || Ie.value) return;
-			let e = Zn(P.value, U.value);
+			if (!F.value || !Ne.value || Ie.value) return;
+			let e = Zn(F.value, W.value);
 			if (e.length) {
 				if (e.some((e) => !e.text.trim())) {
-					K.value = "译文不能为空；未翻译的语言请保持未填写。";
+					q.value = "译文不能为空；未翻译的语言请保持未填写。";
 					return;
 				}
-				G.value = !0, K.value = "";
+				K.value = !0, q.value = "";
 				try {
-					let t = await h({ ...ze.value }, P.value.id, e);
-					P.value = t, U.value = Qn(t);
-					let n = pe.value.findIndex((e) => e.id === t.id);
-					n >= 0 && (pe.value[n] = t), d.success("翻译已保存"), lt();
+					let t = await h({ ...ze.value }, F.value.id, e);
+					F.value = t, W.value = Qn(t);
+					let n = fe.value.findIndex((e) => e.id === t.id);
+					n >= 0 && (fe.value[n] = t), d.success("翻译已保存"), lt();
 				} catch (e) {
-					K.value = rr(e);
+					q.value = rr(e);
 				} finally {
-					G.value = !1;
+					K.value = !1;
 				}
 			}
 		}
 		async function pt(e) {
-			q.value = e, await se();
-			let t = J.value?.querySelector(`[data-locale="${e}"]`);
+			J.value = e, await k();
+			let t = Y.value?.querySelector(`[data-locale="${e}"]`);
 			t?.scrollIntoView({
 				block: "nearest",
 				behavior: "smooth"
 			}), t?.querySelector("textarea")?.focus();
 		}
 		function mt() {
-			Pe.value && A.value && !Le.value ? be.value = !0 : Le.value && d.warning("请先保存或放弃当前译文修改，再修改配置。");
+			Pe.value && j.value && !Le.value ? ye.value = !0 : Le.value && d.warning("请先保存或放弃当前译文修改，再修改配置。");
 		}
 		function ht(e) {
-			Se.value = e, Ce.value = [...O.value?.target_locales || []], we.value = "", Me = Jn(), Z.value = !0;
+			Se.value = e, Ce.value = [...O.value?.target_locales || []], we.value = "", Me = Jn(), xe.value = !0;
 		}
 		async function gt() {
 			if (!(!Ce.value.length || Te.value)) {
@@ -6991,11 +6996,11 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 						request_key: Me,
 						target_locales: Ce.value,
 						...Se.value === "field" ? {
-							id: F.value,
-							field_name: I.value
-						} : { keyword: R.value }
+							id: I.value,
+							field_name: L.value
+						} : { keyword: z.value }
 					});
-					Y.value = e.job, Z.value = !1, d.success("翻译任务已提交"), _t();
+					X.value = e.job, xe.value = !1, d.success("翻译任务已提交"), _t();
 				} catch (e) {
 					we.value = rr(e);
 				} finally {
@@ -7004,63 +7009,63 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 			}
 		}
 		function _t() {
-			clearTimeout(je), er(Y.value) && (je = setTimeout(() => {
+			clearTimeout(je), er(X.value) && (je = setTimeout(() => {
 				vt();
 			}, 3e3));
 		}
 		async function vt() {
-			let e = A.value;
+			let e = j.value;
 			if (!e || Ae.signal.aborted) return;
-			let t = er(Y.value);
+			let t = er(X.value);
 			try {
 				let n = await te(e, Ae.signal);
-				if (e !== A.value) return;
-				Y.value = n.job, t && !er(Y.value) && (await lt(), !Le.value && !Ie.value && F.value && await dt(F.value));
+				if (e !== j.value) return;
+				X.value = n.job, t && !er(X.value) && (await lt(), !Le.value && !Ie.value && I.value && await dt(I.value));
 			} catch {}
 			_t();
 		}
 		async function yt() {
-			if (Y.value) try {
-				let e = await i(A.value, Y.value.id);
-				Y.value = e.job, clearTimeout(je), lt();
+			if (X.value) try {
+				let e = await i(j.value, X.value.id);
+				X.value = e.job, clearTimeout(je), lt();
 			} catch (e) {
-				K.value = rr(e);
+				q.value = rr(e);
 			}
 		}
 		function bt(e) {
 			(Le.value || Ie.value) && (e.preventDefault(), e.returnValue = "");
 		}
-		return _e(() => !Le.value && !Ie.value || !Ie.value && new Promise((e) => {
+		return ge(() => !Le.value && !Ie.value || !Ie.value && new Promise((e) => {
 			ke?.(!1), ke = e, Ee = () => {
 				ke = void 0, e(!0);
 			}, Q.value = !0;
-		})), ue(() => {
+		})), le(() => {
 			window.addEventListener("beforeunload", bt), ct();
-		}), le(() => {
+		}), ce(() => {
 			ke?.(!1), Ae.abort(), $?.abort(), De?.abort(), Oe?.abort(), clearTimeout(je), window.removeEventListener("beforeunload", bt);
-		}), (e, i) => (k(), x("section", {
+		}), (e, i) => (A(), x("section", {
 			class: "translations-page",
 			"aria-label": "多语言翻译管理",
-			"aria-busy": ve.value
+			"aria-busy": _e.value
 		}, [
-			S("header", ar, [S("div", or, [S("span", sr, [w(N(g), {
+			S("header", ar, [S("div", or, [S("span", sr, [w(P(g), {
 				name: "globe",
 				size: 21
 			})]), S("div", null, [i[15] ||= S("h1", null, "语言翻译管理", -1), S("div", cr, [
-				S("strong", null, M(Re.value) + "%", 1),
-				w(N(c), {
+				S("strong", null, N(Re.value) + "%", 1),
+				w(P(c), {
 					percentage: Re.value,
 					"show-text": !1,
 					"stroke-width": 4,
 					"aria-label": "全部翻译完成度"
 				}, null, 8, ["percentage"]),
-				S("span", null, M(O.value?.done.toLocaleString() || 0) + " / " + M(O.value?.total.toLocaleString() || 0) + " 个目标字段", 1)
+				S("span", null, N(O.value?.done.toLocaleString() || 0) + " / " + N(O.value?.total.toLocaleString() || 0) + " 个目标字段", 1)
 			])])]), S("div", lr, [
-				w(N(re), {
-					"model-value": A.value,
+				w(P(re), {
+					"model-value": j.value,
 					options: Be.value,
 					size: "sm",
-					disabled: ve.value || Ie.value,
+					disabled: _e.value || Ie.value,
 					placeholder: "内容空间",
 					"aria-label": "内容空间",
 					"onUpdate:modelValue": i[0] ||= (e) => rt(String(e))
@@ -7069,159 +7074,159 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 					"options",
 					"disabled"
 				]),
-				S("span", ur, [i[16] ||= C("内容源语言 ", -1), S("b", null, M(Ge.value), 1)]),
-				Pe.value ? (k(), y(N(t), {
+				S("span", ur, [i[16] ||= C("内容源语言 ", -1), S("b", null, N(Ge.value), 1)]),
+				Pe.value ? (A(), y(P(t), {
 					key: 0,
-					disabled: !A.value || Ie.value,
+					disabled: !j.value || Ie.value,
 					onClick: mt
 				}, null, 8, ["disabled"])) : b("", !0),
-				Fe.value ? (k(), y(N(p), {
+				Fe.value ? (A(), y(P(p), {
 					key: 1,
 					size: "sm",
 					disabled: !Ye.value,
 					onClick: i[1] ||= (e) => ht("batch")
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "rocket",
 						size: 14
 					})]),
-					default: z(() => [i[17] ||= C("批量翻译", -1)]),
+					default: B(() => [i[17] ||= C("批量翻译", -1)]),
 					_: 1
 				}, 8, ["disabled"])) : b("", !0),
-				Fe.value ? (k(), y(N(p), {
+				Fe.value ? (A(), y(P(p), {
 					key: 2,
 					size: "sm",
-					disabled: !Ye.value || !P.value || !Ke.value?.translatable,
+					disabled: !Ye.value || !F.value || !Ke.value?.translatable,
 					onClick: i[2] ||= (e) => ht("field")
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "globe",
 						size: 14
 					})]),
-					default: z(() => [i[18] ||= C("翻译当前字段", -1)]),
+					default: B(() => [i[18] ||= C("翻译当前字段", -1)]),
 					_: 1
 				}, 8, ["disabled"])) : b("", !0),
-				Ne.value ? (k(), y(N(p), {
+				Ne.value ? (A(), y(P(p), {
 					key: 3,
 					size: "sm",
 					variant: "primary",
-					loading: G.value,
+					loading: K.value,
 					disabled: !Le.value || Ie.value || !O.value?.space_enabled,
 					onClick: ft
 				}, {
-					icon: z(() => [w(N(g), {
+					icon: B(() => [w(P(g), {
 						name: "save",
 						size: 14
 					})]),
-					default: z(() => [i[19] ||= C("保存翻译", -1)]),
+					default: B(() => [i[19] ||= C("保存翻译", -1)]),
 					_: 1
 				}, 8, ["loading", "disabled"])) : b("", !0)
 			])]),
-			K.value ? (k(), y(N(n), {
+			q.value ? (A(), y(P(n), {
 				key: 0,
 				type: "error",
 				closable: !0,
-				onClose: i[3] ||= (e) => K.value = ""
+				onClose: i[3] ||= (e) => q.value = ""
 			}, {
-				default: z(() => [C(M(K.value), 1)]),
+				default: B(() => [C(N(q.value), 1)]),
 				_: 1
 			})) : b("", !0),
-			O.value && !O.value.space_enabled && A.value ? (k(), y(N(n), {
+			O.value && !O.value.space_enabled && j.value ? (A(), y(P(n), {
 				key: 1,
 				type: "warning"
 			}, {
-				default: z(() => [...i[20] ||= [C("当前内容空间已停用，仅可查看翻译。", -1)]]),
+				default: B(() => [...i[20] ||= [C("当前内容空间已停用，仅可查看翻译。", -1)]]),
 				_: 1
 			})) : b("", !0),
-			O.value && !O.value.target_locales.length && A.value ? (k(), y(N(n), {
+			O.value && !O.value.target_locales.length && j.value ? (A(), y(P(n), {
 				key: 2,
 				type: "info"
 			}, {
-				default: z(() => [...i[21] ||= [C("尚未启用目标语言，请在“翻译配置”中选择语言后开始翻译。", -1)]]),
+				default: B(() => [...i[21] ||= [C("尚未启用目标语言，请在“翻译配置”中选择语言后开始翻译。", -1)]]),
 				_: 1
 			})) : b("", !0),
-			Y.value ? (k(), x("div", dr, [
-				w(N(g), {
-					name: N(er)(Y.value) ? "loader-circle" : "info",
+			X.value ? (A(), x("div", dr, [
+				w(P(g), {
+					name: P(er)(X.value) ? "loader-circle" : "info",
 					size: 15
 				}, null, 8, ["name"]),
-				S("strong", null, M(N(tr)[Y.value.status] || Y.value.status), 1),
-				S("span", null, "任务 #" + M(Y.value.id), 1),
-				w(N(c), {
+				S("strong", null, N(P(tr)[X.value.status] || X.value.status), 1),
+				S("span", null, "任务 #" + N(X.value.id), 1),
+				w(P(c), {
 					percentage: Xe.value,
 					"show-text": !1,
 					"stroke-width": 4
 				}, null, 8, ["percentage"]),
 				S("span", null, [
-					C(M(Y.value.counts.succeeded || 0) + " / " + M(Y.value.total) + " 已完成", 1),
-					Y.value.counts.failed ? (k(), x("span", fr, " · " + M(Y.value.counts.failed) + " 失败", 1)) : b("", !0),
-					Y.value.counts.skipped ? (k(), x("span", pr, " · " + M(Y.value.counts.skipped) + " 冲突跳过", 1)) : b("", !0)
+					C(N(X.value.counts.succeeded || 0) + " / " + N(X.value.total) + " 已完成", 1),
+					X.value.counts.failed ? (A(), x("span", fr, " · " + N(X.value.counts.failed) + " 失败", 1)) : b("", !0),
+					X.value.counts.skipped ? (A(), x("span", pr, " · " + N(X.value.counts.skipped) + " 冲突跳过", 1)) : b("", !0)
 				]),
-				N(er)(Y.value) && Fe.value ? (k(), y(N(p), {
+				P(er)(X.value) && Fe.value ? (A(), y(P(p), {
 					key: 0,
 					size: "sm",
 					variant: "text",
 					disabled: Ie.value,
 					onClick: yt
 				}, {
-					default: z(() => [...i[22] ||= [C("取消任务", -1)]]),
+					default: B(() => [...i[22] ||= [C("取消任务", -1)]]),
 					_: 1
-				}, 8, ["disabled"])) : (k(), y(N(p), {
+				}, 8, ["disabled"])) : (A(), y(P(p), {
 					key: 1,
 					size: "sm",
 					variant: "text",
-					onClick: i[4] ||= (e) => Y.value = null
+					onClick: i[4] ||= (e) => X.value = null
 				}, {
-					default: z(() => [...i[23] ||= [C("收起", -1)]]),
+					default: B(() => [...i[23] ||= [C("收起", -1)]]),
 					_: 1
 				})),
-				Y.value.errors.length ? (k(), x("span", {
+				X.value.errors.length ? (A(), x("span", {
 					key: 2,
 					class: "translation-job__error",
-					title: Y.value.errors.map((e) => `${e.target_locale}: ${e.error_code}`).join("；")
-				}, M(Y.value.errors[0].error_code) + "（可重新提交补翻）", 9, mr)) : b("", !0)
+					title: X.value.errors.map((e) => `${e.target_locale}: ${e.error_code}`).join("；")
+				}, N(X.value.errors[0].error_code) + "（可重新提交补翻）", 9, mr)) : b("", !0)
 			])) : b("", !0),
-			S("div", hr, [(k(!0), x(_, null, fe(Ve.value, (e) => (k(), x("button", {
+			S("div", hr, [(A(!0), x(_, null, de(Ve.value, (e) => (A(), x("button", {
 				key: e.code,
 				type: "button",
-				class: ce(["language-card", {
-					"is-active": q.value === e.code,
+				class: se(["language-card", {
+					"is-active": J.value === e.code,
 					"is-disabled": !Ze(e.code)
 				}]),
 				disabled: !Ze(e.code),
 				title: Ze(e.code) ? `${e.native}：${e.done} / ${e.total}` : "请在翻译配置中启用",
 				onClick: (t) => pt(e.code)
 			}, [
-				S("span", null, M(e.flag), 1),
-				S("span", null, M(e.label), 1),
-				S("strong", null, M(Ze(e.code) ? N(Yn)(e.done, e.total) + "%" : "未启用"), 1),
-				w(N(c), {
-					percentage: N(Yn)(e.done, e.total),
+				S("span", null, N(e.flag), 1),
+				S("span", null, N(e.label), 1),
+				S("strong", null, N(Ze(e.code) ? P(Yn)(e.done, e.total) + "%" : "未启用"), 1),
+				w(P(c), {
+					percentage: P(Yn)(e.done, e.total),
 					"show-text": !1,
 					"stroke-width": 2
 				}, null, 8, ["percentage"])
 			], 10, gr))), 128))]),
-			S("nav", _r, [(k(!0), x(_, null, fe(Je.value, (e) => (k(), x("div", {
+			S("nav", _r, [(A(!0), x(_, null, de(Je.value, (e) => (A(), x("div", {
 				key: e[0].module,
 				class: "module-group"
-			}, [(k(!0), x(_, null, fe(e, (e) => (k(), y(N(p), {
+			}, [(A(!0), x(_, null, de(e, (e) => (A(), y(P(p), {
 				key: e.key,
-				variant: de.value === e.key ? "primary" : "text",
-				plain: de.value === e.key,
+				variant: ue.value === e.key ? "primary" : "text",
+				plain: ue.value === e.key,
 				size: "sm",
 				disabled: !e.available || Ie.value,
 				title: e.reason,
-				"aria-pressed": de.value === e.key,
+				"aria-pressed": ue.value === e.key,
 				onClick: (t) => it(e)
 			}, {
-				default: z(() => [
-					e.kind === "category" ? b("", !0) : (k(), y(N(g), {
+				default: B(() => [
+					e.kind === "category" ? b("", !0) : (A(), y(P(g), {
 						key: 0,
 						name: $e(e.module),
 						size: 14
 					}, null, 8, ["name"])),
-					C(M(e.label), 1),
-					S("span", vr, M(e.count), 1)
+					C(N(e.label), 1),
+					S("span", vr, N(e.count), 1)
 				]),
 				_: 2
 			}, 1032, [
@@ -7233,16 +7238,16 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				"onClick"
 			]))), 128))]))), 128))]),
 			S("main", yr, [S("aside", br, [
-				S("div", xr, [S("div", null, [S("strong", null, M(qe.value), 1), S("span", null, M(V.value) + " 条" + M(ze.value.kind === "category" ? "分类" : "内容"), 1)]), w(N(m), {
-					modelValue: L.value,
-					"onUpdate:modelValue": i[5] ||= (e) => L.value = e,
+				S("div", xr, [S("div", null, [S("strong", null, N(qe.value), 1), S("span", null, N(H.value) + " 条" + N(ze.value.kind === "category" ? "分类" : "内容"), 1)]), w(P(m), {
+					modelValue: R.value,
+					"onUpdate:modelValue": i[5] ||= (e) => R.value = e,
 					size: "sm",
 					clearable: "",
 					placeholder: "搜索内容",
 					"aria-label": "搜索内容",
-					onKeydown: he(ot, ["enter"])
+					onKeydown: me(ot, ["enter"])
 				}, {
-					prefix: z(() => [w(N(g), {
+					prefix: B(() => [w(P(g), {
 						name: "search",
 						size: 14
 					})]),
@@ -7250,45 +7255,45 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				}, 8, ["modelValue"])]),
 				S("div", {
 					class: "content-browser__list",
-					"aria-busy": ye.value
-				}, [ye.value ? (k(), x("p", Cr, "加载内容中…")) : (k(), x(_, { key: 1 }, [(k(!0), x(_, null, fe(pe.value, (e) => (k(), x("button", {
+					"aria-busy": ve.value
+				}, [ve.value ? (A(), x("p", Cr, "加载内容中…")) : (A(), x(_, { key: 1 }, [(A(!0), x(_, null, de(fe.value, (e) => (A(), x("button", {
 					key: e.id,
 					type: "button",
-					class: ce(["content-item", { "is-selected": F.value === e.id }]),
-					"aria-current": F.value === e.id ? "true" : void 0,
+					class: se(["content-item", { "is-selected": I.value === e.id }]),
+					"aria-current": I.value === e.id ? "true" : void 0,
 					disabled: Ie.value,
 					onClick: (t) => st(e.id)
-				}, [S("span", Tr, [S("strong", { title: e.title }, M(e.title), 9, Er), S("small", null, M(N(nr)[e.publish_status || ""] || "分类") + " · " + M(e.done) + "/" + M(e.total), 1)]), w(N(c), {
+				}, [S("span", Tr, [S("strong", { title: e.title }, N(e.title), 9, Er), S("small", null, N(P(nr)[e.publish_status || ""] || "分类") + " · " + N(e.done) + "/" + N(e.total), 1)]), w(P(c), {
 					type: "circle",
-					percentage: N(Yn)(e.done, e.total),
+					percentage: P(Yn)(e.done, e.total),
 					"show-text": !1,
 					size: 16,
 					"stroke-width": 2,
 					status: e.total && e.done === e.total ? "success" : "warning"
-				}, null, 8, ["percentage", "status"])], 10, wr))), 128)), pe.value.length ? b("", !0) : (k(), x("p", Dr, M(R.value ? "没有匹配的内容" : "暂无可翻译内容"), 1))], 64))], 8, Sr),
+				}, null, 8, ["percentage", "status"])], 10, wr))), 128)), fe.value.length ? b("", !0) : (A(), x("p", Dr, N(z.value ? "没有匹配的内容" : "暂无可翻译内容"), 1))], 64))], 8, Sr),
 				S("footer", Or, [
-					w(N(p), {
+					w(P(p), {
 						size: "sm",
 						"icon-only": "",
 						"aria-label": "上一页",
-						disabled: ge.value <= 1 || ye.value || Ie.value,
-						onClick: i[6] ||= (e) => at(ge.value - 1)
+						disabled: he.value <= 1 || ve.value || Ie.value,
+						onClick: i[6] ||= (e) => at(he.value - 1)
 					}, {
-						default: z(() => [w(N(g), {
+						default: B(() => [w(P(g), {
 							name: "chevron-left",
 							size: 14
 						})]),
 						_: 1
 					}, 8, ["disabled"]),
-					S("span", null, M(ge.value) + " / " + M(Math.max(1, Math.ceil(V.value / 30))), 1),
-					w(N(p), {
+					S("span", null, N(he.value) + " / " + N(Math.max(1, Math.ceil(H.value / 30))), 1),
+					w(P(p), {
 						size: "sm",
 						"icon-only": "",
 						"aria-label": "下一页",
-						disabled: ge.value * 30 >= V.value || ye.value || Ie.value,
-						onClick: i[7] ||= (e) => at(ge.value + 1)
+						disabled: he.value * 30 >= H.value || ve.value || Ie.value,
+						onClick: i[7] ||= (e) => at(he.value + 1)
 					}, {
-						default: z(() => [w(N(g), {
+						default: B(() => [w(P(g), {
 							name: "chevron-right",
 							size: 14
 						})]),
@@ -7297,32 +7302,32 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				])
 			]), S("section", {
 				class: "translation-editor",
-				"aria-busy": W.value
-			}, [W.value ? (k(), x("div", Ar, [w(N(g), {
+				"aria-busy": G.value
+			}, [G.value ? (A(), x("div", Ar, [w(P(g), {
 				name: "loader-circle",
 				size: 28
-			}), i[24] ||= S("p", null, "加载译文中…", -1)])) : P.value ? (k(), x(_, { key: 1 }, [S("header", jr, [S("div", Mr, [S("span", null, [C(M(qe.value) + " ", 1), Le.value ? (k(), x("em", Nr, "有未保存修改")) : b("", !0)]), S("h2", { title: P.value.title }, M(P.value.title), 9, Pr)]), w(N(r), {
-				modelValue: I.value,
-				"onUpdate:modelValue": i[8] ||= (e) => I.value = e
+			}), i[24] ||= S("p", null, "加载译文中…", -1)])) : F.value ? (A(), x(_, { key: 1 }, [S("header", jr, [S("div", Mr, [S("span", null, [C(N(qe.value) + " ", 1), Le.value ? (A(), x("em", Nr, "有未保存修改")) : b("", !0)]), S("h2", { title: F.value.title }, N(F.value.title), 9, Pr)]), w(P(r), {
+				modelValue: L.value,
+				"onUpdate:modelValue": i[8] ||= (e) => L.value = e
 			}, {
-				default: z(() => [(k(!0), x(_, null, fe(P.value.fields, (e) => (k(), y(N(a), {
+				default: B(() => [(A(!0), x(_, null, de(F.value.fields, (e) => (A(), y(P(a), {
 					key: e.key,
 					name: e.key,
-					label: `${e.label} ${e.translatable ? N($n)(e) + "/" + e.translations.length : "—"}`
+					label: `${e.label} ${e.translatable ? P($n)(e) + "/" + e.translations.length : "—"}`
 				}, null, 8, ["name", "label"]))), 128))]),
 				_: 1
-			}, 8, ["modelValue"])]), Ke.value ? (k(), x("div", {
+			}, 8, ["modelValue"])]), Ke.value ? (A(), x("div", {
 				key: 0,
 				class: "translation-editor__body",
 				ref_key: "editorBody",
-				ref: J
+				ref: Y
 			}, [
-				S("section", Fr, [S("div", Ir, [S("strong", null, [C(M(Ge.value) + " ", 1), w(N(oe), {
+				S("section", Fr, [S("div", Ir, [S("strong", null, [C(N(Ge.value) + " ", 1), w(P(oe), {
 					size: "sm",
 					type: "primary",
 					effect: "soft"
 				}, {
-					default: z(() => [...i[25] ||= [C("内容源语言", -1)]]),
+					default: B(() => [...i[25] ||= [C("内容源语言", -1)]]),
 					_: 1
 				})]), i[26] ||= S("span", null, "只读原文", -1)]), S("textarea", {
 					value: Ke.value.source,
@@ -7331,77 +7336,77 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 					class: "translation-textarea source-textarea",
 					"aria-label": `原文${Ke.value.label}`
 				}, null, 8, Lr)]),
-				S("div", Rr, [i[27] ||= S("strong", null, "目标语言", -1), S("span", null, M(P.value.fields.find((e) => e.key === I.value)?.translations.length || 0) + " 种语言 · 手工修改后请保存", 1)]),
-				Ke.value.translatable ? Ke.value.translations.length ? (k(), x("div", {
+				S("div", Rr, [i[27] ||= S("strong", null, "目标语言", -1), S("span", null, N(F.value.fields.find((e) => e.key === L.value)?.translations.length || 0) + " 种语言 · 手工修改后请保存", 1)]),
+				Ke.value.translatable ? Ke.value.translations.length ? (A(), x("div", {
 					key: 2,
-					class: ce(["target-grid", { "is-body": I.value === "body_html" }])
-				}, [(k(!0), x(_, null, fe(Ke.value.translations, (e) => (k(), x("div", {
+					class: se(["target-grid", { "is-body": L.value === "body_html" }])
+				}, [(A(!0), x(_, null, de(Ke.value.translations, (e) => (A(), x("div", {
 					key: e.locale,
-					class: ce(["target-field", { "is-focused": q.value === e.locale }]),
+					class: se(["target-field", { "is-focused": J.value === e.locale }]),
 					"data-locale": e.locale
 				}, [
-					S("div", Hr, [S("label", { for: `translation-${I.value}-${e.locale}` }, [C(M(Qe(e.locale)?.native || e.locale) + " ", 1), S("small", null, M(e.locale), 1)], 8, Ur), e.status === "stale" ? (k(), x("span", Wr, "原文已更新")) : e.status === "ready" ? (k(), x("span", Gr, M(e.method === "machine" ? "机器翻译" : "已保存"), 1)) : b("", !0)]),
-					B(S("textarea", {
-						id: `translation-${I.value}-${e.locale}`,
-						"onUpdate:modelValue": (t) => U.value[N(Xn)(I.value, e.locale)] = t,
+					S("div", Hr, [S("label", { for: `translation-${L.value}-${e.locale}` }, [C(N(Qe(e.locale)?.native || e.locale) + " ", 1), S("small", null, N(e.locale), 1)], 8, Ur), e.status === "stale" ? (A(), x("span", Wr, "原文已更新")) : e.status === "ready" ? (A(), x("span", Gr, N(e.method === "machine" ? "机器翻译" : "已保存"), 1)) : b("", !0)]),
+					V(S("textarea", {
+						id: `translation-${L.value}-${e.locale}`,
+						"onUpdate:modelValue": (t) => W.value[P(Xn)(L.value, e.locale)] = t,
 						class: "translation-textarea",
-						rows: I.value === "body_html" ? 10 : 2,
+						rows: L.value === "body_html" ? 10 : 2,
 						maxlength: Ke.value.max_length,
 						disabled: !Ne.value || !O.value?.space_enabled || Ie.value,
 						dir: e.locale === "ar" ? "rtl" : "auto",
-						placeholder: `请输入${Qe(e.locale)?.native || e.locale}翻译${I.value === "body_html" ? "（HTML）" : ""}`
-					}, null, 8, Kr), [[me, U.value[N(Xn)(I.value, e.locale)]]]),
-					S("div", qr, M((U.value[N(Xn)(I.value, e.locale)] || "").length.toLocaleString()) + " / " + M(Ke.value.max_length.toLocaleString()), 1)
-				], 10, Vr))), 128))], 2)) : (k(), x("div", Br, " 请先在“翻译配置”中启用目标语言。 ")) : (k(), x("div", zr, [w(N(g), {
+						placeholder: `请输入${Qe(e.locale)?.native || e.locale}翻译${L.value === "body_html" ? "（HTML）" : ""}`
+					}, null, 8, Kr), [[pe, W.value[P(Xn)(L.value, e.locale)]]]),
+					S("div", qr, N((W.value[P(Xn)(L.value, e.locale)] || "").length.toLocaleString()) + " / " + N(Ke.value.max_length.toLocaleString()), 1)
+				], 10, Vr))), 128))], 2)) : (A(), x("div", Br, " 请先在“翻译配置”中启用目标语言。 ")) : (A(), x("div", zr, [w(P(g), {
 					name: "info",
 					size: 18
 				}), i[28] ||= C("原文字段为空，不参与翻译和完成度统计。 ", -1)]))
-			], 512)) : b("", !0)], 64)) : (k(), x("div", Jr, [w(N(ie), { description: K.value ? "内容加载失败，可点击刷新重试" : "选择左侧内容开始翻译" }, null, 8, ["description"]), K.value ? (k(), y(N(p), {
+			], 512)) : b("", !0)], 64)) : (A(), x("div", Jr, [w(P(ie), { description: q.value ? "内容加载失败，可点击刷新重试" : "选择左侧内容开始翻译" }, null, 8, ["description"]), q.value ? (A(), y(P(p), {
 				key: 0,
 				size: "sm",
 				onClick: ct
 			}, {
-				default: z(() => [...i[29] ||= [C("重新加载", -1)]]),
+				default: B(() => [...i[29] ||= [C("重新加载", -1)]]),
 				_: 1
 			})) : b("", !0)]))], 8, kr)]),
-			w(N(s), {
-				modelValue: be.value,
-				"onUpdate:modelValue": i[9] ||= (e) => be.value = e,
-				actions: X,
+			w(P(s), {
+				modelValue: ye.value,
+				"onUpdate:modelValue": i[9] ||= (e) => ye.value = e,
+				actions: Z,
 				locales: Ue.value,
-				onBusy: i[10] ||= (e) => xe.value = e,
+				onBusy: i[10] ||= (e) => be.value = e,
 				onSaved: ct
 			}, null, 8, ["modelValue", "locales"]),
-			w(N(u), {
-				modelValue: Z.value,
-				"onUpdate:modelValue": i[13] ||= (e) => Z.value = e,
+			w(P(u), {
+				modelValue: xe.value,
+				"onUpdate:modelValue": i[13] ||= (e) => xe.value = e,
 				title: Se.value === "field" ? "翻译当前字段" : "批量翻译",
 				subtitle: "Google Translate · 仅补齐缺失及原文已更新的译文",
 				width: "520px",
 				"close-on-click-modal": !1,
 				"before-close": () => !Te.value
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					size: "sm",
 					disabled: Te.value,
-					onClick: i[12] ||= (e) => Z.value = !1
+					onClick: i[12] ||= (e) => xe.value = !1
 				}, {
-					default: z(() => [...i[31] ||= [C("取消", -1)]]),
+					default: B(() => [...i[31] ||= [C("取消", -1)]]),
 					_: 1
-				}, 8, ["disabled"]), w(N(p), {
+				}, 8, ["disabled"]), w(P(p), {
 					variant: "primary",
 					size: "sm",
 					loading: Te.value,
 					disabled: !Ce.value.length,
 					onClick: gt
 				}, {
-					default: z(() => [...i[32] ||= [C("确认翻译", -1)]]),
+					default: B(() => [...i[32] ||= [C("确认翻译", -1)]]),
 					_: 1
 				}, 8, ["loading", "disabled"])]),
-				default: z(() => [S("div", Yr, [
-					S("p", null, M(Se.value === "field" ? `当前内容的「${Ke.value?.label}」` : `当前空间「${qe.value}」${R.value ? "中匹配搜索条件的内容" : "全部内容"}`), 1),
-					w(N(o), { label: "目标语言" }, {
-						default: z(() => [w(N(re), {
+				default: B(() => [S("div", Yr, [
+					S("p", null, N(Se.value === "field" ? `当前内容的「${Ke.value?.label}」` : `当前空间「${qe.value}」${z.value ? "中匹配搜索条件的内容" : "全部内容"}`), 1),
+					w(P(o), { label: "目标语言" }, {
+						default: B(() => [w(P(re), {
 							modelValue: Ce.value,
 							"onUpdate:modelValue": i[11] ||= (e) => Ce.value = e,
 							options: We.value,
@@ -7416,15 +7421,15 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 						])]),
 						_: 1
 					}),
-					w(N(n), { type: "warning" }, {
-						default: z(() => [...i[30] ||= [C("内容将发送至 Google Translate，并可能产生翻译费用。已有有效译文不会覆盖；单次最多 200 条内容、5,000 个字段任务。后台任务需要已启动翻译 worker。", -1)]]),
+					w(P(n), { type: "warning" }, {
+						default: B(() => [...i[30] ||= [C("内容将发送至 Google Translate，并可能产生翻译费用。已有有效译文不会覆盖；单次最多 200 条内容、5,000 个字段任务。后台任务需要已启动翻译 worker。", -1)]]),
 						_: 1
 					}),
-					we.value ? (k(), y(N(n), {
+					we.value ? (A(), y(P(n), {
 						key: 0,
 						type: "error"
 					}, {
-						default: z(() => [C(M(we.value), 1)]),
+						default: B(() => [C(N(we.value), 1)]),
 						_: 1
 					})) : b("", !0)
 				])]),
@@ -7434,7 +7439,7 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				"title",
 				"before-close"
 			]),
-			w(N(u), {
+			w(P(u), {
 				modelValue: Q.value,
 				"onUpdate:modelValue": i[14] ||= (e) => Q.value = e,
 				title: "有未保存的翻译",
@@ -7442,18 +7447,18 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				width: "380px",
 				onClose: nt
 			}, {
-				footer: z(() => [w(N(p), {
+				footer: B(() => [w(P(p), {
 					size: "sm",
 					onClick: nt
 				}, {
-					default: z(() => [...i[33] ||= [C("继续编辑", -1)]]),
+					default: B(() => [...i[33] ||= [C("继续编辑", -1)]]),
 					_: 1
-				}), w(N(p), {
+				}), w(P(p), {
 					size: "sm",
 					variant: "warning",
 					onClick: tt
 				}, {
-					default: z(() => [...i[34] ||= [C("放弃修改并继续", -1)]]),
+					default: B(() => [...i[34] ||= [C("放弃修改并继续", -1)]]),
 					_: 1
 				})]),
 				_: 1
@@ -7496,7 +7501,7 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 			"announcement/categories": On,
 			"announcement/list": Kn,
 			"localization/translations": Xr
-		}, r = t.runtime.mode === "white_label" && !!t.runtime.resolveSiteInRequest, i = j(!1), a = j(0), o = j([]), s = j(""), c = j(""), l = j(t.runtime.mode === "white_label" && !r), ee = j(!1), u = v(() => o.value.find((e) => e.site_id === s.value)), te = v(() => n[t.page]), d = v(() => t.runtime.hasPermission([
+		}, r = t.runtime.mode === "white_label" && !!t.runtime.resolveSiteInRequest, i = M(!1), a = M(0), o = M([]), s = M(""), c = M(""), l = M(t.runtime.mode === "white_label" && !r), ee = M(!1), u = v(() => o.value.find((e) => e.site_id === s.value)), te = v(() => n[t.page]), d = v(() => t.runtime.hasPermission([
 			"cms_news:add",
 			"cms_academy:add",
 			"cms_help:add",
@@ -7510,9 +7515,9 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				ie = !1;
 			}
 		}
-		let oe = U(t.runtime, ae);
-		R(s, () => {
-			!r || ie || (oe.invalidate(), oe = U(t.runtime, ae, u.value?.space_id ?? null), a.value++);
+		let oe = W(t.runtime, ae);
+		z(s, () => {
+			!r || ie || (oe.invalidate(), oe = W(t.runtime, ae, u.value?.space_id ?? null), a.value++);
 		}, { flush: "sync" });
 		function f(e, n) {
 			if (!re || t.runtime.mode === "white_label" && u.value?.space_id !== n) throw Error("站点已切换，请重新操作");
@@ -7533,7 +7538,7 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				}
 			};
 		}
-		A(V, {
+		j(H, {
 			get mode() {
 				return t.runtime.mode;
 			},
@@ -7568,7 +7573,7 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				if (!re || r && e !== a.value) return;
 				if (r) {
 					if (!n.cms_context) throw Error("初始化接口未返回站点信息");
-					oe.invalidate(), oe = U(t.runtime, ae, n.cms_context.space_id), ae(n.cms_context), a.value++;
+					oe.invalidate(), oe = W(t.runtime, ae, n.cms_context.space_id), ae(n.cms_context), a.value++;
 				} else await p();
 			} catch (e) {
 				c.value = e instanceof Error ? e.message : "初始化失败";
@@ -7576,7 +7581,7 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 				ee.value = !1;
 			}
 		}
-		return ue(async () => {
+		return le(async () => {
 			if (t.runtime.mode === "white_label" && !r) try {
 				await p();
 			} catch {
@@ -7584,20 +7589,20 @@ var ir = ["aria-busy"], ar = { class: "translation-toolbar surface" }, or = { cl
 			} finally {
 				l.value = !1;
 			}
-		}), le(() => {
+		}), ce(() => {
 			re = !1, oe.invalidate(), ne.abort();
-		}), (t, n) => (k(), x("section", { class: ce(["mm-cms-page", { "is-viewport": e.viewport }]) }, [e.runtime.mode === "white_label" && e.showSiteSelector && (!N(r) || i.value) ? (k(), x("header", Zr, [S("label", null, [n[1] ||= C("内容站点 ", -1), B(S("select", {
+		}), (t, n) => (A(), x("section", { class: se(["mm-cms-page", { "is-viewport": e.viewport }]) }, [e.runtime.mode === "white_label" && e.showSiteSelector && (!P(r) || i.value) ? (A(), x("header", Zr, [S("label", null, [n[1] ||= C("内容站点 ", -1), V(S("select", {
 			"onUpdate:modelValue": n[0] ||= (e) => s.value = e,
 			disabled: l.value
-		}, [(k(!0), x(_, null, fe(o.value, (e) => (k(), x("option", {
+		}, [(A(!0), x(_, null, de(o.value, (e) => (A(), x("option", {
 			key: e.site_id,
 			value: e.site_id
-		}, M(e.label), 9, $r))), 128))], 8, Qr), [[I, s.value]])]), n[2] ||= S("span", null, "各站点内容独立管理", -1)])) : b("", !0), c.value ? (k(), x("p", ei, M(c.value), 1)) : l.value ? (k(), x("p", ti, "正在加载站点…")) : e.runtime.mode === "white_label" && (!N(r) || i.value) && !u.value?.space_id ? (k(), x("div", ni, [S("p", null, M(u.value ? "该站点尚未初始化内容空间。" : "暂无可管理的内容站点。"), 1), u.value && d.value ? (k(), x("button", {
+		}, N(e.label), 9, $r))), 128))], 8, Qr), [[L, s.value]])]), n[2] ||= S("span", null, "各站点内容独立管理", -1)])) : b("", !0), c.value ? (A(), x("p", ei, N(c.value), 1)) : l.value ? (A(), x("p", ti, "正在加载站点…")) : e.runtime.mode === "white_label" && (!P(r) || i.value) && !u.value?.space_id ? (A(), x("div", ni, [S("p", null, N(u.value ? "该站点尚未初始化内容空间。" : "暂无可管理的内容站点。"), 1), u.value && d.value ? (A(), x("button", {
 			key: 0,
 			type: "button",
 			disabled: ee.value,
 			onClick: m
-		}, "初始化空内容空间", 8, ri)) : b("", !0)])) : (k(), y(pe(te.value), { key: `${e.page}:${e.identityKey}:${N(r) ? a.value : u.value?.space_id ?? "platform"}` }))], 2));
+		}, "初始化空内容空间", 8, ri)) : b("", !0)])) : (A(), y(fe(te.value), { key: `${e.page}:${e.identityKey}:${P(r) ? a.value : u.value?.space_id ?? "platform"}` }))], 2));
 	}
 }), [["__scopeId", "data-v-f447749a"]]);
 //#endregion

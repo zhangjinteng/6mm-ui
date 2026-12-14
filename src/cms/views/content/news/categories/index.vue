@@ -164,14 +164,14 @@ import { useCmsRuntime } from "../../../../runtime"
 import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
 import { useCmsCreateScope } from '../../components/useCmsCreateScope'
 const { newsError, deleteNews, getNewsMetadata, getNewsList, getNewsDetail, saveNews } = useNewsApi()
-const { hasPermission } = useCmsRuntime()
+const { hasPermission, mode } = useCmsRuntime()
 const { formatDateTime: formatDateTimeInClientTimezone } = useCmsRuntime()
 
 import CategoryTreeName from '../../components/CategoryTreeName.vue'
 import { loadCategoryPage, useCategoryTree } from '../../categoryTree'
 import { createCmsSourceColumns, useCmsSourceFields } from "../../cmsSources"
 import SourceTypeTag from "../../../../components/source-type-tag/index.vue"
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import {
     MmProTable,
     MmButton,
@@ -253,11 +253,13 @@ const queryFields: QueryBarField[] = [
         ]
     }
 ]
-const { proTableBindings, rows, reload, currentPage } = cmsSources.bindTable(useMmProTable<NewsRow>({
+let submittedStatus = ''
+const { proTableBindings, rows, reload, currentPage, filters, query } = cmsSources.bindTable(useMmProTable<NewsRow>({
     initialAutoRefreshSeconds: 0,
     initialPageSize: 20,
     queryFields,
     request: async ({ filters, page, pageSize, signal, reason }) => {
+        submittedStatus = String(filters.is_enabled ?? '')
         const params = Object.fromEntries(
             Object.entries(filters).filter(([, v]) => v !== '' && v != null)
         )
@@ -274,6 +276,12 @@ const { proTableBindings, rows, reload, currentPage } = cmsSources.bindTable(use
         return result
     }
 }))
+if (mode === 'white_label') {
+    watch(() => filters.value.is_enabled, status => {
+        // Reset and drawer confirmation submit their own request in the same tick.
+        if (String(status ?? '') !== submittedStatus) query()
+    })
+}
 const { visibleRows, expanded, groups, allExpanded, toggle, toggleAll } = useCategoryTree(rows)
 
 const initial = () => ({

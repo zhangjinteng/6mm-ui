@@ -95,6 +95,7 @@ export type DomainBindingRequest = (siteId: string, action: 'list' | 'prepare' |
 }) => Promise<{
     bindings: DomainBindingRow[];
     quota?: DomainQuota;
+    apexReady?: boolean;
 }>;
 export interface TenantEmailConfig {
     site_id: string;

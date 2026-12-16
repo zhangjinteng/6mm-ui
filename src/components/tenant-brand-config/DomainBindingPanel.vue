@@ -11,6 +11,7 @@ const p=defineProps<{siteId:string; configVersion?:string; published?:string[]; 
 const emit=defineEmits<{ updated:[names:string[]]; publication:[] }>()
 const rows=ref<DomainBindingRow[]>([]), input=ref(''), busy=ref(false), error=ref(''), copied=ref('')
 const quota=ref<DomainQuota>(), limitDraft=ref('')
+const apexReady=ref(false)
 const validLimit=computed(()=>/^(?:[1-9]|1[0-9]|20)$/.test(limitDraft.value))
 const canSaveLimit=computed(()=>validLimit.value && !!quota.value && Number(limitDraft.value)!==quota.value.limit)
 const full=computed(()=>!!quota.value && quota.value.used>=quota.value.limit)
@@ -50,7 +51,7 @@ function domainType(name:string){
   const kind=hostnameKind(name)
   return !kind?'—':kind==='root'?t('根域名','Root domain'):t('子域名','Subdomain')
 }
-const rootInput=computed(()=>hostnameKind(input.value.trim())==='root')
+const rootBlocked=computed(()=>!apexReady.value && hostnameKind(input.value.trim())==='root')
 const hasDetails=(r:DomainBindingRow)=>!r.role&&r.status!=='published'
 const labels:Record<string,[string,string]>={
   published:['已配置','Configured'],
@@ -65,7 +66,7 @@ const title=(s:string)=>labels[s]?.[p.english?1:0]??s
 const inProgress=(status:string)=>['creating','provisioning','pending_validation','deploying','publishing','deleting'].includes(status)
 async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', domain?:string, background=false) {
   if(disposed||busy.value||(action!=='list'&&(!p.editable||p.disabled)))return
-  if(action==='prepare'&&(full.value||rootInput.value))return
+  if(action==='prepare'&&(full.value||rootBlocked.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
   const last = action==='remove' && p.published?.length===1 && p.published[0]===domain
   if(action==='remove'){
@@ -86,6 +87,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
       : last ? await p.request(p.siteId,'removeLast',domain,p.configVersion)
       : await p.request(p.siteId,action,domain)
     if(disposed)return
+    apexReady.value=result.apexReady===true
     if(result.quota){
       if(!quota.value || limitDraft.value===String(quota.value.limit)) limitDraft.value=String(result.quota.limit)
       quota.value=result.quota
@@ -131,10 +133,10 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
     </div>
     <small v-if="full">{{t('名额已用完，已有域名不受影响。','No slots available. Existing domains are unaffected.')}}</small>
     <form v-if="editable" class="wl-bindings__line" @submit.prevent="run('prepare',input.trim())">
-      <MmInput v-model="input" :aria-label="t('新域名','New hostname')" :aria-invalid="rootInput" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
-      <MmButton native-type="submit" :disabled="full||busy||disabled||rootInput||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
+      <MmInput v-model="input" :aria-label="t('新域名','New hostname')" :aria-invalid="rootBlocked" placeholder="shop.example.com" :maxlength="253" :disabled="busy||disabled" />
+      <MmButton native-type="submit" :disabled="full||busy||disabled||rootBlocked||!input.trim()">{{t('添加域名','Add domain')}}</MmButton>
     </form>
-    <p v-if="editable && rootInput" role="alert">{{t('暂不支持根域名的添加','Adding root domains is not supported yet.')}}</p>
+    <p v-if="editable && rootBlocked" role="alert">{{t('暂不支持根域名的添加','Adding root domains is not supported yet.')}}</p>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
     <p v-if="error && !selected" role="alert">{{error}}</p>
     <div v-if="displayRows.length" class="brand-domain-frame">

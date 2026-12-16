@@ -40,6 +40,34 @@ describe('shared domain onboarding', () => {
     expect(w.get('button[type=submit]').element).toHaveProperty('disabled',used===3)
     w.unmount()
   })
+  it('allows root domain onboarding only while the API enables it',async()=>{
+    let enabled=false
+    const request=vi.fn<DomainBindingRequest>(async(_,action,domain)=>({
+      bindings: action==='prepare' ? [{domain:domain!,status:'waiting_for_dns',dnsRecords:[]}] : [],
+      quota:{used:0,limit:5}, apexReady:enabled
+    }))
+    const w=mount(DomainBindingPanel,{props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    try {
+      await flushPromises()
+      const input=w.get('input'), submit=w.get('button[type=submit]')
+      await input.setValue('example.co.uk')
+      expect(submit.element).toHaveProperty('disabled',true)
+      enabled=true
+      await w.get('button').trigger('click')
+      await flushPromises()
+      expect(w.find('[role=alert]').exists()).toBe(false)
+      expect(input.attributes('aria-invalid')).not.toBe('true')
+      expect(submit.element).toHaveProperty('disabled',false)
+      await w.get('form').trigger('submit')
+      await flushPromises()
+      expect(request).toHaveBeenLastCalledWith('10','prepare','example.co.uk')
+      enabled=false
+      await w.get('button').trigger('click')
+      await flushPromises()
+      await input.setValue('example.net')
+      expect(submit.element).toHaveProperty('disabled',true)
+    } finally { w.unmount() }
+  })
   it('leaves paused cleanup read-only and polls only while another domain is pending',async()=>{
     vi.useFakeTimers()
     const paused={domain:'paused.example.com',status:'cleanup_paused',dnsRecords:[]}

@@ -52,7 +52,7 @@ export interface DomainQuota { used: number; limit: number }
 export type DomainBindingRequest = (
   siteId: string, action: 'list'|'prepare'|'verifyOwnership'|'verify'|'remove'|'removeLast'|'retry',
   domain?: string, expectedVersion?: string, options?: { background?: boolean }
-) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota}>
+) => Promise<{bindings: DomainBindingRow[]; quota?: DomainQuota; apexReady?: boolean}>
 
 export interface TenantEmailConfig {
   site_id: string

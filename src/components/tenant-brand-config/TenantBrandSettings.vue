@@ -90,6 +90,11 @@ const selectableTemplate = (id: typeof templateId.value) => selectableThemes.val
 const shownThemes = computed(() => themes.filter(theme => selectableTemplate(theme.id) || theme.id === savedTemplateId.value))
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
 const manualDomains = computed(() => detail.value?.domain_mode === 'manual')
+const manualRoles = computed(() => manualDomains.value && !!selectedSite.value?.roles_revision)
+const roleOptions = computed(() => [
+  { value: 'website', label: english.value ? 'Website' : '网站 (Website)' },
+  { value: 'api', label: 'API' }, { value: 'ws', label: 'WS' },
+])
 const showDomainRoles = ref(false)
 const showDomainRoleSettings = computed(() => detail.value?.show_primary_domain_settings !== false)
 const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
@@ -158,7 +163,17 @@ function confirmSwitch(): void {
 }
 function addDomain(): void {
   if (busy.value || !editable.value || !manualDomains.value || !selectedSite.value || draft.value.length >= 20) return
-  draft.value.push({ key: ++nextKey, domain: '', is_primary: !draft.value.length, existing: false })
+  draft.value.push({ key: ++nextKey, domain: '', is_primary: !draft.value.some(row => row.is_primary), existing: false,
+    ...(manualRoles.value ? { domain_role: 'website' as const } : {}) })
+}
+function setRole(row: BrandDomainDraft, role: unknown): void {
+  if (!manualRoles.value || busy.value || !canEditDomains.value || (role !== 'website' && role !== 'api' && role !== 'ws')) return
+  row.domain_role = role
+  if (role !== 'website') row.is_primary = false
+  if (!draft.value.some(item => item.is_primary)) {
+    const website = draft.value.find(item => item.domain_role === 'website')
+    if (website) website.is_primary = true
+  }
 }
 function setPrimary(key: number): void {
   if (busy.value || !canEditDomains.value) return
@@ -184,12 +199,14 @@ async function submit(): Promise<void> {
     logo_url: logoUrl.value || null, logo_dark_url: logoDarkUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
     const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains,
+      ...(manualRoles.value ? { expected_roles_revision: site.roles_revision } : {}),
       ...(removingLast.value ? { confirm_remove_last_domain: true as const } : brand) })
     if (disposed) return
     // The server returns the exact revision for the normalized domain set; keep other sites untouched.
     if (result.config_version) site.config_version = result.config_version
     site.domains = domains
     if (result.revision) site.revision = result.revision
+    if (result.roles_revision) site.roles_revision = result.roles_revision
     if (result.brand_revision) site.brand_revision = result.brand_revision
     site.color_primary = colorOverride.value
     site.logo_text = logoText.value.trim() || null
@@ -277,18 +294,22 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
           <fieldset v-if="showDomainRoleSettings" v-show="activeTab === 'domains' && draft.length && (!hasRoleToggle || showDomainRoles)" class="mm-tenant-brand-settings__domains" :disabled="busy || !editable">
             <legend class="mm-tenant-brand-settings__sr-only">{{ copy.titleDomains }}</legend>
             <div class="brand-domain-frame"><table class="brand-domain-table" :aria-label="copy.titleDomains">
-            <thead><tr><th>{{copy.tab}}</th><th>{{english?'Role':'域名角色'}}</th><th v-if="canEditDomains">{{english?'Actions':'操作'}}</th></tr></thead>
+            <thead><tr><th>{{copy.tab}}</th><th v-if="manualRoles">{{english?'Usage':'域名用途'}}</th><th>{{english?'Role':'域名角色'}}</th><th v-if="canEditDomains">{{english?'Actions':'操作'}}</th></tr></thead>
             <tbody><tr v-for="(row, index) in draft" :key="row.key" class="mm-tenant-brand-settings__row">
               <td><label class="mm-tenant-brand-settings__address">
                 <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" placeholder="trade.example.com" :maxlength="254" :readonly="!editable || !manualDomains" :disabled="busy || !editable">
                   <template #prefix><MmIcon name="globe" :size="15" /></template>
                 </MmInput>
               </label></td>
-              <td><div class="mm-tenant-brand-settings__role">
+              <td v-if="manualRoles" class="mm-tenant-brand-settings__usage">
+                <MmSelect :model-value="row.domain_role" :options="roleOptions" :disabled="busy || !canEditDomains"
+                  :aria-label="`${english ? 'Domain usage' : '域名用途'} ${index + 1}`" @update:model-value="setRole(row, $event)" />
+              </td>
+              <td><div v-if="!manualRoles || row.domain_role === 'website'" class="mm-tenant-brand-settings__role">
                 <MmRadio button size="sm" :name="`${id}-primary-domain`" :model-value="primaryKey" :value="row.key" :disabled="busy || !canEditDomains" :aria-label="`${copy.setPrimary} ${row.domain || index + 1}`" @update:model-value="setPrimary(row.key)">
                   {{ row.is_primary ? copy.primary : copy.backup }}
                 </MmRadio>
-              </div></td><td v-if="canEditDomains">
+              </div><span v-else>{{english?'Service':'服务域名'}}</span></td><td v-if="canEditDomains">
               <MmButton v-if="canEditDomains && (manualDomains || !managedDomains.includes(row.domain))" class="mm-tenant-brand-settings__delete" icon-only :aria-label="`${copy.remove} ${row.domain || index + 1}`" :title="copy.remove" :disabled="busy" @click="removeDomain(row.key)"><MmIcon name="trash-2" :size="15" /></MmButton>
               </td></tr></tbody></table></div>
           </fieldset>

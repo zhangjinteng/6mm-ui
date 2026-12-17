@@ -43,6 +43,8 @@
 .mm-tenant-brand-settings__address, .mm-tenant-brand-settings__role { display: flex; flex-direction: column; gap: 7px; }
 .mm-tenant-brand-settings__address > span, .mm-tenant-brand-settings__role > span { color: var(--mm-color-text-muted); font-size: 12px; }
 .mm-tenant-brand-settings__address .mm-input { width: 100%; }
+.mm-tenant-brand-settings__usage { min-width: 168px; }
+.brand-domain-table:has(.mm-tenant-brand-settings__usage) { min-width: 640px; }
 .mm-tenant-brand-settings__role { width: 100px; flex-shrink: 0; }
 .mm-tenant-brand-settings__role .mm-radio { min-height: 34px; justify-content: center; width: 100%; }
 .mm-tenant-brand-settings__role .mm-radio.is-checked { background: var(--mm-color-primary-soft); color: var(--mm-color-primary); }

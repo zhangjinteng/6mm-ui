@@ -1,4 +1,4 @@
-export interface BrandDomain { domain: string; is_primary: boolean }
+export interface BrandDomain { domain: string; is_primary: boolean; domain_role?: 'website' | 'api' | 'ws' }
 export interface BrandDomainDraft extends BrandDomain { key: number; existing: boolean }
 export interface SiteBrandAssets {
   color_primary?: string | null
@@ -15,6 +15,7 @@ export interface BrandDomainSite extends SiteBrandAssets {
   domains: BrandDomain[]
   config_version: string
   revision: string
+  roles_revision?: string
   updated_at?: string | null
 }
 export interface TenantBrandDetail {
@@ -27,8 +28,8 @@ export interface TenantBrandDetail {
   show_primary_domain_settings?: boolean
   selectable_template_ids?: NonNullable<SiteBrandAssets['template_id']>[]
 }
-export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[]; confirm_remove_last_domain?: true }
-export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; brand_revision?: string; updated_at?: string }
+export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_roles_revision?: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[]; confirm_remove_last_domain?: true }
+export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; roles_revision?: string; brand_revision?: string; updated_at?: string }
 export interface TenantBrandSettingsProps {
   bindingRequest?: DomainBindingRequest
   saveDomainQuota?: (siteId: string, limit: number) => Promise<{quota: DomainQuota}>
@@ -81,7 +82,8 @@ export interface TenantEmailAdapter {
 }
 
 export function normalizeBrandDomains(rows: BrandDomain[]): BrandDomain[] {
-  return rows.map(row => ({ domain: row.domain.trim().toLowerCase().replace(/\.$/, ''), is_primary: row.is_primary }))
+  return rows.map(row => ({ domain: row.domain.trim().toLowerCase().replace(/\.$/, ''), is_primary: row.is_primary,
+    ...(row.domain_role ? { domain_role: row.domain_role } : {}) }))
 }
 export function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean {
   const sorted = (rows: BrandDomain[]) => JSON.stringify(normalizeBrandDomains(rows).sort((a, b) => a.domain.localeCompare(b.domain)))
@@ -90,6 +92,9 @@ export function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean {
 export function brandDomainError(rows: BrandDomain[], english = false): string {
   if (rows.length > 20) return english ? 'Up to 20 domains are supported.' : '访问域名最多 20 个'
   if (!rows.length) return english ? 'At least one domain is required.' : '请保留至少一个站点域名'
+  if (rows.some(row => row.is_primary && row.domain_role && row.domain_role !== 'website')) {
+    return english ? 'Only a website can be primary.' : '只有网站域名可以设为主域名'
+  }
   if (rows.filter(row => row.is_primary).length !== 1) return english ? 'Select exactly one primary domain.' : '请指定一个主域名'
   const names = normalizeBrandDomains(rows).map(row => row.domain)
   if (new Set(names).size !== names.length) return english ? 'Domains must be unique.' : '域名不能重复'

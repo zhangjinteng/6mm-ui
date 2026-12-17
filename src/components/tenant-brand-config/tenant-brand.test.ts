@@ -28,6 +28,36 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it('saves manual roles separately from primary and tracks role-only edits', async () => {
+    const detail = fixture()
+    const site = detail.sites[0]
+    site.roles_revision = 'c'.repeat(64)
+    site.domains = [
+      { domain: 'one.example', is_primary: true, domain_role: 'website' },
+      { domain: 'two.example', is_primary: false, domain_role: 'website' },
+    ]
+    const save = vi.fn().mockResolvedValue({ changed: true, roles_revision: 'e'.repeat(64) })
+    const w = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
+    await flushPromises()
+    const change = async (role: string) => {
+      w.get('.mm-tenant-brand-settings__usage').getComponent(MmSelect).vm.$emit('update:modelValue', role)
+      await nextTick()
+      expect(w.findAll('.mm-tenant-brand-settings__role')).toHaveLength(1)
+      await button(w, '保存配置').trigger('click')
+      await button(w, '确认保存').trigger('click')
+      await flushPromises()
+      expect(save).toHaveBeenLastCalledWith(expect.objectContaining({
+        expected_roles_revision: (role === 'api' ? 'c' : 'e').repeat(64),
+        domains: [{ domain: 'one.example', is_primary: false, domain_role: role },
+          { domain: 'two.example', is_primary: true, domain_role: 'website' }],
+      }))
+    }
+    await change('api')
+    await change('ws')
+    await button(w, '添加域名').trigger('click')
+    expect(w.findAll('.mm-tenant-brand-settings__usage')[2].getComponent(MmSelect).props('modelValue')).toBe('website')
+    w.unmount()
+  })
   it.each([true, false])('confirms manual last-domain removal without submitting brand fields (fullPage=%s)', async fullPage => {
     const detail = fixture()
     detail.can_remove_last_manual_domain = true

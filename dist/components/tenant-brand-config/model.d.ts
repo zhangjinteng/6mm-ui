@@ -1,6 +1,7 @@
 export interface BrandDomain {
     domain: string;
     is_primary: boolean;
+    domain_role?: 'website' | 'api' | 'ws';
 }
 export interface BrandDomainDraft extends BrandDomain {
     key: number;
@@ -21,6 +22,7 @@ export interface BrandDomainSite extends SiteBrandAssets {
     domains: BrandDomain[];
     config_version: string;
     revision: string;
+    roles_revision?: string;
     updated_at?: string | null;
 }
 export interface TenantBrandDetail {
@@ -36,6 +38,7 @@ export interface TenantBrandDetail {
 export interface TenantBrandSaveInput extends SiteBrandAssets {
     site_id: string;
     expected_revision: string;
+    expected_roles_revision?: string;
     expected_config_version: string;
     expected_brand_revision?: string;
     domains: BrandDomain[];
@@ -46,6 +49,7 @@ export interface TenantBrandSaveResult {
     config_version?: string;
     snapshot_version?: string;
     revision?: string;
+    roles_revision?: string;
     brand_revision?: string;
     updated_at?: string;
 }

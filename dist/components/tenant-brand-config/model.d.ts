@@ -65,6 +65,8 @@ export interface TenantBrandSettingsProps {
 export interface DomainBindingRow {
     role?: 'api' | 'ws';
     ownershipVerified?: boolean;
+    dnsAutoChecking?: boolean;
+    dnsCheckExpired?: boolean;
     progress?: {
         certificateStatus?: string;
         deploymentStatus?: string;
@@ -84,6 +86,7 @@ export interface DomainBindingRow {
         name: string;
         values: string[];
         ownershipZone?: string;
+        verified?: boolean;
     }[];
 }
 export interface DomainQuota {

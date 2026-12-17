@@ -43,10 +43,12 @@ export interface TenantBrandSettingsProps {
 export interface DomainBindingRow {
   role?: 'api'|'ws'
   ownershipVerified?: boolean
+  dnsAutoChecking?: boolean
+  dnsCheckExpired?: boolean
   progress?: {certificateStatus?:string; deploymentStatus?:string; domainStatus?:string}
   dependencies?: {domain:string; status:string}[]
   domain: string; status: string; error?: string | null; retryable?: boolean; canRetryEarly?: boolean
-  dnsRecords: {type: string; name: string; values: string[]; ownershipZone?: string}[]
+  dnsRecords: {type: string; name: string; values: string[]; ownershipZone?: string; verified?: boolean}[]
 }
 export interface DomainQuota { used: number; limit: number }
 export type DomainBindingRequest = (

@@ -224,9 +224,11 @@ describe('shared domain onboarding', () => {
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(3,'10','verifyOwnership','shop.example.com')
     const records=w.get('[role="dialog"] table').findAll('tbody tr')
-    expect(records.map(row=>row.findAll('code').map(code=>code.text())))
+    expect(w.findAll('[role="dialog"] th').map(th=>th.text())).toEqual(['类型','主机记录','记录值','验证状态'])
+    expect(records.map(row=>row.findAll('code').map(cell=>cell.text())))
       .toEqual(['shop','api','ws'].map(name=>[name,'target.example.net']))
-    await w.findAll('button').find(b=>b.text()==='验证 DNS 并开通')!.trigger('click')
+    for(const row of records) expect(row.get('td:nth-child(3) button').attributes('aria-label')).toBe('复制 target.example.net')
+    await w.findAll('button').find(b=>b.text()==='立即检测')!.trigger('click')
     await flushPromises()
     expect(request).toHaveBeenNthCalledWith(4,'10','verify','shop.example.com')
     expect(w.get('.wl-progress dt').text()).toBe('域名接入状态')
@@ -294,6 +296,29 @@ describe('shared domain onboarding', () => {
       expect(w.emitted('updated')?.at(-1)).toEqual([[]])
       expect(w.text()).toContain('已用 0 / 3')
     } finally { confirm.mockRestore(); w.unmount() }
+  })
+  it('shows partial DNS progress and observes activation after closing the dialog',async()=>{
+    vi.useFakeTimers()
+    const row:DomainBindingRow={domain:'c.example.com',status:'waiting_for_dns',ownershipVerified:true,dnsAutoChecking:true,
+      dnsRecords:['c','api','ws'].map(name=>({type:'CNAME',name,values:['target.example.net'],verified:name!=='c'}))}
+    const request=vi.fn<DomainBindingRequest>().mockResolvedValueOnce({bindings:[row]})
+      .mockResolvedValue({bindings:[{...row,status:'creating',dnsAutoChecking:false}]})
+    const w=mount(DomainBindingPanel,{global:{stubs:{teleport:true}},props:{siteId:'10',request,editable:true,english:false,disabled:false}})
+    try{
+      await flushPromises()
+      await w.get('tbody button').trigger('click')
+      const dialog=w.get('[role=dialog]')
+      expect(dialog.get('.wl-dns-notice').text()).toContain('解析生效后将自动开通')
+      expect(dialog.find('[role=alert]').exists()).toBe(false)
+      expect(dialog.findAll('.wl-dns-state').map(e=>e.text())).toEqual(['等待生效','已验证','已验证'])
+      expect(dialog.findAll('.wl-dns-spinner')).toHaveLength(1)
+      const buttons=dialog.findAll('footer button')
+      expect(buttons.map(b=>b.text())).toEqual(['取消接入','立即检测','关闭'])
+      await buttons[2].trigger('click')
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(request).toHaveBeenLastCalledWith('10','list',undefined,undefined,{background:true})
+      expect(w.text()).toContain('正在提交开通')
+    }finally{w.unmount();vi.useRealTimers()}
   })
   it('does not offer write actions to read-only operators', async () => {
     const request=vi.fn<DomainBindingRequest>(async()=>({bindings:[{domain:'demo.test',status:'active',dnsRecords:[]}]}))

@@ -34,6 +34,7 @@ function selectDomain(domain:string){
 }
 const steps=computed(()=>[t('验证域名','Verify domain'),t('配置 DNS','Configure DNS'),t('HTTPS 与启用','HTTPS and activation')])
 const records=computed(()=>selected.value?.dnsRecords.filter(r=>step.value===1?r.type==='TXT':r.type!=='TXT')??[])
+const checking=ref(false)
 const routingVerified=computed(()=>['creating','provisioning','pending_validation','deploying','publishing','active','certificate_error'].includes(selected.value?.status??''))
 const displayRows=computed<DomainBindingRow[]>(()=>{
   const managed=new Set(rows.value.map(row=>row.domain))
@@ -77,6 +78,7 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     if(!window.confirm(prompt+(hasServices ? '\n'+t('解绑该 DNS 区域最后一个网站域名时，自动绑定的 API/WS 也会解绑。','Removing the last website in this DNS zone also removes its automatically bound API and WS domains.') : '')))return
   }
   clearTimeout(timer); busy.value=true; error.value=''
+  checking.value=action==='verify'
   try{
     if(action==='quota'){
       const result=await p.saveQuota!(p.siteId,Number(limitDraft.value))
@@ -110,11 +112,11 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
   }catch(e){
     if(!disposed)error.value=(e as {response?:{data?:{msg?:string}}})?.response?.data?.msg || (typeof e==='string'?e:(e as Error)?.message) || t('操作失败，请刷新重试','Request failed; please refresh')
   }finally{
-    busy.value=false
-    if(!disposed&&rows.value.some(r=>!r.retryable&&inProgress(r.status)))timer=setTimeout(()=>void run('list',undefined,true),15000)
+    busy.value=false; checking.value=false
+    if(!disposed&&rows.value.some(r=>r.dnsAutoChecking||(!r.retryable&&inProgress(r.status))))timer=setTimeout(()=>void run('list',undefined,true),15000)
   }
 }
-async function copy(value:string){try{await navigator.clipboard.writeText(value);copied.value=value}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
+async function copy(value:string,cell:string){try{await navigator.clipboard.writeText(value);copied.value=cell}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
 onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)})
 </script>
 <template>
@@ -158,7 +160,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
         </tbody>
       </table>
     </div>
-    <MmDialog :model-value="!!selected" :title="t('配置域名','Configure domain')" :width="680"
+    <MmDialog :model-value="!!selected" :title="t('配置域名','Configure domain')" :width="step===2?800:680"
       :subtitle="selected ? selected.domain+' · '+domainType(selected.domain) : undefined"
       @update:model-value="open=>{if(!open)selectDomain('')}">
       <div v-if="selected" class="wl-bindings__details">
@@ -171,13 +173,26 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           </span></div>
         <p v-if="selected.error" role="status">{{selected.error}}</p>
         <p v-if="error" role="alert">{{error}}</p>
+        <p v-if="step===2 && selected.dnsAutoChecking" class="wl-dns-notice" role="status">
+          {{t('DNS 解析尚未完全生效，系统将自动检测，您可以关闭此窗口，解析生效后将自动开通。','DNS changes are still propagating. You can close this window. We will check automatically and activate the domain once all records are verified.')}}
+        </p>
+        <p v-else-if="step===2 && selected.dnsCheckExpired" class="wl-dns-notice" role="status">
+          {{t('已等待 60 分钟，自动检测已暂停。请核对解析记录后点击「立即检测」。','Automatic checks paused after 60 minutes. Review your records and select Check now.')}}
+        </p>
         <template v-if="step<3">
           <p v-if="records.length">{{step===1?(records[0].ownershipZone?t(`请在 ${records[0].ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加。`,`Keep this TXT in ${records[0].ownershipZone}. An existing matching record can be reused.`):t('在域名的 DNS 中添加以下 TXT 记录。','Add this TXT record in DNS.')):t('在 DNS 中添加以下网站解析记录。','Add these routing records in DNS.')}}</p>
           <small v-if="step===1 && records[0]?.ownershipZone">{{t(`若 DNS 面板自动补全区域后缀，主机记录只填 ${records[0].name}。`,`If your DNS provider appends the zone, enter only ${records[0].name} as the host.`)}}</small>
-          <div v-if="records.length" class="brand-domain-frame"><table class="wl-records"><thead><tr><th>{{t('类型','Type')}}</th><th>{{t('主机记录','Host')}}</th><th>{{t('记录值','Value')}}</th></tr></thead>
+          <div v-if="records.length" class="brand-domain-frame"><table class="wl-records" :class="{'is-routing':step===2}"><thead><tr><th>{{t('类型','Type')}}</th><th>{{t('主机记录','Host')}}</th><th>{{t('记录值','Value')}}</th><th v-if="step===2">{{t('验证状态','Verification')}}</th></tr></thead>
             <tbody v-for="rec in records" :key="rec.type+rec.name"><tr v-for="v in rec.values" :key="v"><td>{{rec.type}}</td>
-              <td v-for="(value,j) in [rec.name,v]" :key="j"><code>{{value}}</code>
-                <MmButton size="sm" icon-only :aria-label="t('复制 ','Copy ')+value" @click="copy(value)"><MmIcon :name="copied===value?'check':'copy'" :size="14"/></MmButton></td>
+              <td v-for="(value,j) in [rec.name,v]" :key="j">
+                <span class="wl-record-cell"><code>{{value}}</code>
+                  <MmButton size="sm" icon-only :aria-label="t('复制 ','Copy ')+value" @click="copy(value,rec.name+':'+v+':'+j)"><MmIcon :name="copied===rec.name+':'+v+':'+j?'check':'copy'" :size="14"/></MmButton>
+                </span>
+              </td>
+              <td v-if="step===2">
+                <span v-if="routingVerified||rec.verified" class="wl-dns-state is-verified"><MmIcon name="circle-check" :size="15"/>{{t('已验证','Verified')}}</span>
+                <span v-else class="wl-dns-state"><MmIcon v-if="selected.dnsAutoChecking||checking" class="wl-dns-spinner" name="loader-circle" :size="15"/>{{t('等待生效','Pending')}}</span>
+              </td>
             </tr></tbody></table></div>
           <p v-else>{{selected.status==='waiting_for_platform_ips'?title(selected.status):t('暂无 DNS 记录','No DNS records available')}}</p>
         </template>
@@ -192,9 +207,9 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
       </div>
       <template #footer>
         <div v-if="selected && editable && selected.status!=='cleanup_paused'" class="wl-bindings__actions">
-          <MmButton v-if="!inProgress(selected.status)" size="sm" :disabled="busy||disabled" @click="run('remove',selected.domain)">{{t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
+          <MmButton v-if="!inProgress(selected.status)" size="sm" :disabled="busy||disabled" @click="run('remove',selected.domain)">{{step===2 && selected.status==='waiting_for_dns'?t('取消接入','Cancel setup'):t('取消接入 / 解绑','Cancel / remove')}}</MmButton>
           <MmButton v-if="step===1 && selected.status==='waiting_for_dns' && !selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verifyOwnership',selected.domain)">{{t('验证域名归属','Verify ownership')}}</MmButton>
-          <MmButton v-if="step===2 && selected.status==='waiting_for_dns' && selected.ownershipVerified" size="sm" variant="primary" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('验证 DNS 并开通','Verify DNS and activate')}}</MmButton>
+          <MmButton v-if="step===2 && selected.status==='waiting_for_dns' && selected.ownershipVerified" size="sm" variant="primary" :loading="checking" :disabled="busy||disabled" @click="run('verify',selected.domain)">{{t('立即检测','Check now')}}</MmButton>
         </div>
         <div class="wl-bindings__actions">
           <MmButton v-if="editable && selected && selected.status!=='cleanup_paused' && (selected.canRetryEarly || selected.retryable)" size="sm"
@@ -206,8 +221,36 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
   </section>
 </template>
 <style scoped>
+.wl-dns-notice{margin:0;padding:10px 12px;border-radius:6px;background:var(--mm-color-warning-soft);color:var(--mm-color-warning);line-height:1.6}
+.wl-record-cell{display:flex;align-items:center}
+.wl-record-cell button{flex:none}
+.wl-dns-state{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mm-color-warning)}
+.wl-dns-state.is-verified{color:var(--mm-color-success)}
+.wl-dns-spinner{animation:wl-dns-spin 1s linear infinite}
+@keyframes wl-dns-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wl-dns-spinner{animation:none}}
 .wl-steps{display:flex;gap:4px;border-bottom:1px solid var(--mm-color-line)}.wl-steps button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;color:var(--mm-color-text-muted);font:inherit;cursor:pointer}.wl-steps button:disabled{opacity:.55;cursor:default}.wl-steps [aria-current=step]{color:var(--mm-color-primary);border-color:currentColor}.wl-steps b{border:1px solid currentColor;border-radius:50%;width:1.4em;line-height:1.4;text-align:center}
 .wl-records{border-collapse:collapse;width:100%;font-size:13px}.wl-records th,.wl-records td{text-align:start;padding:8px;overflow-wrap:anywhere}.wl-records th{background:var(--mm-color-bg);color:var(--mm-color-text-muted)}.wl-records td{border-top:1px solid var(--mm-color-line)}.wl-records code{overflow-wrap:anywhere;margin-inline-end:5px}
+.wl-records.is-routing td:nth-child(2) code{min-width:3ch}
+@media(min-width:621px){
+  .wl-records.is-routing{table-layout:fixed}
+  .wl-records.is-routing :is(th,td){box-sizing:border-box;padding:10px 20px}
+  .wl-records.is-routing th:first-child{width:16%}
+  .wl-records.is-routing th:nth-child(2){width:19%}
+  .wl-records.is-routing th:last-child{width:20%}
+}
+@media(min-width:621px) and (max-width:759px){
+  .wl-records.is-routing :is(th,td){padding-inline:8px}
+  .wl-records.is-routing th:first-child{width:13%}
+  .wl-records.is-routing th:nth-child(2){width:15%}
+}
+@media(max-width:620px){
+  .wl-records.is-routing tr{display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:center}
+  .wl-records.is-routing th:nth-child(3){display:none}
+  .wl-records.is-routing td:nth-child(3){grid-area:2/1/3/-1;padding-top:0}
+  .wl-records.is-routing tbody tr{border-top:1px solid var(--mm-color-line)}
+  .wl-records.is-routing td{border:0;min-width:0}
+}
 .wl-progress{margin:0}.wl-progress>div{display:flex;justify-content:space-between;gap:12px;border-block-start:1px solid var(--mm-color-line);padding:12px 0}.wl-progress dd{margin:0;overflow-wrap:anywhere}.wl-complete{color:var(--mm-color-success);background:color-mix(in srgb,currentColor 10%,transparent);padding:12px;border-radius:4px;overflow-wrap:anywhere}
 .wl-bindings__quota{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.wl-bindings__quota .mm-input{width:5rem}
 .wl-bindings{display:grid;min-width:0;gap:.65rem;margin-block:1rem}.wl-bindings__details{display:grid;gap:.5rem;text-align:start}.wl-bindings__line,.wl-bindings__actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.wl-bindings__actions{justify-content:flex-end}.wl-bindings code{overflow-wrap:anywhere}.wl-bindings small{opacity:.78}.wl-bindings [role=alert]{color:var(--mm-danger,#bd3838)}

@@ -383,8 +383,8 @@ async function save() {
             target_space_ids: !form.id && createScope.enabled ? form.target_space_ids : undefined,
             name: form.name,
             parent_id: form.parent_id || null,
-            ...(!form.parent_id && form.image_media_id && form.image_media_id !== originalImageId
-                ? { image_media_id: form.image_media_id }
+            ...(!form.parent_id && form.image_media_id !== originalImageId
+                ? { image_media_id: form.image_media_id || null }
                 : {}),
             sort_order: form.sort_order,
             is_enabled: form.is_enabled,

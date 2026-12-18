@@ -1,8 +1,10 @@
 <template>
     <div class="taxonomy-editor__images" role="radiogroup" aria-label="分类图片">
         <label v-for="image in options" :key="image.media_id">
-            <input v-model="selectedId" type="radio" :name="groupName"
-                :value="image.media_id" :disabled="disabled" />
+            <input type="radio" :name="groupName" :checked="selectedId === image.media_id"
+                :value="image.media_id" :disabled="disabled"
+                @click="toggle(image.media_id)"
+                @keydown.space.prevent="!$event.repeat && toggle(image.media_id)" />
             <img :src="image.url" alt="" />
             <span>{{ image.name }}</span>
         </label>
@@ -10,12 +12,17 @@
     </div>
 </template>
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
     options: { media_id: string; url: string; name: string }[]
     groupName: string
     disabled: boolean
 }>()
 const selectedId = defineModel<string>({ required: true })
+
+function toggle(id: string) {
+    if (props.disabled) return
+    selectedId.value = selectedId.value === id ? '' : id
+}
 </script>
 <style scoped>
 .taxonomy-editor__images {

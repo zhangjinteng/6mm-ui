@@ -18,6 +18,31 @@ const contentFixture = (): TenantFeatureSettingsDetail => ({ ...fixture(), expec
 const button = (wrapper: ReturnType<typeof mount>, text: string) => wrapper.findAll('button').find(item => item.text().trim() === text)!
 
 describe('tenant frontend-entry switches', () => {
+  it('edits all five KYC scenes as an isolated draft and checks Didit before saving', async () => {
+    const policy = { enabled: false, revision: 'c'.repeat(64), didit_enabled: false,
+      scenes: { withdraw: 'OFF', transfer: 'OFF', prediction: 'OFF', contract_order: 'OFF', copy_trade: 'OFF' } } as const
+    const load = async () => ({ ...contentFixture(), kyc: policy })
+    const save = vi.fn(async () => ({ changed: true, detail: await load() }))
+    const wrapper = mount(TenantFeatureSettings, { ...options, props: { contentFeatures: true, kycFeature: true, load, save } })
+    await flushPromises()
+    expect(wrapper.text()).toContain('7 / 8 已启用')
+    await button(wrapper, '配置').trigger('click')
+    await flushPromises()
+    for (const name of ['提现','划转','合约下单','预测','跟单']) expect(wrapper.text()).toContain(name)
+    await button(wrapper, '强制').trigger('click')
+    await button(wrapper, '应用').trigger('click')
+    await wrapper.get('[data-feature-code="kyc"] [role=switch]').trigger('click')
+    expect(wrapper.text()).toContain('请先启用本站 Didit')
+    expect(button(wrapper, '保存配置').attributes('disabled')).toBeDefined()
+    await wrapper.get('[data-feature-code="kyc"] [role=switch]').trigger('click')
+    await button(wrapper, '保存配置').trigger('click')
+    await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ kyc: {
+      enabled: false, revision: policy.revision, scenes: { ...policy.scenes, withdraw: 'REQUIRED' },
+    } }))
+    wrapper.unmount()
+  })
+
   it('opts into six site content cards, tracks drafts and saves the full revision without identity', async () => {
     const save = vi.fn(async (input: TenantFeatureSaveInput) => ({ changed: true, detail: { ...contentFixture(), ...input, expected_revision: 'b'.repeat(64) } }))
     const wrapper = mount(TenantFeatureSettings, { ...options, props: { contentFeatures: true, load: async () => contentFixture(), save } })

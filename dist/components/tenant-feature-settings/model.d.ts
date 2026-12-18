@@ -4,6 +4,15 @@ export type TenantFeatureCode = 'trade_ranking' | TenantContentFeatureCode;
 export type TenantFeatureValues = {
     trade_ranking: boolean;
 } & Partial<Record<TenantContentFeatureCode, boolean>>;
+export declare const kycScenes: readonly ["withdraw", "transfer", "contract_order", "prediction", "copy_trade"];
+export type KycScene = typeof kycScenes[number];
+export type KycMode = 'OFF' | 'REMIND' | 'REQUIRED';
+export interface TenantKycSettings {
+    enabled: boolean;
+    revision: string;
+    scenes: Record<KycScene, KycMode>;
+    didit_enabled?: boolean;
+}
 export interface TenantFeatureSite {
     site_id: string;
     site_name: string;
@@ -11,6 +20,7 @@ export interface TenantFeatureSite {
 export interface TenantFeatureSettingsDetail extends TenantFeatureSite {
     tenant_id: string;
     tenant_name: string;
+    kyc?: TenantKycSettings;
     features: TenantFeatureValues;
     expected_updated_at: string | null;
     expected_revision?: string;
@@ -18,6 +28,7 @@ export interface TenantFeatureSettingsDetail extends TenantFeatureSite {
     can_edit?: boolean;
 }
 export interface TenantFeatureSaveInput {
+    kyc?: Omit<TenantKycSettings, 'didit_enabled'>;
     site_id: string;
     expected_updated_at: string | null;
     expected_revision?: string;
@@ -36,6 +47,7 @@ export interface TenantFeatureSettingsProps {
     customerService?: TenantCustomerServiceTransport;
     /** Opt-in for white-label site content switches; platform hosts remain ranking-only. */
     contentFeatures?: boolean;
+    kycFeature?: boolean;
 }
 export declare const tenantFeatureCatalogue: readonly [{
     readonly code: "trade_ranking";

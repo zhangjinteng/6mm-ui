@@ -8,6 +8,8 @@ import { MmIcon } from '../icon'
 import { MmLoading } from '../loading'
 import { MmSelect } from '../select'
 import { MmTenantCustomerServiceCard, type TenantCustomerServiceDetail } from '../tenant-customer-service'
+import KycSettingsCard from './KycSettingsCard.vue'
+import { kycScenes, type TenantKycSettings } from './model'
 import { tenantFeatureCatalogue, tenantContentFeatureCatalogue, type TenantFeatureCode, type TenantFeatureValues, type TenantFeatureSettingsDetail, type TenantFeatureSettingsProps } from './model'
 
 defineOptions({ name: 'MmTenantFeatureSettings' })
@@ -46,11 +48,19 @@ const customerBusy = ref(false), customerState = ref<TenantCustomerServiceDetail
 const contentCatalogue = computed(() => props.contentFeatures ? tenantContentFeatureCatalogue : [])
 const featureCodes = computed<TenantFeatureCode[]>(() => ['trade_ranking', ...contentCatalogue.value.map(feature => feature.code)])
 const serviceCount = computed(() => contentCatalogue.value.reduce((count, feature) => count + Number(!!draft.value[feature.code]), 0) + Number(!!props.customerService && !!customerState.value?.enabled))
-const enabledCount = computed(() => Number(draft.value.trade_ranking) + serviceCount.value)
+const kyc = ref<TenantKycSettings>()
+const kycDirty = computed(() => {
+  const before = detail.value?.kyc, current = kyc.value
+  return !!before && !!current && (before.enabled !== current.enabled ||
+    kycScenes.some(scene => current.scenes[scene] !== before.scenes[scene]))
+})
+const invalidKyc = computed(() => kycDirty.value && kyc.value?.enabled && !kyc.value.didit_enabled &&
+  Object.values(kyc.value.scenes).includes('REQUIRED'))
+const enabledCount = computed(() => Number(draft.value.trade_ranking) + serviceCount.value + Number(!!kyc.value?.enabled))
 let controller: AbortController | undefined, disposed = false, requestedSiteId: string | undefined
 const editable = computed(() => props.canEdit && detail.value?.can_edit !== false)
 const busy = computed(() => loading.value || saving.value || customerBusy.value)
-const changedCount = computed(() => detail.value ? featureCodes.value.filter(code => draft.value[code] !== detail.value!.features[code]).length : 0)
+const changedCount = computed(() => detail.value ? featureCodes.value.filter(code => draft.value[code] !== detail.value!.features[code]).length + Number(kycDirty.value) : 0)
 const dirty = computed(() => changedCount.value > 0)
 const siteOptions = computed(() => detail.value?.sites?.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const updatedAt = computed(() => {
@@ -65,6 +75,7 @@ const updatedAt = computed(() => {
 function accept(value: TenantFeatureSettingsDetail): void {
   if (featureCodes.value.some(code => typeof value.features?.[code] !== 'boolean')) throw new Error('Invalid feature response')
   if (props.contentFeatures && !/^[a-f0-9]{64}$/.test(value.expected_revision ?? '')) throw new Error('Missing feature revision')
+  kyc.value = props.kycFeature && value.kyc ? { ...value.kyc, scenes: { ...value.kyc.scenes } } : undefined
   detail.value = value; draft.value = { ...value.features }
 }
 async function load(siteId?: string): Promise<void> {
@@ -83,13 +94,15 @@ function selectSite(siteId: string): void {
 }
 function confirmSwitch(): void { if (!busy.value) { switchVisible.value = false; void load(pendingSiteId.value) } }
 function toggle(code: TenantFeatureCode): void { if (!busy.value && editable.value && detail.value && !loadFailed.value) draft.value[code] = !draft.value[code] }
-function discard(): void { if (!busy.value && detail.value) { draft.value = { ...detail.value.features }; saveError.value = '' } }
+function discard(): void { if (!busy.value && detail.value) { accept(detail.value); saveError.value = '' } }
 async function save(): Promise<void> {
-  if (busy.value || !editable.value || !dirty.value || !detail.value || loadFailed.value) return
+  if (invalidKyc.value || busy.value || !editable.value || !dirty.value || !detail.value || loadFailed.value) return
   saving.value = true; saveError.value = ''
   try {
     const features = Object.fromEntries(featureCodes.value.map(code => [code, draft.value[code]])) as TenantFeatureValues
-    const result = await props.save({ site_id: detail.value.site_id, expected_updated_at: detail.value.expected_updated_at,
+    const policy = kycDirty.value && kyc.value
+      ? { enabled: kyc.value.enabled, revision: kyc.value.revision, scenes: { ...kyc.value.scenes } } : undefined
+    const result = await props.save({ ...(policy ? { kyc: policy } : {}), site_id: detail.value.site_id, expected_updated_at: detail.value.expected_updated_at,
       ...(props.contentFeatures ? { expected_revision: detail.value.expected_revision } : {}), features })
     if (!disposed) {
       accept(result.detail)
@@ -121,7 +134,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
       <MmLoading v-if="loading" :text="copy.loading" />
       <div v-else-if="loadFailed" class="mm-tenant-feature-settings__empty" role="alert"><p>{{ copy.loadError }}</p><MmButton @click="load(requestedSiteId)">{{ copy.retry }}</MmButton></div>
       <div v-else-if="detail" class="mm-tenant-feature-settings__content">
-        <div class="mm-tenant-feature-settings__summary"><div><h2>{{ copy.frontend }}</h2><p>{{ customerService ? copy.serviceHint : copy.hint }}</p></div><span class="mm-tenant-feature-settings__count">{{ enabledCount }} / {{ featureCodes.length + (customerService ? 1 : 0) }} {{ copy.count }}</span></div>
+        <div class="mm-tenant-feature-settings__summary"><div><h2>{{ copy.frontend }}</h2><p>{{ kyc ? (english ? 'KYC rules apply to the selected site. Save to apply changes.' : 'KYC 规则按站点生效，修改后请保存配置。') : customerService ? copy.serviceHint : copy.hint }}</p></div><span class="mm-tenant-feature-settings__count">{{ enabledCount }} / {{ featureCodes.length + (customerService ? 1 : 0) + (kyc ? 1 : 0) }} {{ copy.count }}</span></div>
         <label v-if="siteOptions.length > 1" class="mm-tenant-feature-settings__site"><span>{{ copy.site }}</span><MmSelect :model-value="detail.site_id" :options="siteOptions" :aria-label="copy.site" :disabled="busy" @update:model-value="selectSite(String($event))" /></label>
         <p v-else class="mm-tenant-feature-settings__site-context">{{ copy.site }}：{{ detail.site_name }} · {{ detail.site_id }}</p>
         <section class="mm-tenant-feature-settings__group" :aria-label="copy.group">
@@ -136,6 +149,8 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
             </article>
           </div>
         </section>
+        <KycSettingsCard v-if="kyc" :key="detail.site_id" v-model="kyc" :english="english"
+          :readonly="!editable" :disabled="busy" :invalid="!!invalidKyc" />
         <section v-if="contentFeatures || customerService" class="mm-tenant-feature-settings__group" :aria-label="copy.services">
           <header><span class="mm-tenant-feature-settings__group-icon"><MmIcon name="layout-dashboard" :size="18" /></span><div><h3>{{ copy.services }}</h3><p>{{ copy.servicesDescription }}</p></div><span>{{ serviceCount }} / {{ contentCatalogue.length + (customerService ? 1 : 0) }} {{ copy.count }}</span></header>
           <div class="mm-tenant-feature-settings__grid">
@@ -153,13 +168,13 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
       </div>
     </div>
     <footer class="mm-tenant-feature-settings__footer">
-      <span v-if="saveError && !fullPage" class="mm-tenant-feature-settings__feedback is-error" role="alert">{{ saveError }}</span>
+      <span v-if="saveError && (!fullPage || kyc)" class="mm-tenant-feature-settings__feedback is-error" role="alert">{{ saveError }}</span>
       <span v-else-if="detail" class="mm-tenant-feature-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty(changedCount) : copy.saved }}</span>
       <span v-else class="mm-tenant-feature-settings__feedback" />
       <MmButton v-if="saveError" :disabled="busy" @click="load(detail?.site_id)">{{ copy.discardReload }}</MmButton>
       <MmButton v-if="fullPage" :disabled="busy || !dirty || !editable" @click="discard">{{ copy.discard }}</MmButton>
       <MmButton v-else :disabled="busy" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
-      <MmButton variant="primary" :loading="saving" :disabled="busy || !detail || !dirty || !editable || loadFailed" @click="save">
+      <MmButton variant="primary" :loading="saving" :disabled="busy || !detail || !dirty || !editable || loadFailed || !!invalidKyc" @click="save">
         <template #icon><MmIcon name="save" :size="14" /></template>
         {{ copy.save }}
       </MmButton>

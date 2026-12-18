@@ -23,6 +23,7 @@ export interface BrandDomainSite extends SiteBrandAssets {
     config_version: string;
     revision: string;
     roles_revision?: string;
+    has_unpublished_endpoints?: boolean;
     updated_at?: string | null;
 }
 export interface TenantBrandDetail {
@@ -132,4 +133,4 @@ export interface TenantEmailAdapter {
 }
 export declare function normalizeBrandDomains(rows: BrandDomain[]): BrandDomain[];
 export declare function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean;
-export declare function brandDomainError(rows: BrandDomain[], english?: boolean): string;
+export declare function brandDomainError(rows: BrandDomain[], english?: boolean, manualRoles?: boolean): string;

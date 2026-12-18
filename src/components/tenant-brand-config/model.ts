@@ -16,6 +16,7 @@ export interface BrandDomainSite extends SiteBrandAssets {
   config_version: string
   revision: string
   roles_revision?: string
+  has_unpublished_endpoints?: boolean
   updated_at?: string | null
 }
 export interface TenantBrandDetail {
@@ -82,23 +83,38 @@ export interface TenantEmailAdapter {
 }
 
 export function normalizeBrandDomains(rows: BrandDomain[]): BrandDomain[] {
-  return rows.map(row => ({ domain: row.domain.trim().toLowerCase().replace(/\.$/, ''), is_primary: row.is_primary,
+  return rows.map(row => ({ domain: row.domain.includes(':') ? row.domain.trim() : row.domain.trim().toLowerCase().replace(/\.$/, ''), is_primary: row.is_primary,
     ...(row.domain_role ? { domain_role: row.domain_role } : {}) }))
 }
 export function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean {
   const sorted = (rows: BrandDomain[]) => JSON.stringify(normalizeBrandDomains(rows).sort((a, b) => a.domain.localeCompare(b.domain)))
   return sorted(a) === sorted(b)
 }
-export function brandDomainError(rows: BrandDomain[], english = false): string {
+function privateEndpoint(address: string): boolean {
+  const match = /^((?:\d{1,3}\.){3}\d{1,3}):([1-9]\d{0,4})$/.exec(address)
+  if (!match || Number(match[2]) > 65535) return false
+  const parts = match[1].split('.')
+  if (parts.some(part => Number(part) > 255 || String(Number(part)) !== part)) return false
+  const [a, b] = parts.map(Number)
+  return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)
+}
+
+export function brandDomainError(rows: BrandDomain[], english = false, manualRoles = false): string {
   if (rows.length > 20) return english ? 'Up to 20 domains are supported.' : '访问域名最多 20 个'
   if (!rows.length) return english ? 'At least one domain is required.' : '请保留至少一个站点域名'
   if (rows.some(row => row.is_primary && row.domain_role && row.domain_role !== 'website')) {
     return english ? 'Only a website can be primary.' : '只有网站域名可以设为主域名'
   }
   if (rows.filter(row => row.is_primary).length !== 1) return english ? 'Select exactly one primary domain.' : '请指定一个主域名'
-  const names = normalizeBrandDomains(rows).map(row => row.domain)
+  const normalized = normalizeBrandDomains(rows)
+  const names = normalized.map(row => row.domain)
   if (new Set(names).size !== names.length) return english ? 'Domains must be unique.' : '域名不能重复'
-  if (names.some(domain => !/^(?=.{1,253}$)(?:\*\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(domain))) {
+  for (const {domain, domain_role} of normalized) {
+    if (manualRoles && (domain_role === 'api' || domain_role === 'ws') && domain.includes(':')) {
+      if (privateEndpoint(domain)) continue
+      return english ? 'Enter a private IPv4 address and port (1–65535), e.g. 192.168.10.240:11011.' : '请输入内网 IPv4:端口，例如 192.168.10.240:11011，端口范围为 1–65535'
+    }
+    if (/^(?=.{1,253}$)(?:\*\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(domain)) continue
     return english ? 'Enter a full domain without a protocol, port, or path. Use Punycode for internationalized domains.' : '请输入完整域名，不包含协议、端口或路径；国际化域名请使用 Punycode'
   }
   return ''

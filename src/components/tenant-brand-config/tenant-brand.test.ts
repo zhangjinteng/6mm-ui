@@ -15,6 +15,19 @@ const button = (wrapper: ReturnType<typeof mount>, text: string) => wrapper.find
 const options = { global: { stubs: { teleport: true } } }
 
 describe('brand domain model', () => {
+  it('only accepts private IPv4:port endpoints for local service roles', () => {
+    const validate = (domain: string, domain_role: 'api'|'ws'|'website' = 'api', local = true) =>
+      brandDomainError([{domain:'yhh.test', is_primary:true, domain_role:'website'}, {domain, domain_role, is_primary:false}], false, local)
+    expect(validate('192.168.10.240:11011')).toBe('')
+    expect(validate('172.31.1.2:65535', 'ws')).toBe('')
+    expect(validate('10.0.0.1:1', 'ws')).toBe('')
+    expect(validate('192.168.10.240:11011', 'website')).not.toBe('')
+    expect(validate('192.168.10.240:11011', 'api', false)).not.toBe('')
+    for (const bad of ['192.168.10.256:80', '10.0.0.1:0', '10.0.0.1:65536', '10.0.0.1:80.', '10.0.0.1:01',
+      '172.32.0.1:80', '8.8.8.8:80', 'http://192.168.10.240:11011', '192.168.10.240:11011/']) {
+      expect(validate(bad)).not.toBe('')
+    }
+  })
   it('normalizes canonical names and validates primary uniqueness, duplicate names and syntax', () => {
     expect(normalizeBrandDomains([{ domain: ' ONE.Example. ', is_primary: true }])).toEqual([{ domain: 'one.example', is_primary: true }])
     expect(brandDomainsEqual([{ domain: 'one.example', is_primary: true }], [{ domain: 'ONE.example.', is_primary: true }])).toBe(true)
@@ -28,6 +41,28 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it('allows one confirmed save for a binding that has not been published yet', async () => {
+    const detail = fixture()
+    const site = detail.sites[0]
+    site.roles_revision = 'c'.repeat(64)
+    site.has_unpublished_endpoints = true
+    site.domains.push({ domain: '192.168.10.240:11010', domain_role: 'api', is_primary: false })
+    const save = vi.fn().mockResolvedValue({ changed: true, config_version: '9' })
+    const w = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
+    await flushPromises()
+    expect(w.text()).toContain('内网服务地址尚未发布')
+    expect(save).not.toHaveBeenCalled()
+    await button(w, '保存配置').trigger('click')
+    await button(w, '确认保存').trigger('click')
+    await flushPromises()
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ domains: expect.arrayContaining([
+      { domain: '192.168.10.240:11010', domain_role: 'api', is_primary: false },
+    ]) }))
+    expect(w.text()).not.toContain('内网服务地址尚未发布')
+    expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
+    w.unmount()
+  })
+
   it('saves manual roles separately from primary and tracks role-only edits', async () => {
     const detail = fixture()
     const site = detail.sites[0]

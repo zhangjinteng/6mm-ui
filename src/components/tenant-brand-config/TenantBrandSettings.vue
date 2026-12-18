@@ -106,14 +106,17 @@ const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== 
   || logoDarkUrl.value !== (selectedSite.value.logo_dark_url ?? '') || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
 const brandDraftDirty = computed(() => !!selectedSite.value && (!brandDomainsEqual(draft.value, selectedSite.value.domains) || brandDirty.value))
 const dirty = computed(() => brandDraftDirty.value || emailDirty.value)
+const endpointsPending = computed(() => manualRoles.value && selectedSite.value?.has_unpublished_endpoints === true)
 const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
 const emptyDomainDraft = computed(() => selectedSite.value?.domains.length === 0 && draft.value.length === 0)
 const removingLast = computed(() => manualDomains.value && detail.value?.can_remove_last_manual_domain === true
-  && selectedSite.value?.domains.length === 1 && selectedSite.value.config_version !== '0' && draft.value.length === 0)
+  && selectedSite.value?.domains.filter(row => !row.domain.includes(':')).length === 1 && selectedSite.value.config_version !== '0' && draft.value.length === 0)
 const validationError = computed(() => {
   if (removingLast.value && brandDirty.value) return english.value ? 'Save brand changes separately before removing the last domain.' : '解绑最后一个域名须单独保存，请先恢复域名并保存品牌修改。'
-  return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
+  return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value, manualRoles.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
 })
+const canSaveBrand = computed(() => editable.value && !busy.value && !!selectedSite.value && !loadFailed.value
+  && !validationError.value && (brandDraftDirty.value || endpointsPending.value))
 const primaryKey = computed(() => draft.value.find(row => row.is_primary)?.key)
 const siteOptions = computed(() => detail.value?.sites.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const removedDomains = computed(() => selectedSite.value?.domains.filter(row => !normalizeBrandDomains(draft.value).some(next => next.domain === row.domain)).map(row => row.domain) ?? [])
@@ -185,11 +188,11 @@ function removeDomain(key: number): void {
 }
 function discard(): void { if (!busy.value && selectedSite.value) useSite(selectedSite.value) }
 function confirmSave(): void {
-  if (busy.value || !editable.value || !brandDraftDirty.value || validationError.value || loadFailed.value) return
+  if (!canSaveBrand.value) return
   confirmVisible.value = true
 }
 async function submit(): Promise<void> {
-  if (busy.value || !editable.value || !brandDraftDirty.value || validationError.value || !selectedSite.value || loadFailed.value) return
+  if (!canSaveBrand.value || !selectedSite.value) return
   saving.value = true; saveError.value = ''; uploadFailed.value = false
   const site = selectedSite.value
   const domains = normalizeBrandDomains(draft.value)
@@ -205,6 +208,7 @@ async function submit(): Promise<void> {
     // The server returns the exact revision for the normalized domain set; keep other sites untouched.
     if (result.config_version) site.config_version = result.config_version
     site.domains = domains
+    if (site.has_unpublished_endpoints) site.has_unpublished_endpoints = false
     if (result.revision) site.revision = result.revision
     if (result.roles_revision) site.roles_revision = result.roles_revision
     if (result.brand_revision) site.brand_revision = result.brand_revision
@@ -297,7 +301,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             <thead><tr><th>{{copy.tab}}</th><th v-if="manualRoles">{{english?'Usage':'域名用途'}}</th><th>{{english?'Role':'域名角色'}}</th><th v-if="canEditDomains">{{english?'Actions':'操作'}}</th></tr></thead>
             <tbody><tr v-for="(row, index) in draft" :key="row.key" class="mm-tenant-brand-settings__row">
               <td><label class="mm-tenant-brand-settings__address">
-                <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" placeholder="trade.example.com" :maxlength="254" :readonly="!editable || !manualDomains" :disabled="busy || !editable">
+                <MmInput v-model="row.domain" :aria-label="`${copy.address} ${index + 1}`" :placeholder="manualRoles && row.domain_role !== 'website' ? '192.168.10.240:11011' : 'trade.example.com'" :maxlength="254" :readonly="!editable || !manualDomains" :disabled="busy || !editable">
                   <template #prefix><MmIcon name="globe" :size="15" /></template>
                 </MmInput>
               </label></td>
@@ -396,11 +400,14 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
     </div>
     <footer v-if="activeTab !== 'email'" class="mm-tenant-brand-settings__footer">
       <span v-if="saveError && (!fullPage || uploadFailed)" class="mm-tenant-brand-settings__feedback is-error" role="alert">{{ saveError }}</span>
+      <span v-else-if="editable && endpointsPending && !dirty" class="mm-tenant-brand-settings__feedback" role="status">
+        {{ english ? 'Save to publish the private service addresses.' : '内网服务地址尚未发布，请保存配置。' }}
+      </span>
       <span v-else class="mm-tenant-brand-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty : copy.saved }}</span>
       <MmButton v-if="saveError" :disabled="busy" @click="load">{{ copy.discardReload }}</MmButton>
       <MmButton v-if="fullPage" :disabled="busy || !brandDraftDirty || !editable" @click="discard">{{ copy.discard }}</MmButton>
       <MmButton v-else :disabled="busy" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
-      <MmButton v-if="editable" variant="primary" :loading="saving" :disabled="busy || !selectedSite || !brandDraftDirty || !!validationError || loadFailed" @click="confirmSave">
+      <MmButton v-if="editable" variant="primary" :loading="saving" :disabled="!canSaveBrand" @click="confirmSave">
         <template #icon><MmIcon name="save" :size="14" /></template>
         {{ copy.save }}
       </MmButton>

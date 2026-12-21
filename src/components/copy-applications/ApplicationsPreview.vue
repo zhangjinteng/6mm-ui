@@ -121,7 +121,7 @@ const fields = computed<QueryBarField[]>(() => [
   {key:'keyword',label:keyword.value,type:'keyword',placeholder:keyword.value,width:194},
   choice('method','审核方式',queryRemote.value ? ['人工','自动','历史未留存'] : ['人工','自动'],t,platform.value),
   choice('check','检查结果',queryRemote.value ? ['全部符合','不符合','历史未留存'] : [...new Set(['全部符合','不符合',...rows.value.map(applicationCheck)])],t),
-  choice('status','审核状态',queryRemote.value ? ['待人工审核','已通过','未通过'] : [...new Set(['待人工审核','已通过','未通过',...rows.value.map(row=>row.status)])],t,platform.value),
+  choice('status','审核状态',queryRemote.value ? ['待人工审核','已通过','未通过','已撤回'] : [...new Set(['待人工审核','已通过','未通过',...rows.value.map(row=>row.status)])],t,platform.value),
   {key:'date',label:t('提交时间'),type:'date-range'},
 ])
 function updateDraft(value:QueryBarValue) {
@@ -133,7 +133,8 @@ const facts=computed(()=>{
   const row=selected.value
   if(!row) return []
   return [['用户UID',row.uid],['申请业务',row.business],['申请次数',row.attempt],['申请状态',row.status],
-    ...(platform.value?[['来源',row.ownerName]]:[]),['带单昵称',row.nickname],['申请时间',row.submitted]]
+    ...(platform.value?[['来源',row.ownerName]]:[]),['带单昵称',row.nickname],['申请时间',row.submitted],
+    ...(row.openingStatus === 'SUCCEEDED' && row.executionUserId ? [['带单执行账号',row.executionUserId]] : [])]
 })
 const checkColumns = computed(() => [
   ['item','检查项'],['requirement','条件'],['actual','实际情况'],['result','结果'],

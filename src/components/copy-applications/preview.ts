@@ -1,7 +1,7 @@
 import type { QueryBarValue } from '../query-bar'
 
 export type Host = 'platform' | 'white-label' | 'merchant'
-export const statuses = ['待人工审核', '检查中', '已通过', '未通过'] as const
+export const statuses = ['待人工审核', '检查中', '已通过', '未通过', '已撤回'] as const
 type Status = typeof statuses[number]
 export type Decision = Extract<Status, '已通过' | '未通过'>
 
@@ -12,6 +12,7 @@ export type Application = {
   operator:string; reason:string; note:string; historical:boolean
   checks?: {item:string; requirement:string; actual:string; result:string}[]
   history?: {time:string; status:string; method:string; note:string}[]
+  openingStatus?: 'SUCCEEDED' | 'SUBMITTING' | null; executionUserId?: string | null
   authorized?:boolean
 }
 export function filterApplications(rows: Application[], filters: QueryBarValue) {

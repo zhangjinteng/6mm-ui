@@ -1,6 +1,6 @@
 import { QueryBarValue } from '../query-bar';
 export type Host = 'platform' | 'white-label' | 'merchant';
-export declare const statuses: readonly ["待人工审核", "检查中", "已通过", "未通过"];
+export declare const statuses: readonly ["待人工审核", "检查中", "已通过", "未通过", "已撤回"];
 type Status = typeof statuses[number];
 export type Decision = Extract<Status, '已通过' | '未通过'>;
 export type Application = {
@@ -37,6 +37,8 @@ export type Application = {
         method: string;
         note: string;
     }[];
+    openingStatus?: 'SUCCEEDED' | 'SUBMITTING' | null;
+    executionUserId?: string | null;
     authorized?: boolean;
 };
 export declare function filterApplications(rows: Application[], filters: QueryBarValue): Application[];

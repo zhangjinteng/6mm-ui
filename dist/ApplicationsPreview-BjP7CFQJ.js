@@ -495,6 +495,8 @@ var j = {
 	合约: "Futures",
 	自动: "Automatic",
 	人工: "Manual",
+	带单执行账号: "Lead execution account",
+	已撤回: "Withdrawn",
 	已通过: "Approved",
 	待人工审核: "Pending review",
 	检查中: "Checking",
@@ -711,7 +713,8 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 			E("status", "审核状态", H.value ? [
 				"待人工审核",
 				"已通过",
-				"未通过"
+				"未通过",
+				"已撤回"
 			] : [.../* @__PURE__ */ new Set([
 				"待人工审核",
 				"已通过",
@@ -740,7 +743,8 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				["申请状态", e.status],
 				...w.value ? [["来源", e.ownerName]] : [],
 				["带单昵称", e.nickname],
-				["申请时间", e.submitted]
+				["申请时间", e.submitted],
+				...e.openingStatus === "SUCCEEDED" && e.executionUserId ? [["带单执行账号", e.executionUserId]] : []
 			] : [];
 		}), Ue = r(() => [
 			["item", "检查项"],
@@ -1043,8 +1047,8 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 			}, 8, ["model-value", "title"])
 		]));
 	}
-}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ e(M, [["__scopeId", "data-v-9244b289"]]);
+}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ e(M, [["__scopeId", "data-v-9dda17e6"]]);
 //#endregion
 export { O as a, D as c, E as i, C as l, N as n, k as o, fe as r, T as s, P as t, ue as u };
 
-//# sourceMappingURL=ApplicationsPreview-BN5Ee-Wq.js.map
+//# sourceMappingURL=ApplicationsPreview-BjP7CFQJ.js.map

@@ -37,5 +37,7 @@ export declare const MmCopyWorkspacePreview: {
     navigate: (page: string, reference?: string | undefined) => any;
 }, string, {}, {}, string, {}, import('vue').GlobalComponents, import('vue').GlobalDirectives, string, import('vue').ComponentProvideOptions> & import('vue').VNodeProps & import('vue').AllowedComponentProps & import('vue').ComponentCustomProps & {
     name: string;
+    supportsRecords: boolean;
+    supportsManagement: boolean;
 };
 export type { CopyWorkspaceData, CopySettingsData } from './data';

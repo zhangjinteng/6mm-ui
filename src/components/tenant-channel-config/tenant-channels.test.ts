@@ -1,5 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { createMmLocaleContext, mmLocaleKey } from '../../composables/use-locale'
 import { message } from '../../services/message'
 vi.mock('../../services/message', () => ({ message: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }))
 import { nextTick } from 'vue'
@@ -53,6 +54,17 @@ describe('shared social channels', () => {
 })
 
 describe('tenant channel settings page', () => {
+  it.each([['zh-CN', '社交渠道'], ['en-US', 'Social Channels']] as const)('displays the %s social channel title', async (locale, title) => {
+    const wrapper = mount(TenantChannelSettings, {
+      props: { load: async () => fixture(), save: vi.fn() },
+      global: { provide: { [mmLocaleKey]: createMmLocaleContext(locale) } },
+    })
+    await flushPromises()
+    expect(wrapper.get('h1').text()).toBe(title)
+    expect(wrapper.attributes('aria-label')).toBe(title)
+    wrapper.unmount()
+  })
+
   it('loads, edits, discards and saves with the original version', async () => {
     const save = vi.fn(async () => ({ changed: true, detail: { ...fixture(), social_links: { x: 'https://x.com/b' }, expected_updated_at: '2026-11-03 10:00:00+00:00' } }))
     const wrapper = mount(TenantChannelSettings, { props: { load: vi.fn(async () => fixture()), save } })

@@ -7,6 +7,8 @@ import { findPage } from './navigation'
 
 import type { CopyWorkspaceData } from './data'
 
+const ManagementSettings = defineAsyncComponent(() => import('./ManagementSettings.vue').then(module => module.default))
+const RecordsTable = defineAsyncComponent(() => import('./RecordsTable.vue').then(module => module.default))
 const PeoplePreview = defineAsyncComponent(() => import('./PeoplePreview.vue').then(module => module.default))
 const OperationsPreview = defineAsyncComponent(() => import('./OperationsPreview.vue').then(module => module.default))
 const SettingsPreview = defineAsyncComponent(() => import('./SettingsPreview.vue').then(module => module.default))
@@ -26,12 +28,16 @@ function navigate(id:string, reference?:string) {
 </script>
 <template>
   <div class="copy-workspace">
-    <KeepAlive :key="[host, scoped?.scopeKey].join(':')">
+    <ManagementSettings v-if="current?.screen === 'settings' && scoped?.readSettings"
+      :key="JSON.stringify([host, scoped.scopeKey, page])" :page="page" :load="scoped.readSettings" :save="scoped.saveManagement"/>
+    <RecordsTable v-else-if="current && scoped?.queryRecords" :key="JSON.stringify([host, scoped.scopeKey, page, reference])"
+      :save="scoped.saveManagement" :load="scoped.queryRecords" :host="host" :page="current" :reference="reference"/>
+    <KeepAlive v-else :key="[host, scoped?.scopeKey].join(':')">
       <component v-if="current && (current.screen !== 'settings' || scoped?.settings)" :data="scoped" :is="screens[current.screen]" :host="host"
         :page="current.id === 'asset-copy-ledger' ? 'copy-share-ledger' : current.id"
         :reference="reference" :key="host + ':' + current.screen" @navigate="navigate"/>
     </KeepAlive>
-    <p v-if="current?.screen === 'settings' && !scoped?.settings" role="status">{{locale === 'en-US' ? 'No configuration data' : '暂无配置数据'}}</p>
+    <p v-if="current?.screen === 'settings' && !scoped?.settings && !scoped?.readSettings" role="status">{{locale === 'en-US' ? 'No configuration data' : '暂无配置数据'}}</p>
     <p v-if="!current" role="status">{{locale === 'en-US' ? 'Page unavailable for this account.' : '当前身份无法访问此页面。'}}</p>
   </div>
 </template>

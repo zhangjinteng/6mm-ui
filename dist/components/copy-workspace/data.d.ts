@@ -54,6 +54,22 @@ export interface CopyWorkspaceData {
     refreshPage?: (page: string) => Result<void>;
     followerStats?: (relations: Follow[], days: number) => Partial<Record<'roi' | 'net' | 'equityChange' | 'invested' | 'paid' | 'remaining' | 'floating' | 'winRate' | 'drawdown' | 'winsLosses' | 'completed' | 'allInvestment' | 'allPaid', string>>;
     applications?: Application[];
+    readSettings?: (view: string, target?: string) => Promise<import('./management').Settings>;
+    saveManagement?: (view: string, data: Record<string, unknown>) => Promise<{
+        reference: string;
+        outcome: 'updated' | 'replayed';
+    }>;
+    queryRecords?: (args: {
+        view: string;
+        page: number;
+        size: number;
+        filters: QueryBarValue;
+        sort: TableSortState;
+    }) => Promise<{
+        rows: Record<string, unknown>[];
+        total: number;
+        canWrite?: boolean;
+    }>;
     queryApplications?: (args: {
         page: number;
         size: number;

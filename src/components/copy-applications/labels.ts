@@ -14,7 +14,7 @@ const english: Record<string, string> = {
   申请时间:'Submitted', 处理时间:'Reviewed', 处理人:'Reviewer', 操作:'Action', 带单申请:'Lead applications',
   搜索:'Search', '申请编号 / UID / 带单昵称':'Application ID / UID / nickname', 业务:'Product',
   白标:'White label', 商户:'Merchant', 预测:'Prediction', 合约:'Futures', 自动:'Automatic', 人工:'Manual',
-  已通过:'Approved', 待人工审核:'Pending review', 检查中:'Checking', 未通过:'Declined', 通过:'Passed',
+  带单执行账号:'Lead execution account', 已撤回:'Withdrawn', 已通过:'Approved', 待人工审核:'Pending review', 检查中:'Checking', 未通过:'Declined', 通过:'Passed',
   待核查:'Pending check', 审核:'Review', 申请审核详情:'Application details', 申请信息:'Application',
   申请时自动检查:'Checks at submission', 历史未留存:'Historical checks unavailable',
   '检查中，等待交易记录。':'Waiting for trading history.', 检查项目:'Check', 审核要求:'Requirement',

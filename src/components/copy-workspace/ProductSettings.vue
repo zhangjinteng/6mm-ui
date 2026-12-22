@@ -29,11 +29,9 @@ type Product = {
   pending: boolean
   values: Limits
   caps: Limits
-  periodLimits: Record<number, string>
 }
 type Snapshot = {
-  target: string | null
-  targets: { id: string; ownerType: string; ownerName: string; homeSiteId: number; agentId: number }[]
+  target: string
   canWrite: boolean
   products: Product[]
   errors: string[]
@@ -158,9 +156,9 @@ async function reload(target?: string) {
   if (target !== doc.value?.target) currentPage.value = 1
   try {
     const result = (await props.load(page, target)) as Snapshot
-    if (!Array.isArray(result?.products) || !Array.isArray(result.targets) || (target && target !== result.target))
-      throw Error()
-    if (ticket === revision) doc.value = result
+    if (!result?.target || !Array.isArray(result.products) || (target && target !== result.target)) throw Error()
+    const { target: current, products, errors, canWrite } = result
+    if (ticket === revision) doc.value = { target: current, products, errors, canWrite }
   } catch {
     if (ticket === revision) {
       doc.value = undefined
@@ -196,26 +194,6 @@ function amount(value: unknown) {
 function decimal(v: unknown) {
   const [i, f = ''] = String(v || '').split('.')
   return i.padStart(20, '0') + f.padEnd(18, '0')
-}
-function restriction(row: Product) {
-  const { values: v, caps: c } = row
-  const notes: string[] = []
-  if (row.pending) notes.push('待生效')
-  if (!row.writable || !doc.value?.canWrite) notes.push('只读')
-  const periods = v.periods.filter((n) => c.periods.includes(n))
-  if (!c.enabled || (v.enabled && hasPeriods(names[row.play]) && !periods.length)) {
-    notes.push('不可新增')
-  } else if (v.enabled) {
-    if (periods.length < v.periods.length) notes.push('仅 ' + periods.map((n) => duration(row.play, n)).join(' / '))
-    if (c.maxLeverage && v.maxLeverage && c.maxLeverage < v.maxLeverage) notes.push('最高 ' + c.maxLeverage + 'x')
-    const limits = [c.singleLimit, ...periods.map((n) => row.periodLimits[n])]
-      .filter(Boolean)
-      .sort((a, b) => decimal(a).localeCompare(decimal(b)))
-    if (limits[0] && decimal(limits[0]) < decimal(v.singleLimit)) notes.push('单笔 ≤ ' + limits[0] + ' U')
-    if (c.openLimit && (!v.openLimit || decimal(c.openLimit) < decimal(v.openLimit)))
-      notes.push('合计 ≤ ' + c.openLimit + ' U')
-  }
-  return notes.join(' · ')
 }
 const listRows = computed<TableRow[]>(() => {
   const term = query.value.trim().toUpperCase()
@@ -334,35 +312,16 @@ function toggle(row: Product) {
 </script>
 <template>
   <section class="mm-copy-settings copy-products" :class="{ 'copy-config-platform': host === 'platform' }">
-    <div class="product-target">
-      <label v-if="doc?.target"
-        >{{ t('归属') }}
-        <select
-          v-if="doc.targets.length > 1"
-          :value="doc.target"
-          :disabled="disabled"
-          @change="reload(($event.target as HTMLSelectElement).value)"
-        >
-          <option v-for="o in doc.targets" :key="o.id" :value="o.id">
-            {{ o.ownerType }} · {{ o.ownerName }} {{ o.agentId || o.homeSiteId || '' }}
-          </option>
-        </select>
-        <span v-else>{{ doc.targets[0]?.ownerName }}</span>
-      </label>
-      <small v-if="doc?.target">{{ t('开关及数值为本级配置，新增仍受上级和原玩法限制。') }}</small>
+    <template v-if="!doc">
       <span v-if="loading">{{ t('正在读取币种目录') }}</span>
-      <span v-else-if="doc && !doc.target">{{ t('无可用归属或未获授权') }}</span>
-      <span v-else-if="doc && !doc.canWrite">{{ t('只读') }}</span>
-      <span v-if="doc?.errors.length" role="alert"
-        >{{ doc.errors.map((k) => names[k]).join('、') }} {{ t('目录不可用') }}</span
-      >
-      <span v-if="notice" role="status">{{ t(notice) }}</span>
-      <span v-if="error && !editor" role="alert">{{ t(error) }}</span>
-      <MmButton v-if="!doc && !loading" @click="reload()">{{ t('重试') }}</MmButton>
-    </div>
+      <template v-else>
+        <span role="alert">{{ t(error) }}</span>
+        <MmButton @click="reload()">{{ t('重试') }}</MmButton>
+      </template>
+    </template>
     <MmProTable
       keep-empty-header
-      v-if="doc?.target"
+      v-else
       class="copy-full-list"
       fill-height
       :key="page"
@@ -387,6 +346,12 @@ function toggle(row: Product) {
       v-model:page-size="pageSize"
       :empty-text="t(doc.products.length ? '没有符合筛选条件的币种' : '暂无可用币种')"
     >
+      <template #toolbar-actions>
+        <span v-if="loading">{{ t('正在读取币种目录') }}</span>
+        <span v-if="doc.errors.length" role="alert">{{ doc.errors.map((k) => names[k]).join('、') }} {{ t('目录不可用') }}</span>
+        <span v-if="notice" role="status">{{ t(notice) }}</span>
+        <span v-if="error && !editor" role="alert">{{ t(error) }}</span>
+      </template>
       <template #cell-symbol="{ row }"
         ><div class="copy-pair">
           <img v-if="symbolIcon?.(row.row.symbol)" :src="symbolIcon(row.row.symbol)" alt="" /><span
@@ -415,7 +380,6 @@ function toggle(row: Product) {
           :disabled="disabled || !allowed(row.row)"
           @change="toggle(row.row)"
         />
-        <small class="restrictions" v-if="restriction(row.row)">{{ t(restriction(row.row)) }}</small>
       </template>
       <template #cell-action="{ row }"
         ><MmButton
@@ -448,7 +412,6 @@ function toggle(row: Product) {
     >
       <div v-if="editor" class="mm-copy-settings-editor">
         <p v-if="error" role="alert">{{ t(error) }}</p>
-        <p v-if="!editor.caps.enabled">{{ t('上级或本级未开放') }}</p>
         <div class="mm-copy-settings-fields">
           <div v-for="field in fields" :key="field.key" class="mm-copy-settings-field">
             <span>{{ t(field.label) }}</span>
@@ -468,13 +431,6 @@ function toggle(row: Product) {
               :placeholder="editor.play === 'CONTRACT' && field.key === 'symbolCap' ? t('不额外限制') : undefined"
             />
             <small v-if="field.hint">{{ t(field.hint) }}</small>
-            <small v-if="field.key === 'maxLeverage'">{{ t('最高') }} {{ editor.caps.maxLeverage }}x</small>
-            <small v-if="field.key === 'maxOrder' && editor.caps.singleLimit"
-              >{{ t('上限') }} {{ editor.caps.singleLimit }} U</small
-            >
-            <small v-if="field.key === 'symbolCap' && editor.caps.openLimit"
-              >{{ t('上限') }} {{ editor.caps.openLimit }} U</small
-            >
           </div>
           <fieldset v-if="hasPeriods(names[editor.play])" class="copy-coin-periods">
             <legend>{{ t('可跟单周期') }}</legend>
@@ -484,7 +440,7 @@ function toggle(row: Product) {
               :model-value="selected.includes(n)"
               :disabled="busy"
               @update:model-value="selected = $event ? [...selected, n] : selected.filter((x) => x !== n)"
-              >{{ duration(editor.play, n) }} (≤{{ editor.periodLimits[n] }} U)</MmCheckbox
+              >{{ duration(editor.play, n) }}</MmCheckbox
             >
             <small>{{ t('只选择原玩法已有的周期，至少保留一个。') }}</small>
           </fieldset>
@@ -510,24 +466,6 @@ function toggle(row: Product) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-.product-target {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: var(--mm-font-size-sm);
-}
-.product-target select {
-  background: var(--mm-color-panel);
-  color: inherit;
-  border: 1px solid var(--mm-color-line);
-  padding: 6px;
-  border-radius: 6px;
-}
-.restrictions {
-  display: block;
-  white-space: normal;
-  color: var(--mm-color-text-muted);
 }
 .asset-mark {
   display: inline-grid;

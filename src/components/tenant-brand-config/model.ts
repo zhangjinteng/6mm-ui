@@ -29,9 +29,20 @@ export interface TenantBrandDetail {
   show_primary_domain_settings?: boolean
   selectable_template_ids?: NonNullable<SiteBrandAssets['template_id']>[]
 }
-export interface TenantBrandSaveInput extends SiteBrandAssets { site_id: string; expected_revision: string; expected_roles_revision?: string; expected_config_version: string; expected_brand_revision?: string; domains: BrandDomain[]; confirm_remove_last_domain?: true }
-export interface TenantBrandSaveResult { changed: boolean; config_version?: string; snapshot_version?: string; revision?: string; roles_revision?: string; brand_revision?: string; updated_at?: string }
+export interface TenantBrandSaveInput extends SiteBrandAssets {
+  site_id: string
+  site_name?: string
+  expected_site_name?: string
+  expected_revision: string
+  expected_roles_revision?: string
+  expected_config_version: string
+  expected_brand_revision?: string
+  domains: BrandDomain[]
+  confirm_remove_last_domain?: true
+}
+export interface TenantBrandSaveResult { changed: boolean; site_name?: string; config_version?: string; snapshot_version?: string; revision?: string; roles_revision?: string; brand_revision?: string; updated_at?: string }
 export interface TenantBrandSettingsProps {
+  allowSiteRename?: boolean
   bindingRequest?: DomainBindingRequest
   saveDomainQuota?: (siteId: string, limit: number) => Promise<{quota: DomainQuota}>
   load: (signal: AbortSignal) => Promise<TenantBrandDetail>

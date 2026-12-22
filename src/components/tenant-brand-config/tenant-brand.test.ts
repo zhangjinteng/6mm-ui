@@ -41,6 +41,42 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it('edits the site name above onboarding, retains rejected changes and resets after save', async () => {
+    const detail = fixture()
+    detail.domain_mode = 'managed'
+    const save = vi.fn().mockRejectedValueOnce({ response: { data: { data: { errors: { site_name: ['站点名称已被使用'] } } } } })
+      .mockResolvedValue({ changed: true, site_name: '新站点' })
+    const w = mount(TenantBrandSettings, { ...options, props: {
+      allowSiteRename: true, load: async () => detail, bindingRequest: async () => ({ bindings: [] }), save,
+    } })
+    await flushPromises()
+    const input = w.get<HTMLInputElement>('input[name="site_name"]')
+    expect(input.element.value).toBe('Main')
+    expect(w.text().indexOf('站点名称')).toBeLessThan(w.text().indexOf('域名接入'))
+    await input.setValue('   ')
+    expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
+    await button(w, '放弃修改').trigger('click')
+    expect(input.element.value).toBe('Main')
+    for (const name of ['Taken', '  新站点  ']) {
+      await input.setValue(name)
+      await button(w, '保存配置').trigger('click')
+      await button(w, '确认保存').trigger('click')
+      await flushPromises()
+      expect(save).toHaveBeenLastCalledWith(expect.objectContaining({
+        site_id: '10', expected_site_name: 'Main', site_name: name.trim(),
+      }))
+      if (name === 'Taken') {
+        expect(w.text()).toContain('站点名称已被使用')
+        expect(input.element.value).toBe('Taken')
+        expect(detail.sites[0].site_name).toBe('Main')
+      }
+    }
+    expect(detail.sites[0].site_name).toBe('新站点')
+    expect(input.element.value).toBe('新站点')
+    expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
+    w.unmount()
+  })
+
   it('allows one confirmed save for a binding that has not been published yet', async () => {
     const detail = fixture()
     const site = detail.sites[0]

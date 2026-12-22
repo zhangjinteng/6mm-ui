@@ -38,6 +38,8 @@ export interface TenantBrandDetail {
 }
 export interface TenantBrandSaveInput extends SiteBrandAssets {
     site_id: string;
+    site_name?: string;
+    expected_site_name?: string;
     expected_revision: string;
     expected_roles_revision?: string;
     expected_config_version: string;
@@ -47,6 +49,7 @@ export interface TenantBrandSaveInput extends SiteBrandAssets {
 }
 export interface TenantBrandSaveResult {
     changed: boolean;
+    site_name?: string;
     config_version?: string;
     snapshot_version?: string;
     revision?: string;
@@ -55,6 +58,7 @@ export interface TenantBrandSaveResult {
     updated_at?: string;
 }
 export interface TenantBrandSettingsProps {
+    allowSiteRename?: boolean;
     bindingRequest?: DomainBindingRequest;
     saveDomainQuota?: (siteId: string, limit: number) => Promise<{
         quota: DomainQuota;

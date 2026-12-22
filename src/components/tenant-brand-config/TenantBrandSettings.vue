@@ -80,6 +80,10 @@ const themes = [
 ]
 let nextKey = 0, controller: AbortController | undefined, disposed = false
 const selectedSite = computed(() => detail.value?.sites.find(site => site.site_id === selectedSiteId.value))
+const siteName = ref(''), siteNameError = ref('')
+const nameChanged = computed(() => props.allowSiteRename && !!selectedSite.value && siteName.value.trim() !== selectedSite.value.site_name)
+const nameError = computed(() => !props.allowSiteRename ? '' : !siteName.value.trim()
+  ? (english.value ? 'Enter a site name.' : '请输入站点名称') : siteNameError.value)
 const savedTemplateId = computed(() => selectedSite.value?.template_id ?? 'template-1')
 const selectableThemes = computed(() => {
   if (!detail.value) return []
@@ -100,7 +104,7 @@ const showDomainRoleSettings = computed(() => detail.value?.show_primary_domain_
 const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
 const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
 const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
-const brandDirty = computed(() => !!selectedSite.value && (templateId.value !== savedTemplateId.value
+const brandDirty = computed(() => !!selectedSite.value && (nameChanged.value || templateId.value !== savedTemplateId.value
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
   || logoText.value.trim() !== (selectedSite.value.logo_text ?? '')
   || logoDarkUrl.value !== (selectedSite.value.logo_dark_url ?? '') || logoUrl.value !== (selectedSite.value.logo_url ?? '') || faviconUrl.value !== (selectedSite.value.favicon_url ?? '')))
@@ -116,7 +120,7 @@ const validationError = computed(() => {
   return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value, manualRoles.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
 })
 const canSaveBrand = computed(() => editable.value && !busy.value && !!selectedSite.value && !loadFailed.value
-  && !validationError.value && (brandDraftDirty.value || endpointsPending.value))
+  && !nameError.value && !validationError.value && (brandDraftDirty.value || endpointsPending.value))
 const primaryKey = computed(() => draft.value.find(row => row.is_primary)?.key)
 const siteOptions = computed(() => detail.value?.sites.map(site => ({ label: `${site.site_name} · ${site.site_id}`, value: site.site_id })) ?? [])
 const removedDomains = computed(() => selectedSite.value?.domains.filter(row => !normalizeBrandDomains(draft.value).some(next => next.domain === row.domain)).map(row => row.domain) ?? [])
@@ -132,6 +136,8 @@ const updatedAt = computed(() => {
 function useSite(site: BrandDomainSite): void {
   if (selectedSiteId.value !== site.site_id) { managedDomains.value = []; showDomainRoles.value = false }
   selectedSiteId.value = site.site_id
+  siteName.value = site.site_name
+  siteNameError.value = ''
   colorOverride.value = site.color_primary ?? null
   logoText.value = site.logo_text ?? ''
   draft.value = site.domains.map(row => ({ ...row, key: ++nextKey, existing: true }))
@@ -202,11 +208,13 @@ async function submit(): Promise<void> {
     logo_url: logoUrl.value || null, logo_dark_url: logoDarkUrl.value || null, logo_text: logoText.value.trim() || null, favicon_url: faviconUrl.value || null, color_primary: colorOverride.value } : {}
   try {
     const result = await props.save({ site_id: site.site_id, expected_revision: site.revision, expected_config_version: site.config_version, domains,
+      ...(nameChanged.value ? { site_name: siteName.value.trim(), expected_site_name: site.site_name } : {}),
       ...(manualRoles.value ? { expected_roles_revision: site.roles_revision } : {}),
       ...(removingLast.value ? { confirm_remove_last_domain: true as const } : brand) })
     if (disposed) return
     // The server returns the exact revision for the normalized domain set; keep other sites untouched.
     if (result.config_version) site.config_version = result.config_version
+    if (nameChanged.value) site.site_name = result.site_name ?? siteName.value.trim()
     site.domains = domains
     if (site.has_unpublished_endpoints) site.has_unpublished_endpoints = false
     if (result.revision) site.revision = result.revision
@@ -222,7 +230,14 @@ async function submit(): Promise<void> {
     emit('saved')
   } catch (error) {
     if (!disposed) {
-      const response = error as { response?: { data?: { msg?: unknown } } }
+      const response = error as { response?: { data?: { msg?: unknown; data?: { errors?: { site_name?: string[] } } } } }
+      const fieldError = response?.response?.data?.data?.errors?.site_name?.[0]
+      if (props.allowSiteRename && fieldError) {
+        activeTab.value = 'domains'
+        siteNameError.value = fieldError
+        confirmVisible.value = false
+        return
+      }
       const reason = response?.response?.data?.msg
       saveError.value = typeof reason === 'string' ? `${reason} ${copy.value.saveFailed}` : copy.value.saveFailed
       if (props.fullPage) message.error(english.value ? 'Save failed. Please try again.' : '保存失败，请重试')
@@ -288,6 +303,15 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
         </label>
         <p v-if="!detail.sites.length" class="mm-tenant-brand-settings__empty">{{ copy.emptySites }}</p>
         <template v-else>
+          <section v-if="allowSiteRename && activeTab === 'domains' && selectedSite" class="mm-tenant-brand-settings__name">
+            <label :for="`${id}-site-name`">{{ english ? 'Site name' : '站点名称' }}</label>
+            <MmInput :id="`${id}-site-name`" v-model="siteName" name="site_name" :maxlength="128" show-count
+              :disabled="busy || !editable" required :status="nameError ? 'error' : undefined"
+              :aria-describedby="`${id}-name-hint`" @input="siteNameError = ''" />
+            <small :id="`${id}-name-hint`" :role="nameError ? 'alert' : undefined">
+              {{ nameError || (english ? 'Site names must be unique, ignoring case.' : '站点名称不可重复，英文不区分大小写。') }}
+            </small>
+          </section>
           <DomainBindingPanel v-if="!manualDomains && bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
             :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
             :save-quota="saveDomainQuota" :published="selectedSite.domains.map(row=>row.domain)" :config-version="selectedSite.config_version"
@@ -353,7 +377,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
                     <div class="mm-brand-preview__tab">
                       <img v-if="faviconUrl" :src="faviconUrl" alt="" />
                       <MmIcon v-else name="globe" :size="13" />
-                      <span>{{ selectedSite?.site_name }}</span>
+                      <span>{{ siteName.trim() || selectedSite?.site_name }}</span>
                     </div>
                   </div>
                   <div class="mm-brand-preview__header">
@@ -417,6 +441,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       <template #footer><MmButton @click="switchVisible = false">{{ copy.cancel }}</MmButton><MmButton variant="primary" @click="confirmSwitch">{{ copy.switchSite }}</MmButton></template>
     </MmDialog>
     <MmDialog v-model="confirmVisible" :title="copy.confirm" width="480px" :close-on-click-modal="false" :before-close="() => !saving" :show-close="!saving" :close-on-escape="!saving">
+      <p v-if="nameChanged">{{ english ? 'Site name' : '站点名称' }}：{{ selectedSite?.site_name }} → {{ siteName.trim() }}</p>
       <p>{{ removingLast ? (english ? 'Remove the last domain? The site will be kept, but visitors will no longer be able to access it through this domain.' : '确认解绑最后一个域名？站点会保留，但用户将无法通过该域名访问。') : copy.confirmText }}</p>
       <div v-if="removedDomains.length" class="mm-tenant-brand-settings__removed"><strong>{{ copy.removed }}</strong><span v-for="domain in removedDomains" :key="domain">{{ domain }}</span></div>
       <template #footer><MmButton :disabled="saving" @click="confirmVisible = false">{{ copy.cancel }}</MmButton><MmButton variant="primary" :loading="saving" :disabled="saving" @click="submit">{{ copy.confirmSave }}</MmButton></template>

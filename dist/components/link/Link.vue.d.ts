@@ -15,10 +15,10 @@ declare const __VLS_base: import('vue').DefineComponent<LinkProps, {}, {}, {}, {
     disabled: boolean;
     underline: import('./types').LinkUnderline;
     target: string;
+    tone: import('./types').LinkTone;
     href: string;
     rel: string;
     external: boolean;
-    tone: import('./types').LinkTone;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

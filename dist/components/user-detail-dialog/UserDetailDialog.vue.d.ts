@@ -246,10 +246,10 @@ declare const __VLS_base: import('vue').DefineComponent<UserDetailDialogProps, {
 }>, {
     width: number | string;
     closeOnClickModal: boolean;
+    userId: number | string | null;
     currentListLabel: string;
     requestKey: number | string;
     showMetricLinks: boolean;
-    userId: number | string | null;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

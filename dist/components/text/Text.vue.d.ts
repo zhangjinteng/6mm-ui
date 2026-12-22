@@ -7,8 +7,8 @@ declare const __VLS_base: import('vue').DefineComponent<TextProps, {}, {}, {}, {
     size: import('./types').TextSize;
     weight: import('./types').TextWeight;
     lineClamp: number;
-    as: string;
     tone: import('./types').TextTone;
+    as: string;
     truncate: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

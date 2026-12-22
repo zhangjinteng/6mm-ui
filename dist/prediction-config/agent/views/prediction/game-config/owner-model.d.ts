@@ -33,7 +33,7 @@ export declare class OwnerReadGate {
         operator: string;
         owner: string;
         site: string | undefined;
-        kind: "SITE" | "MERCHANT" | undefined;
+        kind: "MERCHANT" | "SITE" | undefined;
         game: string;
         symbol: string;
     };

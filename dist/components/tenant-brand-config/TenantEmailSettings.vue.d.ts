@@ -5,17 +5,17 @@ type __VLS_Props = {
     canEdit?: boolean;
 };
 declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    saved: (detail: TenantEmailConfig) => any;
     state: (value: {
         dirty: boolean;
         busy: boolean;
     }) => any;
-    saved: (detail: TenantEmailConfig) => any;
 }, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{
+    onSaved?: ((detail: TenantEmailConfig) => any) | undefined;
     onState?: ((value: {
         dirty: boolean;
         busy: boolean;
     }) => any) | undefined;
-    onSaved?: ((detail: TenantEmailConfig) => any) | undefined;
 }>, {
     canEdit: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

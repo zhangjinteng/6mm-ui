@@ -13,10 +13,10 @@ export declare const MmUserDetailDialog: {
     }, import('vue').PublicProps, {
         width: number | string;
         closeOnClickModal: boolean;
+        userId: number | string | null;
         currentListLabel: string;
         requestKey: number | string;
         showMetricLinks: boolean;
-        userId: number | string | null;
     }, false, {}, {}, import('vue').GlobalComponents, import('vue').GlobalDirectives, string, {}, any, import('vue').ComponentProvideOptions, {
         P: {};
         B: {};
@@ -33,10 +33,10 @@ export declare const MmUserDetailDialog: {
     }, {}, {}, {}, {
         width: number | string;
         closeOnClickModal: boolean;
+        userId: number | string | null;
         currentListLabel: string;
         requestKey: number | string;
         showMetricLinks: boolean;
-        userId: number | string | null;
     }>;
     __isFragment?: never;
     __isTeleport?: never;
@@ -54,10 +54,10 @@ export declare const MmUserDetailDialog: {
 }, string, {
     width: number | string;
     closeOnClickModal: boolean;
+    userId: number | string | null;
     currentListLabel: string;
     requestKey: number | string;
     showMetricLinks: boolean;
-    userId: number | string | null;
 }, {}, string, {}, import('vue').GlobalComponents, import('vue').GlobalDirectives, string, import('vue').ComponentProvideOptions> & import('vue').VNodeProps & import('vue').AllowedComponentProps & import('vue').ComponentCustomProps & (new () => {
     $slots: {
         'header-actions'?: (props: {

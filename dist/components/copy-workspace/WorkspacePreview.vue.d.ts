@@ -2,6 +2,7 @@ import { Host } from '../copy-applications/preview';
 import { CopyWorkspaceData } from './data';
 type __VLS_Props = {
     host: Host;
+    symbolIcon?: (symbol: string) => string | undefined;
     data?: CopyWorkspaceData;
     page: string;
     reference?: string;

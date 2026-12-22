@@ -1,6 +1,7 @@
 export declare const MmCopyWorkspacePreview: {
     new (...args: any[]): import('vue').CreateComponentPublicInstanceWithMixins<Readonly<{
         host: import('./people-model').Host;
+        symbolIcon?: (symbol: string) => string | undefined;
         data?: import('./data').CopyWorkspaceData;
         page: string;
         reference?: string;
@@ -17,6 +18,7 @@ export declare const MmCopyWorkspacePreview: {
         Defaults: {};
     }, Readonly<{
         host: import('./people-model').Host;
+        symbolIcon?: (symbol: string) => string | undefined;
         data?: import('./data').CopyWorkspaceData;
         page: string;
         reference?: string;
@@ -28,6 +30,7 @@ export declare const MmCopyWorkspacePreview: {
     __isSuspense?: never;
 } & import('vue').ComponentOptionsBase<Readonly<{
     host: import('./people-model').Host;
+    symbolIcon?: (symbol: string) => string | undefined;
     data?: import('./data').CopyWorkspaceData;
     page: string;
     reference?: string;
@@ -39,5 +42,6 @@ export declare const MmCopyWorkspacePreview: {
     name: string;
     supportsRecords: boolean;
     supportsManagement: boolean;
+    supportsProducts: boolean;
 };
 export type { CopyWorkspaceData, CopySettingsData } from './data';

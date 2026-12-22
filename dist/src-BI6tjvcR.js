@@ -9,10 +9,11 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-DCORJa3H.js").then((e) => e.default)), {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-ClXICyoV.js").then((e) => e.default)), {
 	name: "MmCopyWorkspacePreview",
 	supportsRecords: !0,
-	supportsManagement: !0
+	supportsManagement: !0,
+	supportsProducts: !0
 }), Qe = Object.assign(A(() => import("./ApplicationsPreview-BjP7CFQJ.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
@@ -29366,14 +29367,14 @@ var zu = (e, t) => {
 	},
 	setup(e, { expose: t }) {
 		let n = e, { locale: r } = p(), i = x(() => r.value === "en-US"), a = x(() => i.value ? {
-			title: "Channel settings",
+			title: "Social Channels",
 			description: "Manage official social channels for your white-label sites.",
-			tab: "Social channels",
+			tab: "Social Channels",
 			updated: "Last updated",
 			never: "Not configured",
-			loading: "Loading channel settings…",
+			loading: "Loading social channels…",
 			retry: "Reload",
-			loadFailed: "Could not load channel settings. Please retry.",
+			loadFailed: "Could not load social channels. Please retry.",
 			saveFailed: "Could not save. Check your connection and retry. If this configuration changed elsewhere, discard and reload first.",
 			saved: "Current settings are saved",
 			dirty: "You have unsaved changes",
@@ -29383,14 +29384,14 @@ var zu = (e, t) => {
 			saving: "Saving…",
 			reload: "Discard and reload"
 		} : {
-			title: "渠道配置",
+			title: "社交渠道",
 			description: "配置官方社交渠道，所属站点共用此白标配置。",
 			tab: "社交渠道",
 			updated: "最近更新",
 			never: "尚未配置",
-			loading: "正在读取渠道配置…",
+			loading: "正在读取社交渠道…",
 			retry: "重新加载",
-			loadFailed: "读取渠道配置失败，请重试。",
+			loadFailed: "读取社交渠道失败，请重试。",
 			saveFailed: "保存失败，请检查网络后重试。如配置已被其他操作员修改，请放弃并重新加载后再保存。",
 			saved: "当前配置已保存",
 			dirty: "有未保存的修改",
@@ -59149,6 +59150,6 @@ var cO = { class: "history-page" }, lO = { class: "history-page__close" }, uO = 
 	}
 }), [["__scopeId", "data-v-30780692"]]);
 //#endregion
-export { JS as $, Mn as $i, Zh as $n, gd as $r, py as $t, sT as A, Ui as Ai, u_ as An, $f as Ar, ab as At, yC as B, Tr as Bi, Fg as Bn, jf as Br, Vy as Bt, jT as C, Qe as Ca, Po as Ci, x_ as Cn, lm as Cr, Yb as Ct, yT as D, qa as Di, __ as Dn, Kp as Dr, Eb as Dt, bT as E, Ja as Ei, v_ as En, Xp as Er, zb as Et, uw as F, pi as Fi, t_ as Fn, Lf as Fr, eb as Ft, dC as G, Dr as Gi, Sg as Gn, ef as Gr, Ky as Gt, pC as H, Cr as Hi, Lg as Hn, Ef as Hr, Hy as Ht, cw as I, li as Ii, $g as In, Rf as Ir, Iy as It, nC as J, fr as Ji, ig as Jn, Fd as Jr, jy as Jt, aC as K, yr as Ki, yg as Kn, Wd as Kr, Ny as Kt, JC as L, ri as Li, Qg as Ln, zf as Lr, Fy as Lt, jw as M, Ci as Mi, o_ as Mn, Jf as Mr, cb as Mt, ww as N, fi as Ni, s_ as Nn, Kf as Nr, ib as Nt, hT as O, la as Oi, m_ as On, Wp as Or, Cb as Ot, xw as P, di as Pi, i_ as Pn, Wf as Pr, rb as Pt, QS as Q, Pn as Qi, Qh as Qn, vd as Qr, vy as Qt, HC as R, br as Ri, Kg as Rn, Pf as Rr, Ly as Rt, MT as S, Q as Sa, Io as Si, S_ as Sn, Dm as Sr, qb as St, wT as T, Ya as Ti, y_ as Tn, tm as Tr, Ub as Tt, mC as U, wr as Ui, Pg as Un, bf as Ur, Wy as Ut, vC as V, xr as Vi, Ig as Vn, kf as Vr, Uy as Vt, hC as W, Er as Wi, Dg as Wn, rf as Wr, Gy as Wt, $S as X, Jn as Xi, ng as Xn, xd as Xr, by as Xt, tC as Y, Zn as Yi, rg as Yn, Ad as Yr, yy as Yt, eC as Z, Ln as Zi, tg as Zn, bd as Zr, xy as Zt, nD as _, Bt as _a, js as _i, j_ as _n, Um as _r, ix as _t, vO as a, mn as aa, ad as ai, Cv as an, Fh as ar, sS as at, NT as b, $ as ba, Fo as bi, w_ as bn, Am as br, tx as bt, sO as c, en as ca, zu as ci, z_ as cn, Th as cr, qx as ct, tO as d, Zt as da, Lu as di, I_ as dn, gh as dr, Gx as dt, kn as ea, _d as ei, fy as en, Rh as er, zS as et, rO as f, Wt as fa, Fu as fi, E_ as fn, Wm as fr, px as ft, VD as g, Xt as ga, bl as gi, M_ as gn, Rm as gr, cx as gt, GD as h, $t as ha, xl as hi, k_ as hn, zm as hr, lx as ht, TO as i, hn as ia, dd as ii, Pv as in, Uh as ir, NS as it, Lw as j, zi as ji, a_ as jn, Qf as jr, nb as jt, mT as k, ca as ki, d_ as kn, zp as kr, sb as kt, oO as l, Yt as la, Bu as li, R_ as ln, Ch as lr, Xx as lt, eO as m, Gt as ma, Cl as mi, O_ as mn, Bm as mr, sx as mt, MO as n, Cn as na, sd as ni, Xv as nn, Hh as nr, RS as nt, uO as o, qt as oa, Ju as oi, lv as on, Ph as or, Kx as ot, aO as p, Ht as pa, Nu as pi, D_ as pn, qm as pr, nx as pt, rC as q, hr as qi, pg as qn, Bd as qr, My as qt, AO as r, _n as ra, ud as ri, Uv as rn, Vh as rr, VS as rt, iO as s, Jt as sa, Ru as si, q_ as sn, Ah as sr, Jx as st, PO as t, Dn as ta, hd as ti, sy as tn, zh as tr, BS as tt, nO as u, Ut as ua, Iu as ui, L_ as un, xh as ur, Yx as ut, UT as v, kt as va, ks as vi, T_ as vn, Gm as vr, rx as vt, TT as w, Ze as wa, to as wi, b_ as wn, sm as wr, Jb as wt, RT as x, st as xa, Lo as xi, C_ as xn, Om as xr, Kb as xt, zT as y, bt as ya, ws as yi, A_ as yn, Lm as yr, ax as yt, PC as z, Sr as zi, Gg as zn, Nf as zr, Py as zt };
+export { JS as $, Pn as $i, Zh as $n, gd as $r, py as $t, sT as A, ca as Ai, u_ as An, $f as Ar, ab as At, yC as B, Sr as Bi, Fg as Bn, jf as Br, Vy as Bt, jT as C, Q as Ca, Io as Ci, x_ as Cn, lm as Cr, Yb as Ct, yT as D, Ja as Di, __ as Dn, Kp as Dr, Eb as Dt, bT as E, Ya as Ei, v_ as En, Xp as Er, zb as Et, uw as F, di as Fi, t_ as Fn, Lf as Fr, eb as Ft, dC as G, Er as Gi, Sg as Gn, ef as Gr, Ky as Gt, pC as H, xr as Hi, Lg as Hn, Ef as Hr, Hy as Ht, cw as I, pi as Ii, $g as In, Rf as Ir, Iy as It, nC as J, hr as Ji, ig as Jn, Fd as Jr, jy as Jt, aC as K, Dr as Ki, yg as Kn, Wd as Kr, Ny as Kt, JC as L, li as Li, Qg as Ln, zf as Lr, Fy as Lt, jw as M, zi as Mi, o_ as Mn, Jf as Mr, cb as Mt, ww as N, Ci as Ni, s_ as Nn, Kf as Nr, ib as Nt, hT as O, qa as Oi, m_ as On, Wp as Or, Cb as Ot, xw as P, fi as Pi, i_ as Pn, Wf as Pr, rb as Pt, QS as Q, Ln as Qi, Qh as Qn, vd as Qr, vy as Qt, HC as R, ri as Ri, Kg as Rn, Pf as Rr, Ly as Rt, MT as S, st as Sa, Lo as Si, S_ as Sn, Dm as Sr, qb as St, wT as T, Ze as Ta, to as Ti, y_ as Tn, tm as Tr, Ub as Tt, mC as U, Cr as Ui, Pg as Un, bf as Ur, Wy as Ut, vC as V, Tr as Vi, Ig as Vn, kf as Vr, Uy as Vt, hC as W, wr as Wi, Dg as Wn, rf as Wr, Gy as Wt, $S as X, Zn as Xi, ng as Xn, xd as Xr, by as Xt, tC as Y, fr as Yi, rg as Yn, Ad as Yr, yy as Yt, eC as Z, Jn as Zi, tg as Zn, bd as Zr, xy as Zt, nD as _, Xt as _a, js as _i, j_ as _n, Um as _r, ix as _t, vO as a, hn as aa, ad as ai, Cv as an, Fh as ar, sS as at, NT as b, bt as ba, Ko as bi, w_ as bn, Am as br, tx as bt, sO as c, Jt as ca, zu as ci, z_ as cn, Th as cr, qx as ct, tO as d, Ut as da, Lu as di, I_ as dn, gh as dr, Gx as dt, Mn as ea, _d as ei, fy as en, Rh as er, zS as et, rO as f, Zt as fa, Fu as fi, E_ as fn, Wm as fr, px as ft, VD as g, $t as ga, bl as gi, M_ as gn, Rm as gr, cx as gt, GD as h, Gt as ha, xl as hi, k_ as hn, zm as hr, lx as ht, TO as i, _n as ia, dd as ii, Pv as in, Uh as ir, NS as it, Lw as j, Ui as ji, a_ as jn, Qf as jr, nb as jt, mT as k, la as ki, d_ as kn, zp as kr, sb as kt, oO as l, en as la, Bu as li, R_ as ln, Ch as lr, Xx as lt, eO as m, Ht as ma, Cl as mi, O_ as mn, Bm as mr, sx as mt, MO as n, Dn as na, sd as ni, Xv as nn, Hh as nr, RS as nt, uO as o, mn as oa, Ju as oi, lv as on, Ph as or, Kx as ot, aO as p, Wt as pa, Nu as pi, D_ as pn, qm as pr, nx as pt, rC as q, yr as qi, pg as qn, Bd as qr, My as qt, AO as r, Cn as ra, ud as ri, Uv as rn, Vh as rr, VS as rt, iO as s, qt as sa, Ru as si, q_ as sn, Ah as sr, Jx as st, PO as t, kn as ta, hd as ti, sy as tn, zh as tr, BS as tt, nO as u, Yt as ua, Iu as ui, L_ as un, xh as ur, Yx as ut, UT as v, Bt as va, ks as vi, T_ as vn, Gm as vr, rx as vt, TT as w, Qe as wa, Po as wi, b_ as wn, sm as wr, Jb as wt, RT as x, $ as xa, Fo as xi, C_ as xn, Om as xr, Kb as xt, zT as y, kt as ya, ws as yi, A_ as yn, Lm as yr, ax as yt, PC as z, br as zi, Gg as zn, Nf as zr, Py as zt };
 
-//# sourceMappingURL=src-CISMod-q.js.map
+//# sourceMappingURL=src-BI6tjvcR.js.map

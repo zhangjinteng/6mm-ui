@@ -7,6 +7,7 @@ import { findPage } from './navigation'
 
 import type { CopyWorkspaceData } from './data'
 
+const ProductSettings = defineAsyncComponent(() => import('./ProductSettings.vue').then(module => module.default))
 const ManagementSettings = defineAsyncComponent(() => import('./ManagementSettings.vue').then(module => module.default))
 const RecordsTable = defineAsyncComponent(() => import('./RecordsTable.vue').then(module => module.default))
 const PeoplePreview = defineAsyncComponent(() => import('./PeoplePreview.vue').then(module => module.default))
@@ -15,7 +16,7 @@ const SettingsPreview = defineAsyncComponent(() => import('./SettingsPreview.vue
 const AccountsPreview = defineAsyncComponent(() => import('./AccountsPreview.vue').then(module => module.default))
 const ReportsPreview = defineAsyncComponent(() => import('./ReportsPreview.vue').then(module => module.default))
 const {locale} = useLocale()
-const props = defineProps<{ host:Host; data?:CopyWorkspaceData; page:string; reference?:string }>()
+const props = defineProps<{ host:Host; symbolIcon?:(symbol:string)=>string|undefined; data?:CopyWorkspaceData; page:string; reference?:string }>()
 const scoped = computed(() => props.data?.host === props.host ? props.data : undefined)
 const emit = defineEmits<{ navigate:[page:string, reference?:string] }>()
 const current = computed(() => findPage(props.host,props.page))
@@ -28,7 +29,9 @@ function navigate(id:string, reference?:string) {
 </script>
 <template>
   <div class="copy-workspace">
-    <ManagementSettings v-if="current?.screen === 'settings' && scoped?.readSettings"
+    <ProductSettings v-if="current?.id === 'copy-products' && scoped?.readSettings"
+      :key="JSON.stringify([host, scoped.scopeKey, page])" :host="host" :symbol-icon="symbolIcon" :load="scoped.readSettings" :save="scoped.saveManagement"/>
+    <ManagementSettings v-else-if="current?.screen === 'settings' && scoped?.readSettings"
       :key="JSON.stringify([host, scoped.scopeKey, page])" :page="page" :load="scoped.readSettings" :save="scoped.saveManagement"/>
     <RecordsTable v-else-if="current && scoped?.queryRecords" :key="JSON.stringify([host, scoped.scopeKey, page, reference])"
       :save="scoped.saveManagement" :load="scoped.queryRecords" :host="host" :page="current" :reference="reference"/>

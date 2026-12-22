@@ -14,15 +14,15 @@ const props = withDefaults(defineProps<TenantChannelSettingsProps>(), { canEdit:
 const { locale } = useLocale()
 const english = computed(() => locale.value === 'en-US')
 const copy = computed(() => english.value ? {
-  title: 'Channel settings', description: 'Manage official social channels for your white-label sites.', tab: 'Social channels',
-  updated: 'Last updated', never: 'Not configured', loading: 'Loading channel settings…', retry: 'Reload',
-  loadFailed: 'Could not load channel settings. Please retry.', saveFailed: 'Could not save. Check your connection and retry. If this configuration changed elsewhere, discard and reload first.',
+  title: 'Social Channels', description: 'Manage official social channels for your white-label sites.', tab: 'Social Channels',
+  updated: 'Last updated', never: 'Not configured', loading: 'Loading social channels…', retry: 'Reload',
+  loadFailed: 'Could not load social channels. Please retry.', saveFailed: 'Could not save. Check your connection and retry. If this configuration changed elsewhere, discard and reload first.',
   saved: 'Current settings are saved', dirty: 'You have unsaved changes', readonly: 'Read-only: you do not have permission to save.',
   discard: 'Discard changes', save: 'Save settings', saving: 'Saving…', reload: 'Discard and reload',
 } : {
-  title: '渠道配置', description: '配置官方社交渠道，所属站点共用此白标配置。', tab: '社交渠道',
-  updated: '最近更新', never: '尚未配置', loading: '正在读取渠道配置…', retry: '重新加载',
-  loadFailed: '读取渠道配置失败，请重试。', saveFailed: '保存失败，请检查网络后重试。如配置已被其他操作员修改，请放弃并重新加载后再保存。',
+  title: '社交渠道', description: '配置官方社交渠道，所属站点共用此白标配置。', tab: '社交渠道',
+  updated: '最近更新', never: '尚未配置', loading: '正在读取社交渠道…', retry: '重新加载',
+  loadFailed: '读取社交渠道失败，请重试。', saveFailed: '保存失败，请检查网络后重试。如配置已被其他操作员修改，请放弃并重新加载后再保存。',
   saved: '当前配置已保存', dirty: '有未保存的修改', readonly: '当前为只读模式，暂无保存权限。',
   discard: '放弃修改', save: '保存配置', saving: '保存中…', reload: '放弃并重新加载',
 })

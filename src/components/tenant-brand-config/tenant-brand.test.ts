@@ -41,6 +41,23 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it('groups the manual domain toolbar and table below the separate name section', async () => {
+    const detail = fixture()
+    detail.sites[0].roles_revision = 'c'.repeat(64)
+    const w = mount(TenantBrandSettings, { ...options, props: {
+      allowSiteRename: true, load: async () => detail, save: vi.fn(),
+    } })
+    await flushPromises()
+    const card = w.get('section.mm-tenant-brand-settings__name + section.mm-tenant-brand-settings__access')
+    expect(card.get('h3').text()).toBe('访问域名')
+    expect(card.findAll('th').map(th => th.text())).toEqual(['域名', '域名用途', '域名角色', '操作'])
+    const add = card.get('.mm-tenant-brand-settings__toolbar button')
+    expect(add.text()).toBe('添加域名')
+    await add.trigger('click')
+    expect(card.findAll('tbody tr')).toHaveLength(2)
+    w.unmount()
+  })
+
   it('edits the site name above onboarding, retains rejected changes and resets after save', async () => {
     const detail = fixture()
     detail.domain_mode = 'managed'
@@ -53,6 +70,7 @@ describe('shared tenant brand settings', () => {
     const input = w.get<HTMLInputElement>('input[name="site_name"]')
     expect(input.element.value).toBe('Main')
     expect(w.text().indexOf('站点名称')).toBeLessThan(w.text().indexOf('域名接入'))
+    expect(w.find('.mm-tenant-brand-settings__access').exists()).toBe(false)
     await input.setValue('   ')
     expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
     await button(w, '放弃修改').trigger('click')

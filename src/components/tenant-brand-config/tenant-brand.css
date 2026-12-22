@@ -19,7 +19,9 @@
 .mm-tenant-brand-settings__toolbar h3 { margin: 0; font-size: 14px; font-weight: 650; }
 .mm-tenant-brand-settings__site { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .mm-tenant-brand-settings__site > span { white-space: nowrap; flex-shrink: 0; }
-.mm-tenant-brand-settings__name { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 16px; padding: 16px 16px 14px; border: 1px solid var(--mm-color-line-strong); border-radius: 10px; }
+.mm-tenant-brand-settings__name,
+.mm-tenant-brand-settings__access { padding: 16px 16px 14px; border: 1px solid var(--mm-color-line-strong); border-radius: 10px; }
+.mm-tenant-brand-settings__name { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 16px; }
 .mm-tenant-brand-settings__name label { font-size: 14px; font-weight: 650; }
 .mm-tenant-brand-settings__name small { color: var(--mm-color-text-muted); font-size: 12px; }
 .mm-tenant-brand-settings__name [role=alert] { color: var(--mm-color-danger); }

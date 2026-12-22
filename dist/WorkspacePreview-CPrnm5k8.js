@@ -20,7 +20,7 @@ var h = { class: "copy-workspace" }, g = {
 	},
 	emits: ["navigate"],
 	setup(t, { emit: u }) {
-		let v = l(() => import("./ProductSettings-YX9QnV7N.js").then((e) => e.default)), y = l(() => import("./ManagementSettings-BTP72YvS.js").then((e) => e.default)), b = l(() => import("./RecordsTable-DmeEiYog.js").then((e) => e.default)), x = l(() => import("./PeoplePreview-dpuN6vkn.js").then((e) => e.default)), S = l(() => import("./OperationsPreview-CadVyAtv.js").then((e) => e.default)), C = l(() => import("./SettingsPreview-rc45X3GV.js").then((e) => e.default)), w = l(() => import("./AccountsPreview-dTtCmIB3.js").then((e) => e.default)), T = l(() => import("./ReportsPreview-g4blXFgy.js").then((e) => e.default)), { locale: E } = n(), D = t, O = a(() => D.data?.host === D.host ? D.data : void 0), k = u, A = a(() => r(D.host, D.page)), j = {
+		let v = l(() => import("./ProductSettings-YX9QnV7N.js").then((e) => e.default)), y = l(() => import("./ManagementSettings-BTP72YvS.js").then((e) => e.default)), b = l(() => import("./RecordsTable-Zk_NrK5f.js").then((e) => e.default)), x = l(() => import("./PeoplePreview-dpuN6vkn.js").then((e) => e.default)), S = l(() => import("./OperationsPreview-BxE9s69L.js").then((e) => e.default)), C = l(() => import("./SettingsPreview-rc45X3GV.js").then((e) => e.default)), w = l(() => import("./AccountsPreview-dTtCmIB3.js").then((e) => e.default)), T = l(() => import("./ReportsPreview-g4blXFgy.js").then((e) => e.default)), { locale: E } = n(), D = t, O = a(() => D.data?.host === D.host ? D.data : void 0), k = u, A = a(() => r(D.host, D.page)), j = {
 			applications: e,
 			people: x,
 			operations: S,
@@ -100,4 +100,4 @@ var h = { class: "copy-workspace" }, g = {
 //#endregion
 export { v as default };
 
-//# sourceMappingURL=WorkspacePreview-1mVgjlzH.js.map
+//# sourceMappingURL=WorkspacePreview-CPrnm5k8.js.map

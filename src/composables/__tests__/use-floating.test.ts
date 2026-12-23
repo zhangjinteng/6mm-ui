@@ -1,5 +1,5 @@
-import { effectScope, ref } from 'vue'
-import { describe, expect, it } from 'vitest'
+import { effectScope, nextTick, ref } from 'vue'
+import { describe, expect, it, vi } from 'vitest'
 
 import { useFloating } from '../use-floating'
 
@@ -71,6 +71,46 @@ describe('useFloating', () => {
     expect(position.x.value).toBe(762)
     expect(position.y.value).toBe(134)
     scope.stop()
+  })
+
+  it('keeps a filtered dropdown anchored and releases observers on close and disposal', async () => {
+    const reference = document.createElement('button')
+    const panel = document.createElement('div')
+    const floating = ref<HTMLElement | null>(panel)
+    let height = 280
+    reference.getBoundingClientRect = () => rect(20, window.innerHeight - 50, 120, 32)
+    panel.getBoundingClientRect = () => rect(0, 0, 120, height)
+    const observe = vi.fn()
+    const disconnect = vi.fn()
+    let resize!: () => void
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { resize = callback }
+      observe = observe
+      disconnect = disconnect
+    })
+    const scope = effectScope()
+    try {
+      vi.stubGlobal('innerHeight', 800)
+      const position = scope.run(() => useFloating(ref(reference), floating, { placement: 'bottom-start', offset: 5 }))!
+      expect(observe).toHaveBeenCalledWith(reference, { box: 'border-box' })
+      expect(observe).toHaveBeenCalledWith(panel, { box: 'border-box' })
+      for (const newHeight of [280, 44, 280]) {
+        height = newHeight
+        resize()
+        expect(position.placement.value).toBe('top-start')
+        expect(position.y.value + height).toBe(745)
+      }
+      floating.value = null
+      await nextTick()
+      expect(disconnect).toHaveBeenCalledTimes(1)
+      floating.value = panel
+      await nextTick()
+      scope.stop()
+      expect(disconnect).toHaveBeenCalledTimes(2)
+    } finally {
+      scope.stop()
+      vi.unstubAllGlobals()
+    }
   })
 
   it('is safe when elements are unavailable', () => {

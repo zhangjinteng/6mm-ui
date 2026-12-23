@@ -149,10 +149,18 @@ export function useFloating(
     update,
     true,
   )
-  watchEffect(() => {
-    toValue(referenceSource)
-    toValue(floatingSource)
+  watchEffect((onCleanup) => {
+    const reference = toValue(referenceSource)
+    const floating = toValue(floatingSource)
+    if (!reference || !floating) return
     update()
+
+    // Filtering options or wrapping selected tags can resize either box without a window resize.
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(update)
+    observer.observe(reference, { box: 'border-box' })
+    observer.observe(floating, { box: 'border-box' })
+    onCleanup(() => observer.disconnect())
   })
 
   const floatingStyles = computed<CSSProperties>(() => ({

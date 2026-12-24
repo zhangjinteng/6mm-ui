@@ -291,13 +291,13 @@
             <section
                 v-else-if="activeTab === 'fundFlow'"
                 class="profile-menu-panel profile-pane-fill"
-                aria-label="资金流水"
+                :aria-label="tr('合约流水')"
             >
                 <div class="profile-table-pane">
                     <mm-account-change-log-table
                         :key="profileTableKey('fundFlow')"
                         class="profile-shared-table"
-                        aria-label="用户资金流水"
+                        :aria-label="tr('用户合约流水')"
                         :columns="omitIdentity"
                         fill-height
                         :initial-page-size="20"
@@ -390,7 +390,7 @@ const profileTableKey = (tab: PortraitTab) => tab + ':' + uid.value
 const profileMenuItems: {label: string; value: PortraitTab}[] = [
     {label:'概览',value:'basic'}, {label:'当前仓位',value:'position'}, {label:'当前委托',value:'order'},
     {label:'条件委托',value:'conditionOrder'}, {label:'历史成交',value:'historyDeal'},
-    {label:'历史仓位',value:'historyPosition'}, {label:'资金流水',value:'fundFlow'},
+    {label:'历史仓位',value:'historyPosition'}, {label:'合约流水',value:'fundFlow'},
 ]
 const omitIdentity = <T extends {key: unknown}>(columns: T[]) => columns.filter(c =>
     !['platform_user_id','user_id','username','recommendation','user_type','operation'].includes(String(c.key)))

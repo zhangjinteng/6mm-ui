@@ -18,7 +18,7 @@ it('uses the exact selected UID for lazy tables and never renders privileged act
   await flushPromises()
   expect(document.body.textContent).toContain('421.25')
   expect(document.body.textContent).not.toContain('重置密码')
-  expect(document.body.textContent).not.toContain('资金流水')
+  expect(document.body.textContent).not.toContain('合约流水')
   expect(position).not.toHaveBeenCalled()
   const tab = Array.from(document.body.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(el => el.textContent?.includes('当前仓位'))
   expect(tab).toBeDefined()
@@ -52,6 +52,10 @@ it('opens and resets account changes to seven local dates without blocking custo
   } })
   try {
     await flushPromises()
+    const tabs = Array.from(document.body.querySelectorAll('[role="menuitem"]'), el => el.textContent?.trim())
+    expect(tabs).toContain('合约流水')
+    expect(tabs).not.toContain('资金流水')
+    expect(document.body.querySelector('section[aria-label="合约流水"]')).not.toBeNull()
     const calls = () => fundFlow.mock.calls
     const defaults = { start_time: '2026-11-27 00:00:00', end_time: '2026-12-03 23:59:59' }
     expect(calls()).toHaveLength(1)

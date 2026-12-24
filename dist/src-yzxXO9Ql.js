@@ -9,7 +9,7 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-Bzf3M728.js").then((e) => e.default)), {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-7YWjg_Ra.js").then((e) => e.default)), {
 	name: "MmCopyWorkspacePreview",
 	supportsRecords: !0,
 	supportsManagement: !0,
@@ -48624,7 +48624,8 @@ var nS = { class: "mm-trade-fill-table__id" }, rS = { key: 1 }, iS = { class: "m
 	条件委托: "Conditional orders",
 	历史成交: "Trade fills",
 	历史仓位: "Closed positions",
-	资金流水: "Account changes",
+	合约流水: "Futures ledger",
+	用户合约流水: "User futures ledger",
 	"U本位钱包余额(U)": "U-margined wallet balance (U)",
 	"可用余额(U)": "Available balance (U)",
 	"当前持仓面值(U)": "Position value (U)",
@@ -48686,11 +48687,7 @@ var nS = { class: "mm-trade-fill-table__id" }, rS = { key: 1 }, iS = { class: "m
 	key: 5,
 	class: "profile-menu-panel profile-pane-fill",
 	"aria-label": "历史仓位"
-}, FS = { class: "profile-table-pane" }, IS = {
-	key: 6,
-	class: "profile-menu-panel profile-pane-fill",
-	"aria-label": "资金流水"
-}, LS = { class: "profile-table-pane" }, RS = /*#__PURE__*/ a(/* @__PURE__ */ j({
+}, FS = { class: "profile-table-pane" }, IS = ["aria-label"], LS = { class: "profile-table-pane" }, RS = /*#__PURE__*/ a(/* @__PURE__ */ j({
 	__name: "UserPortraitDialog",
 	props: {
 		modelValue: { type: Boolean },
@@ -48756,7 +48753,7 @@ var nS = { class: "mm-trade-fill-table__id" }, rS = { key: 1 }, iS = { class: "m
 				value: "historyPosition"
 			},
 			{
-				label: "资金流水",
+				label: "合约流水",
 				value: "fundFlow"
 			}
 		], D = (e) => e.filter((e) => ![
@@ -49049,10 +49046,14 @@ var nS = { class: "mm-trade-fill-table__id" }, rS = { key: 1 }, iS = { class: "m
 				}, {
 					"cell-symbol": Z(({ row: e }) => [K(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol), 1)])]),
 					_: 3
-				}, 8, ["initial-keyword", "request"]))])])) : c.value === "fundFlow" ? (U(), T("section", IS, [E("div", LS, [(U(), C(Y(Yf), {
+				}, 8, ["initial-keyword", "request"]))])])) : c.value === "fundFlow" ? (U(), T("section", {
+					key: 6,
+					class: "profile-menu-panel profile-pane-fill",
+					"aria-label": a("合约流水")
+				}, [E("div", LS, [(U(), C(Y(Yf), {
 					key: b("fundFlow"),
 					class: "profile-shared-table",
-					"aria-label": "用户资金流水",
+					"aria-label": a("用户合约流水"),
 					columns: D,
 					"fill-height": "",
 					"initial-page-size": 20,
@@ -49076,12 +49077,12 @@ var nS = { class: "mm-trade-fill-table__id" }, rS = { key: 1 }, iS = { class: "m
 					}, 1024)]),
 					"cell-symbol": Z(({ row: e }) => [K(t.$slots, "symbol", { symbol: e.symbol }, () => [O(J(e.symbol || "-"), 1)])]),
 					_: 3
-				}, 8, ["request"]))])])) : w("", !0)
+				}, 8, ["aria-label", "request"]))])], 8, IS)) : w("", !0)
 			])) : (U(), T("p", mS, J(s.value || a("加载中…")), 1))]),
 			_: 3
 		}, 8, ["model-value", "title"]));
 	}
-}), [["__scopeId", "data-v-e6121060"]]);
+}), [["__scopeId", "data-v-e4f3cf6a"]]);
 //#endregion
 //#region src/components/user-asset-table/formatters.ts
 function zS(e) {
@@ -59200,4 +59201,4 @@ var pO = { class: "history-page" }, mO = { class: "history-page__close" }, hO = 
 //#endregion
 export { $S as $, Pn as $i, ng as $n, xd as $r, vy as $t, fT as A, ca as Ai, h_ as An, ip as Ar, ub as At, wC as B, Sr as Bi, Bg as Bn, If as Br, Ky as Bt, IT as C, Q as Ca, Io as Ci, E_ as Cn, mm as Cr, ex as Ct, wT as D, Ja as Di, S_ as Dn, Zp as Dr, jb as Dt, TT as E, Ya as Ei, C_ as En, tm as Er, Wb as Et, hw as F, di as Fi, o_ as Fn, Hf as Fr, ab as Ft, gC as G, Er as Gi, Dg as Gn, of as Gr, Zy as Gt, vC as H, xr as Hi, Hg as Hn, jf as Hr, qy as Ht, pw as I, pi as Ii, i_ as In, Uf as Ir, Vy as It, sC as J, hr as Ji, lg as Jn, Bd as Jr, Iy as Jt, uC as K, Dr as Ki, wg as Kn, Yd as Kr, Ry as Kt, $C as L, li as Li, r_ as Ln, Wf as Lr, By as Lt, Iw as M, zi as Mi, d_ as Mn, $f as Mr, pb as Mt, kw as N, Ci as Ni, f_ as Nn, Zf as Nr, lb as Nt, bT as O, qa as Oi, y_ as On, Yp as Or, Ob as Ot, Ew as P, fi as Pi, l_ as Pn, Yf as Pr, cb as Pt, rC as Q, Ln as Qi, rg as Qn, Cd as Qr, Cy as Qt, qC as R, ri as Ri, Zg as Rn, zf as Rr, Hy as Rt, LT as S, st as Sa, Lo as Si, D_ as Sn, Mm as Sr, Qb as St, kT as T, Ze as Ta, to as Ti, w_ as Tn, om as Tr, Jb as Tt, yC as U, Cr as Ui, zg as Un, Tf as Ur, Yy as Ut, CC as V, Tr as Vi, Vg as Vn, Pf as Vr, Jy as Vt, bC as W, wr as Wi, Mg as Wn, lf as Wr, Xy as Wt, iC as X, Zn as Xi, sg as Xn, Ed as Xr, Ty as Xt, oC as Y, fr as Yi, cg as Yn, Fd as Yr, wy as Yt, aC as Z, Jn as Zi, og as Zn, Td as Zr, Ey as Zt, sD as _, Xt as _a, js as _i, I_ as _n, Jm as _r, lx as _t, CO as a, hn as aa, ud as ai, Ov as an, Bh as ar, fS as at, RT as b, bt as ba, Ko as bi, k_ as bn, Fm as br, ox as bt, fO as c, Jt as ca, Wu as ci, W_ as cn, Ah as cr, Qx as ct, oO as d, Ut as da, Hu as di, V_ as dn, xh as dr, Xx as dt, Mn as ea, Sd as ei, _y as en, Uh as er, WS as et, cO as f, Zt as fa, Bu as fi, j_ as fn, Ym as fr, vx as ft, KD as g, $t as ga, bl as gi, L_ as gn, Um as gr, px as gt, XD as h, Gt as ha, xl as hi, P_ as hn, Wm as hr, mx as ht, AO as i, _n as ia, gd as ii, zv as in, Jh as ir, RS as it, Hw as j, Ui as ji, u_ as jn, rp as jr, sb as jt, yT as k, la as ki, g_ as kn, Wp as kr, fb as kt, dO as l, en as la, Gu as li, U_ as ln, Oh as lr, tS as lt, aO as m, Ht as ma, Cl as mi, N_ as mn, Gm as mr, fx as mt, LO as n, Dn as na, fd as ni, ty as nn, qh as nr, US as nt, hO as o, mn as oa, $u as oi, mv as on, zh as or, Zx as ot, uO as p, Wt as pa, Ru as pi, M_ as pn, Qm as pr, sx as pt, cC as q, yr as qi, vg as qn, Gd as qr, Ly as qt, FO as r, Cn as ra, hd as ri, Jv as rn, Kh as rr, KS as rt, lO as s, qt as sa, Uu as si, Q_ as sn, Fh as sr, $x as st, zO as t, kn as ta, bd as ti, fy as tn, Wh as tr, GS as tt, sO as u, Yt as ua, Vu as ui, H_ as un, Eh as ur, eS as ut, JT as v, Bt as va, ks as vi, A_ as vn, Xm as vr, cx as vt, AT as w, Qe as wa, Po as wi, T_ as wn, fm as wr, $b as wt, UT as x, $ as xa, Fo as xi, O_ as xn, Nm as xr, Zb as xt, WT as y, kt as ya, ws as yi, F_ as yn, Hm as yr, ux as yt, zC as z, br as zi, Xg as zn, Rf as zr, zy as zt };
 
-//# sourceMappingURL=src-CmSqvTUe.js.map
+//# sourceMappingURL=src-yzxXO9Ql.js.map

@@ -49,7 +49,8 @@ describe('shared game configuration host boundary', () => {
     vi.stubGlobal('sessionStorage', storage)
   })
   afterEach(() => vi.unstubAllGlobals())
-  it.each(['UP_DOWN', 'HIGH_LOW', 'GRID'] as const)('uses real MmInput controls for %s without submitting while typing', async mode => {
+  // Mounting the full editor and switching tabs can exceed 5s during parallel release checks.
+  it.each(['UP_DOWN', 'HIGH_LOW', 'GRID'] as const)('uses real MmInput controls for %s without submitting while typing', { timeout: 15_000 }, async mode => {
     const adapter = agent()
     vi.mocked(adapter.api.ownerConfigurations).mockImplementation(async game => ({ items: [ownerInputConfig(game)] }))
     vi.mocked(adapter.api.siteDirectorySymbols).mockResolvedValue(['BTCUSDT'])

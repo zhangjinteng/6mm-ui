@@ -1,4 +1,4 @@
-import { i as e, u as t } from "./Loading-DsPriS-4.js";
+import { i as e, u as t } from "./Loading-D9ewRv2b.js";
 import { n, t as r } from "./management-Np0g7pLX.js";
 import { Fragment as i, computed as a, createCommentVNode as o, createElementBlock as s, createElementVNode as c, createTextVNode as l, defineComponent as u, normalizeClass as d, onMounted as ee, onUnmounted as f, openBlock as p, ref as m, renderList as h, toDisplayString as g, unref as _, vModelCheckbox as te, vModelText as ne, withDirectives as v, withModifiers as y } from "vue";
 //#region src/components/copy-workspace/ManagementSettings.vue?vue&type=script&setup=true&lang.ts
@@ -153,4 +153,4 @@ var b = ["aria-busy"], x = { key: 0 }, S = ["value", "disabled"], C = ["value"],
 //#endregion
 export { L as default };
 
-//# sourceMappingURL=ManagementSettings-BTP72YvS.js.map
+//# sourceMappingURL=ManagementSettings-CDE-EUpf.js.map

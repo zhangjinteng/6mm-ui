@@ -280,6 +280,15 @@ describe("MmIcon", () => {
     expect(wrapper.element.childElementCount).toBeGreaterThan(0);
   });
 
+  it("keeps the pupil when switching from eye to eye-off", async () => {
+    const wrapper = mount(Icon, { props: { name: "eye" } });
+    const pupil = wrapper.get("circle").attributes();
+
+    await wrapper.setProps({ name: "eye-off" });
+    expect(wrapper.get("circle").attributes()).toEqual(pupil);
+    expect(wrapper.find('path[d="m2 2 20 20"]').exists()).toBe(true);
+  });
+
   it("renders the link-2 menu icon", () => {
     const wrapper = mount(Icon, { props: { name: "link-2", strokeWidth: 2 } });
 

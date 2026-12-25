@@ -3331,7 +3331,11 @@ var V = {
 		["path", { d: "m2 2 20 20" }],
 		["path", { d: "M6.71 6.71a11.8 11.8 0 0 0-4.05 4.85 1 1 0 0 0 0 .88C4.25 15.94 7.65 18 12 18c1.16 0 2.24-.15 3.23-.44" }],
 		["path", { d: "M10.73 5.08A9.8 9.8 0 0 1 12 5c4.35 0 7.75 2.06 9.34 5.56a1 1 0 0 1 0 .88 11.9 11.9 0 0 1-2.2 3.19" }],
-		["path", { d: "m14.12 14.12-4.24-4.24" }]
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "3"
+		}]
 	],
 	fullscreen: [
 		["path", { d: "M8 3H5a2 2 0 0 0-2 2v3" }],
@@ -4856,4 +4860,4 @@ var V = {
 //#endregion
 export { T as _, Z as a, P as c, M as d, j as f, w as g, O as h, ee as i, z as l, k as m, $ as n, F as o, A as p, ae as r, R as s, ue as t, B as u, E as v, D as y };
 
-//# sourceMappingURL=Loading-DsPriS-4.js.map
+//# sourceMappingURL=Loading-D9ewRv2b.js.map

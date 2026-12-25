@@ -1,6 +1,6 @@
-import { u as e } from "./Loading-DsPriS-4.js";
+import { u as e } from "./Loading-D9ewRv2b.js";
 import { a as t, c as n, i as r, l as i, n as a, o, r as s, s as c, t as l } from "./settings-model-DaBPAup8.js";
-import { a as u, i as d, n as f, o as p, r as m, s as h, t as g } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-Ci5P4A83.js";
+import { a as u, i as d, n as f, o as p, r as m, s as h, t as g } from "./settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js";
 import { Fragment as _, computed as v, createBlock as y, createCommentVNode as b, createElementBlock as x, createElementVNode as S, createSlots as C, createTextVNode as w, createVNode as T, defineComponent as E, mergeProps as D, normalizeClass as O, onDeactivated as k, openBlock as A, ref as j, renderList as M, toDisplayString as N, unref as P, watch as ee, withCtx as F } from "vue";
 import { MmButton as I, MmCheckbox as L, MmDialog as R, MmIcon as te, MmInputNumber as z, MmProTable as ne, MmSegmented as re, MmSelect as ie, MmTable as B, MmTag as V } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/PlayerSettings.vue?vue&type=script&setup=true&lang.ts
@@ -1097,4 +1097,4 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 //#endregion
 export { Xe as default };
 
-//# sourceMappingURL=SettingsPreview-rc45X3GV.js.map
+//# sourceMappingURL=SettingsPreview-C8ikA6jT.js.map

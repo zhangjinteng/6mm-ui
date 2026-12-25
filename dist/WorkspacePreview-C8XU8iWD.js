@@ -1,5 +1,5 @@
-import { t as e } from "./ApplicationsPreview-BjP7CFQJ.js";
-import { i as t, u as n } from "./Loading-DsPriS-4.js";
+import { t as e } from "./ApplicationsPreview-DfqdZYOf.js";
+import { i as t, u as n } from "./Loading-D9ewRv2b.js";
 import { t as r } from "./navigation-B01eDV0w.js";
 import { KeepAlive as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, defineAsyncComponent as l, defineComponent as u, openBlock as d, resolveDynamicComponent as f, toDisplayString as p, unref as m } from "vue";
 //#region src/components/copy-workspace/WorkspacePreview.vue?vue&type=script&setup=true&lang.ts
@@ -20,7 +20,7 @@ var h = { class: "copy-workspace" }, g = {
 	},
 	emits: ["navigate"],
 	setup(t, { emit: u }) {
-		let v = l(() => import("./ProductSettings-YX9QnV7N.js").then((e) => e.default)), y = l(() => import("./ManagementSettings-BTP72YvS.js").then((e) => e.default)), b = l(() => import("./RecordsTable-BQXzz90u.js").then((e) => e.default)), x = l(() => import("./PeoplePreview-dpuN6vkn.js").then((e) => e.default)), S = l(() => import("./OperationsPreview-COFnaxZJ.js").then((e) => e.default)), C = l(() => import("./SettingsPreview-rc45X3GV.js").then((e) => e.default)), w = l(() => import("./AccountsPreview-dTtCmIB3.js").then((e) => e.default)), T = l(() => import("./ReportsPreview-g4blXFgy.js").then((e) => e.default)), { locale: E } = n(), D = t, O = a(() => D.data?.host === D.host ? D.data : void 0), k = u, A = a(() => r(D.host, D.page)), j = {
+		let v = l(() => import("./ProductSettings-ry4qRFRf.js").then((e) => e.default)), y = l(() => import("./ManagementSettings-CDE-EUpf.js").then((e) => e.default)), b = l(() => import("./RecordsTable-CmKueV07.js").then((e) => e.default)), x = l(() => import("./PeoplePreview-DZNcjXLt.js").then((e) => e.default)), S = l(() => import("./OperationsPreview-Bnb66Fgq.js").then((e) => e.default)), C = l(() => import("./SettingsPreview-C8ikA6jT.js").then((e) => e.default)), w = l(() => import("./AccountsPreview-D43PFvUV.js").then((e) => e.default)), T = l(() => import("./ReportsPreview-BaLNIeOB.js").then((e) => e.default)), { locale: E } = n(), D = t, O = a(() => D.data?.host === D.host ? D.data : void 0), k = u, A = a(() => r(D.host, D.page)), j = {
 			applications: e,
 			people: x,
 			operations: S,
@@ -100,4 +100,4 @@ var h = { class: "copy-workspace" }, g = {
 //#endregion
 export { v as default };
 
-//# sourceMappingURL=WorkspacePreview-7YWjg_Ra.js.map
+//# sourceMappingURL=WorkspacePreview-C8XU8iWD.js.map

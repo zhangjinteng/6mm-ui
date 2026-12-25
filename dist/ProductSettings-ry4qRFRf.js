@@ -1,6 +1,6 @@
-import { i as e, u as t } from "./Loading-DsPriS-4.js";
+import { i as e, u as t } from "./Loading-D9ewRv2b.js";
 import { t as n } from "./management-Np0g7pLX.js";
-import { a as r, i, o as a, s as o, t as ee } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-Ci5P4A83.js";
+import { a as r, i, o as a, s as o, t as ee } from "./settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js";
 import { Fragment as s, computed as c, createBlock as l, createCommentVNode as u, createElementBlock as d, createElementVNode as f, createTextVNode as p, createVNode as m, defineComponent as h, normalizeClass as te, onActivated as ne, onDeactivated as re, onMounted as ie, openBlock as g, ref as _, renderList as v, toDisplayString as y, unref as b, watch as ae, withCtx as x } from "vue";
 import { MmButton as S, MmCheckbox as oe, MmDialog as se, MmIcon as ce, MmInput as le, MmProTable as ue, MmSelect as de } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/ProductSettings.vue?vue&type=script&setup=true&lang.ts
@@ -430,4 +430,4 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 //#endregion
 export { w as default };
 
-//# sourceMappingURL=ProductSettings-YX9QnV7N.js.map
+//# sourceMappingURL=ProductSettings-ry4qRFRf.js.map

@@ -1,4 +1,4 @@
-import { i as e } from "./Loading-DsPriS-4.js";
+import { i as e } from "./Loading-D9ewRv2b.js";
 import { createElementBlock as t, createElementVNode as n, createTextVNode as r, defineComponent as i, openBlock as a, toDisplayString as o } from "vue";
 //#region src/components/copy-workspace/settings-locale.ts
 var s = {
@@ -493,4 +493,4 @@ function v(e, t, n = []) {
 //#endregion
 export { p as a, f as i, v as n, d as o, m as r, l as s, _ as t };
 
-//# sourceMappingURL=settings-layout.css_vue_type_style_index_0_src_true_lang-Ci5P4A83.js.map
+//# sourceMappingURL=settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js.map

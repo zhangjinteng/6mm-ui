@@ -44,6 +44,7 @@ export interface TenantBrandSaveResult { changed: boolean; site_name?: string; c
 export interface TenantBrandSettingsProps {
   allowSiteRename?: boolean
   bindingRequest?: DomainBindingRequest
+  domainRemovalWarning?: (siteId: string) => Promise<string>
   saveDomainQuota?: (siteId: string, limit: number) => Promise<{quota: DomainQuota}>
   load: (signal: AbortSignal) => Promise<TenantBrandDetail>
   save: (input: TenantBrandSaveInput) => Promise<TenantBrandSaveResult>

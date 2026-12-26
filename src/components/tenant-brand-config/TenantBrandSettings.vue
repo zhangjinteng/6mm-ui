@@ -52,6 +52,7 @@ const loading = ref(false), saving = ref(false), loadFailed = ref(false), saveEr
 const uploadFailed = ref(false)
 const selectedSiteId = ref(''), pendingSiteId = ref('')
 const confirmVisible = ref(false), switchVisible = ref(false)
+const removalWarning = ref('')
 const draft = ref<BrandDomainDraft[]>([])
 type BrandTab = 'domains' | 'templates' | 'appearance' | 'email'
 const tabs = computed<BrandTab[]>(() => {
@@ -193,8 +194,21 @@ function removeDomain(key: number): void {
   draft.value = draft.value.filter(row => row.key !== key)
 }
 function discard(): void { if (!busy.value && selectedSite.value) useSite(selectedSite.value) }
-function confirmSave(): void {
+async function confirmSave(): Promise<void> {
   if (!canSaveBrand.value) return
+  removalWarning.value = ''
+  if (removedDomains.value.length && props.domainRemovalWarning) {
+    saving.value = true
+    try {
+      removalWarning.value = await props.domainRemovalWarning(selectedSiteId.value)
+    } catch {
+      saveError.value = copy.value.loadFailed
+      return
+    } finally {
+      saving.value = false
+    }
+    if (disposed || !canSaveBrand.value) return
+  }
   confirmVisible.value = true
 }
 async function submit(): Promise<void> {
@@ -316,6 +330,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
             </div>
             <DomainBindingPanel v-if="!manualDomains && bindingRequest && selectedSite && activeTab==='domains'" :key="selectedSiteId"
               :site-id="selectedSiteId" :request="bindingRequest" :editable="editable" :disabled="busy||dirty" :english="english"
+              :domain-removal-warning="domainRemovalWarning"
               :save-quota="saveDomainQuota" :published="selectedSite.domains.map(row=>row.domain)" :config-version="selectedSite.config_version"
               @updated="managedDomains=$event" @publication="load" />
             <p v-if="validationError" class="mm-tenant-brand-settings__validation" role="alert">{{ validationError }}</p>
@@ -447,6 +462,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       <p v-if="nameChanged">{{ english ? 'Site name' : '站点名称' }}：{{ selectedSite?.site_name }} → {{ siteName.trim() }}</p>
       <p>{{ removingLast ? (english ? 'Remove the last domain? The site will be kept, but visitors will no longer be able to access it through this domain.' : '确认解绑最后一个域名？站点会保留，但用户将无法通过该域名访问。') : copy.confirmText }}</p>
       <div v-if="removedDomains.length" class="mm-tenant-brand-settings__removed"><strong>{{ copy.removed }}</strong><span v-for="domain in removedDomains" :key="domain">{{ domain }}</span></div>
+      <p v-if="removalWarning" class="mm-tenant-brand-settings__validation">{{ removalWarning }}</p>
       <template #footer><MmButton :disabled="saving" @click="confirmVisible = false">{{ copy.cancel }}</MmButton><MmButton variant="primary" :loading="saving" :disabled="saving" @click="submit">{{ copy.confirmSave }}</MmButton></template>
     </MmDialog>
   </section>

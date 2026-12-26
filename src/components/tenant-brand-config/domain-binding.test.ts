@@ -258,6 +258,39 @@ describe('shared domain onboarding', () => {
       expect(w.emitted('publication')).toBeTruthy()
     } finally {confirm.mockRestore();w.unmount()}
   })
+  it('checks app impact before each unbind, but not when cancelling pending setup', async () => {
+    const domain = 'shop.example.com'
+    const request = vi.fn<DomainBindingRequest>(async () => ({ bindings: [
+      { domain, status: 'active', dnsRecords: [], dependencies: [{ domain: 'api.example.com', status: 'active' }] },
+      { domain: 'pending.example.com', status: 'waiting_for_dns', dnsRecords: [] },
+    ] }))
+    const warning = vi.fn().mockResolvedValueOnce('').mockResolvedValue('APP 将无法正常访问。')
+    const w = mount(DomainBindingPanel, { global: { stubs: { teleport: true } }, props: {
+      siteId: '10', request, editable: true, english: false, disabled: false, published: [domain],
+      configVersion: '23', domainRemovalWarning: warning,
+    } })
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    try {
+      await flushPromises()
+      const manage = w.findAll('tbody button')
+      const unlink = async () => {
+        await w.get('[role="dialog"] footer button').trigger('click')
+        await flushPromises()
+      }
+      await manage[0].trigger('click')
+      await unlink()
+      expect(warning).toHaveBeenCalledWith('10')
+      expect(confirm.mock.calls[0][0]).not.toContain('APP')
+      await unlink()
+      expect(confirm.mock.calls[1][0]).toMatch(/最后一个域名.*\n.*API\/WS.*\nAPP 将无法正常访问。/)
+      await w.get('[role="dialog"] footer').findAll('button').at(-1)!.trigger('click')
+      await manage[1].trigger('click')
+      await unlink()
+      expect(warning).toHaveBeenCalledTimes(2)
+      expect(confirm.mock.calls[2][0]).not.toContain('APP')
+      expect(request).toHaveBeenCalledTimes(1)
+    } finally { confirm.mockRestore(); w.unmount() }
+  })
   it('shows API and WS without individual unbind buttons and handles cleanup after website removal', async () => {
     const api:DomainBindingRow={domain:'api.example.com',role:'api',status:'active',dnsRecords:[]}
     const ws:DomainBindingRow={...api,domain:'ws.example.com',role:'ws'}

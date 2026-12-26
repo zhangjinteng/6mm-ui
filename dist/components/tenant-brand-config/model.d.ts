@@ -60,6 +60,7 @@ export interface TenantBrandSaveResult {
 export interface TenantBrandSettingsProps {
     allowSiteRename?: boolean;
     bindingRequest?: DomainBindingRequest;
+    domainRemovalWarning?: (siteId: string) => Promise<string>;
     saveDomainQuota?: (siteId: string, limit: number) => Promise<{
         quota: DomainQuota;
     }>;

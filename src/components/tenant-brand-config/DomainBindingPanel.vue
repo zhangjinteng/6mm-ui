@@ -7,7 +7,7 @@ import { MmIcon } from '../icon'
 import { getDomain } from 'tldts'
 import type { DomainBindingRow, DomainBindingRequest, DomainQuota, TenantBrandSettingsProps } from './model'
 
-const p=defineProps<{siteId:string; configVersion?:string; published?:string[]; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']}>()
+const p=defineProps<{siteId:string; configVersion?:string; published?:string[]; request:DomainBindingRequest; editable:boolean; disabled:boolean; english:boolean; saveQuota?:TenantBrandSettingsProps['saveDomainQuota']; domainRemovalWarning?:TenantBrandSettingsProps['domainRemovalWarning']}>()
 const emit=defineEmits<{ updated:[names:string[]]; publication:[] }>()
 const rows=ref<DomainBindingRow[]>([]), input=ref(''), busy=ref(false), error=ref(''), copied=ref('')
 const quota=ref<DomainQuota>(), limitDraft=ref('')
@@ -70,16 +70,21 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
   if(action==='prepare'&&(full.value||rootBlocked.value))return
   if(action==='quota'&&(!p.saveQuota||!canSaveLimit.value))return
   const last = action==='remove' && p.published?.length===1 && p.published[0]===domain
-  if(action==='remove'){
-    const prompt=last
-      ? t(`确认解绑最后一个域名 ${domain}？解绑后站点会保留，但用户将无法通过该域名访问。`,`Remove the last domain ${domain}? The site will be kept but will no longer be accessible via this domain.`)
-      : t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?'
-    const hasServices=rows.value.some(row=>row.domain===domain && row.dependencies?.length)
-    if(!window.confirm(prompt+(hasServices ? '\n'+t('解绑该 DNS 区域最后一个网站域名时，自动绑定的 API/WS 也会解绑。','Removing the last website in this DNS zone also removes its automatically bound API and WS domains.') : '')))return
-  }
-  clearTimeout(timer); busy.value=true; error.value=''
-  checking.value=action==='verify'
+  clearTimeout(timer)
   try{
+    if(action==='remove'){
+      if(!domain)return
+      const row=rows.value.find(item=>item.domain===domain)
+      let warning=''
+      if(p.domainRemovalWarning && (row?.status==='active' || p.published?.includes(domain))){
+        busy.value=true
+        warning=await p.domainRemovalWarning(p.siteId)
+        if(disposed || selectedDomain.value!==domain || !p.editable || p.disabled)return
+      }
+      if(!confirmRemoval(domain, last, row, warning))return
+    }
+    busy.value=true; error.value=''
+    checking.value=action==='verify'
     if(action==='quota'){
       const result=await p.saveQuota!(p.siteId,Number(limitDraft.value))
       if(!disposed){ quota.value=result.quota; limitDraft.value=String(result.quota.limit) }
@@ -115,6 +120,14 @@ async function run(action:Parameters<DomainBindingRequest>[1]|'quota'='list', do
     busy.value=false; checking.value=false
     if(!disposed&&rows.value.some(r=>r.dnsAutoChecking||(!r.retryable&&inProgress(r.status))))timer=setTimeout(()=>void run('list',undefined,true),15000)
   }
+}
+function confirmRemoval(domain:string, last:boolean, row:DomainBindingRow|undefined, warning:string) {
+  const lines=[last
+    ? t(`确认解绑最后一个域名 ${domain}？解绑后站点会保留，但用户将无法通过该域名访问。`,`Remove the last domain ${domain}? The site will be kept but will no longer be accessible via this domain.`)
+    : t('确认解绑或取消接入：','Remove or cancel binding: ')+domain+'?']
+  if(row?.dependencies?.length) lines.push(t('解绑该 DNS 区域最后一个网站域名时，自动绑定的 API/WS 也会解绑。','Removing the last website in this DNS zone also removes its automatically bound API and WS domains.'))
+  if(warning) lines.push(warning)
+  return window.confirm(lines.join('\n'))
 }
 async function copy(value:string,cell:string){try{await navigator.clipboard.writeText(value);copied.value=cell}catch{error.value=t('请手动复制记录值','Please copy the value manually')}}
 onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)})

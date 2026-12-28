@@ -15,8 +15,8 @@ declare const __VLS_base: import('vue').DefineComponent<LinkProps, {}, {}, {}, {
     disabled: boolean;
     underline: import('./types').LinkUnderline;
     target: string;
-    tone: import('./types').LinkTone;
     href: string;
+    tone: import('./types').LinkTone;
     rel: string;
     external: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

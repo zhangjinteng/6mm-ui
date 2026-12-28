@@ -43,11 +43,11 @@ declare const __VLS_base: import('vue').DefineComponent<SidebarNavProps, Sidebar
     placement: import('./types').SidebarNavPlacement;
     width: number | string;
     display: import('./types').SidebarNavDisplay;
+    accordion: boolean;
     openKeys: MenuValue[];
     items: import('./types').SidebarNavItem[];
     mobileBreakpoint: number;
     mobileOpen: boolean;
-    accordion: boolean;
     collapsed: boolean;
     collapsedWidth: number | string;
     drawerSize: number | string;

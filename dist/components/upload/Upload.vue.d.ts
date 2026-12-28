@@ -65,8 +65,8 @@ declare const __VLS_base: import('vue').DefineComponent<UploadProps, {
     drag: boolean;
     multiple: boolean;
     limit: number;
-    request: import('./types').UploadRequest;
     accept: string;
+    request: import('./types').UploadRequest;
     autoUpload: boolean;
     beforeUpload: (file: File) => boolean | void | Promise<boolean | void>;
     directory: boolean;

@@ -9,12 +9,12 @@ import { TextStyleKit as qe } from "@tiptap/extension-text-style";
 import Je from "@tiptap/starter-kit";
 import { EditorContent as Ye, useEditor as Xe } from "@tiptap/vue-3";
 //#region src/components/copy-workspace/index.ts
-var Ze = Object.assign(A(() => import("./WorkspacePreview-DCL-lTb3.js").then((e) => e.default)), {
+var Ze = Object.assign(A(() => import("./WorkspacePreview-odeQjeMg.js").then((e) => e.default)), {
 	name: "MmCopyWorkspacePreview",
 	supportsRecords: !0,
 	supportsManagement: !0,
 	supportsProducts: !0
-}), Qe = Object.assign(A(() => import("./ApplicationsPreview-DfqdZYOf.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
+}), Qe = Object.assign(A(() => import("./ApplicationsPreview-0ktYZPgq.js").then((e) => e.n).then((e) => e.default)), { name: "MmCopyApplicationsPreview" }), $e = {
 	key: 0,
 	class: "mm-tag__icon",
 	"aria-hidden": "true"
@@ -59228,4 +59228,4 @@ var mO = { class: "history-page" }, hO = { class: "history-page__close" }, gO = 
 //#endregion
 export { eC as $, Pn as $i, rg as $n, Sd as $r, yy as $t, pT as A, ca as Ai, g_ as An, ap as Ar, db as At, TC as B, Sr as Bi, Vg as Bn, Lf as Br, qy as Bt, LT as C, Q as Ca, Io as Ci, D_ as Cn, hm as Cr, tx as Ct, TT as D, Ja as Di, C_ as Dn, Qp as Dr, Mb as Dt, ET as E, Ya as Ei, w_ as En, nm as Er, Gb as Et, gw as F, di as Fi, s_ as Fn, Uf as Fr, ob as Ft, _C as G, Er as Gi, Og as Gn, sf as Gr, Qy as Gt, yC as H, xr as Hi, Ug as Hn, Mf as Hr, Jy as Ht, mw as I, pi as Ii, a_ as In, Wf as Ir, Hy as It, cC as J, hr as Ji, ug as Jn, Vd as Jr, Ly as Jt, dC as K, Dr as Ki, Tg as Kn, Xd as Kr, zy as Kt, ew as L, li as Li, i_ as Ln, Gf as Lr, Vy as Lt, Lw as M, zi as Mi, f_ as Mn, ep as Mr, mb as Mt, Aw as N, Ci as Ni, p_ as Nn, Qf as Nr, ub as Nt, xT as O, qa as Oi, b_ as On, Xp as Or, kb as Ot, Dw as P, fi as Pi, u_ as Pn, Xf as Pr, lb as Pt, iC as Q, Ln as Qi, ig as Qn, wd as Qr, wy as Qt, JC as R, ri as Ri, Qg as Rn, Bf as Rr, Uy as Rt, RT as S, st as Sa, Lo as Si, O_ as Sn, Nm as Sr, $b as St, AT as T, Ze as Ta, to as Ti, T_ as Tn, sm as Tr, Yb as Tt, bC as U, Cr as Ui, Bg as Un, Ef as Ur, Xy as Ut, wC as V, Tr as Vi, Hg as Vn, Ff as Vr, Yy as Vt, xC as W, wr as Wi, Ng as Wn, uf as Wr, Zy as Wt, aC as X, Zn as Xi, cg as Xn, Dd as Xr, Ey as Xt, sC as Y, fr as Yi, lg as Yn, Id as Yr, Ty as Yt, oC as Z, Jn as Zi, sg as Zn, Ed as Zr, Dy as Zt, cD as _, Xt as _a, js as _i, L_ as _n, Ym as _r, ux as _t, wO as a, hn as aa, dd as ai, kv as an, Vh as ar, pS as at, zT as b, bt as ba, Ko as bi, A_ as bn, Im as br, sx as bt, pO as c, Jt as ca, Gu as ci, G_ as cn, jh as cr, $x as ct, sO as d, Ut as da, Uu as di, H_ as dn, Sh as dr, Zx as dt, Mn as ea, Cd as ei, vy as en, Wh as er, GS as et, lO as f, Zt as fa, Vu as fi, M_ as fn, Xm as fr, yx as ft, qD as g, $t as ga, bl as gi, R_ as gn, Wm as gr, mx as gt, ZD as h, Gt as ha, xl as hi, F_ as hn, Gm as hr, hx as ht, jO as i, _n as ia, _d as ii, Bv as in, Yh as ir, zS as it, Uw as j, Ui as ji, d_ as jn, ip as jr, cb as jt, bT as k, la as ki, __ as kn, Gp as kr, pb as kt, fO as l, en as la, Ku as li, W_ as ln, kh as lr, nS as lt, oO as m, Ht as ma, Cl as mi, P_ as mn, Km as mr, px as mt, RO as n, Dn as na, pd as ni, ny as nn, Jh as nr, WS as nt, gO as o, mn as oa, ed as oi, hv as on, Bh as or, Qx as ot, dO as p, Wt as pa, zu as pi, N_ as pn, $m as pr, cx as pt, lC as q, yr as qi, yg as qn, Kd as qr, Ry as qt, IO as r, Cn as ra, gd as ri, Yv as rn, qh as rr, qS as rt, uO as s, qt as sa, Wu as si, $_ as sn, Ih as sr, eS as st, BO as t, kn as ta, xd as ti, py as tn, Gh as tr, KS as tt, cO as u, Yt as ua, Hu as ui, U_ as un, Dh as ur, tS as ut, YT as v, Bt as va, ks as vi, j_ as vn, Zm as vr, lx as vt, jT as w, Qe as wa, Po as wi, E_ as wn, pm as wr, ex as wt, WT as x, $ as xa, Fo as xi, k_ as xn, Pm as xr, Qb as xt, GT as y, kt as ya, ws as yi, I_ as yn, Um as yr, dx as yt, BC as z, br as zi, Zg as zn, zf as zr, By as zt };
 
-//# sourceMappingURL=src-CanrOaor.js.map
+//# sourceMappingURL=src-BwYmwKle.js.map

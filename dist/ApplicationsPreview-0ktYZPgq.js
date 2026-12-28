@@ -1,6 +1,6 @@
 import { i as e, u as t } from "./Loading-D9ewRv2b.js";
 import { Fragment as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createSlots as c, createTextVNode as l, createVNode as u, defineComponent as d, openBlock as f, ref as p, renderList as ee, toDisplayString as m, unref as h, vModelText as te, watch as g, withCtx as _, withDirectives as ne } from "vue";
-import { MmButton as v, MmCard as y, MmDrawer as re, MmIcon as ie, MmInfoGrid as ae, MmInfoGridItem as oe, MmProTable as se, MmTable as ce, MmTag as b } from "@work-gpt/6mm-ui";
+import { MmAlert as re, MmButton as v, MmCard as y, MmDrawer as ie, MmEmpty as ae, MmIcon as oe, MmInfoGrid as se, MmInfoGridItem as ce, MmLoading as le, MmProTable as ue, MmTable as de, MmTag as b } from "@work-gpt/6mm-ui";
 //#region \0rolldown/runtime.js
 var x = Object.defineProperty, S = (e, t) => {
 	let n = {};
@@ -254,7 +254,7 @@ function E(e, t, n, r, i = !1) {
 		width: 134
 	};
 }
-function le(e, t) {
+function fe(e, t) {
 	return [E("ownerType", "归属类型", ["商户", "白标"], t, !0), {
 		key: "ownerName",
 		type: "select",
@@ -275,7 +275,7 @@ function D(e, t, n, r) {
 		label: "UID",
 		placeholder: "UID",
 		width: 106
-	}, o = t ? le(i("ownerName"), n) : [], s = E("scope", "业务", ["合约", "预测"], n, !0), c = {
+	}, o = t ? fe(i("ownerName"), n) : [], s = E("scope", "业务", ["合约", "预测"], n, !0), c = {
 		key: "period",
 		type: "select",
 		label: n("统计周期"),
@@ -410,7 +410,7 @@ function k(e, t) {
 		return e[t] === n;
 	});
 }
-function ue(e, t, n, r) {
+function pe(e, t, n, r) {
 	if (!t || !n) return e;
 	let i = new Intl.Collator(r, {
 		numeric: !0,
@@ -425,7 +425,7 @@ function ue(e, t, n, r) {
 }
 //#endregion
 //#region src/components/copy-applications/preview.ts
-function de(e, t) {
+function me(e, t) {
 	let n = String(t.keyword || "").trim().toLowerCase(), r = Array.isArray(t.date) ? t.date : [], i = String(t.uid || "").trim();
 	return e.filter((e) => (!n || [
 		e.id,
@@ -548,21 +548,15 @@ var j = {
 	系统: "System",
 	审核员: "Reviewer"
 };
-function fe(e, t) {
+function he(e, t) {
 	let n = String(e ?? "");
 	return t === "en-US" ? j[n] ?? n : n;
 }
 //#endregion
 //#region src/components/copy-applications/ApplicationsPreview.vue?vue&type=script&setup=true&lang.ts
-var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title"], ge = ["onClick"], _e = { key: 1 }, ve = {
-	key: 0,
-	role: "status"
-}, ye = { key: 1 }, be = { role: "alert" }, xe = {
+var ge = { class: "copy-applications" }, _e = ["title", "onClick"], ve = ["title"], ye = ["onClick"], be = { key: 1 }, xe = { key: 1 }, Se = {
 	key: 2,
 	class: "copy-details"
-}, Se = {
-	key: 1,
-	class: "copy-detail-text"
 }, Ce = { class: "copy-review-notes" }, we = { key: 0 }, Te = { key: 1 }, Ee = { class: "copy-actions" }, De = {
 	key: 0,
 	class: "copy-form"
@@ -576,10 +570,10 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 		data: {}
 	},
 	setup(e) {
-		let { locale: d } = t(), x = (e) => fe(e, d.value), S = e, C = r(() => S.data?.host === S.host ? S.data : void 0), w = r(() => S.host === "platform"), T = r(() => C.value?.applications ?? []), D = p(1), O = p(20), k = p({}), j = p({}), M = p(), N = p(), P = p(!1), F = p(!1), I = p(), L = p(""), R = p(""), z = p(""), B = r(() => de(T.value, k.value)), V = p({
+		let { locale: d } = t(), x = (e) => he(e, d.value), S = e, C = r(() => S.data?.host === S.host ? S.data : void 0), w = r(() => S.host === "platform"), T = r(() => C.value?.applications ?? []), D = p(1), O = p(20), k = p({}), j = p({}), M = p(), N = p(), P = p(!1), F = p(!1), I = p(), L = p(""), R = p(""), z = p(""), B = r(() => me(T.value, k.value)), V = p({
 			key: "",
 			order: null
-		}), H = r(() => C.value?.queryApplications), U = p([]), W = p(0), G = p(!1), K = p(!1), q = p(0), J = p(0), Ne = r(() => H.value ? W.value : B.value.length), Pe = r(() => H.value ? U.value : ue(B.value, V.value.key, V.value.order, d.value).slice((D.value - 1) * O.value, D.value * O.value));
+		}), H = r(() => C.value?.queryApplications), U = p([]), W = p(0), G = p(!1), K = p(!1), q = p(0), J = p(0), Ne = r(() => H.value ? W.value : B.value.length), Pe = r(() => H.value ? U.value : pe(B.value, V.value.key, V.value.order, d.value).slice((D.value - 1) * O.value, D.value * O.value));
 		g([() => S.host, () => C.value?.scopeKey], () => {
 			M.value = void 0, I.value = void 0, W.value = 0, j.value = {}, V.value = {
 				key: "",
@@ -654,7 +648,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 		function Z(e) {
 			return !!C.value?.decideApplication && e.status === "待人工审核";
 		}
-		let Ie = r(() => w.value || Pe.value.some(Z)), Le = r(() => [
+		let Ie = r(() => [
 			X("id", "申请编号", 132),
 			X("uid", "UID", 108),
 			...w.value ? [X("ownerType", "归属类型", 96), X("ownerName", "归属名称", 138)] : [],
@@ -667,19 +661,19 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 			X("submitted", "申请时间", 156),
 			X("processed", "处理时间", 156),
 			X("operator", "处理人", 96),
-			...Ie.value ? [{
+			{
 				...X("action", "操作", 56),
 				align: "center",
 				fixed: "right",
 				hideable: !1
-			}] : []
-		]), Re = r(() => H.value ? [E("ownerType", "归属类型", ["商户", "白标"], x, !0), {
+			}
+		]), Le = r(() => H.value ? [E("ownerType", "归属类型", ["商户", "白标"], x, !0), {
 			key: "ownerName",
 			type: "keyword",
 			label: x("归属名称"),
 			placeholder: x("归属名称"),
 			width: 156
-		}] : le([...new Set(T.value.map((e) => e.ownerName))], x)), ze = r(() => x(H.value ? "申请编号 / UID" : "申请编号 / UID / 带单昵称")), Be = r(() => [
+		}] : fe([...new Set(T.value.map((e) => e.ownerName))], x)), Re = r(() => x(H.value ? "申请编号 / UID" : "申请编号 / UID / 带单昵称")), ze = r(() => [
 			E("business", "业务", ["合约", "预测"], x, !0),
 			{
 				key: "uid",
@@ -688,12 +682,12 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				placeholder: "UID",
 				width: 102
 			},
-			...w.value ? Re.value : [],
+			...w.value ? Le.value : [],
 			{
 				key: "keyword",
-				label: ze.value,
+				label: Re.value,
 				type: "keyword",
-				placeholder: ze.value,
+				placeholder: Re.value,
 				width: 194
 			},
 			E("method", "审核方式", H.value ? [
@@ -727,14 +721,14 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				type: "date-range"
 			}
 		]);
-		function Ve(e) {
+		function Be(e) {
 			(e.business !== j.value.business || e.ownerType !== j.value.ownerType) && Y({
 				...k.value,
 				business: e.business,
 				ownerType: e.ownerType
 			}), j.value = e;
 		}
-		let He = r(() => {
+		let Ve = r(() => {
 			let e = N.value;
 			return e ? [
 				["用户UID", e.uid],
@@ -746,7 +740,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				["申请时间", e.submitted],
 				...e.openingStatus === "SUCCEEDED" && e.executionUserId ? [["带单执行账号", e.executionUserId]] : []
 			] : [];
-		}), Ue = r(() => [
+		}), He = r(() => [
 			["item", "检查项"],
 			["requirement", "条件"],
 			["actual", "实际情况"],
@@ -756,7 +750,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 			title: x(t),
 			width: n === 0 ? "34%" : "22%",
 			formatter: x
-		}))), We = r(() => [
+		}))), Ue = r(() => [
 			["time", "时间"],
 			["status", "结果"],
 			["method", "方式"],
@@ -775,7 +769,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				note: e.reason || e.note || "—"
 			}] : []) : [];
 		});
-		function Ge(e) {
+		function We(e) {
 			return [
 				"符合",
 				"通过",
@@ -783,17 +777,17 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				"全部符合"
 			].includes(e) ? "success" : ["不符合", "未通过"].includes(e) ? "danger" : "default";
 		}
-		let Ke = r(() => !!N.value && Z(N.value));
-		g(Ke, (e) => {
+		let Ge = r(() => !!N.value && Z(N.value));
+		g(Ge, (e) => {
 			e || (I.value = void 0);
 		});
-		function qe(e) {
+		function Ke(e) {
 			L.value = "", R.value = "", z.value = "", I.value = e;
 		}
 		let $ = p(!1);
-		async function Je() {
+		async function qe() {
 			let e = N.value, t = I.value, n = C.value?.decideApplication;
-			if (!(!Ke.value || !e || !t || !n || $.value)) {
+			if (!(!Ge.value || !e || !t || !n || $.value)) {
 				if (!L.value.trim()) {
 					z.value = "请填写审核意见并核对申请状态";
 					return;
@@ -810,15 +804,15 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				}
 			}
 		}
-		return (e, t) => (f(), o("section", pe, [
-			u(h(se), {
+		return (e, t) => (f(), o("section", ge, [
+			u(h(ue), {
 				"keep-empty-header": "",
 				class: "copy-full-list",
 				"fill-height": "",
 				sort: V.value,
 				"onUpdate:sort": t[0] ||= (e) => V.value = e,
 				"aria-label": x("带单申请"),
-				columns: Le.value,
+				columns: Ie.value,
 				data: Pe.value,
 				total: Ne.value,
 				loading: G.value,
@@ -828,8 +822,8 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				"page-size": O.value,
 				"onUpdate:pageSize": t[2] ||= (e) => O.value = e,
 				filters: j.value,
-				"onUpdate:filters": Ve,
-				"query-fields": Be.value,
+				"onUpdate:filters": Be,
+				"query-fields": ze.value,
 				"inline-query-field-keys": w.value ? [
 					"business",
 					"uid",
@@ -855,15 +849,15 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 					class: "copy-link",
 					title: e.id,
 					onClick: (t) => M.value = e
-				}, m(e.id), 9, me)) : (f(), o("span", {
+				}, m(e.id), 9, _e)) : (f(), o("span", {
 					key: 1,
 					title: e.id
-				}, m(e.id), 9, he))]),
+				}, m(e.id), 9, ve))]),
 				"cell-uid": _(({ row: e }) => [C.value?.openUserProfile ? (f(), o("button", {
 					key: 0,
 					class: "copy-link",
 					onClick: (t) => C.value.openUserProfile(String(e.uid))
-				}, m(e.uid), 9, ge)) : (f(), o("span", _e, m(e.uid), 1))]),
+				}, m(e.uid), 9, ye)) : (f(), o("span", be, m(e.uid), 1))]),
 				"cell-check": _(({ row: e }) => [l(m(x(h(A)(e))), 1)]),
 				"cell-status": _(({ row: e }) => [u(h(b), { type: e.status === "已通过" ? "success" : e.status === "未通过" ? "danger" : "warning" }, {
 					default: _(() => [l(m(x(e.status)), 1)]),
@@ -871,24 +865,23 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				}, 1032, ["type"])]),
 				"cell-processed": _(({ row: e }) => [l(m(e.processed || "—"), 1)]),
 				"cell-operator": _(({ row: e }) => [l(m(x(e.operator) || "—"), 1)]),
-				"cell-action": _(({ row: e }) => [w.value || Z(e) ? (f(), i(h(v), {
-					key: 0,
+				"cell-action": _(({ row: e }) => [u(h(v), {
 					size: "sm",
 					"icon-only": "",
-					title: x(w.value ? "查看详情" : "审核申请"),
-					"aria-label": x(w.value ? "查看详情" : "审核申请") + " " + e.id,
+					title: x(Z(e) ? "审核申请" : "查看详情"),
+					"aria-label": x(Z(e) ? "审核申请" : "查看详情") + " " + e.id,
 					onClick: (t) => M.value = e
 				}, {
-					icon: _(() => [u(h(ie), {
-						name: w.value ? "eye" : "clipboard-check",
+					icon: _(() => [u(h(oe), {
+						name: Z(e) ? "clipboard-check" : "eye",
 						size: 15
 					}, null, 8, ["name"])]),
-					_: 1
-				}, 8, [
+					_: 2
+				}, 1032, [
 					"title",
 					"aria-label",
 					"onClick"
-				])) : a("", !0)]),
+				])]),
 				_: 1
 			}, 8, [
 				"sort",
@@ -904,7 +897,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				"query-fields",
 				"inline-query-field-keys"
 			]),
-			u(h(re), {
+			u(h(ie), {
 				"model-value": !!M.value && !I.value,
 				title: x("申请审核详情"),
 				subtitle: M.value?.id,
@@ -913,13 +906,20 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 					e || (M.value = void 0);
 				}
 			}, {
-				default: _(() => [P.value ? (f(), o("p", ve, m(x("正在加载申请详情")), 1)) : F.value ? (f(), o("div", ye, [s("p", be, m(x("申请详情加载失败")), 1), u(h(v), { onClick: t[3] ||= (e) => J.value++ }, {
+				default: _(() => [P.value ? (f(), i(h(le), {
+					key: 0,
+					text: x("正在加载申请详情")
+				}, null, 8, ["text"])) : F.value ? (f(), o("div", xe, [u(h(re), {
+					type: "error",
+					closable: !1,
+					title: x("申请详情加载失败")
+				}, null, 8, ["title"]), u(h(v), { onClick: t[3] ||= (e) => J.value++ }, {
 					default: _(() => [l(m(x("重试")), 1)]),
 					_: 1
-				})])) : a("", !0), N.value ? (f(), o("article", xe, [
+				})])) : a("", !0), N.value ? (f(), o("article", Se, [
 					u(h(y), { title: x("基本信息") }, {
-						default: _(() => [u(h(ae), { class: "copy-facts" }, {
-							default: _(() => [(f(!0), o(n, null, ee(He.value, ([e, t]) => (f(), i(h(oe), {
+						default: _(() => [u(h(se), { class: "copy-facts" }, {
+							default: _(() => [(f(!0), o(n, null, ee(Ve.value, ([e, t]) => (f(), i(h(ce), {
 								key: e,
 								label: x(e)
 							}, {
@@ -931,14 +931,14 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 						_: 1
 					}, 8, ["title"]),
 					u(h(y), { title: x("申请检查") }, {
-						default: _(() => [N.value.checks?.length ? (f(), i(h(ce), {
+						default: _(() => [N.value.checks?.length ? (f(), i(h(de), {
 							key: 0,
-							columns: Ue.value,
+							columns: He.value,
 							data: N.value.checks,
 							"row-key": "item"
 						}, {
 							"cell-result": _(({ row: e }) => [u(h(b), {
-								type: Ge(e.result),
+								type: We(e.result),
 								size: "sm",
 								round: ""
 							}, {
@@ -946,11 +946,11 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 								_: 2
 							}, 1032, ["type"])]),
 							_: 1
-						}, 8, ["columns", "data"])) : (f(), i(h(ae), {
+						}, 8, ["columns", "data"])) : (f(), i(h(se), {
 							key: 1,
 							columns: 1
 						}, {
-							default: _(() => [u(h(oe), { label: x("检查结果") }, {
+							default: _(() => [u(h(ce), { label: x("检查结果") }, {
 								default: _(() => [l(m(x(N.value.historical ? "历史未留存" : N.value.check === "待核查" ? "检查中，等待交易记录。" : "暂无记录")), 1)]),
 								_: 1
 							}, 8, ["label"])]),
@@ -959,14 +959,14 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 						_: 1
 					}, 8, ["title"]),
 					u(h(y), { title: x("历史审核") + (h(d) === "en-US" ? " (" + Q.value.length + ")" : "（共" + Q.value.length + "次）") }, c({
-						default: _(() => [Q.value.length ? (f(), i(h(ce), {
+						default: _(() => [Q.value.length ? (f(), i(h(de), {
 							key: 0,
-							columns: We.value,
+							columns: Ue.value,
 							data: Q.value,
 							"row-key": "time"
 						}, {
 							"cell-status": _(({ row: e }) => [u(h(b), {
-								type: Ge(e.status),
+								type: We(e.status),
 								size: "sm",
 								round: ""
 							}, {
@@ -974,24 +974,27 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 								_: 2
 							}, 1032, ["type"])]),
 							_: 1
-						}, 8, ["columns", "data"])) : (f(), o("p", Se, m(x("暂无记录")), 1))]),
+						}, 8, ["columns", "data"])) : (f(), i(h(ae), {
+							key: 1,
+							description: x("暂无记录")
+						}, null, 8, ["description"]))]),
 						_: 2
 					}, [N.value.reason || N.value.note ? {
 						name: "footer",
 						fn: _(() => [s("div", Ce, [N.value.reason ? (f(), o("p", we, m(x(N.value.status === "未通过" ? "驳回原因（用户可见）" : "审核说明")) + " · " + m(x(N.value.reason)), 1)) : a("", !0), N.value.note ? (f(), o("p", Te, m(x("内部备注")) + " · " + m(N.value.note), 1)) : a("", !0)])]),
 						key: "0"
 					} : void 0]), 1032, ["title"]),
-					Ke.value ? (f(), i(h(y), {
+					Ge.value ? (f(), i(h(y), {
 						key: 0,
 						title: x("管理操作")
 					}, {
-						default: _(() => [s("div", Ee, [u(h(v), { onClick: t[4] ||= (e) => qe("未通过") }, {
+						default: _(() => [s("div", Ee, [u(h(v), { onClick: t[4] ||= (e) => Ke("未通过") }, {
 							default: _(() => [l(m(x("驳回申请")), 1)]),
 							_: 1
 						}), u(h(v), {
 							variant: "primary",
 							disabled: !N.value.accountActive || N.value.authorized === !1 || !["通过", "全部符合"].includes(N.value.check),
-							onClick: t[5] ||= (e) => qe("已通过")
+							onClick: t[5] ||= (e) => Ke("已通过")
 						}, {
 							default: _(() => [l(m(x("通过申请")), 1)]),
 							_: 1
@@ -1005,7 +1008,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				"title",
 				"subtitle"
 			]),
-			u(h(re), {
+			u(h(ie), {
 				"model-value": !!I.value,
 				size: "min(680px,96vw)",
 				title: x(I.value === "未通过" ? "驳回交易员申请" : "通过交易员申请"),
@@ -1019,7 +1022,7 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 				}), u(h(v), {
 					variant: I.value === "未通过" ? "danger" : "primary",
 					disabled: $.value,
-					onClick: Je
+					onClick: qe
 				}, {
 					default: _(() => [l(m(x(I.value === "未通过" ? "确认驳回" : "确认通过")), 1)]),
 					_: 1
@@ -1047,8 +1050,8 @@ var pe = { class: "copy-applications" }, me = ["title", "onClick"], he = ["title
 			}, 8, ["model-value", "title"])
 		]));
 	}
-}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ e(M, [["__scopeId", "data-v-9dda17e6"]]);
+}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ e(M, [["__scopeId", "data-v-46afa4a9"]]);
 //#endregion
-export { O as a, D as c, E as i, C as l, N as n, k as o, fe as r, T as s, P as t, ue as u };
+export { O as a, D as c, E as i, C as l, N as n, k as o, he as r, T as s, P as t, pe as u };
 
-//# sourceMappingURL=ApplicationsPreview-DfqdZYOf.js.map
+//# sourceMappingURL=ApplicationsPreview-0ktYZPgq.js.map

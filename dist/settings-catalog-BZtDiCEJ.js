@@ -1,7 +1,5 @@
-import { i as e } from "./Loading-D9ewRv2b.js";
-import { createElementBlock as t, createElementVNode as n, createTextVNode as r, defineComponent as i, openBlock as a, toDisplayString as o } from "vue";
 //#region src/components/copy-workspace/settings-locale.ts
-var s = {
+var e = {
 	低门槛标签: "First and recent trades",
 	合约笔数: "Futures trades",
 	预测笔数: "Prediction orders",
@@ -365,7 +363,7 @@ var s = {
 	"已结算订单至少100笔，至少3天有实际交易": "At least 100 settled orders across 3 or more trading days",
 	"跟单用户合计已实现净盈利至少1,000 U，实际执行用户至少10人": "At least 1,000 U in realized follower profit and 10 active followers",
 	"实际执行跟单用户至少50人，按 UID 去重": "At least 50 distinct executing followers"
-}, c = {
+}, t = {
 	"近7天成交额（U）": "7D volume (U)",
 	"近7天已结算下注额（U）": "7D settled stake (U)",
 	"跟单用户总权益（U）": "follower equity (U)",
@@ -374,56 +372,32 @@ var s = {
 	"分润上限（%）": "rate ceiling (%)",
 	"实际分润比例（%）": "actual rate (%)"
 };
-function l(e) {
-	if (s[e]) return s[e];
-	if (e.includes(" · ")) return e.split(" · ").map(l).join(" · ");
-	if (e.includes(" / ")) return e.split(" / ").map(l).join(" / ");
-	if (e.startsWith("推荐")) return "Recommended " + l(e.slice(2)).toLowerCase();
-	if (e.startsWith("开放 ")) return "Enable " + l(e.slice(3));
-	let t = e.match(/^(青铜|白银|黄金|铂金|黑金|传奇)(.+)$/);
-	if (t && c[t[2]]) return s[t[1]] + " " + c[t[2]];
-	let n = e.match(/^(.*)须在 (.*) 至 (.*) 之间$/);
-	if (n) return l(n[1]) + " must be between " + n[2] + " and " + n[3] + ".";
-	let r = e.match(/^(.*)的最小调整单位为 (.*)$/);
-	if (r) return l(r[1]) + " must use increments of " + r[2] + ".";
-	let i = e.match(/^第(\d+)档(起点（U）|基础名额)$/);
-	return i ? "Tier " + i[1] + " " + (i[2].startsWith("起点") ? "starting equity (U)" : "base seats") : e.replace(/^资金档位 (\d+)$/, "Funding tier $1").replace(/^取得资格 (\d+) 天$/, "Qualified for $1 days").replace(/^有效订单 (\d+) 笔$/, "$1 qualifying orders").replace("每周净盈利，每周已结束交易至少", "Positive net profit each week, with at least ").replace(/笔$/, " trades").replace("最大回撤不超过10%，收益率为正，", "Drawdown ≤10%, positive return, ").replace("收益率至少20%，", "Return ≥20%, ").replace("胜率至少60%，", "Win rate ≥60%, ").replace("净盈亏为正，", "Positive net P&L, ").replace("已结束交易至少30 trades", "at least 30 closed trades").replace("已结算订单至少200笔，至少7天有实际交易", "at least 200 settled orders across 7 or more trading days").replace(/^(青铜|白银|黄金|铂金|黑金|传奇)权益与人数需同时填写或均为 0$/, (e, t) => s[t] + " equity and follower count must both be supplied or both be zero.");
+function n(r) {
+	if (e[r]) return e[r];
+	if (r.includes(" · ")) return r.split(" · ").map(n).join(" · ");
+	if (r.includes(" / ")) return r.split(" / ").map(n).join(" / ");
+	if (r.startsWith("推荐")) return "Recommended " + n(r.slice(2)).toLowerCase();
+	if (r.startsWith("开放 ")) return "Enable " + n(r.slice(3));
+	let i = r.match(/^(青铜|白银|黄金|铂金|黑金|传奇)(.+)$/);
+	if (i && t[i[2]]) return e[i[1]] + " " + t[i[2]];
+	let a = r.match(/^(.*)须在 (.*) 至 (.*) 之间$/);
+	if (a) return n(a[1]) + " must be between " + a[2] + " and " + a[3] + ".";
+	let o = r.match(/^(.*)的最小调整单位为 (.*)$/);
+	if (o) return n(o[1]) + " must use increments of " + o[2] + ".";
+	let s = r.match(/^第(\d+)档(起点（U）|基础名额)$/);
+	return s ? "Tier " + s[1] + " " + (s[2].startsWith("起点") ? "starting equity (U)" : "base seats") : r.replace(/^资金档位 (\d+)$/, "Funding tier $1").replace(/^取得资格 (\d+) 天$/, "Qualified for $1 days").replace(/^有效订单 (\d+) 笔$/, "$1 qualifying orders").replace("每周净盈利，每周已结束交易至少", "Positive net profit each week, with at least ").replace(/笔$/, " trades").replace("最大回撤不超过10%，收益率为正，", "Drawdown ≤10%, positive return, ").replace("收益率至少20%，", "Return ≥20%, ").replace("胜率至少60%，", "Win rate ≥60%, ").replace("净盈亏为正，", "Positive net P&L, ").replace("已结束交易至少30 trades", "at least 30 closed trades").replace("已结算订单至少200笔，至少7天有实际交易", "at least 200 settled orders across 7 or more trading days").replace(/^(青铜|白银|黄金|铂金|黑金|传奇)权益与人数需同时填写或均为 0$/, (t, n) => e[n] + " equity and follower count must both be supplied or both be zero.");
 }
 //#endregion
-//#region src/components/copy-workspace/SettingSwitch.vue?vue&type=script&setup=true&lang.ts
-var u = [
-	"aria-label",
-	"aria-checked",
-	"disabled"
-], d = /*#__PURE__*/ e(/* @__PURE__ */ i({
-	__name: "SettingSwitch",
-	props: {
-		value: {},
-		label: {},
-		disabled: { type: Boolean },
-		t: { type: Function }
-	},
-	emits: ["change"],
-	setup(e) {
-		return (i, s) => (a(), t("button", {
-			type: "button",
-			class: "copy-switch",
-			role: "switch",
-			"aria-label": e.label,
-			"aria-checked": e.value === "开启",
-			disabled: e.disabled,
-			onClick: s[0] ||= (t) => i.$emit("change", e.value === "开启" ? "关闭" : "开启")
-		}, [s[1] ||= n("i", { "aria-hidden": "true" }, null, -1), r(o(e.t(e.value)), 1)], 8, u));
-	}
-}), [["__scopeId", "data-v-642956f0"]]), f = [
+//#region src/components/copy-workspace/settings-catalog.ts
+var r = [
 	"涨跌预测",
 	"自选预测",
 	"预测网格"
 ];
-function p(e) {
-	return e === f[0] || e === f[1];
+function i(e) {
+	return e === r[0] || e === r[1];
 }
-function m(e, t, n) {
+function a(e, t, n) {
 	return [
 		e,
 		"coin",
@@ -431,7 +405,7 @@ function m(e, t, n) {
 		n
 	].join("/");
 }
-var h = [
+var o = [
 	[
 		"on",
 		"允许跟单",
@@ -452,7 +426,7 @@ var h = [
 		"单合约保证金上限(U)",
 		"同一跟单账户、同一合约的多空保证金合计；留空不额外限制。"
 	]
-], g = [
+], s = [
 	[
 		"on",
 		"允许跟单",
@@ -469,8 +443,8 @@ var h = [
 		"同一跟单账户、同一游戏、同一币种的未开奖本金与新下注合计。"
 	]
 ];
-function _(e, t) {
-	return (e === "合约" ? h : g).flatMap(([e, n, r]) => {
+function c(e, t) {
+	return (e === "合约" ? o : s).flatMap(([e, n, r]) => {
 		let i = t.find((t) => t.key === e);
 		return i ? [{
 			...i,
@@ -479,7 +453,7 @@ function _(e, t) {
 		}] : [];
 	});
 }
-function v(e, t, n = []) {
+function l(e, t, n = []) {
 	if (t === "合约") {
 		if (+e.minLeverage > +e.maxLeverage) return "最低杠杆不能超过最高杠杆";
 		if (+e.minOrder > +e.maxOrder) return "单笔最小金额不能超过单笔上限";
@@ -491,6 +465,6 @@ function v(e, t, n = []) {
 	return "";
 }
 //#endregion
-export { p as a, f as i, v as n, d as o, m as r, l as s, _ as t };
+export { i as a, r as i, l as n, n as o, a as r, c as t };
 
-//# sourceMappingURL=settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js.map
+//# sourceMappingURL=settings-catalog-BZtDiCEJ.js.map

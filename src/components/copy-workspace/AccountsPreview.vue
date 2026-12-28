@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import type { Host } from '../copy-applications/preview'
-import { MmButton, MmDrawer, MmIcon, MmProTable, MmTag } from '@work-gpt/6mm-ui'
+import { MmTable, MmButton, MmDrawer, MmIcon, MmProTable, MmTag } from '@work-gpt/6mm-ui'
 import type { QueryBarField,QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
 import type { CopyWorkspaceData } from './data'
@@ -70,7 +70,10 @@ const detailFields=computed<Field[]>(()=>[
 ])
 </script>
 <template>
-  <section class="cw-fin">
+  <MmTable v-if="!data?.accounts" :aria-label="title" :data="[]"
+    :columns="columns.filter(c => host !== 'merchant' || !['action','actions'].includes(c.key)).map(c => ({ ...c, sortable: false }))"
+    :empty-text="locale === 'en-US' ? 'Not connected to the copy trading service' : '此功能尚未接入跟单服务'" />
+  <section v-else class="cw-fin">
     <MmProTable keep-empty-header class="copy-full-list" :page-sizes="[20,50,100]" :columns-configurable="false" fill-height :aria-label="title" :columns="columns" :data="visible" row-key="account" :total="filtered.length" v-model:current-page="current"
       v-model:page-size="size" v-model:sort="sort" :filters="draft" @update:filters="update" :query-fields="fields" :inline-query-field-keys="fields.map(f=>f.key)" :auto-refreshable="false" @refresh="data?.refreshPage?.(page)" @query="query" @reset="query">
       <template #toolbar-actions>

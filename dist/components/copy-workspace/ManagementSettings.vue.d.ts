@@ -1,5 +1,6 @@
 import { CopyWorkspaceData } from './data';
 type __VLS_Props = {
+    host: CopyWorkspaceData['host'];
     page: string;
     load: NonNullable<CopyWorkspaceData['readSettings']>;
     save?: CopyWorkspaceData['saveManagement'];

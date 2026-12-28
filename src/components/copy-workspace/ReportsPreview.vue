@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import type { Host } from '../copy-applications/preview'
-import { MmButton, MmDrawer, MmIcon, MmProTable, MmTag, MmTooltip } from '@work-gpt/6mm-ui'
+import { MmTable, MmButton, MmDrawer, MmIcon, MmProTable, MmTag, MmTooltip } from '@work-gpt/6mm-ui'
 import type { QueryBarField,QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
 import { emptyOrders, type CopyWorkspaceData } from './data'
@@ -97,7 +97,10 @@ function exportRows(){const cols=columns.value.filter(c=>visibleColumnKeys.value
 const detailTitle=computed(()=>({dueBatches:t('应分润批次明细','Batches due'),paidBatches:t('分润入账明细','Paid batches'),exceptionBatches:t('分润异常批次明细','Exception batches'),tasks:t('跟单执行明细','Executions'),skipped:t('跟单执行明细','Executions'),pending:t('跟单执行明细','Executions')}[detailMetric.value]??t('报表订单明细','Copy orders')))
 </script>
 <template>
- <section class="cw-fin">
+ <MmTable v-if="!data?.orders" :aria-label="title" :data="[]"
+    :columns="columns.filter(c => !['action','actions'].includes(c.key)).map(c => ({ ...c, sortable: false }))"
+    :empty-text="locale === 'en-US' ? 'Not connected to the copy trading service' : '此功能尚未接入跟单服务'" />
+  <section v-else class="cw-fin">
   <MmProTable keep-empty-header class="copy-full-list" :page-sizes="[20,50,100]" fill-height :key="page" :aria-label="title" :columns="columns" v-model:visible-column-keys="visibleColumnKeys" :data="visible" row-key="id" :total="rows.length" v-model:current-page="current" v-model:page-size="size"
    v-model:sort="sort" :filters="draft" @update:filters="update" :query-fields="fields" :inline-query-field-keys="fields.map(f=>f.key)" :auto-refreshable="false" @refresh="data?.refreshPage?.(page)" @query="query" @reset="query">
    <template v-for="(hint,key) in hints" :key="key" #[`header-${key}`]="{column}">{{column.title}}<MmTooltip :content="hint[en?1:0]" v-slot="{triggerAttrs}"><span v-bind="triggerAttrs" class="cw-hint" :aria-label="column.title" @click.stop><MmIcon name="circle-help" :size="12"/></span></MmTooltip></template>

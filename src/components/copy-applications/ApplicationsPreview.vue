@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { MmButton, MmCard, MmDrawer, MmIcon, MmInfoGrid, MmInfoGridItem, MmProTable, MmTable, MmTag } from '@work-gpt/6mm-ui'
+import { MmAlert, MmEmpty, MmLoading, MmButton, MmCard, MmDrawer, MmIcon, MmInfoGrid, MmInfoGridItem, MmProTable, MmTable, MmTag } from '@work-gpt/6mm-ui'
 import type { QueryBarField, QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
 import { choice, ownerFields, sortPeopleRows } from '../copy-workspace/people-tables'
@@ -100,14 +100,13 @@ const column = (key: string, title: string, width: number) => ({
 function isReviewable(row: Application) {
   return !!source.value?.decideApplication && row.status === '待人工审核'
 }
-const showAction = computed(() => platform.value || visible.value.some(isReviewable))
 const columns = computed(() => [
   column('id','申请编号',132), column('uid','UID',108),
   ...(platform.value ? [column('ownerType','归属类型',96),column('ownerName','归属名称',138)] : []),
   column('nickname','带单昵称',104), column('attempt','申请次数',86), column('business','申请产品',92),
   column('check','自动检查结果',122), column('method','审核方式',88), column('status','审核状态',116),
   column('submitted','申请时间',156), column('processed','处理时间',156), column('operator','处理人',96),
-  ...(showAction.value ? [{...column('action','操作',56), align:'center' as const, fixed:'right' as const, hideable:false}] : []),
+  {...column('action','操作',56), align:'center' as const, fixed:'right' as const, hideable:false},
 ])
 const ownerFilters = computed<QueryBarField[]>(() => queryRemote.value ? [
   choice('ownerType','归属类型',['商户','白标'],t,true),
@@ -193,15 +192,15 @@ async function confirm() {
       <template #cell-processed="{row}">{{ row.processed || '—' }}</template>
       <template #cell-operator="{row}">{{ t(row.operator) || '—' }}</template>
       <template #cell-action="{row}">
-        <MmButton v-if="platform || isReviewable(row)" size="sm" icon-only
-          :title="t(platform ? '查看详情' : '审核申请')" :aria-label="t(platform ? '查看详情' : '审核申请') + ' ' + row.id" @click="target=row">
-          <template #icon><MmIcon :name="platform ? 'eye' : 'clipboard-check'" :size="15" /></template>
+        <MmButton size="sm" icon-only
+          :title="t(isReviewable(row) ? '审核申请' : '查看详情')" :aria-label="t(isReviewable(row) ? '审核申请' : '查看详情') + ' ' + row.id" @click="target=row">
+          <template #icon><MmIcon :name="isReviewable(row) ? 'clipboard-check' : 'eye'" :size="15" /></template>
         </MmButton>
       </template>
     </MmProTable>
     <MmDrawer :model-value="!!target && !decision" :title="t('申请审核详情')" :subtitle="target?.id" size="min(620px, 96vw)" @update:model-value="open => { if (!open) target = undefined }">
-      <p v-if="detailLoading" role="status">{{ t('正在加载申请详情') }}</p>
-      <div v-else-if="detailError"><p role="alert">{{ t('申请详情加载失败') }}</p><MmButton @click="detailRevision++">{{ t('重试') }}</MmButton></div>
+      <MmLoading v-if="detailLoading" :text="t('正在加载申请详情')" />
+      <div v-else-if="detailError"><MmAlert type="error" :closable="false" :title="t('申请详情加载失败')" /><MmButton @click="detailRevision++">{{ t('重试') }}</MmButton></div>
       <article v-if="selected" class="copy-details">
         <MmCard :title="t('基本信息')">
           <MmInfoGrid class="copy-facts">
@@ -220,7 +219,7 @@ async function confirm() {
           <MmTable v-if="history.length" :columns="historyColumns" :data="history" row-key="time">
             <template #cell-status="{row}"><MmTag :type="resultTone(row.status)" size="sm" round>{{ t(row.status) }}</MmTag></template>
           </MmTable>
-          <p v-else class="copy-detail-text">{{ t('暂无记录') }}</p>
+          <MmEmpty v-else :description="t('暂无记录')" />
           <template v-if="selected.reason || selected.note" #footer>
             <div class="copy-review-notes">
               <p v-if="selected.reason">{{ t(selected.status === '未通过' ? '驳回原因（用户可见）' : '审核说明') }} · {{ t(selected.reason) }}</p>

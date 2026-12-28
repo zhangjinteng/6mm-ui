@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { MmAlert, MmButton, MmCheckbox, MmSelect } from '@work-gpt/6mm-ui'
 import { useLocale } from '../../composables/use-locale'
 import { commandSender } from './management'
 import type { TableRow } from '../table'
@@ -40,7 +41,7 @@ const options = computed(() => {
 })
 const selected = ref(options.value[0]?.id)
 async function confirm() {
-  if (!reason.value.trim() || selected.value === undefined) return
+  if (busy.value || !reason.value.trim() || !options.value.some(option => option.id === selected.value)) return
   if (
     await submit(props.save, 'copy-leaders', {
       projectId: props.row.id,
@@ -60,14 +61,17 @@ async function confirm() {
     class="qualification-form"
     @submit.prevent="confirm"
   >
-    <label
-      >{{ t('资格操作', 'Qualification action') }}
-      <select v-model="selected" :disabled="busy">
-        <option v-for="option in options" :key="option.id" :value="option.id">
-          {{ option.title }}
-        </option>
-      </select></label
-    >
+    <div>
+      {{ t('资格操作', 'Qualification action') }}
+      <MmSelect
+        :aria-label="t('资格操作', 'Qualification action')"
+        :model-value="selected"
+        :options="options.map(({ id, title }) => ({ value: id, label: title }))"
+        :placeholder="options.find(option => !option.id)?.title"
+        :disabled="busy"
+        @update:model-value="value => { if (typeof value === 'string') selected = value }"
+      />
+    </div>
     <p>
       {{
         selected
@@ -81,11 +85,10 @@ async function confirm() {
             )
       }}
     </p>
-    <label v-if="!selected"
-      ><input type="checkbox" v-model="allow" :disabled="busy" />{{
-        t('允许重新申请', 'Allow reapplication')
-      }}</label
-    >
+    <MmCheckbox v-if="!selected" :model-value="allow" :readonly="busy"
+      @update:model-value="allow = $event === true">
+      {{ t('允许重新申请', 'Allow reapplication') }}
+    </MmCheckbox>
     <label
       >{{ t('操作原因', 'Reason')
       }}<textarea
@@ -96,17 +99,13 @@ async function confirm() {
         maxlength="500"
       />
     </label>
-    <p v-if="failed" class="management-error" role="alert">
-      {{
-        t(
-          '操作未确认。请刷新核对或用原内容重试。',
-          'Action unconfirmed. Refresh or retry without changes.',
-        )
-      }}
-    </p>
-    <button
+    <MmAlert v-if="failed" type="error" :closable="false"
+      :title="t('操作未确认。请刷新核对或用原内容重试。', 'Action unconfirmed. Refresh or retry without changes.')" />
+    <MmButton
       class="qualification-submit"
-      type="submit"
+      native-type="submit"
+      variant="primary"
+      :loading="busy"
       :disabled="busy || !reason.trim()"
     >
       {{
@@ -114,7 +113,7 @@ async function confirm() {
           ? t('确认恢复', 'Confirm restoration')
           : t('确认取消资格', 'Confirm cancellation')
       }}
-    </button>
+    </MmButton>
   </form>
 </template>
 <style scoped>
@@ -124,35 +123,21 @@ async function confirm() {
   display: grid;
   gap: 12px;
 }
-textarea,
-select,
-button {
+textarea {
   font: inherit;
   background: var(--mm-color-panel);
   color: inherit;
   border-radius: var(--mm-radius-sm);
   padding: 8px;
   border: 1px solid var(--mm-color-line);
-}
-textarea {
   display: block;
   width: 100%;
   min-height: 78px;
   box-sizing: border-box;
   margin-top: 6px;
 }
-button {
-  cursor: pointer;
-}
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
 p {
   margin: 0;
-  font-size: 13px;
-}
-.management-error {
-  color: var(--mm-color-danger, #cf4747);
+  font-size: var(--mm-font-size-sm);
 }
 </style>

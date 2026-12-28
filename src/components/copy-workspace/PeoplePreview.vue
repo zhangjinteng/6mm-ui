@@ -293,7 +293,10 @@ watch(()=>[rows.value.length,pageSize.value],()=>{pageNumber.value=Math.min(page
 </script>
 
 <template>
-  <section class="people-page">
+  <MmTable v-if="page === 'copy-trials' && !data?.people" :aria-label="title" :data="[]"
+    :columns="columns.filter(c => !['action','actions'].includes(c.key)).map(c => ({ ...c, sortable: false }))"
+    :empty-text="locale === 'en-US' ? 'Not connected to the copy trading service' : '此功能尚未接入跟单服务'" />
+  <section v-else class="people-page">
     <template v-if="!detail">
 
       <div v-if="reference && !drawer" class="people-context"><span>{{t('关联编号')}} · {{reference}}</span><button class="people-link" @click="go(current)">{{t('查看全部')}}</button></div>

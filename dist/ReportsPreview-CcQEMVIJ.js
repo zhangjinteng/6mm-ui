@@ -4,10 +4,10 @@ import { i as t, n, r, t as i } from "./finance-view-DzlB4FNp.js";
 import { t as a } from "./data-Czci7yd1.js";
 import { n as o } from "./navigation-B01eDV0w.js";
 import { Fragment as s, computed as c, createBlock as l, createCommentVNode as u, createElementBlock as d, createElementVNode as f, createSlots as p, createTextVNode as m, createVNode as h, defineComponent as g, mergeProps as ee, openBlock as _, ref as v, renderList as y, toDisplayString as b, unref as x, watch as S, withCtx as C, withModifiers as te } from "vue";
-import { MmButton as ne, MmDrawer as re, MmIcon as w, MmProTable as T, MmTag as E, MmTooltip as ie } from "@work-gpt/6mm-ui";
+import { MmButton as ne, MmDrawer as re, MmIcon as w, MmProTable as T, MmTable as ie, MmTag as E, MmTooltip as ae } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/report-data.ts
 var D = (e) => Math.round(Number(e || 0) * 100), O = (e) => (e / 100).toFixed(2);
-function ae(e, t, n, r = []) {
+function oe(e, t, n, r = []) {
 	let i = t === "copy-share-report", a = t === "copy-leader-report", o = t === "copy-user-report", s = Array.isArray(n.dates) ? n.dates : [], c = String(n.keyword || "").trim().toLowerCase(), l = /* @__PURE__ */ new Map();
 	function u(e, t, r, i, u = {}, d = "") {
 		let f = t?.slice(0, 10);
@@ -127,7 +127,10 @@ function ae(e, t, n, r = []) {
 }
 //#endregion
 //#region src/components/copy-workspace/ReportsPreview.vue?vue&type=script&setup=true&lang.ts
-var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key: 1 }, ue = ["onClick"], de = ["onClick"], fe = ["onClick"], pe = { key: 1 }, k = ["onClick"], A = /* @__PURE__ */ g({
+var se = {
+	key: 1,
+	class: "cw-fin"
+}, ce = ["aria-label"], le = ["onClick"], ue = { key: 1 }, de = ["onClick"], fe = ["onClick"], pe = ["onClick"], me = { key: 1 }, he = ["onClick"], k = /* @__PURE__ */ g({
 	__name: "ReportsPreview",
 	props: {
 		host: {},
@@ -136,16 +139,16 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 	},
 	emits: ["navigate"],
 	setup(g, { emit: D }) {
-		let O = g, A = D, { locale: me } = e(), j = c(() => me.value === "en-US"), M = (e, t) => j.value ? t : e, N = c(() => {
+		let O = g, k = D, { locale: A } = e(), j = c(() => A.value === "en-US"), M = (e, t) => j.value ? t : e, N = c(() => {
 			let e = o.find((e) => e.id === O.page);
 			return M(e.name, e.en);
 		}), P = c(() => O.data?.orders ?? a), F = v({}), I = v({}), L = v(1), R = v(20), z = v(""), B = v(""), V = v({
 			key: "",
 			order: null
-		}), H = c(() => ae(P.value, O.page, I.value, O.data?.people?.relations)), U = c(() => {
+		}), H = c(() => oe(P.value, O.page, I.value, O.data?.people?.relations)), U = c(() => {
 			let { key: e, order: t } = V.value;
 			return t ? [...H.value].sort((n, r) => String(n[e] ?? "").localeCompare(String(r[e] ?? ""), void 0, { numeric: !0 }) * (t === "asc" ? 1 : -1)) : H.value;
-		}), he = c(() => U.value.slice((L.value - 1) * R.value, L.value * R.value)), W = c(() => H.value.find((e) => e.id === z.value)), G = c(() => W.value?.details.filter((e) => e.metrics.some((e) => e === B.value)) ?? []), ge = c(() => O.page === "copy-share-report"), K = c(() => O.page === "copy-leader-report"), q = c(() => O.page === "copy-user-report"), J = c(() => {
+		}), ge = c(() => U.value.slice((L.value - 1) * R.value, L.value * R.value)), W = c(() => H.value.find((e) => e.id === z.value)), G = c(() => W.value?.details.filter((e) => e.metrics.some((e) => e === B.value)) ?? []), _e = c(() => O.page === "copy-share-report"), K = c(() => O.page === "copy-leader-report"), q = c(() => O.page === "copy-user-report"), J = c(() => {
 			let e = [{
 				key: "interval",
 				type: "segmented",
@@ -260,7 +263,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 				"funding",
 				"资金费净额(U)",
 				"Net funding (U)"
-			]), ge.value ? r.push([
+			]), _e.value ? r.push([
 				"dueBatches",
 				"应分润批次数",
 				"Batches due"
@@ -373,7 +376,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 		S(X, (e) => {
 			Z.value = e.map((e) => e.key);
 		}, { immediate: !0 });
-		let _e = [
+		let ve = [
 			"orders",
 			"traded",
 			"closed",
@@ -387,7 +390,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 		function Q(e) {
 			I.value = { ...e }, L.value = 1, z.value = "", e.groupOwner !== "yes" && (delete I.value.owner, delete I.value.ownerType);
 		}
-		function ve(e) {
+		function ye(e) {
 			e.groupOwner !== F.value.groupOwner && (e = {
 				...e,
 				owner: "",
@@ -407,16 +410,16 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			}, Q(F.value);
 		}, { immediate: !0 });
 		function $(e, t) {
-			z.value = "", A("navigate", e, t);
+			z.value = "", k("navigate", e, t);
 		}
-		function ye(e, t) {
+		function be(e, t) {
 			z.value = e.id, B.value = t;
 		}
-		function be() {
+		function xe() {
 			let e = X.value.filter((e) => Z.value.includes(e.key) && e.key !== "user");
 			r(N.value, e, U.value);
 		}
-		let xe = c(() => ({
+		let Se = c(() => ({
 			dueBatches: M("应分润批次明细", "Batches due"),
 			paidBatches: M("分润入账明细", "Paid batches"),
 			exceptionBatches: M("分润异常批次明细", "Exception batches"),
@@ -424,7 +427,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			skipped: M("跟单执行明细", "Executions"),
 			pending: M("跟单执行明细", "Executions")
 		})[B.value] ?? M("报表订单明细", "Copy orders"));
-		return (e, n) => (_(), d("section", oe, [(_(), l(x(T), {
+		return (e, n) => g.data?.orders ? (_(), d("section", se, [(_(), l(x(T), {
 			"keep-empty-header": "",
 			class: "copy-full-list",
 			"page-sizes": [
@@ -438,7 +441,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			columns: X.value,
 			"visible-column-keys": Z.value,
 			"onUpdate:visibleColumnKeys": n[1] ||= (e) => Z.value = e,
-			data: he.value,
+			data: ge.value,
 			"row-key": "id",
 			total: H.value.length,
 			"current-page": L.value,
@@ -448,7 +451,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			sort: V.value,
 			"onUpdate:sort": n[4] ||= (e) => V.value = e,
 			filters: F.value,
-			"onUpdate:filters": ve,
+			"onUpdate:filters": ye,
 			"query-fields": J.value,
 			"inline-query-field-keys": J.value.map((e) => e.key),
 			"auto-refreshable": !1,
@@ -461,7 +464,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 				"icon-only": "",
 				title: M("导出", "Export"),
 				"aria-label": M("导出", "Export"),
-				onClick: be
+				onClick: xe
 			}, {
 				default: C(() => [h(x(w), {
 					name: "download",
@@ -488,16 +491,16 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			"cell-nickname": C(({ row: e }) => [f("button", {
 				class: "cw-link",
 				onClick: (t) => $("copy-leaders", e.leaderId + ":" + e.business)
-			}, b(e.nickname), 9, ue)]),
+			}, b(e.nickname), 9, de)]),
 			"cell-user": C(({ row: e }) => [f("button", {
 				class: "cw-link",
 				onClick: (t) => $("copy-follow-accounts", e.uid)
-			}, b(M("跟单详情", "Copy details")), 9, de)]),
+			}, b(M("跟单详情", "Copy details")), 9, fe)]),
 			_: 2
 		}, [
 			y(Y, (e, t) => ({
 				name: `header-${t}`,
-				fn: C(({ column: t }) => [m(b(t.title), 1), h(x(ie), { content: e[+!!j.value] }, {
+				fn: C(({ column: t }) => [m(b(t.title), 1), h(x(ae), { content: e[+!!j.value] }, {
 					default: C(({ triggerAttrs: e }) => [f("span", ee(e, {
 						class: "cw-hint",
 						"aria-label": t.title,
@@ -505,17 +508,17 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 					}), [h(x(w), {
 						name: "circle-help",
 						size: 12
-					})], 16, se)]),
+					})], 16, ce)]),
 					_: 2
 				}, 1032, ["content"])])
 			})),
-			y(_e, (e) => ({
+			y(ve, (e) => ({
 				name: `cell-${e}`,
 				fn: C(({ row: t }) => [t[e] > 0 ? (_(), d("button", {
 					key: 0,
 					class: "cw-link",
-					onClick: (n) => ye(t, e)
-				}, b(t[e]), 9, ce)) : (_(), d("span", le, b(t[e]), 1))])
+					onClick: (n) => be(t, e)
+				}, b(t[e]), 9, le)) : (_(), d("span", ue, b(t[e]), 1))])
 			})),
 			y(["uid", "leaderUid"], (e) => ({
 				name: `cell-${e}`,
@@ -523,7 +526,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 					key: 0,
 					class: "cw-link",
 					onClick: (n) => g.data.openUserProfile(t[e])
-				}, b(t[e]), 9, fe)) : (_(), d("span", pe, b(t[e]), 1))])
+				}, b(t[e]), 9, pe)) : (_(), d("span", me, b(t[e]), 1))])
 			}))
 		]), 1032, [
 			"aria-label",
@@ -539,7 +542,7 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 			"inline-query-field-keys"
 		])), h(x(re), {
 			"model-value": !!W.value,
-			title: xe.value,
+			title: Se.value,
 			size: "min(780px,96vw)",
 			"onUpdate:modelValue": n[6] ||= (e) => {
 				e || (z.value = "");
@@ -585,14 +588,27 @@ var oe = { class: "cw-fin" }, se = ["aria-label"], ce = ["onClick"], le = { key:
 				"cell-id": C(({ row: e }) => [f("button", {
 					class: "cw-link",
 					onClick: (t) => e.page === "copy-follow-orders" && g.data?.openRelated ? g.data.openRelated("trade-order", e.id, e) : $(e.page, e.id)
-				}, b(e.id), 9, k)]),
+				}, b(e.id), 9, he)]),
 				_: 1
 			}, 8, ["columns", "data"])], 64)) : u("", !0)]),
 			_: 1
-		}, 8, ["model-value", "title"])]));
+		}, 8, ["model-value", "title"])])) : (_(), l(x(ie), {
+			key: 0,
+			"aria-label": N.value,
+			data: [],
+			columns: X.value.filter((e) => !["action", "actions"].includes(e.key)).map((e) => ({
+				...e,
+				sortable: !1
+			})),
+			"empty-text": x(A) === "en-US" ? "Not connected to the copy trading service" : "此功能尚未接入跟单服务"
+		}, null, 8, [
+			"aria-label",
+			"columns",
+			"empty-text"
+		]));
 	}
 });
 //#endregion
-export { A as default };
+export { k as default };
 
-//# sourceMappingURL=ReportsPreview-BaLNIeOB.js.map
+//# sourceMappingURL=ReportsPreview-CcQEMVIJ.js.map

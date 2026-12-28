@@ -1,7 +1,7 @@
-import { a as e, c as t, i as n, l as r, o as ee, s as te, u as ne } from "./ApplicationsPreview-DfqdZYOf.js";
+import { a as e, c as t, i as n, l as r, o as ee, s as te, u as ne } from "./ApplicationsPreview-0ktYZPgq.js";
 import { i, u as re } from "./Loading-D9ewRv2b.js";
 import { t as ie } from "./data-Czci7yd1.js";
-import { c as ae, s as oe } from "./operations-view-6rbDS8rA.js";
+import { c as ae, s as oe } from "./operations-view-CN_NkdYr.js";
 import { i as se } from "./settings-model-DaBPAup8.js";
 import { Fragment as a, computed as o, createBlock as s, createCommentVNode as c, createElementBlock as l, createElementVNode as u, createSlots as ce, createTextVNode as d, createVNode as f, defineComponent as p, mergeProps as le, openBlock as m, ref as h, renderList as g, toDisplayString as _, unref as v, vModelCheckbox as ue, vModelSelect as de, vModelText as fe, watch as pe, withCtx as y, withDirectives as me, withModifiers as he } from "vue";
 import { MmButton as b, MmDialog as ge, MmDrawer as _e, MmIcon as ve, MmProTable as ye, MmSegmented as be, MmTable as xe, MmTag as x, MmTooltip as Se } from "@work-gpt/6mm-ui";
@@ -35,7 +35,7 @@ var Ee = [
 	["sourceOrder", "来源带单订单"],
 	["time", "下单时间"],
 	["end", "结束时间"]
-], De = {
+], S = {
 	账户资产: [
 		["account", "账户编号"],
 		["nickname", "带单员"],
@@ -181,8 +181,8 @@ var Ee = [
 		["time", "预计结束／处理"]
 	]
 };
-function Oe(e, t, n = !1) {
-	let r = De[e] ?? [];
+function De(e, t, n = !1) {
+	let r = S[e] ?? [];
 	return n && e === "分润记录" && (r = [
 		["id", "结算编号"],
 		["uid", "跟单用户"],
@@ -199,7 +199,7 @@ function Oe(e, t, n = !1) {
 }
 //#endregion
 //#region src/components/copy-workspace/people-labels.ts
-var S = {
+var C = {
 	"交易盈亏(U)": "Trade P&L (U)",
 	交易笔数: "Trade count",
 	交易表现: "Trading performance",
@@ -516,48 +516,51 @@ var S = {
 	待抵扣: "Carried forward",
 	已抵扣: "Recovered"
 };
-function ke(e, t) {
+function Oe(e, t) {
 	let n = String(e ?? "");
-	return t === "en-US" ? S[n] ?? oe(n, t) : n;
+	return t === "en-US" ? C[n] ?? oe(n, t) : n;
 }
 //#endregion
 //#region src/components/copy-workspace/PeoplePreview.vue?vue&type=script&setup=true&lang.ts
-var Ae = { class: "people-page" }, je = {
+var ke = {
+	key: 1,
+	class: "people-page"
+}, Ae = {
 	key: 0,
 	class: "people-context"
-}, Me = ["aria-label"], Ne = ["onClick"], Pe = { key: 1 }, Fe = ["onClick"], Ie = { key: 1 }, Le = ["onClick"], Re = ["onClick"], ze = ["onClick"], Be = { key: 1 }, Ve = ["onClick"], He = ["onClick"], Ue = ["onClick"], We = ["onClick"], Ge = { class: "people-toolbar" }, Ke = { class: "people-profile" }, qe = {
+}, je = ["aria-label"], Me = ["onClick"], Ne = { key: 1 }, Pe = ["onClick"], Fe = { key: 1 }, Ie = ["onClick"], Le = ["onClick"], Re = ["onClick"], ze = { key: 1 }, Be = ["onClick"], Ve = ["onClick"], He = ["onClick"], Ue = ["onClick"], We = { class: "people-toolbar" }, Ge = { class: "people-profile" }, Ke = {
 	key: 0,
 	class: "people-avatar",
 	"aria-hidden": "true"
-}, Je = { class: "people-heading" }, Ye = { key: 0 }, Xe = { key: 1 }, Ze = {
+}, qe = { class: "people-heading" }, Je = { key: 0 }, Ye = { key: 1 }, Xe = {
 	key: 2,
 	class: "people-inline"
-}, Qe = { key: 3 }, $e = {
+}, Ze = { key: 3 }, Qe = {
 	key: 0,
 	class: "people-note"
-}, et = {
+}, $e = {
 	key: 1,
 	role: "status",
 	class: "people-note"
-}, tt = ["aria-label"], nt = ["aria-pressed", "onClick"], rt = { class: "people-panel" }, it = {
+}, et = ["aria-label"], tt = ["aria-pressed", "onClick"], nt = { class: "people-panel" }, rt = {
 	key: 0,
 	class: "people-buttons"
-}, at = ["value"], ot = { key: 1 }, st = {
+}, it = ["value"], at = { key: 1 }, ot = {
 	key: 2,
 	class: "people-metrics"
-}, ct = { class: "people-metrics" }, lt = { class: "people-metrics" }, ut = {
+}, st = { class: "people-metrics" }, ct = { class: "people-metrics" }, lt = {
 	key: 5,
 	class: "people-buttons"
-}, dt = {
+}, ut = {
 	key: 6,
 	class: "people-buttons"
-}, ft = ["onClick"], pt = { key: 1 }, mt = ["onClick", "aria-label"], ht = { key: 1 }, gt = { class: "people-note" }, _t = ["aria-label"], vt = ["aria-pressed", "onClick"], yt = { key: 0 }, bt = { class: "people-facts" }, xt = { key: 0 }, St = { class: "people-buttons" }, Ct = { key: 0 }, wt = { key: 1 }, Tt = { key: 2 }, Et = { key: 3 }, Dt = ["value"], Ot = {
+}, dt = ["onClick"], ft = { key: 1 }, pt = ["onClick", "aria-label"], mt = { key: 1 }, ht = { class: "people-note" }, gt = ["aria-label"], _t = ["aria-pressed", "onClick"], vt = { key: 0 }, yt = { class: "people-facts" }, bt = { key: 0 }, xt = { class: "people-buttons" }, St = { key: 0 }, Ct = { key: 1 }, wt = { key: 2 }, Tt = { key: 3 }, Et = ["value"], Dt = {
 	key: 4,
 	class: "people-check"
-}, kt = {
+}, Ot = {
 	key: 5,
 	role: "alert"
-}, At = { class: "people-buttons end" }, C = /*#__PURE__*/ i(/* @__PURE__ */ p({
+}, kt = { class: "people-buttons end" }, w = /*#__PURE__*/ i(/* @__PURE__ */ p({
 	__name: "PeoplePreview",
 	props: {
 		host: {},
@@ -567,28 +570,28 @@ var Ae = { class: "people-page" }, je = {
 	},
 	emits: ["navigate"],
 	setup(i, { emit: oe }) {
-		let p = i, Ee = oe, { locale: De } = re(), S = (e) => ke(e, De.value), C = o(() => p.page), jt = o(() => S(r[C.value])), w = o(() => p.host === "platform"), Mt = o(() => p.data?.orders ?? ie), T = h("合约"), E = h(30), Nt = [
+		let p = i, Ee = oe, { locale: S } = re(), C = (e) => Oe(e, S.value), w = o(() => p.page), At = o(() => C(r[w.value])), T = o(() => p.host === "platform"), jt = o(() => p.data?.orders ?? ie), E = h("合约"), D = h(30), Mt = [
 			7,
 			30,
 			90,
 			180
-		], D = h(1), O = h(20), k = h({}), Pt = h({}), A = h("数据统计"), j = h(), M = h(""), N = h(), Ft = h(""), It = h(""), Lt = h(!0), P = h(""), F = h(""), I = o(() => p.data?.people?.leaders ?? []), L = o(() => p.data?.people?.relations ?? []), Rt = o(() => p.data?.people?.trials ?? []), zt = o(() => p.data?.people?.changes ?? []), R = o(() => {
-			if (z.value) return I.value.find((e) => e.key === z.value?.leaderKey);
-			if (!(C.value !== "copy-leaders" || !p.reference)) return I.value.find((e) => [e.key, e.account].includes(p.reference)) ?? I.value.find((e) => [
+		], O = h(1), k = h(20), A = h({}), Nt = h({}), j = h("数据统计"), M = h(), N = h(""), P = h(), Pt = h(""), Ft = h(""), It = h(!0), F = h(""), I = h(""), L = o(() => p.data?.people?.leaders ?? []), R = o(() => p.data?.people?.relations ?? []), Lt = o(() => p.data?.people?.trials ?? []), Rt = o(() => p.data?.people?.changes ?? []), z = o(() => {
+			if (B.value) return L.value.find((e) => e.key === B.value?.leaderKey);
+			if (!(w.value !== "copy-leaders" || !p.reference)) return L.value.find((e) => [e.key, e.account].includes(p.reference)) ?? L.value.find((e) => [
 				e.id,
 				e.uid,
 				e.executionUid
-			].includes(p.reference) && e.business === T.value);
-		}), z = o(() => C.value === "copy-leader-changes" ? zt.value.find((e) => e.id === p.reference) : void 0), B = o(() => C.value === "copy-follow-accounts" ? Rt.value.find((e) => e.id === p.reference) : void 0), V = o(() => {
-			if (C.value !== "copy-follow-accounts") return;
-			let e = B.value;
-			return e ? L.value.find((t) => t.ownerId === e.ownerId && t.uid === e.uid && t.leaderKey === e.leaderKey) ?? L.value.find((t) => t.ownerId === e.ownerId && t.uid === e.uid) ?? e : L.value.find((e) => [
+			].includes(p.reference) && e.business === E.value);
+		}), B = o(() => w.value === "copy-leader-changes" ? Rt.value.find((e) => e.id === p.reference) : void 0), V = o(() => w.value === "copy-follow-accounts" ? Lt.value.find((e) => e.id === p.reference) : void 0), H = o(() => {
+			if (w.value !== "copy-follow-accounts") return;
+			let e = V.value;
+			return e ? R.value.find((t) => t.ownerId === e.ownerId && t.uid === e.uid && t.leaderKey === e.leaderKey) ?? R.value.find((t) => t.ownerId === e.ownerId && t.uid === e.uid) ?? e : R.value.find((e) => [
 				e.id,
 				e.uid,
 				e.executionUid,
 				e.account
 			].includes(p.reference ?? ""));
-		}), H = o(() => C.value === "copy-trials" ? Rt.value.find((e) => [e.id, e.account].includes(p.reference ?? "")) : void 0), U = h("轮次概况"), Bt = o(() => H.value ? p.data?.simulationHistory?.(H.value) : void 0), W = o(() => R.value || V.value), G = o(() => H.value || (R.value ? void 0 : z.value)), Vt = o(() => L.value.filter((e) => e.uid === V.value?.uid && e.ownerId === V.value?.ownerId)), K = o(() => e(Vt.value)[0]), q = h(""), Ht = o(() => Vt.value.filter((e) => !q.value || e.business === q.value)), Ut = o(() => p.data?.followerStats?.(Ht.value, E.value) ?? {}), Wt = o(() => L.value.filter((e) => e.leaderKey === R.value?.key)), J = o(() => Rt.value.filter((e) => e.uid === V.value?.uid && e.ownerId === V.value?.ownerId));
+		}), U = o(() => w.value === "copy-trials" ? Lt.value.find((e) => [e.id, e.account].includes(p.reference ?? "")) : void 0), W = h("轮次概况"), zt = o(() => U.value ? p.data?.simulationHistory?.(U.value) : void 0), G = o(() => z.value || H.value), K = o(() => U.value || (z.value ? void 0 : B.value)), Bt = o(() => R.value.filter((e) => e.uid === H.value?.uid && e.ownerId === H.value?.ownerId)), q = o(() => e(Bt.value)[0]), Vt = h(""), Ht = o(() => Bt.value.filter((e) => !Vt.value || e.business === Vt.value)), Ut = o(() => p.data?.followerStats?.(Ht.value, D.value) ?? {}), Wt = o(() => R.value.filter((e) => e.leaderKey === z.value?.key)), J = o(() => Lt.value.filter((e) => e.uid === H.value?.uid && e.ownerId === H.value?.ownerId));
 		function Gt(e) {
 			return p.data?.leaderTerms?.(e) ?? {
 				cap: "—",
@@ -596,7 +599,7 @@ var Ae = { class: "people-page" }, je = {
 			};
 		}
 		function Kt(e) {
-			return p.data?.leaderStats?.(e, E.value) ?? {
+			return p.data?.leaderStats?.(e, D.value) ?? {
 				roi: "—",
 				periodPnl: "—",
 				followPnl: "—",
@@ -605,7 +608,7 @@ var Ae = { class: "people-page" }, je = {
 				winsLosses: "—"
 			};
 		}
-		let qt = o(() => R.value?.nickname || (V.value ? "UID " + V.value.uid : "")), Jt = o(() => C.value === "copy-leaders" ? {
+		let qt = o(() => z.value?.nickname || (H.value ? "UID " + H.value.uid : "")), Jt = o(() => w.value === "copy-leaders" ? {
 			periodPnl: "已结束交易净盈亏加当前浮动盈亏，计入手续费及资金费。",
 			followPnl: "真实跟单用户净盈亏加当前浮动盈亏，尚未扣除分润。",
 			winRate: "盈利笔数占已结束订单数的比例，持平订单计入总数。",
@@ -614,7 +617,7 @@ var Ae = { class: "people-page" }, je = {
 			seat: "当前执行跟随的去重用户人数／当前业务允许的最大人数。",
 			managed: "带单员账户权益与当前跟单用户账户权益之和。",
 			equity: "当前业务的带单员自身账户权益。"
-		} : C.value === "copy-follow-accounts" ? {
+		} : w.value === "copy-follow-accounts" ? {
 			subscriptions: "当前和累计跟随人数均按带单员去重，不随统计周期变化。",
 			roi: "按已结束订单净盈亏和每日资金进出计算合并账户收益率，未计浮动盈亏或分润。",
 			net: "已结束订单的净盈亏，已扣手续费并计入资金费，未扣分润。",
@@ -622,10 +625,10 @@ var Ae = { class: "people-page" }, je = {
 			invested: "统计周期内实际转入跟单账户的金额，包括初始投入和追加投入。",
 			paid: "按实际支付时间计入所选周期内已支付的分润。",
 			remaining: "当前有效订阅剩余待补亏损的合计，不随统计周期变化。"
-		} : {}), Yt = o(() => te(C.value, w.value, S, E.value)), Xt = o(() => {
-			switch (C.value) {
-				case "copy-leaders": return I.value.filter((e) => e.business === T.value && !e.restrictions.length).map((e) => {
-					let t = Te(L.value, e), n = Gt(e);
+		} : {}), Yt = o(() => te(w.value, T.value, C, D.value)), Xt = o(() => {
+			switch (w.value) {
+				case "copy-leaders": return L.value.filter((e) => e.business === E.value && !e.restrictions.length).map((e) => {
+					let t = Te(R.value, e), n = Gt(e);
 					return {
 						...e,
 						...Kt(e),
@@ -638,18 +641,18 @@ var Ae = { class: "people-page" }, je = {
 						managed: t.managed
 					};
 				});
-				case "copy-leader-changes": return zt.value.filter((e) => !["暂停带单", "开启带单"].includes(e.action));
-				case "copy-follow-accounts": return e(L.value.filter((e) => !k.value.scope || e.business === k.value.scope)).map((e) => ({
+				case "copy-leader-changes": return Rt.value.filter((e) => !["暂停带单", "开启带单"].includes(e.action));
+				case "copy-follow-accounts": return e(R.value.filter((e) => !A.value.scope || e.business === A.value.scope)).map((e) => ({
 					...e,
 					subscriptions: e.active + " / " + e.cumulative,
-					...p.data?.followerStats?.(e.records, E.value)
+					...p.data?.followerStats?.(e.records, D.value)
 				}));
-				case "copy-trials": return Rt.value;
+				case "copy-trials": return Lt.value;
 				default: return [];
 			}
-		}), Zt = o(() => t(C.value, w.value, S, Xt.value)), Qt = o(() => {
-			switch (C.value) {
-				case "copy-leaders": return w.value ? [
+		}), Zt = o(() => t(w.value, T.value, C, Xt.value)), Qt = o(() => {
+			switch (w.value) {
+				case "copy-leaders": return T.value ? [
 					"scope",
 					"period",
 					"grade",
@@ -663,7 +666,7 @@ var Ae = { class: "people-page" }, je = {
 					"uid",
 					"keyword"
 				];
-				case "copy-leader-changes": return w.value ? [
+				case "copy-leader-changes": return T.value ? [
 					"scope",
 					"keyword",
 					"uid",
@@ -676,7 +679,7 @@ var Ae = { class: "people-page" }, je = {
 					"action",
 					"method"
 				];
-				case "copy-trials": return w.value ? [
+				case "copy-trials": return T.value ? [
 					"scope",
 					"range",
 					"keyword",
@@ -694,13 +697,13 @@ var Ae = { class: "people-page" }, je = {
 		}), $t = h({
 			key: "",
 			order: null
-		}), en = o(() => Xt.value.filter((e) => p.reference && !W.value && !G.value && ![
+		}), en = o(() => Xt.value.filter((e) => p.reference && !G.value && !K.value && ![
 			"leaderId",
 			"leaderKey",
 			"uid",
 			"id",
 			"account"
-		].some((t) => e[t] === p.reference) || !["copy-leaders", "copy-follow-accounts"].includes(C.value) && k.value.scope && e.business !== k.value.scope ? !1 : ee(e, Pt.value))), tn = o(() => ne(en.value, $t.value.key, $t.value.order, De.value).slice((D.value - 1) * O.value, D.value * O.value)), nn = o(() => R.value ? [
+		].some((t) => e[t] === p.reference) || !["copy-leaders", "copy-follow-accounts"].includes(w.value) && A.value.scope && e.business !== A.value.scope ? !1 : ee(e, Nt.value))), tn = o(() => ne(en.value, $t.value.key, $t.value.order, S.value).slice((O.value - 1) * k.value, O.value * k.value)), nn = o(() => z.value ? [
 			"数据统计",
 			"账户资产",
 			"带单配置",
@@ -724,7 +727,7 @@ var Ae = { class: "people-page" }, je = {
 			跟单订单: "copy-follow-orders",
 			分润记录: "copy-settlements",
 			待补亏损: "copy-exit-losses"
-		}, an = o(() => rn[A.value]), on = o(() => (p.data?.accounts?.(!!V.value) ?? []).filter((e) => e.ownerId === W.value?.ownerId && e.uid === W.value?.uid)), sn = h("资金账户"), Y = h("模拟账户"), cn = h({}), X = h(1), ln = h(20), un = o(() => I.value.filter((e) => e.id === R.value?.id && e.ownerId === R.value?.ownerId)), dn = o(() => J.value.filter((e) => !B.value || e.id === B.value.id).flatMap((e) => (p.data?.simulationHistory?.(e)?.orders ?? []).map((t) => ({
+		}, an = o(() => rn[j.value]), on = o(() => (p.data?.accounts?.(!!H.value) ?? []).filter((e) => e.ownerId === G.value?.ownerId && e.uid === G.value?.uid)), sn = h("资金账户"), Y = h("模拟账户"), cn = h({}), X = h(1), ln = h(20), un = o(() => L.value.filter((e) => e.id === z.value?.id && e.ownerId === z.value?.ownerId)), dn = o(() => J.value.filter((e) => !V.value || e.id === V.value.id).flatMap((e) => (p.data?.simulationHistory?.(e)?.orders ?? []).map((t) => ({
 			...t,
 			nickname: e.nickname,
 			product: e.product,
@@ -738,15 +741,15 @@ var Ae = { class: "people-page" }, je = {
 			}));
 		}
 		let pn = o(() => {
-			if (!W.value) return [];
-			if (an.value) return Mt.value[ae[an.value]].filter((e) => e.ownerId === W.value.ownerId && (R.value ? e.leaderId === R.value.id : e.uid === V.value?.uid));
-			switch (A.value) {
+			if (!G.value) return [];
+			if (an.value) return jt.value[ae[an.value]].filter((e) => e.ownerId === G.value.ownerId && (z.value ? e.leaderId === z.value.id : e.uid === H.value?.uid));
+			switch (j.value) {
 				case "账户资产": return on.value.filter((e) => e.type === sn.value);
-				case "带单配置": return R.value ? p.data?.leaderConfigs?.(R.value) ?? [] : [];
-				case "收藏用户": return R.value ? p.data?.leaderFavorites?.(R.value) ?? [] : [];
-				case "跟随记录": return Vt.value;
-				case "跟单用户": return L.value.filter((e) => e.leaderId === R.value?.id && e.ownerId === R.value?.ownerId);
-				case "申请与变更记录": return zt.value.filter((e) => e.leaderId === R.value?.id && e.ownerId === R.value?.ownerId);
+				case "带单配置": return z.value ? p.data?.leaderConfigs?.(z.value) ?? [] : [];
+				case "收藏用户": return z.value ? p.data?.leaderFavorites?.(z.value) ?? [] : [];
+				case "跟随记录": return Bt.value;
+				case "跟单用户": return R.value.filter((e) => e.leaderId === z.value?.id && e.ownerId === z.value?.ownerId);
+				case "申请与变更记录": return Rt.value.filter((e) => e.leaderId === z.value?.id && e.ownerId === z.value?.ownerId);
 				case "模拟资金": return Y.value === "模拟账户" ? J.value : J.value.flatMap((e) => fn(p.data?.simulationHistory?.(e)?.flows).map((t) => ({
 					...t,
 					business: e.business,
@@ -755,36 +758,36 @@ var Ae = { class: "people-page" }, je = {
 				case "模拟跟单": return dn.value;
 				default: return [];
 			}
-		}), mn = o(() => A.value === "模拟资金" && Y.value === "资金流水" ? Y.value : A.value), hn = o(() => Oe(mn.value, S, !!R.value)), gn = o(() => {
-			if (A.value === "账户资产") return [];
-			let e = pn.value, t = [n("scope", "业务", ["合约", "预测"], S, !0)];
-			if (A.value === "申请与变更记录") t.push(n("action", "记录类型", [...new Set(e.map((e) => String(e.action)))], S), n("method", "处理方式", ["自动", "人工"], S, w.value), n("operator", "操作人", [...new Set(e.map((e) => String(e.operator)))], S));
-			else if (A.value === "跟随记录") t.push(n("relationRange", "记录范围", ["进行中", "已结束"], S, w.value), n("status", "跟随状态", [...new Set(e.map((e) => String(e.status)))], S));
-			else if (A.value === "模拟资金") t.push(n("account", "模拟账户", J.value.map((e) => e.account), S));
+		}), mn = o(() => j.value === "模拟资金" && Y.value === "资金流水" ? Y.value : j.value), hn = o(() => De(mn.value, C, !!z.value)), gn = o(() => {
+			if (j.value === "账户资产") return [];
+			let e = pn.value, t = [n("scope", "业务", ["合约", "预测"], C, !0)];
+			if (j.value === "申请与变更记录") t.push(n("action", "记录类型", [...new Set(e.map((e) => String(e.action)))], C), n("method", "处理方式", ["自动", "人工"], C, T.value), n("operator", "操作人", [...new Set(e.map((e) => String(e.operator)))], C));
+			else if (j.value === "跟随记录") t.push(n("relationRange", "记录范围", ["进行中", "已结束"], C, T.value), n("status", "跟随状态", [...new Set(e.map((e) => String(e.status)))], C));
+			else if (j.value === "模拟资金") t.push(n("account", "模拟账户", J.value.map((e) => e.account), C));
 			else if ([
 				"跟单订单",
 				"带单记录",
 				"模拟跟单"
-			].includes(A.value)) t.push(n("phase", "记录范围", ["进行中", "历史"], S, w.value), n("symbol", "交易对", [...new Set(e.map((e) => String(e.symbol || "")).filter(Boolean))], S));
+			].includes(j.value)) t.push(n("phase", "记录范围", ["进行中", "历史"], C, T.value), n("symbol", "交易对", [...new Set(e.map((e) => String(e.symbol || "")).filter(Boolean))], C));
 			else {
 				let r = [...new Set(e.map((e) => String(e.status || "")).filter(Boolean))];
-				r.length && t.push(n("status", A.value === "跟随记录" ? "跟随状态" : "状态", r, S));
+				r.length && t.push(n("status", j.value === "跟随记录" ? "跟随状态" : "状态", r, C));
 			}
 			return t;
 		}), _n = o(() => pn.value.filter((e) => Object.entries(cn.value).every(([t, n]) => n ? t === "scope" ? e.business === n : t === "relationRange" ? (e.ended || [
 			"已退出",
 			"已结束",
 			"已取消"
-		].includes(String(e.status)) ? "已结束" : "进行中") === n : t === "phase" ? (e.phase || (e.end ? "历史" : "进行中")) === n : e[t] === n : !0))), vn = o(() => _n.value.slice((X.value - 1) * ln.value, X.value * ln.value)), yn = o(() => an.value || (A.value === "跟单用户" ? "copy-follow-accounts" : A.value === "跟随记录" ? "asset-follow-subaccounts" : A.value === "模拟跟单" ? "copy-trials" : ""));
+		].includes(String(e.status)) ? "已结束" : "进行中") === n : t === "phase" ? (e.phase || (e.end ? "历史" : "进行中")) === n : e[t] === n : !0))), vn = o(() => _n.value.slice((X.value - 1) * ln.value, X.value * ln.value)), yn = o(() => an.value || (j.value === "跟单用户" ? "copy-follow-accounts" : j.value === "跟随记录" ? "asset-follow-subaccounts" : j.value === "模拟跟单" ? "copy-trials" : ""));
 		function bn(e) {
-			A.value === "模拟跟单" ? Q("copy-trials", String(e.trialId)) : A.value === "跟随记录" ? Q("asset-follow-subaccounts", String(e.account)) : yn.value && Q(yn.value, String(e.id));
+			j.value === "模拟跟单" ? Q("copy-trials", String(e.trialId)) : j.value === "跟随记录" ? Q("asset-follow-subaccounts", String(e.account)) : yn.value && Q(yn.value, String(e.id));
 		}
 		function Z(e, t) {
 			return !e.length || e.some((e) => e[t] == null || e[t] === "" || !Number.isFinite(Number(e[t]))) ? "—" : (e.reduce((e, n) => e + Math.round(Number(n[t]) * 100), 0) / 100).toFixed(2);
 		}
 		let xn = o(() => {
-			let e = R.value, t = V.value;
-			if (A.value === "账户资产") {
+			let e = z.value, t = H.value;
+			if (j.value === "账户资产") {
 				let e = on.value;
 				return [
 					["总资产估值(U)", Z(e, "equity")],
@@ -793,7 +796,7 @@ var Ae = { class: "people-page" }, je = {
 					["可用总额(U)", Z(e, "available")]
 				];
 			}
-			if (A.value === "模拟资金") {
+			if (j.value === "模拟资金") {
 				let e = J.value.filter((e) => e.status !== "已结束");
 				return [
 					["当前初始资金(U)", Z(e, "budget")],
@@ -802,8 +805,8 @@ var Ae = { class: "people-page" }, je = {
 					["当前占用资金(U)", Z(e, "occupied")]
 				];
 			}
-			if (e && A.value === "数据统计") {
-				let t = Gt(e), n = Kt(e), r = Te(L.value, e);
+			if (e && j.value === "数据统计") {
+				let t = Gt(e), n = Kt(e), r = Te(R.value, e);
 				return [
 					["期间带单员盈亏(U)", n.periodPnl],
 					["期间收益率", n.roi],
@@ -816,7 +819,7 @@ var Ae = { class: "people-page" }, je = {
 					["当前分润比例", t.shareRate]
 				];
 			}
-			if (t && A.value === "数据统计") {
+			if (t && j.value === "数据统计") {
 				let e = Ut.value;
 				return [
 					["已结束交易收益率", e.roi ?? "—"],
@@ -831,7 +834,7 @@ var Ae = { class: "people-page" }, je = {
 			}
 			return [];
 		}), Sn = o(() => {
-			let e = H.value, t = z.value;
+			let e = U.value, t = B.value;
 			return e ? [
 				["模拟编号", e.id],
 				["用户UID", e.uid],
@@ -859,44 +862,44 @@ var Ae = { class: "people-page" }, je = {
 				["变更时间", t.time]
 			] : [];
 		}), Cn = o(() => {
-			let e = Bt.value;
-			return U.value === "订单" ? e?.orders.map((e) => ({
+			let e = zt.value;
+			return W.value === "订单" ? e?.orders.map((e) => ({
 				...e,
-				trialId: H.value?.id ?? ""
-			})) ?? [] : U.value === "资金流水" ? fn(e?.flows) : U.value === "执行记录" ? e?.executions ?? [] : e?.events ?? [];
+				trialId: U.value?.id ?? ""
+			})) ?? [] : W.value === "资金流水" ? fn(e?.flows) : W.value === "执行记录" ? e?.executions ?? [] : e?.events ?? [];
 		}), wn = {
 			订单: "本轮订单",
 			资金流水: "本轮独立模拟账本",
 			执行记录: "本轮执行",
 			处理记录: "本轮处理记录"
 		}, Tn = h("");
-		pe([A, () => p.reference], () => {
+		pe([j, () => p.reference], () => {
 			cn.value = Tn.value ? { relationRange: Tn.value } : {}, Tn.value = "", X.value = 1, sn.value = "资金账户", Y.value = "模拟账户";
 		});
 		function En(e) {
-			k.value = e, C.value === "copy-leaders" && (T.value = e.scope === "预测" ? "预测" : "合约"), E.value = Number(e.period ?? 30), D.value = 1;
+			A.value = e, w.value === "copy-leaders" && (E.value = e.scope === "预测" ? "预测" : "合约"), D.value = Number(e.period ?? 30), O.value = 1;
 		}
 		function Dn(e) {
 			En(e);
 			let { scope: t, period: n, ...r } = e;
-			Pt.value = r;
+			Nt.value = r;
 		}
 		function Q(e, t) {
 			Ee("navigate", e, t);
 		}
 		let On = h("");
 		function $(e, t = "", n = "") {
-			On.value = t, Tn.value = n, Q(C.value, String(C.value === "copy-leaders" ? e.key : e.id));
+			On.value = t, Tn.value = n, Q(w.value, String(w.value === "copy-leaders" ? e.key : e.id));
 		}
 		function kn(e) {
-			if (w.value) {
+			if (T.value) {
 				$(e);
 				return;
 			}
 			On.value = "模拟跟单", Q("copy-follow-accounts", String(e.id));
 		}
 		function An(e) {
-			T.value = e === "预测" ? "预测" : "合约", D.value = 1, R.value && Q("copy-leaders", R.value.id + ":" + T.value);
+			E.value = e === "预测" ? "预测" : "合约", O.value = 1, z.value && Q("copy-leaders", z.value.id + ":" + E.value);
 		}
 		function jn(e, t) {
 			return t === "管理带单资格" ? [
@@ -905,30 +908,30 @@ var Ae = { class: "people-page" }, je = {
 				"解除申请限制"
 			].includes(e) : ["开启带单", "暂停带单"].includes(e);
 		}
-		function Mn(e, t = R.value) {
-			N.value = t, M.value = "", Ft.value = "", Lt.value = !0, P.value = "", F.value = "", It.value = se.find((e) => e !== t?.grade) ?? "", j.value = e;
+		function Mn(e, t = z.value) {
+			P.value = t, N.value = "", Pt.value = "", It.value = !0, F.value = "", I.value = "", Ft.value = se.find((e) => e !== t?.grade) ?? "", M.value = e;
 		}
 		let Nn = h(!1);
 		async function Pn() {
-			let e = j.value, t = N.value, n = p.data?.changeLeader;
+			let e = M.value, t = P.value, n = p.data?.changeLeader;
 			if (!(!e || !t || !n || Nn.value)) {
 				Nn.value = !0;
 				try {
-					let r = await n(t, e, Ft.value, {
-						grade: It.value,
-						allowReapply: Lt.value
+					let r = await n(t, e, Pt.value, {
+						grade: Ft.value,
+						allowReapply: It.value
 					});
-					if (j.value !== e || N.value !== t) return;
-					P.value = r, r || (F.value = S("已保存") + " · " + S(e), j.value = void 0);
+					if (M.value !== e || P.value !== t) return;
+					F.value = r, r || (I.value = C("已保存") + " · " + C(e), M.value = void 0);
 				} catch {
-					P.value = S("保存失败");
+					F.value = C("保存失败");
 				} finally {
 					Nn.value = !1;
 				}
 			}
 		}
 		return pe(() => [p.host, p.page], () => {
-			k.value = {}, Dn({}), T.value = "合约", $t.value = {
+			A.value = {}, Dn({}), E.value = "合约", $t.value = {
 				key: "",
 				order: null
 			};
@@ -937,145 +940,158 @@ var Ae = { class: "people-page" }, je = {
 			p.page,
 			p.reference
 		], () => {
-			A.value = On.value || (B.value ? "模拟跟单" : "数据统计"), On.value = "", q.value = "", U.value = "轮次概况", M.value = "", j.value = void 0, F.value = "";
-		}, { immediate: !0 }), pe(() => [en.value.length, O.value], () => {
-			D.value = Math.min(D.value, Math.max(1, Math.ceil(en.value.length / O.value)));
-		}), (e, t) => (m(), l("section", Ae, [
-			W.value ? (m(), l(a, { key: 1 }, [
-				u("div", Ge, [
+			j.value = On.value || (V.value ? "模拟跟单" : "数据统计"), On.value = "", Vt.value = "", W.value = "轮次概况", N.value = "", M.value = void 0, I.value = "";
+		}, { immediate: !0 }), pe(() => [en.value.length, k.value], () => {
+			O.value = Math.min(O.value, Math.max(1, Math.ceil(en.value.length / k.value)));
+		}), (e, t) => i.page === "copy-trials" && !i.data?.people ? (m(), s(v(xe), {
+			key: 0,
+			"aria-label": At.value,
+			data: [],
+			columns: Yt.value.filter((e) => !["action", "actions"].includes(e.key)).map((e) => ({
+				...e,
+				sortable: !1
+			})),
+			"empty-text": v(S) === "en-US" ? "Not connected to the copy trading service" : "此功能尚未接入跟单服务"
+		}, null, 8, [
+			"aria-label",
+			"columns",
+			"empty-text"
+		])) : (m(), l("section", ke, [
+			G.value ? (m(), l(a, { key: 1 }, [
+				u("div", We, [
 					f(v(b), {
 						size: "sm",
-						onClick: t[6] ||= (e) => Q(B.value ? "copy-trials" : C.value)
+						onClick: t[6] ||= (e) => Q(V.value ? "copy-trials" : w.value)
 					}, {
-						default: y(() => [d("← " + _(B.value ? S("返回") + S("模拟跟单") : z.value ? S("返回变更记录") : S("返回") + jt.value), 1)]),
+						default: y(() => [d("← " + _(V.value ? C("返回") + C("模拟跟单") : B.value ? C("返回变更记录") : C("返回") + At.value), 1)]),
 						_: 1
 					}),
-					V.value ? (m(), s(v(b), {
+					H.value ? (m(), s(v(b), {
 						key: 0,
 						size: "sm",
-						onClick: t[7] ||= (e) => Q("asset-follow-subaccounts", V.value.uid)
+						onClick: t[7] ||= (e) => Q("asset-follow-subaccounts", H.value.uid)
 					}, {
-						default: y(() => [d(_(S("查看该用户跟单资产")), 1)]),
+						default: y(() => [d(_(C("查看该用户跟单资产")), 1)]),
 						_: 1
 					})) : c("", !0),
-					R.value ? (m(), l(a, { key: 1 }, [(m(), l(a, null, g(["调整带单状态", "管理带单资格"], (e) => f(v(b), {
+					z.value ? (m(), l(a, { key: 1 }, [(m(), l(a, null, g(["调整带单状态", "管理带单资格"], (e) => f(v(b), {
 						key: e,
 						size: "sm",
-						onClick: (t) => M.value = e
+						onClick: (t) => N.value = e
 					}, {
-						default: y(() => [d(_(S(e)), 1)]),
+						default: y(() => [d(_(C(e)), 1)]),
 						_: 2
-					}, 1032, ["onClick"])), 64)), (m(!0), l(a, null, g(i.data?.changeLeader ? i.data.actions?.(R.value)?.filter((e) => !jn(e, "管理带单资格") && !jn(e, "调整带单状态")) : [], (e) => (m(), s(v(b), {
+					}, 1032, ["onClick"])), 64)), (m(!0), l(a, null, g(i.data?.changeLeader ? i.data.actions?.(z.value)?.filter((e) => !jn(e, "管理带单资格") && !jn(e, "调整带单状态")) : [], (e) => (m(), s(v(b), {
 						key: e,
 						size: "sm",
 						onClick: (t) => Mn(e)
 					}, {
-						default: y(() => [d(_(S(e)), 1)]),
+						default: y(() => [d(_(C(e)), 1)]),
 						_: 2
 					}, 1032, ["onClick"]))), 128))], 64)) : c("", !0)
 				]),
-				u("header", Ke, [R.value ? (m(), l("div", qe, _(qt.value.slice(0, 1)), 1)) : c("", !0), u("div", null, [
-					u("div", Je, [u("h1", null, _(qt.value), 1), R.value ? (m(!0), l(a, { key: 0 }, g(un.value, (e) => (m(), s(v(x), {
+				u("header", Ge, [z.value ? (m(), l("div", Ke, _(qt.value.slice(0, 1)), 1)) : c("", !0), u("div", null, [
+					u("div", qe, [u("h1", null, _(qt.value), 1), z.value ? (m(!0), l(a, { key: 0 }, g(un.value, (e) => (m(), s(v(x), {
 						key: e.key,
 						type: e.restrictions.length ? "danger" : "success"
 					}, {
-						default: y(() => [d(_(S(e.business)) + _(S(e.restrictions.length ? "资格已取消" : e.service)), 1)]),
+						default: y(() => [d(_(C(e.business)) + _(C(e.restrictions.length ? "资格已取消" : e.service)), 1)]),
 						_: 2
-					}, 1032, ["type"]))), 128)) : (m(), l(a, { key: 1 }, [K.value ? (m(), s(v(x), { key: 0 }, {
-						default: y(() => [d(_(S(K.value.status)), 1)]),
+					}, 1032, ["type"]))), 128)) : (m(), l(a, { key: 1 }, [q.value ? (m(), s(v(x), { key: 0 }, {
+						default: y(() => [d(_(C(q.value.status)), 1)]),
 						_: 1
 					})) : c("", !0), J.value.some((e) => e.status === "模拟中") ? (m(), s(v(x), { key: 1 }, {
-						default: y(() => [d(_(S("模拟中")), 1)]),
+						default: y(() => [d(_(C("模拟中")), 1)]),
 						_: 1
 					})) : c("", !0)], 64))]),
-					R.value || w.value ? (m(), l("p", Ye, [R.value ? (m(), l(a, { key: 0 }, [d(_(R.value.id) + " · UID " + _(R.value.uid), 1)], 64)) : c("", !0), w.value ? (m(), l(a, { key: 1 }, [d(_(R.value ? " · " : "") + _(S(W.value.ownerType)) + " / " + _(W.value.ownerName), 1)], 64)) : c("", !0)])) : c("", !0),
-					R.value?.description ? (m(), l("p", Xe, _(R.value.description), 1)) : c("", !0),
-					R.value ? (m(), l("div", Ze, [(m(!0), l(a, null, g(un.value, (e) => (m(), l("span", { key: e.key }, _(S(e.business)) + _(S("等级")) + " " + _(S(e.grade)) + " · " + _(S("执行人数")) + " " + _(v(Te)(L.value, e).executing) + " / " + _(Gt(e).cap), 1))), 128))])) : c("", !0),
-					K.value ? (m(), l("p", Qe, _(S("当前／累计跟随")) + " " + _(K.value.active) + " / " + _(K.value.cumulative) + " · " + _(S("首次跟单")) + " " + _(K.value.first), 1)) : c("", !0)
+					z.value || T.value ? (m(), l("p", Je, [z.value ? (m(), l(a, { key: 0 }, [d(_(z.value.id) + " · UID " + _(z.value.uid), 1)], 64)) : c("", !0), T.value ? (m(), l(a, { key: 1 }, [d(_(z.value ? " · " : "") + _(C(G.value.ownerType)) + " / " + _(G.value.ownerName), 1)], 64)) : c("", !0)])) : c("", !0),
+					z.value?.description ? (m(), l("p", Ye, _(z.value.description), 1)) : c("", !0),
+					z.value ? (m(), l("div", Xe, [(m(!0), l(a, null, g(un.value, (e) => (m(), l("span", { key: e.key }, _(C(e.business)) + _(C("等级")) + " " + _(C(e.grade)) + " · " + _(C("执行人数")) + " " + _(v(Te)(R.value, e).executing) + " / " + _(Gt(e).cap), 1))), 128))])) : c("", !0),
+					q.value ? (m(), l("p", Ze, _(C("当前／累计跟随")) + " " + _(q.value.active) + " / " + _(q.value.cumulative) + " · " + _(C("首次跟单")) + " " + _(q.value.first), 1)) : c("", !0)
 				])]),
-				R.value ? (m(), l(a, { key: 0 }, [(m(!0), l(a, null, g(R.value.restrictions, (e) => (m(), l("p", {
+				z.value ? (m(), l(a, { key: 0 }, [(m(!0), l(a, null, g(z.value.restrictions, (e) => (m(), l("p", {
 					key: e.host,
 					class: "people-note"
-				}, _(S(v(Ce)[e.host])) + " · " + _(S("已取消")) + " · " + _(S(e.allowReapply ? "允许重新申请" : "禁止重新申请")) + " · " + _(S(e.reason)), 1))), 128)), !R.value.restrictions.length && R.value.needsConsent ? (m(), l("p", $e, _(S("恢复资格后须由带单员重新开启，跟随者需自行确认恢复。")), 1)) : c("", !0)], 64)) : c("", !0),
-				F.value ? (m(), l("p", et, _(F.value), 1)) : c("", !0),
+				}, _(C(v(Ce)[e.host])) + " · " + _(C("已取消")) + " · " + _(C(e.allowReapply ? "允许重新申请" : "禁止重新申请")) + " · " + _(C(e.reason)), 1))), 128)), !z.value.restrictions.length && z.value.needsConsent ? (m(), l("p", Qe, _(C("恢复资格后须由带单员重新开启，跟随者需自行确认恢复。")), 1)) : c("", !0)], 64)) : c("", !0),
+				I.value ? (m(), l("p", $e, _(I.value), 1)) : c("", !0),
 				u("nav", {
 					class: "people-tabs",
-					"aria-label": S("详情")
+					"aria-label": C("详情")
 				}, [(m(!0), l(a, null, g(nn.value, (e) => (m(), l("button", {
 					key: e,
 					type: "button",
-					"aria-pressed": A.value === e,
-					onClick: (t) => A.value = e
-				}, _(S(e)), 9, nt))), 128))], 8, tt),
-				u("section", rt, [
-					A.value === "数据统计" ? (m(), l("div", it, [R.value ? (m(), s(v(be), {
+					"aria-pressed": j.value === e,
+					onClick: (t) => j.value = e
+				}, _(C(e)), 9, tt))), 128))], 8, et),
+				u("section", nt, [
+					j.value === "数据统计" ? (m(), l("div", rt, [z.value ? (m(), s(v(be), {
 						key: 0,
-						"model-value": R.value.business,
+						"model-value": z.value.business,
 						options: un.value.map((e) => ({
 							value: e.business,
-							label: S(e.business)
+							label: C(e.business)
 						})),
 						"onUpdate:modelValue": An
 					}, null, 8, ["model-value", "options"])) : (m(), s(v(be), {
 						key: 1,
-						"model-value": q.value,
+						"model-value": Vt.value,
 						options: [
 							"",
 							"合约",
 							"预测"
 						].map((e) => ({
 							value: e,
-							label: S(e || "全部")
+							label: C(e || "全部")
 						})),
-						"onUpdate:modelValue": t[8] ||= (e) => q.value = String(e)
-					}, null, 8, ["model-value", "options"])), u("label", null, [d(_(S("统计周期")) + " ", 1), me(u("select", {
-						"onUpdate:modelValue": t[9] ||= (e) => E.value = e,
+						"onUpdate:modelValue": t[8] ||= (e) => Vt.value = String(e)
+					}, null, 8, ["model-value", "options"])), u("label", null, [d(_(C("统计周期")) + " ", 1), me(u("select", {
+						"onUpdate:modelValue": t[9] ||= (e) => D.value = e,
 						class: "people-select"
-					}, [(m(), l(a, null, g(Nt, (e) => u("option", {
+					}, [(m(), l(a, null, g(Mt, (e) => u("option", {
 						key: e,
 						value: e
-					}, _(e) + " " + _(S("天")), 9, at)), 64))], 512), [[
+					}, _(e) + " " + _(C("天")), 9, it)), 64))], 512), [[
 						de,
-						E.value,
+						D.value,
 						void 0,
 						{ number: !0 }
 					]])])])) : c("", !0),
-					V.value && A.value === "数据统计" ? (m(), l("h2", ot, _(v(De) === "en-US" ? E.value + "-day trading performance" : "近" + E.value + "天交易表现"), 1)) : c("", !0),
-					xn.value.length ? (m(), l("dl", st, [(m(!0), l(a, null, g(xn.value, ([e, t]) => (m(), l("div", { key: e }, [u("dt", null, _(S(e)), 1), u("dd", null, _(S(t)), 1)]))), 128))])) : c("", !0),
-					R.value && A.value === "数据统计" ? (m(), l(a, { key: 3 }, [u("h2", null, _(S("交易表现")), 1), u("dl", ct, [u("div", null, [u("dt", null, _(S("盈利／亏损")), 1), u("dd", null, _(Kt(R.value).winsLosses), 1)]), u("div", null, [u("dt", null, _(S("期间胜率")), 1), u("dd", null, _(Kt(R.value).winRate), 1)])])], 64)) : c("", !0),
-					V.value && A.value === "数据统计" ? (m(), l(a, { key: 4 }, [u("h2", null, _(S("当前资金")), 1), u("dl", lt, [(m(!0), l(a, null, g([
+					H.value && j.value === "数据统计" ? (m(), l("h2", at, _(v(S) === "en-US" ? D.value + "-day trading performance" : "近" + D.value + "天交易表现"), 1)) : c("", !0),
+					xn.value.length ? (m(), l("dl", ot, [(m(!0), l(a, null, g(xn.value, ([e, t]) => (m(), l("div", { key: e }, [u("dt", null, _(C(e)), 1), u("dd", null, _(C(t)), 1)]))), 128))])) : c("", !0),
+					z.value && j.value === "数据统计" ? (m(), l(a, { key: 3 }, [u("h2", null, _(C("交易表现")), 1), u("dl", st, [u("div", null, [u("dt", null, _(C("盈利／亏损")), 1), u("dd", null, _(Kt(z.value).winsLosses), 1)]), u("div", null, [u("dt", null, _(C("期间胜率")), 1), u("dd", null, _(Kt(z.value).winRate), 1)])])], 64)) : c("", !0),
+					H.value && j.value === "数据统计" ? (m(), l(a, { key: 4 }, [u("h2", null, _(C("当前资金")), 1), u("dl", ct, [(m(!0), l(a, null, g([
 						["当前跟单权益(U)", Z(Ht.value, "equity")],
 						["当前浮动盈亏(U)", Ut.value.floating],
 						["当前剩余待补(U)", Ut.value.remaining],
 						["累计投入", Ut.value.allInvestment],
 						["累计已付分润", Ut.value.allPaid]
-					], ([e, t]) => (m(), l("div", { key: e }, [u("dt", null, _(S(e)), 1), u("dd", null, _(t ?? "—"), 1)]))), 128))])], 64)) : c("", !0),
-					A.value === "账户资产" ? (m(), l("div", ut, [f(v(be), {
+					], ([e, t]) => (m(), l("div", { key: e }, [u("dt", null, _(C(e)), 1), u("dd", null, _(t ?? "—"), 1)]))), 128))])], 64)) : c("", !0),
+					j.value === "账户资产" ? (m(), l("div", lt, [f(v(be), {
 						"model-value": sn.value,
 						options: ["资金账户", "合约账户"].map((e) => ({
 							value: e,
-							label: S(e)
+							label: C(e)
 						})),
 						"onUpdate:modelValue": t[10] ||= (e) => sn.value = String(e)
 					}, null, 8, ["model-value", "options"]), f(v(b), {
 						size: "sm",
-						onClick: t[11] ||= (e) => Q(R.value ? "asset-lead-subaccounts" : "asset-follow-subaccounts", W.value.uid)
+						onClick: t[11] ||= (e) => Q(z.value ? "asset-lead-subaccounts" : "asset-follow-subaccounts", G.value.uid)
 					}, {
-						default: y(() => [d(_(S("查看子账户")), 1)]),
+						default: y(() => [d(_(C("查看子账户")), 1)]),
 						_: 1
 					})])) : c("", !0),
-					A.value === "模拟资金" ? (m(), l("div", dt, [f(v(be), {
+					j.value === "模拟资金" ? (m(), l("div", ut, [f(v(be), {
 						"model-value": Y.value,
 						options: ["模拟账户", "资金流水"].map((e) => ({
 							value: e,
-							label: S(e)
+							label: C(e)
 						})),
 						"onUpdate:modelValue": t[12] ||= (e) => Y.value = String(e)
 					}, null, 8, ["model-value", "options"])])) : c("", !0),
-					A.value === "数据统计" ? c("", !0) : (m(), s(v(ye), {
+					j.value === "数据统计" ? c("", !0) : (m(), s(v(ye), {
 						"keep-empty-header": "",
-						key: A.value,
-						"aria-label": S(A.value),
+						key: j.value,
+						"aria-label": C(j.value),
 						columns: hn.value,
 						data: vn.value,
 						total: _n.value.length,
@@ -1096,13 +1112,13 @@ var Ae = { class: "people-page" }, je = {
 							key: 0,
 							class: "people-link",
 							onClick: (t) => bn(e)
-						}, _(e.id), 9, ft)) : (m(), l("span", pt, _(e.id), 1))]),
-						"cell-account": y(({ row: e }) => [A.value === "模拟资金" ? (m(), l("button", {
+						}, _(e.id), 9, dt)) : (m(), l("span", ft, _(e.id), 1))]),
+						"cell-account": y(({ row: e }) => [j.value === "模拟资金" ? (m(), l("button", {
 							key: 0,
 							class: "people-link",
 							onClick: (t) => Q("copy-trials", e.id),
 							"aria-label": e.id
-						}, _(e.account), 9, mt)) : (m(), l("span", ht, _(e.account), 1))]),
+						}, _(e.account), 9, pt)) : (m(), l("span", mt, _(e.account), 1))]),
 						_: 1
 					}, 8, [
 						"aria-label",
@@ -1115,49 +1131,49 @@ var Ae = { class: "people-page" }, je = {
 						"filters"
 					]))
 				])
-			], 64)) : (m(), l(a, { key: 0 }, [i.reference && !G.value ? (m(), l("div", je, [u("span", null, _(S("关联编号")) + " · " + _(i.reference), 1), u("button", {
+			], 64)) : (m(), l(a, { key: 0 }, [i.reference && !K.value ? (m(), l("div", Ae, [u("span", null, _(C("关联编号")) + " · " + _(i.reference), 1), u("button", {
 				class: "people-link",
-				onClick: t[0] ||= (e) => Q(C.value)
-			}, _(S("查看全部")), 1)])) : c("", !0), (m(), s(v(ye), {
+				onClick: t[0] ||= (e) => Q(w.value)
+			}, _(C("查看全部")), 1)])) : c("", !0), (m(), s(v(ye), {
 				"keep-empty-header": "",
-				key: C.value,
+				key: w.value,
 				class: "copy-full-list",
 				"fill-height": "",
-				"aria-label": jt.value,
+				"aria-label": At.value,
 				columns: Yt.value,
 				data: tn.value,
 				total: en.value.length,
 				sort: $t.value,
 				"onUpdate:sort": t[2] ||= (e) => $t.value = e,
-				"current-page": D.value,
-				"onUpdate:currentPage": t[3] ||= (e) => D.value = e,
-				"page-size": O.value,
-				"onUpdate:pageSize": t[4] ||= (e) => O.value = e,
-				filters: k.value,
+				"current-page": O.value,
+				"onUpdate:currentPage": t[3] ||= (e) => O.value = e,
+				"page-size": k.value,
+				"onUpdate:pageSize": t[4] ||= (e) => k.value = e,
+				filters: A.value,
 				"onUpdate:filters": En,
 				"query-fields": Zt.value,
 				"inline-query-field-keys": Qt.value,
 				"auto-refreshable": !1,
 				"columns-configurable": !1,
-				onRefresh: t[5] ||= (e) => i.data?.refreshPage?.(C.value),
+				onRefresh: t[5] ||= (e) => i.data?.refreshPage?.(w.value),
 				onQuery: Dn,
 				onReset: Dn
 			}, ce({
-				"cell-id": y(({ row: e }) => [C.value === "copy-leaders" || (w.value ? C.value === "copy-trials" : C.value === "copy-leader-changes") ? (m(), l("button", {
+				"cell-id": y(({ row: e }) => [w.value === "copy-leaders" || (T.value ? w.value === "copy-trials" : w.value === "copy-leader-changes") ? (m(), l("button", {
 					key: 0,
 					class: "people-link",
 					onClick: (t) => $(e)
-				}, _(e.id), 9, Ne)) : (m(), l("span", Pe, _(e.id), 1))]),
+				}, _(e.id), 9, Me)) : (m(), l("span", Ne, _(e.id), 1))]),
 				"cell-uid": y(({ row: e }) => [i.data?.openUserProfile ? (m(), l("button", {
 					key: 0,
 					class: "people-link",
 					onClick: (t) => i.data.openUserProfile(String(e.uid))
-				}, _(e.uid), 9, Fe)) : (m(), l("span", Ie, _(e.uid), 1))]),
+				}, _(e.uid), 9, Pe)) : (m(), l("span", Fe, _(e.uid), 1))]),
 				"cell-actions": y(({ row: e }) => [f(v(b), {
 					size: "sm",
 					"icon-only": "",
-					title: S("详情"),
-					"aria-label": S("详情") + " " + (e.id || e.uid),
+					title: C("详情"),
+					"aria-label": C("详情") + " " + (e.id || e.uid),
 					onClick: (t) => $(e)
 				}, {
 					icon: y(() => [f(v(ve), {
@@ -1174,52 +1190,52 @@ var Ae = { class: "people-page" }, je = {
 					u("button", {
 						class: "people-link",
 						onClick: (t) => $(e, "跟随记录", "进行中")
-					}, _(e.active), 9, Le),
+					}, _(e.active), 9, Ie),
 					t[25] ||= d(" / ", -1),
 					u("button", {
 						class: "people-link",
 						onClick: (t) => $(e, "跟随记录")
-					}, _(e.cumulative), 9, Re)
+					}, _(e.cumulative), 9, Le)
 				]),
 				"cell-remaining": y(({ row: e }) => [Number(e.remaining) > 0 ? (m(), l("button", {
 					key: 0,
 					class: "people-link",
 					onClick: (t) => $(e, "待补亏损")
-				}, _(e.remaining), 9, ze)) : (m(), l("span", Be, _(e.remaining || "—"), 1))]),
+				}, _(e.remaining), 9, Re)) : (m(), l("span", ze, _(e.remaining || "—"), 1))]),
 				"cell-counts": y(({ row: e }) => [u("button", {
 					class: "people-link",
 					onClick: (t) => kn(e)
-				}, _(e.counts), 9, Ve)]),
-				"cell-nickname": y(({ row: e }) => [C.value === "copy-leaders" ? (m(), l("button", {
+				}, _(e.counts), 9, Be)]),
+				"cell-nickname": y(({ row: e }) => [w.value === "copy-leaders" ? (m(), l("button", {
 					key: 0,
 					class: "people-link",
 					onClick: (t) => $(e)
-				}, _(e.nickname), 9, He)) : (m(), l("button", {
+				}, _(e.nickname), 9, Ve)) : (m(), l("button", {
 					key: 1,
 					class: "people-link",
 					onClick: (t) => Q("copy-leaders", String(e.leaderKey))
-				}, _(e.nickname), 9, Ue))]),
+				}, _(e.nickname), 9, He))]),
 				"cell-follower": y(({ row: e }) => [u("button", {
 					class: "people-link",
 					onClick: (t) => $(e)
-				}, _(e.follower), 9, We)]),
+				}, _(e.follower), 9, Ue)]),
 				"cell-service": y(({ row: e }) => [f(v(x), { type: e.service === "带单中" ? "success" : "warning" }, {
-					default: y(() => [d(_(S(e.service)), 1)]),
+					default: y(() => [d(_(C(e.service)), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
 				"cell-status": y(({ row: e }) => [f(v(x), { type: ["模拟中", "跟单中"].includes(String(e.status)) ? "success" : "default" }, {
-					default: y(() => [d(_(S(e.status)), 1)]),
+					default: y(() => [d(_(C(e.status)), 1)]),
 					_: 2
 				}, 1032, ["type"])]),
 				_: 2
 			}, [g(Jt.value, (e, n) => ({
 				name: `header-${n}`,
-				fn: y(({ column: n }) => [d(_(n.title) + " ", 1), f(v(Se), { content: S(e) }, {
+				fn: y(({ column: n }) => [d(_(n.title) + " ", 1), f(v(Se), { content: C(e) }, {
 					default: y(({ triggerAttrs: e }) => [u("span", le({ class: "people-help" }, e, {
-						"aria-label": n.title + " " + S("说明"),
+						"aria-label": n.title + " " + C("说明"),
 						tabindex: "0",
 						onClick: t[1] ||= he(() => {}, ["stop"])
-					}), "?", 16, Me)]),
+					}), "?", 16, je)]),
 					_: 2
 				}, 1032, ["content"])])
 			}))]), 1032, [
@@ -1235,19 +1251,19 @@ var Ae = { class: "people-page" }, je = {
 				"inline-query-field-keys"
 			]))], 64)),
 			f(v(_e), {
-				"model-value": !!G.value,
-				title: S(H.value ? "模拟项目详情" : "资格变更详情"),
+				"model-value": !!K.value,
+				title: C(U.value ? "模拟项目详情" : "资格变更详情"),
 				size: "min(720px,96vw)",
 				"onUpdate:modelValue": t[18] ||= (e) => {
-					e || Q(C.value);
+					e || Q(w.value);
 				}
 			}, {
-				default: y(() => [G.value ? (m(), l(a, { key: 0 }, [
-					u("p", gt, [d(_(G.value.id), 1), H.value ? (m(), l(a, { key: 0 }, [d(" · " + _(S(H.value.product)), 1)], 64)) : c("", !0)]),
-					H.value ? (m(), l("nav", {
+				default: y(() => [K.value ? (m(), l(a, { key: 0 }, [
+					u("p", ht, [d(_(K.value.id), 1), U.value ? (m(), l(a, { key: 0 }, [d(" · " + _(C(U.value.product)), 1)], 64)) : c("", !0)]),
+					U.value ? (m(), l("nav", {
 						key: 0,
 						class: "people-tabs",
-						"aria-label": S("模拟项目详情")
+						"aria-label": C("模拟项目详情")
 					}, [(m(), l(a, null, g([
 						"轮次概况",
 						"订单",
@@ -1256,32 +1272,32 @@ var Ae = { class: "people-page" }, je = {
 						"处理记录"
 					], (e) => u("button", {
 						key: e,
-						"aria-pressed": e === U.value,
-						onClick: (t) => U.value = e
-					}, _(S(e)), 9, vt)), 64))], 8, _t)) : c("", !0),
-					!H.value || U.value === "轮次概况" ? (m(), l(a, { key: 1 }, [
-						H.value ? (m(), l("h3", yt, _(S("本轮模拟")), 1)) : c("", !0),
-						u("dl", bt, [(m(!0), l(a, null, g(Sn.value, ([e, t]) => (m(), l(a, { key: e }, [u("dt", null, _(S(e)), 1), u("dd", null, _(S(t)), 1)], 64))), 128))]),
-						H.value ? (m(), l(a, { key: 1 }, [
-							u("h3", null, _(S("结束进度")), 1),
-							H.value.progress ? (m(), l("p", xt, _(S(H.value.progress)), 1)) : c("", !0),
+						"aria-pressed": e === W.value,
+						onClick: (t) => W.value = e
+					}, _(C(e)), 9, _t)), 64))], 8, gt)) : c("", !0),
+					!U.value || W.value === "轮次概况" ? (m(), l(a, { key: 1 }, [
+						U.value ? (m(), l("h3", vt, _(C("本轮模拟")), 1)) : c("", !0),
+						u("dl", yt, [(m(!0), l(a, null, g(Sn.value, ([e, t]) => (m(), l(a, { key: e }, [u("dt", null, _(C(e)), 1), u("dd", null, _(C(t)), 1)], 64))), 128))]),
+						U.value ? (m(), l(a, { key: 1 }, [
+							u("h3", null, _(C("结束进度")), 1),
+							U.value.progress ? (m(), l("p", bt, _(C(U.value.progress)), 1)) : c("", !0),
 							f(v(xe), {
-								columns: v(Oe)("结束进度", S),
-								data: Bt.value?.blockers ?? [],
+								columns: v(De)("结束进度", C),
+								data: zt.value?.blockers ?? [],
 								"row-key": "id",
-								"empty-text": S("暂无记录")
+								"empty-text": C("暂无记录")
 							}, null, 8, [
 								"columns",
 								"data",
 								"empty-text"
 							])
 						], 64)) : c("", !0)
-					], 64)) : (m(), l(a, { key: 2 }, [u("h3", null, _(S(wn[U.value])), 1), (m(), s(v(xe), {
-						key: U.value,
-						columns: v(Oe)(U.value, S),
+					], 64)) : (m(), l(a, { key: 2 }, [u("h3", null, _(C(wn[W.value])), 1), (m(), s(v(xe), {
+						key: W.value,
+						columns: v(De)(W.value, C),
 						data: Cn.value,
 						"row-key": "id",
-						"empty-text": S("暂无记录")
+						"empty-text": C("暂无记录")
 					}, null, 8, [
 						"columns",
 						"data",
@@ -1291,31 +1307,31 @@ var Ae = { class: "people-page" }, je = {
 				_: 1
 			}, 8, ["model-value", "title"]),
 			f(v(_e), {
-				"model-value": !!M.value,
-				title: S(M.value),
+				"model-value": !!N.value,
+				title: C(N.value),
 				size: "min(620px,96vw)",
 				"onUpdate:modelValue": t[19] ||= (e) => {
-					e || (M.value = "");
+					e || (N.value = "");
 				}
 			}, {
-				default: y(() => [R.value ? (m(), l(a, { key: 0 }, [
-					u("p", null, _(R.value.id) + " · " + _(R.value.nickname), 1),
+				default: y(() => [z.value ? (m(), l(a, { key: 0 }, [
+					u("p", null, _(z.value.id) + " · " + _(z.value.nickname), 1),
 					(m(!0), l(a, null, g(un.value, (e) => (m(), l("section", {
 						key: e.key,
 						class: "people-panel"
 					}, [
-						u("h3", null, _(S(e.business)) + _(S(M.value === "管理带单资格" ? "资格" : "带单")), 1),
-						u("p", null, _(S(M.value === "管理带单资格" ? v(we)(e) : e.service)), 1),
-						u("div", St, [(m(!0), l(a, null, g(i.data?.changeLeader ? i.data.actions?.(e)?.filter((e) => jn(e, M.value)) : [], (t) => (m(), s(v(b), {
+						u("h3", null, _(C(e.business)) + _(C(N.value === "管理带单资格" ? "资格" : "带单")), 1),
+						u("p", null, _(C(N.value === "管理带单资格" ? v(we)(e) : e.service)), 1),
+						u("div", xt, [(m(!0), l(a, null, g(i.data?.changeLeader ? i.data.actions?.(e)?.filter((e) => jn(e, N.value)) : [], (t) => (m(), s(v(b), {
 							key: t,
 							size: "sm",
 							onClick: (n) => Mn(t, e)
 						}, {
-							default: y(() => [d(_(S(t)), 1)]),
+							default: y(() => [d(_(C(t)), 1)]),
 							_: 2
 						}, 1032, ["onClick"]))), 128))])
 					]))), 128)),
-					M.value === "管理带单资格" ? (m(), l(a, { key: 0 }, [u("h3", null, _(S("资格记录")), 1), f(v(xe), {
+					N.value === "管理带单资格" ? (m(), l(a, { key: 0 }, [u("h3", null, _(C("资格记录")), 1), f(v(xe), {
 						columns: [
 							["business", "业务"],
 							["time", "时间"],
@@ -1324,12 +1340,12 @@ var Ae = { class: "people-page" }, je = {
 							["reason", "原因"]
 						].map(([e, t]) => ({
 							key: e,
-							title: S(t),
-							formatter: S
+							title: C(t),
+							formatter: C
 						})),
-						data: zt.value.filter((e) => e.leaderId === R.value?.id && e.ownerId === R.value?.ownerId && !["暂停带单", "开启带单"].includes(e.action)),
+						data: Rt.value.filter((e) => e.leaderId === z.value?.id && e.ownerId === z.value?.ownerId && !["暂停带单", "开启带单"].includes(e.action)),
 						"row-key": "id",
-						"empty-text": S("暂无记录")
+						"empty-text": C("暂无记录")
 					}, null, 8, [
 						"columns",
 						"data",
@@ -1339,45 +1355,45 @@ var Ae = { class: "people-page" }, je = {
 				_: 1
 			}, 8, ["model-value", "title"]),
 			f(v(ge), {
-				"model-value": !!j.value,
-				title: S(j.value),
-				subtitle: N.value ? N.value.nickname + " · " + S(N.value.business) : "",
+				"model-value": !!M.value,
+				title: C(M.value),
+				subtitle: P.value ? P.value.nickname + " · " + C(P.value.business) : "",
 				"onUpdate:modelValue": t[24] ||= (e) => {
-					e || (j.value = void 0);
+					e || (M.value = void 0);
 				}
 			}, {
-				footer: y(() => [u("div", At, [f(v(b), { onClick: t[23] ||= (e) => j.value = void 0 }, {
-					default: y(() => [d(_(S("取消")), 1)]),
+				footer: y(() => [u("div", kt, [f(v(b), { onClick: t[23] ||= (e) => M.value = void 0 }, {
+					default: y(() => [d(_(C("取消")), 1)]),
 					_: 1
 				}), f(v(b), {
-					variant: j.value === "取消资格" ? "danger" : "primary",
+					variant: M.value === "取消资格" ? "danger" : "primary",
 					onClick: Pn
 				}, {
-					default: y(() => [d(_(S("确认")), 1)]),
+					default: y(() => [d(_(C("确认")), 1)]),
 					_: 1
 				}, 8, ["variant"])])]),
-				default: y(() => [j.value && N.value ? (m(), l("form", {
+				default: y(() => [M.value && P.value ? (m(), l("form", {
 					key: 0,
 					class: "people-form",
 					onSubmit: he(Pn, ["prevent"])
 				}, [
-					j.value === "取消资格" ? (m(), l("p", Ct, _(S("取消后停止新增带单，已有订单继续处理。")), 1)) : c("", !0),
-					j.value === "恢复资格" ? (m(), l("p", wt, _(S("此操作解除本端取消记录，其他有效限制继续生效。")), 1)) : c("", !0),
-					j.value === "解除申请限制" ? (m(), l("p", Tt, _(S("解除后可重新提交申请，带单资格仍为已取消。")), 1)) : c("", !0),
-					j.value === "调整等级" ? (m(), l("label", Et, [d(_(S("目标等级")), 1), me(u("select", { "onUpdate:modelValue": t[20] ||= (e) => It.value = e }, [(m(!0), l(a, null, g(v(se).filter((e) => e !== N.value?.grade), (e) => (m(), l("option", {
+					M.value === "取消资格" ? (m(), l("p", St, _(C("取消后停止新增带单，已有订单继续处理。")), 1)) : c("", !0),
+					M.value === "恢复资格" ? (m(), l("p", Ct, _(C("此操作解除本端取消记录，其他有效限制继续生效。")), 1)) : c("", !0),
+					M.value === "解除申请限制" ? (m(), l("p", wt, _(C("解除后可重新提交申请，带单资格仍为已取消。")), 1)) : c("", !0),
+					M.value === "调整等级" ? (m(), l("label", Tt, [d(_(C("目标等级")), 1), me(u("select", { "onUpdate:modelValue": t[20] ||= (e) => Ft.value = e }, [(m(!0), l(a, null, g(v(se).filter((e) => e !== P.value?.grade), (e) => (m(), l("option", {
 						key: e,
 						value: e
-					}, _(S(e)), 9, Dt))), 128))], 512), [[de, It.value]])])) : c("", !0),
-					j.value === "取消资格" ? (m(), l("label", Ot, [me(u("input", {
-						"onUpdate:modelValue": t[21] ||= (e) => Lt.value = e,
+					}, _(C(e)), 9, Et))), 128))], 512), [[de, Ft.value]])])) : c("", !0),
+					M.value === "取消资格" ? (m(), l("label", Dt, [me(u("input", {
+						"onUpdate:modelValue": t[21] ||= (e) => It.value = e,
 						type: "checkbox"
-					}, null, 512), [[ue, Lt.value]]), d(_(S("允许重新申请")), 1)])) : c("", !0),
-					u("label", null, [d(_(S("操作原因")), 1), me(u("textarea", {
-						"onUpdate:modelValue": t[22] ||= (e) => Ft.value = e,
+					}, null, 512), [[ue, It.value]]), d(_(C("允许重新申请")), 1)])) : c("", !0),
+					u("label", null, [d(_(C("操作原因")), 1), me(u("textarea", {
+						"onUpdate:modelValue": t[22] ||= (e) => Pt.value = e,
 						rows: "3",
 						maxlength: "300"
-					}, null, 512), [[fe, Ft.value]])]),
-					P.value ? (m(), l("p", kt, _(S(P.value)), 1)) : c("", !0)
+					}, null, 512), [[fe, Pt.value]])]),
+					F.value ? (m(), l("p", Ot, _(C(F.value)), 1)) : c("", !0)
 				], 32)) : c("", !0)]),
 				_: 1
 			}, 8, [
@@ -1387,8 +1403,8 @@ var Ae = { class: "people-page" }, je = {
 			])
 		]));
 	}
-}), [["__scopeId", "data-v-a8f9065c"]]);
+}), [["__scopeId", "data-v-b35a1e02"]]);
 //#endregion
-export { C as default };
+export { w as default };
 
-//# sourceMappingURL=PeoplePreview-DZNcjXLt.js.map
+//# sourceMappingURL=PeoplePreview-CtCBxafC.js.map

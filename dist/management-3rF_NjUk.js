@@ -36,11 +36,10 @@ var n = {
 	Base: ["基础名额", "Base seats"],
 	Bonus: ["奖励名额", "Bonus seats"],
 	policy: ["等级配置", "Grade settings"],
-	Enabled: ["开放跟单（该归属全部业务）", "Allow copy trading for all products of this owner"],
-	MaxLeaders: ["每人最多跟随人数（跨业务）", "Max leaders per user across products"],
+	Enabled: ["跟单总开关", "Enable copy trading"],
+	MaxLeaders: ["每人最多跟随人数", "Max leaders per user across products"],
 	InsufficientDays: ["连续资金不足天数", "Consecutive days of insufficient funds"],
 	InactiveDays: ["连续未带单天数", "Consecutive inactive days"],
-	MerchantCanConfigure: ["允许归属方配置", "Allow owner configuration"],
 	MinReapplyDays: ["最短再申请间隔（天）", "Min reapplication delay (days)"],
 	MaxReapplyDays: ["最长再申请间隔（天）", "Max reapplication delay (days)"],
 	ReapplyDays: ["再申请间隔（天）", "Reapplication delay (days)"],
@@ -84,4 +83,4 @@ function r(e, t) {
 //#endregion
 export { r as n, t };
 
-//# sourceMappingURL=management-Np0g7pLX.js.map
+//# sourceMappingURL=management-3rF_NjUk.js.map

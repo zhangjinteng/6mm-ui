@@ -4,6 +4,7 @@ type __VLS_Props = {
     host: CopyWorkspaceData['host'];
     page: CopyPage;
     reference?: string;
+    related?: CopyWorkspaceData['openRelated'];
     save?: CopyWorkspaceData['saveManagement'];
     load: NonNullable<CopyWorkspaceData['queryRecords']>;
 };

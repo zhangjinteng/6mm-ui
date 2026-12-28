@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent } from 'vue'
 import type { Host } from '../copy-applications/preview'
 import { useLocale } from '../../composables/use-locale'
 import ApplicationsPreview from '../copy-applications/ApplicationsPreview.vue'
+import { MmTable } from '../table'
 import { findPage } from './navigation'
 
 import type { CopyWorkspaceData } from './data'
@@ -31,16 +32,20 @@ function navigate(id:string, reference?:string) {
   <div class="copy-workspace">
     <ProductSettings v-if="current?.id === 'copy-products' && scoped?.readSettings"
       :key="JSON.stringify([host, scoped.scopeKey, page])" :host="host" :symbol-icon="symbolIcon" :load="scoped.readSettings" :save="scoped.saveManagement"/>
-    <ManagementSettings v-else-if="current?.screen === 'settings' && scoped?.readSettings"
+    <ManagementSettings :host="host" v-else-if="current?.screen === 'settings' && scoped?.readSettings"
       :key="JSON.stringify([host, scoped.scopeKey, page])" :page="page" :load="scoped.readSettings" :save="scoped.saveManagement"/>
     <RecordsTable v-else-if="current && scoped?.queryRecords" :key="JSON.stringify([host, scoped.scopeKey, page, reference])"
-      :save="scoped.saveManagement" :load="scoped.queryRecords" :host="host" :page="current" :reference="reference"/>
+      :related="scoped.openRelated" :save="scoped.saveManagement" :load="scoped.queryRecords" :host="host" :page="current" :reference="reference"/>
+    <MmTable v-else-if="current?.id === 'copy-display' && scoped && !scoped.settings"
+      :aria-label="locale === 'en-US' ? current.en : current.name"
+      :columns="[['name','标签名称','Tag'],['period','统计范围','Period'],['rule','固定判定条件','Rule'],['matched','达标人数','Qualified'],['priority','显示排序','Order'],['on','标签开关','Enabled'],['action','操作','Action']].map(([key,zh,en])=>({key,title:locale==='en-US'?en:zh,width:key==='rule'?330:125}))"
+      :data="[]" :empty-text="locale === 'en-US' ? 'Not connected to the copy trading service' : '此功能尚未接入跟单服务'" />
     <KeepAlive v-else :key="[host, scoped?.scopeKey].join(':')">
       <component v-if="current && (current.screen !== 'settings' || scoped?.settings)" :data="scoped" :is="screens[current.screen]" :host="host"
         :page="current.id === 'asset-copy-ledger' ? 'copy-share-ledger' : current.id"
         :reference="reference" :key="host + ':' + current.screen" @navigate="navigate"/>
     </KeepAlive>
-    <p v-if="current?.screen === 'settings' && !scoped?.settings && !scoped?.readSettings" role="status">{{locale === 'en-US' ? 'No configuration data' : '暂无配置数据'}}</p>
+    <p v-if="current?.screen === 'settings' && !(current.id === 'copy-display' && scoped) && !scoped?.settings && !scoped?.readSettings" role="status">{{locale === 'en-US' ? 'No configuration data' : '暂无配置数据'}}</p>
     <p v-if="!current" role="status">{{locale === 'en-US' ? 'Page unavailable for this account.' : '当前身份无法访问此页面。'}}</p>
   </div>
 </template>

@@ -1,6 +1,7 @@
 import { u as e } from "./Loading-D9ewRv2b.js";
-import { a as t, c as n, i as r, l as i, n as a, o, r as s, s as c, t as l } from "./settings-model-DaBPAup8.js";
-import { a as u, i as d, n as f, o as p, r as m, s as h, t as g } from "./settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js";
+import { t } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-3RYHhVun.js";
+import { a as n, c as r, i, l as a, n as o, o as s, r as c, s as l, t as u } from "./settings-model-DaBPAup8.js";
+import { a as d, i as f, n as p, o as m, r as h, t as g } from "./settings-catalog-BZtDiCEJ.js";
 import { Fragment as _, computed as v, createBlock as y, createCommentVNode as b, createElementBlock as x, createElementVNode as S, createSlots as C, createTextVNode as w, createVNode as T, defineComponent as E, mergeProps as D, normalizeClass as O, onDeactivated as k, openBlock as A, ref as j, renderList as M, toDisplayString as N, unref as P, watch as ee, withCtx as F } from "vue";
 import { MmButton as I, MmCheckbox as L, MmDialog as R, MmIcon as te, MmInputNumber as z, MmProTable as ne, MmSegmented as re, MmSelect as ie, MmTable as B, MmTag as V } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/PlayerSettings.vue?vue&type=script&setup=true&lang.ts
@@ -23,117 +24,117 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		t: { type: Function }
 	},
 	setup(e) {
-		let t = e, n = j("合约"), r = j(d[0]), a = ["leader", "follower"], o = {
+		let n = e, r = j("合约"), i = j(f[0]), o = ["leader", "follower"], s = {
 			leader: "带单员配置",
 			follower: "跟单用户配置"
-		}, s = v(() => n.value === "预测" ? r.value : "合约"), c = v(() => t.settings.frontendGroups(n.value, s.value)), l = (e) => [
+		}, c = v(() => r.value === "预测" ? i.value : "合约"), l = v(() => n.settings.frontendGroups(r.value, c.value)), u = (e) => [
 			"platform/copy-frontend-settings",
-			s.value,
+			c.value,
 			e
-		].join("/"), u = j({
+		].join("/"), d = j({
 			leader: {},
 			follower: {}
-		}), f = (e) => c.value.filter((t) => (t.panel ?? (t.title === o.leader ? "leader" : "follower")) === e), m = (e) => f(e).flatMap((e) => e.fields), h = (e = []) => e.map((e) => ({
+		}), p = (e) => l.value.filter((t) => (t.panel ?? (t.title === s.leader ? "leader" : "follower")) === e), m = (e) => p(e).flatMap((e) => e.fields), h = (e = []) => e.map((e) => ({
 			value: e,
-			label: t.t(e)
-		})), g = j(""), C = j(!1), E = v(() => t.settings.symbolsFor?.(s.value) ?? t.settings.symbols), D = v(() => (u.value.follower.symbols || "").split(",").filter(Boolean)), O = v(() => t.settings.demo?.current(n.value, u.value.follower.fund)), k = v(() => t.settings.demo?.leaderActive(n.value)), R = v(() => t.settings.load("platform/copy-rules/共用", t.settings.businessGroups.flatMap((e) => e.fields)));
+			label: n.t(e)
+		})), g = j(""), C = j(!1), E = v(() => n.settings.symbolsFor?.(c.value) ?? n.settings.symbols), D = v(() => (d.value.follower.symbols || "").split(",").filter(Boolean)), O = v(() => n.settings.demo?.current(r.value, d.value.follower.fund)), k = v(() => n.settings.demo?.leaderActive(r.value)), R = v(() => n.settings.load("platform/copy-rules/共用", n.settings.businessGroups.flatMap((e) => e.fields)));
 		function te() {
-			for (let e of a) u.value[e] = t.settings.load(l(e), m(e));
+			for (let e of o) d.value[e] = n.settings.load(u(e), m(e));
 			g.value = "";
 		}
-		ee([s, () => t.settings], te, { immediate: !0 });
-		let ne = v(() => t.settings.load(l("leader"), m("leader")));
+		ee([c, () => n.settings], te, { immediate: !0 });
+		let ne = v(() => n.settings.load(u("leader"), m("leader")));
 		function B(e, t) {
 			let n = ne.value;
 			return e === "follower" && n.force === "开启" && n["rec_" + t.key] != null && n["rec_" + t.key] !== "";
 		}
 		function V(e, t) {
-			return e === "follower" && t.key === "budget" && u.value.follower.fund === "模拟跟单" ? R.value.trialBudget : B(e, t) ? ne.value["rec_" + t.key] : u.value[e][t.key] ?? "";
+			return e === "follower" && t.key === "budget" && d.value.follower.fund === "模拟跟单" ? R.value.trialBudget : B(e, t) ? ne.value["rec_" + t.key] : d.value[e][t.key] ?? "";
 		}
 		function ue(e, t) {
-			u.value.follower.symbols = (t ? [.../* @__PURE__ */ new Set([...D.value, e])] : D.value.filter((t) => t !== e)).join(",");
+			d.value.follower.symbols = (t ? [.../* @__PURE__ */ new Set([...D.value, e])] : D.value.filter((t) => t !== e)).join(",");
 		}
-		async function q(e, r = !1) {
-			if (!t.settings.save || C.value) return;
-			let a = { ...u.value[e] }, o = m(e).filter((e) => !e.when || a[e.when[0]] === e.when[1]);
-			for (let t of o) a[t.key] = V(e, t);
-			if (g.value = e === "follower" && !a.fund ? "请选择资金方式" : i(o, a), e === "follower" && !g.value && (a.fund ? a.fund === "模拟跟单" && R.value.trialEnabled === "关闭" ? g.value = "模拟跟单设置已关闭新建项目" : a.fund === "真实跟单" && +a.budget < +t.settings.load(l("leader"), m("leader")).minimum ? g.value = "投入金额不能低于带单员设置的最低跟单金额" : a.range === "手动选择" && !D.value.length && (g.value = "请选择跟随交易对") : g.value = "请选择资金方式"), g.value) return;
-			let c = n.value, d = s.value;
+		async function q(e, t = !1) {
+			if (!n.settings.save || C.value) return;
+			let i = { ...d.value[e] }, o = m(e).filter((e) => !e.when || i[e.when[0]] === e.when[1]);
+			for (let t of o) i[t.key] = V(e, t);
+			if (g.value = e === "follower" && !i.fund ? "请选择资金方式" : a(o, i), e === "follower" && !g.value && (i.fund ? i.fund === "模拟跟单" && R.value.trialEnabled === "关闭" ? g.value = "模拟跟单设置已关闭新建项目" : i.fund === "真实跟单" && +i.budget < +n.settings.load(u("leader"), m("leader")).minimum ? g.value = "投入金额不能低于带单员设置的最低跟单金额" : i.range === "手动选择" && !D.value.length && (g.value = "请选择跟随交易对") : g.value = "请选择资金方式"), g.value) return;
+			let s = r.value, l = c.value;
 			C.value = !0;
 			try {
-				await t.settings.save({ [l(e)]: a }), r && await t.settings.demo?.start(c, d, a), d === s.value && (g.value = "保存成功");
+				await n.settings.save({ [u(e)]: i }), t && await n.settings.demo?.start(s, l, i), l === c.value && (g.value = "保存成功");
 			} catch {
 				g.value = "保存失败";
 			} finally {
 				C.value = !1;
 			}
 		}
-		return (t, i) => (A(), x("section", H, [
-			S("header", ae, [S("div", null, [S("h2", null, [w(N(e.t("前端配置演示")), 1), n.value === "预测" ? (A(), x(_, { key: 0 }, [w(" · " + N(e.t(n.value)), 1)], 64)) : b("", !0)]), S("p", null, N(e.t("演示带单员与跟单用户的配置，资金和订单仅用于演示。")), 1)]), T(P(re), {
-				"model-value": n.value,
+		return (n, a) => (A(), x("section", H, [
+			S("header", ae, [S("div", null, [S("h2", null, [w(N(e.t("前端配置演示")), 1), r.value === "预测" ? (A(), x(_, { key: 0 }, [w(" · " + N(e.t(r.value)), 1)], 64)) : b("", !0)]), S("p", null, N(e.t("演示带单员与跟单用户的配置，资金和订单仅用于演示。")), 1)]), T(P(re), {
+				"model-value": r.value,
 				options: h(["合约", "预测"]),
 				"aria-label": e.t("业务"),
-				"onUpdate:modelValue": i[0] ||= (e) => n.value = e === "预测" ? "预测" : "合约"
+				"onUpdate:modelValue": a[0] ||= (e) => r.value = e === "预测" ? "预测" : "合约"
 			}, null, 8, [
 				"model-value",
 				"options",
 				"aria-label"
 			])]),
-			n.value === "预测" ? (A(), y(P(re), {
+			r.value === "预测" ? (A(), y(P(re), {
 				key: 0,
-				"model-value": r.value,
-				options: h(P(d)),
+				"model-value": i.value,
+				options: h(P(f)),
 				"aria-label": e.t("预测玩法"),
-				"onUpdate:modelValue": i[1] ||= (e) => r.value = String(e)
+				"onUpdate:modelValue": a[1] ||= (e) => i.value = String(e)
 			}, null, 8, [
 				"model-value",
 				"options",
 				"aria-label"
 			])) : b("", !0),
 			g.value ? (A(), x("p", U, N(e.t(g.value)), 1)) : b("", !0),
-			S("div", W, [(A(), x(_, null, M(a, (t) => S("section", {
-				key: t,
+			S("div", W, [(A(), x(_, null, M(o, (n) => S("section", {
+				key: n,
 				class: "copy-player-panel"
 			}, [
-				S("h3", null, N(e.t(o[t])), 1),
-				t === "leader" && e.settings.demo ? (A(), x("div", oe, [
+				S("h3", null, N(e.t(s[n])), 1),
+				n === "leader" && e.settings.demo ? (A(), x("div", oe, [
 					S("h4", null, N(e.t("带单状态")), 1),
 					S("span", null, N(e.t(k.value ? "带单中" : "已暂停")), 1),
 					T(P(I), {
 						size: "sm",
 						disabled: C.value,
-						onClick: i[2] ||= (t) => e.settings.demo.setLeaderActive(n.value, !k.value)
+						onClick: a[2] ||= (t) => e.settings.demo.setLeaderActive(r.value, !k.value)
 					}, {
 						default: F(() => [w(N(e.t(k.value ? "暂停带单" : "恢复带单")), 1)]),
 						_: 1
 					}, 8, ["disabled"])
 				])) : b("", !0),
-				(A(!0), x(_, null, M(f(t), (n) => (A(), x("div", {
-					key: n.title,
+				(A(!0), x(_, null, M(p(n), (r) => (A(), x("div", {
+					key: r.title,
 					class: "copy-config-section"
-				}, [S("h4", null, N(e.t(n.title)), 1), S("div", G, [(A(!0), x(_, null, M(n.fields, (n) => (A(), x(_, { key: n.key }, [!n.when || u.value[t][n.when[0]] === n.when[1] ? (A(), x("div", se, [
-					S("strong", null, N(e.t(n.label)), 1),
-					n.kind === "switch" ? (A(), y(p, {
+				}, [S("h4", null, N(e.t(r.title)), 1), S("div", G, [(A(!0), x(_, null, M(r.fields, (r) => (A(), x(_, { key: r.key }, [!r.when || d.value[n][r.when[0]] === r.when[1] ? (A(), x("div", se, [
+					S("strong", null, N(e.t(r.label)), 1),
+					r.kind === "switch" ? (A(), y(t, {
 						key: 0,
-						label: e.t(n.label),
-						value: V(t, n),
-						disabled: C.value || B(t, n) || n.locked || !e.settings.save,
+						label: e.t(r.label),
+						value: V(n, r),
+						disabled: C.value || B(n, r) || r.locked || !e.settings.save,
 						t: e.t,
-						onChange: (e) => u.value[t][n.key] = e
+						onChange: (e) => d.value[n][r.key] = e
 					}, null, 8, [
 						"label",
 						"value",
 						"disabled",
 						"t",
 						"onChange"
-					])) : n.kind === "choice" ? (A(), y(P(ie), {
+					])) : r.kind === "choice" ? (A(), y(P(ie), {
 						key: 1,
-						"aria-label": e.t(n.label),
-						placeholder: n.key === "fund" ? e.t("请选择资金方式") : void 0,
-						options: h(n.options),
-						"model-value": V(t, n),
-						disabled: C.value || B(t, n) || n.locked || !e.settings.save,
-						"onUpdate:modelValue": (e) => u.value[t][n.key] = String(e)
+						"aria-label": e.t(r.label),
+						placeholder: r.key === "fund" ? e.t("请选择资金方式") : void 0,
+						options: h(r.options),
+						"model-value": V(n, r),
+						disabled: C.value || B(n, r) || r.locked || !e.settings.save,
+						"onUpdate:modelValue": (e) => d.value[n][r.key] = String(e)
 					}, null, 8, [
 						"aria-label",
 						"placeholder",
@@ -143,14 +144,14 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						"onUpdate:modelValue"
 					])) : (A(), y(P(z), {
 						key: 2,
-						"aria-label": e.t(n.label),
+						"aria-label": e.t(r.label),
 						controls: !1,
-						min: n.min,
-						max: n.max,
-						step: n.step,
-						"model-value": V(t, n) === "" ? null : Number(V(t, n)),
-						disabled: C.value || B(t, n) || n.locked || !e.settings.save || n.key === "budget" && u.value.follower.fund === "模拟跟单",
-						"onUpdate:modelValue": (e) => u.value[t][n.key] = String(e ?? "")
+						min: r.min,
+						max: r.max,
+						step: r.step,
+						"model-value": V(n, r) === "" ? null : Number(V(n, r)),
+						disabled: C.value || B(n, r) || r.locked || !e.settings.save || r.key === "budget" && d.value.follower.fund === "模拟跟单",
+						"onUpdate:modelValue": (e) => d.value[n][r.key] = String(e ?? "")
 					}, null, 8, [
 						"aria-label",
 						"min",
@@ -160,8 +161,8 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						"disabled",
 						"onUpdate:modelValue"
 					])),
-					n.hint ? (A(), x("small", ce, N(e.t(n.hint)), 1)) : b("", !0),
-					n.key === "range" && u.value.follower.range === "手动选择" ? (A(!0), x(_, { key: 4 }, M(E.value, (t) => (A(), y(P(L), {
+					r.hint ? (A(), x("small", ce, N(e.t(r.hint)), 1)) : b("", !0),
+					r.key === "range" && d.value.follower.range === "手动选择" ? (A(!0), x(_, { key: 4 }, M(E.value, (t) => (A(), y(P(L), {
 						key: t,
 						label: t,
 						"model-value": D.value.includes(t),
@@ -178,16 +179,16 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 					S("small", null, N(e.t("仅保存本页演示配置")), 1),
 					T(P(I), {
 						disabled: C.value || !e.settings.save,
-						onClick: (e) => q(t)
+						onClick: (e) => q(n)
 					}, {
-						default: F(() => [w(N(e.t(t === "leader" ? "保存带单员配置" : "保存跟单用户配置")), 1)]),
+						default: F(() => [w(N(e.t(n === "leader" ? "保存带单员配置" : "保存跟单用户配置")), 1)]),
 						_: 2
 					}, 1032, ["disabled", "onClick"]),
-					t === "follower" && e.settings.demo ? (A(), y(P(I), {
+					n === "follower" && e.settings.demo ? (A(), y(P(I), {
 						key: 0,
 						variant: "primary",
 						disabled: !k.value || !!O.value || C.value || R.value.enabled === "关闭" || !e.settings.save,
-						onClick: (e) => q(t, !0)
+						onClick: (e) => q(n, !0)
 					}, {
 						default: F(() => [w(N(e.t("确认开始跟单")), 1)]),
 						_: 1
@@ -221,23 +222,23 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		t: { type: Function }
 	},
 	setup(e) {
-		let n = e, a = ["合约", "预测"], o = j("合约"), c = v(() => n.host === "platform"), l = j({}), u = j({}), d = (e) => "platform/grade/" + e, f = (e) => n.host + "/grade-rates/" + e, p = j(!1), m = j(""), h = j("");
+		let t = e, r = ["合约", "预测"], o = j("合约"), s = v(() => t.host === "platform"), l = j({}), u = j({}), d = (e) => "platform/grade/" + e, f = (e) => t.host + "/grade-rates/" + e, p = j(!1), m = j(""), h = j("");
 		function g(e) {
-			return r.map((n, r) => t("rate" + r, n + "实际分润比例（%）", "", 0, Number(e["cap" + r]), .1));
+			return i.map((t, r) => n("rate" + r, t + "实际分润比例（%）", "", 0, Number(e["cap" + r]), .1));
 		}
 		function E() {
 			let e = {};
-			c.value && (e[Y] = n.settings.load(Y, n.settings.gradeCommonFields));
-			for (let t of a) {
-				let r = n.settings.load(d(t), n.settings.gradeFields(t));
-				e[d(t)] = r, e[f(t)] = n.settings.load(f(t), g(r));
+			s.value && (e[Y] = t.settings.load(Y, t.settings.gradeCommonFields));
+			for (let n of r) {
+				let r = t.settings.load(d(n), t.settings.gradeFields(n));
+				e[d(n)] = r, e[f(n)] = t.settings.load(f(n), g(r));
 			}
 			l.value = e, u.value = Object.fromEntries(Object.entries(e).map(([e, t]) => [e, { ...t }])), h.value = "", m.value = "";
 		}
-		ee(() => [n.settings, n.host], () => {
+		ee(() => [t.settings, t.host], () => {
 			o.value = "合约", E();
 		}, { immediate: !0 });
-		let O = v(() => Object.fromEntries(Object.entries(u.value).filter(([e, t]) => Object.keys(t).some((n) => t[n] !== l.value[e][n])))), k = v(() => Object.keys(O.value).length > 0), L = v(() => Object.fromEntries([...n.settings.gradeFields(o.value), ...g(u.value[d(o.value)])].map((e) => [e.key, e]))), R = r.map((e, t) => ({
+		let O = v(() => Object.fromEntries(Object.entries(u.value).filter(([e, t]) => Object.keys(t).some((n) => t[n] !== l.value[e][n])))), k = v(() => Object.keys(O.value).length > 0), L = v(() => Object.fromEntries([...t.settings.gradeFields(o.value), ...g(u.value[d(o.value)])].map((e) => [e.key, e]))), R = i.map((e, t) => ({
 			name: e,
 			i: t
 		})), te = [
@@ -255,47 +256,47 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 			"额外名额",
 			"平台分润上限（%）",
 			"所属实际比例（%）"
-		].map((e, t) => ({
-			key: ["name", ...te][t],
-			title: n.t(e),
-			width: t === 0 ? 88 : 145
+		].map((e, n) => ({
+			key: ["name", ...te][n],
+			title: t.t(e),
+			width: n === 0 ? 88 : 145
 		}))), ie = v(() => [
 			"账户总权益区间（U）",
 			"资金档位起点（U）",
 			"基础跟单名额"
-		].map((e, t) => ({
+		].map((e, n) => ({
 			key: [
 				"range",
 				"start",
 				"seats"
-			][t],
-			title: n.t(e)
+			][n],
+			title: t.t(e)
 		})));
-		function V(e, t, r = !1) {
-			let i = u.value[e][t.key];
+		function V(e, n, r = !1) {
+			let i = u.value[e][n.key];
 			return {
 				modelValue: i?.trim() ? Number(i) : null,
-				min: t.min,
-				max: t.max,
-				step: t.step,
+				min: n.min,
+				max: n.max,
+				step: n.step,
 				controls: !1,
-				disabled: r || !!t.locked || !n.settings.save || p.value,
-				"aria-label": n.t(t.label)
+				disabled: r || !!n.locked || !t.settings.save || p.value,
+				"aria-label": t.t(n.label)
 			};
 		}
 		async function H() {
-			if (!(p.value || !n.settings.save || !k.value)) {
-				h.value = "", m.value = "", O.value[Y] && (h.value = i(n.settings.gradeCommonFields, u.value[Y]));
-				for (let e of a) {
+			if (!(p.value || !t.settings.save || !k.value)) {
+				h.value = "", m.value = "", O.value[Y] && (h.value = a(t.settings.gradeCommonFields, u.value[Y]));
+				for (let e of r) {
 					if (h.value || !(O.value[d(e)] || O.value[f(e)])) continue;
-					let t = u.value[d(e)], r = O.value[d(e)] && (i(n.settings.gradeFields(e), t) || s(t)) || i(g(t), u.value[f(e)]);
+					let n = u.value[d(e)], r = O.value[d(e)] && (a(t.settings.gradeFields(e), n) || c(n)) || a(g(n), u.value[f(e)]);
 					r && (o.value = e, h.value = r);
 				}
 				if (!h.value) {
 					p.value = !0;
 					try {
 						let e = Object.fromEntries(Object.entries(O.value).map(([e, t]) => [e, { ...t }]));
-						await n.settings.save(e), Object.assign(l.value, e), m.value = "保存成功";
+						await t.settings.save(e), Object.assign(l.value, e), m.value = "保存成功";
 					} catch {
 						h.value = "保存失败";
 					} finally {
@@ -305,7 +306,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 			}
 		}
 		return (t, n) => (A(), x("section", q, [
-			S("header", de, [S("div", null, [S("h2", null, N(e.t("带单员等级")), 1), S("p", null, N(e.t(c.value ? "降级与资格规则共用；合约、预测分别配置名额和等级条件。" : "合约、预测分别配置名额和等级条件。")), 1)]), e.settings.save ? (A(), x("div", fe, [
+			S("header", de, [S("div", null, [S("h2", null, N(e.t("带单员等级")), 1), S("p", null, N(e.t(s.value ? "降级与资格规则共用；合约、预测分别配置名额和等级条件。" : "合约、预测分别配置名额和等级条件。")), 1)]), e.settings.save ? (A(), x("div", fe, [
 				S("small", pe, N(e.t(k.value ? "有未保存的修改" : "没有未保存的修改")), 1),
 				T(P(I), {
 					size: "sm",
@@ -328,11 +329,11 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 			h.value ? (A(), x("p", me, N(e.t(h.value)), 1)) : b("", !0),
 			m.value ? (A(), x("p", he, N(e.t(m.value)), 1)) : b("", !0),
 			S("div", ge, [
-				c.value ? (A(), x("section", J, [S("h3", null, N(e.t("降级与资格规则")), 1), S("div", _e, [(A(!0), x(_, null, M(e.settings.gradeCommonFields, (t) => (A(), x("label", { key: t.key }, [w(N(e.t(t.label)), 1), T(P(z), D({ size: "sm" }, { ref_for: !0 }, V(Y, t), { "onUpdate:modelValue": (e) => u.value[Y][t.key] = String(e ?? "") }), null, 16, ["onUpdate:modelValue"])]))), 128))])])) : b("", !0),
+				s.value ? (A(), x("section", J, [S("h3", null, N(e.t("降级与资格规则")), 1), S("div", _e, [(A(!0), x(_, null, M(e.settings.gradeCommonFields, (t) => (A(), x("label", { key: t.key }, [w(N(e.t(t.label)), 1), T(P(z), D({ size: "sm" }, { ref_for: !0 }, V(Y, t), { "onUpdate:modelValue": (e) => u.value[Y][t.key] = String(e ?? "") }), null, 16, ["onUpdate:modelValue"])]))), 128))])])) : b("", !0),
 				T(P(re), {
 					"aria-label": e.t("业务"),
 					"model-value": o.value,
-					options: a.map((t) => ({
+					options: r.map((t) => ({
 						value: t,
 						label: e.t(t + "配置")
 					})),
@@ -357,7 +358,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						fn: F(({ row: t }) => [L.value[e + t.i] ? (A(), y(P(z), D({
 							key: 0,
 							size: "sm"
-						}, V(d(o.value), L.value[e + t.i], !c.value || t.i === 0), { "onUpdate:modelValue": (n) => u.value[d(o.value)][e + t.i] = String(n ?? "") }), null, 16, ["onUpdate:modelValue"])) : b("", !0)])
+						}, V(d(o.value), L.value[e + t.i], !s.value || t.i === 0), { "onUpdate:modelValue": (n) => u.value[d(o.value)][e + t.i] = String(n ?? "") }), null, 16, ["onUpdate:modelValue"])) : b("", !0)])
 					}))]), 1032, ["columns", "data"]),
 					S("small", null, N(e.t("总名额＝本业务基础名额＋本业务等级额外名额。最低资金档名额为0。")), 1)
 				]),
@@ -375,7 +376,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						fn: F(({ row: t }) => [L.value[e + t.i] ? (A(), y(P(z), D({
 							key: 0,
 							size: "sm"
-						}, V(e === "rate" ? f(o.value) : d(o.value), L.value[e + t.i], !c.value && e !== "rate"), { "onUpdate:modelValue": (n) => u.value[e === "rate" ? f(o.value) : d(o.value)][e + t.i] = String(n ?? "") }), null, 16, ["onUpdate:modelValue"])) : b("", !0)])
+						}, V(e === "rate" ? f(o.value) : d(o.value), L.value[e + t.i], !s.value && e !== "rate"), { "onUpdate:modelValue": (n) => u.value[e === "rate" ? f(o.value) : d(o.value)][e + t.i] = String(n ?? "") }), null, 16, ["onUpdate:modelValue"])) : b("", !0)])
 					}))]), 1032, ["columns", "data"]),
 					S("small", null, N(e.t("交易额必须达标；权益与人数满足一项即可，两项都填0表示不要求。模拟数据不计入评定。")), 1)
 				])
@@ -436,8 +437,8 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		}
 	},
 	emits: ["navigate"],
-	setup(t, { emit: r }) {
-		let { locale: s } = e(), E = (e) => s.value === "en-US" ? h(e) : e, D = t, re = r, H = v(() => D.data.settings), ae = (e, t) => H.value.load(e, t), U = j(!1), W = v(() => l[D.page] ?? D.page), oe = v(() => D.authorized && o(D.host, W.value)), G = j("合约"), se = j("全部玩法"), ce = j(""), le = j("全部状态"), K = j(""), q = j(""), de = v(() => ["copy-display", "copy-products"].includes(W.value)), fe = v(() => W.value === "copy-frontend-settings"), pe = j({}), me = v(() => Object.keys(X.value).some((e) => X.value[e] !== pe.value[e])), he = j(!1), ge = j({}), J = j(1), _e = j(20), ve = v(() => [
+	setup(n, { emit: i }) {
+		let { locale: c } = e(), E = (e) => c.value === "en-US" ? m(e) : e, D = n, re = i, H = v(() => D.data.settings), ae = (e, t) => H.value.load(e, t), U = j(!1), W = v(() => u[D.page] ?? D.page), oe = v(() => D.authorized && s(D.host, W.value)), G = j("合约"), se = j("全部玩法"), ce = j(""), le = j("全部状态"), K = j(""), q = j(""), de = v(() => ["copy-display", "copy-products"].includes(W.value)), fe = v(() => W.value === "copy-frontend-settings"), pe = j({}), me = v(() => Object.keys(X.value).some((e) => X.value[e] !== pe.value[e])), he = j(!1), ge = j({}), J = j(1), _e = j(20), ve = v(() => [
 			{
 				key: "business",
 				type: "segmented",
@@ -453,7 +454,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				width: 128,
 				clearable: !1,
 				defaultValue: "全部玩法",
-				options: bt(["全部玩法", ...d])
+				options: bt(["全部玩法", ...f])
 			}] : [],
 			{
 				key: "keyword",
@@ -499,7 +500,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 			let e = H.value.save;
 			if (!oe.value || !e || U.value) return;
 			let t = { ...X.value };
-			if (q.value = i(Ze.value.filter((e) => !et(e)), t), q.value) return;
+			if (q.value = a(Ze.value.filter((e) => !et(e)), t), q.value) return;
 			let n = Qe.value;
 			U.value = !0;
 			try {
@@ -521,7 +522,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				priority: t.priority,
 				matched: n
 			};
-		}).filter((e) => (e.name.includes(ce.value.trim()) || E(e.name).toLowerCase().includes(ce.value.trim().toLowerCase())) && (le.value === "全部状态" || e.on === le.value)).sort((e, t) => e.priority - +t.priority)), at = v(() => (G.value === "合约" ? ["合约"] : se.value === "全部玩法" ? d : [se.value]).flatMap((e) => (H.value.symbolsFor?.(e) ?? H.value.symbols).map((t) => {
+		}).filter((e) => (e.name.includes(ce.value.trim()) || E(e.name).toLowerCase().includes(ce.value.trim().toLowerCase())) && (le.value === "全部状态" || e.on === le.value)).sort((e, t) => e.priority - +t.priority)), at = v(() => (G.value === "合约" ? ["合约"] : se.value === "全部玩法" ? f : [se.value]).flatMap((e) => (H.value.symbolsFor?.(e) ?? H.value.symbols).map((t) => {
 			let n = H.value.coinValues(e, t);
 			return {
 				id: e + t,
@@ -529,7 +530,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				symbol: t,
 				...n,
 				on: n.on,
-				periodText: u(e) ? Object.keys(n).filter((e) => e.startsWith("period") && n[e] === "开启").map((e) => e.slice(6)).join(" / ") : e === "合约" ? "永续合约" : "原玩法时间窗"
+				periodText: d(e) ? Object.keys(n).filter((e) => e.startsWith("period") && n[e] === "开启").map((e) => e.slice(6)).join(" / ") : e === "合约" ? "永续合约" : "原玩法时间窗"
 			};
 		})).filter((e) => e.symbol.toUpperCase().includes(ce.value.trim().toUpperCase()) && (le.value === "全部状态" || e.on === le.value))), ot = v(() => nt([
 			["symbol", "币种"],
@@ -572,7 +573,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		}))), ct = j({
 			key: "",
 			order: null
-		}), lt = v(() => new Intl.Collator(s.value, { numeric: !0 })), ut = v(() => {
+		}), lt = v(() => new Intl.Collator(c.value, { numeric: !0 })), ut = v(() => {
 			if (W.value !== "copy-products") return it.value;
 			let e = at.value, { key: t, order: n } = ct.value;
 			return n ? [...e].sort((e, r) => lt.value.compare(String(e[t] ?? ""), String(r[t] ?? "")) * (n === "asc" ? 1 : -1)) : e;
@@ -584,11 +585,11 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		async function pt(e, t, n) {
 			let r = H.value.save;
 			if (!r || U.value || H.value.coinFields(e, t).find((e) => e.key === "on")?.locked) return;
-			let i = m(D.host, e, t), a = {
+			let i = h(D.host, e, t), a = {
 				...H.value.coinValues(e, t),
 				on: n
 			};
-			if (q.value = f(a, e, ht(e, t)), !q.value) {
+			if (q.value = p(a, e, ht(e, t)), !q.value) {
 				U.value = !0;
 				try {
 					await r({ [i]: {
@@ -607,14 +608,14 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 			!oe.value || !H.value.save && e.kind !== "matched" || (Q.value = t ? { ...t } : ae(e.scope, e.fields), $.value = "", Z.value = e, K.value = "");
 		}
 		function ht(e, t) {
-			return u(e) ? H.value.coinFields(e, t).filter((e) => e.key.startsWith("period")) : [];
+			return d(e) ? H.value.coinFields(e, t).filter((e) => e.key.startsWith("period")) : [];
 		}
 		function gt(e, t) {
 			let n = e === "合约" ? "只设置该合约的新增限制" : e === "预测网格" ? "沿用原格子的价格区间和时间窗" : "只设置当前游戏、当前币种的新增限制";
 			mt({
 				kind: "coin",
 				title: t.replace("/", "") + " · " + e + "带单规则",
-				scope: m(D.host, e, t),
+				scope: h(D.host, e, t),
 				fields: g(e, H.value.coinFields(e, t)),
 				periodFields: ht(e, t),
 				product: e,
@@ -625,8 +626,8 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		async function _t() {
 			let e = H.value.save, t = Z.value;
 			if (!t || !e || U.value || !oe.value || t.kind === "matched") return;
-			let n = { ...Q.value }, r = [...t.fields, ...t.periodFields ?? []], a = t.kind === "coin" && t.product === "合约" && !n.symbolCap?.trim();
-			if ($.value = i(r.filter((e) => !(a && e.key === "symbolCap")), n), $.value || (t.kind === "coin" && ($.value = f(n, t.product, t.periodFields)), $.value)) return;
+			let n = { ...Q.value }, r = [...t.fields, ...t.periodFields ?? []], i = t.kind === "coin" && t.product === "合约" && !n.symbolCap?.trim();
+			if ($.value = a(r.filter((e) => !(i && e.key === "symbolCap")), n), $.value || (t.kind === "coin" && ($.value = p(n, t.product, t.periodFields)), $.value)) return;
 			let o = { [t.scope]: {
 				...ae(t.scope, []),
 				...Object.fromEntries(r.map((e) => [e.key, e.locked ? e.initial : n[e.key] ?? ""]))
@@ -681,28 +682,28 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 		function xt(e) {
 			return e?.trim() ? Number(e) : null;
 		}
-		return (e, r) => oe.value ? fe.value ? (A(), y(ue, {
+		return (e, i) => oe.value ? fe.value ? (A(), y(ue, {
 			key: 1,
 			settings: H.value,
 			t: E
 		}, null, 8, ["settings"])) : W.value === "copy-grade-settings" ? (A(), y(xe, {
 			key: 2,
 			settings: H.value,
-			host: t.host,
+			host: n.host,
 			t: E
 		}, null, 8, ["settings", "host"])) : (A(), x("section", {
 			key: 3,
 			class: O(["mm-copy-settings", {
 				"copy-config-form": !de.value,
-				"copy-config-platform": t.host === "platform"
+				"copy-config-platform": n.host === "platform"
 			}])
 		}, [
-			de.value ? b("", !0) : (A(), x("header", Ce, [S("div", null, [S("h2", null, N(E(P(c)[W.value])), 1), W.value === "copy-application-settings" ? (A(), x("p", we, N(E("申请与审核、重新申请共用；合约和预测分别设置申请条件。")), 1)) : W.value === "copy-rules" ? (A(), x("p", Te, N(E("管理总开关、真实跟单名额及模拟项目；修改后统一保存。")), 1)) : b("", !0)]), H.value.save ? (A(), x("div", Ee, [
+			de.value ? b("", !0) : (A(), x("header", Ce, [S("div", null, [S("h2", null, N(E(P(l)[W.value])), 1), W.value === "copy-application-settings" ? (A(), x("p", we, N(E("申请与审核、重新申请共用；合约和预测分别设置申请条件。")), 1)) : W.value === "copy-rules" ? (A(), x("p", Te, N(E("管理总开关、真实跟单名额及模拟项目；修改后统一保存。")), 1)) : b("", !0)]), H.value.save ? (A(), x("div", Ee, [
 				S("small", De, N(E(me.value ? "有未保存的修改" : "没有未保存的修改")), 1),
 				T(P(I), {
 					size: "sm",
 					disabled: U.value,
-					onClick: r[0] ||= (e) => {
+					onClick: i[0] ||= (e) => {
 						$e(), K.value = "";
 					}
 				}, {
@@ -726,7 +727,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				class: "copy-full-list",
 				"fill-height": "",
 				key: W.value,
-				"aria-label": E(P(c)[W.value]),
+				"aria-label": E(P(l)[W.value]),
 				columns: W.value === "copy-products" ? ot.value : st.value,
 				data: ft.value,
 				sort: ct.value,
@@ -740,13 +741,13 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				onReset: ye,
 				"columns-configurable": !1,
 				"filter-drawer": !1,
-				refreshable: !!t.data.refreshPage,
-				onRefresh: r[2] ||= (e) => t.data.refreshPage?.(W.value),
+				refreshable: !!n.data.refreshPage,
+				onRefresh: i[2] ||= (e) => n.data.refreshPage?.(W.value),
 				"auto-refreshable": !1,
 				"current-page": J.value,
-				"onUpdate:currentPage": r[3] ||= (e) => J.value = e,
+				"onUpdate:currentPage": i[3] ||= (e) => J.value = e,
 				"page-size": _e.value,
-				"onUpdate:pageSize": r[4] ||= (e) => _e.value = e,
+				"onUpdate:pageSize": i[4] ||= (e) => _e.value = e,
 				"empty-text": E(W.value === "copy-products" ? "没有符合筛选条件的币种" : "没有符合筛选条件的标签")
 			}, C({
 				"cell-symbol": F(({ row: e }) => [S("div", Le, [
@@ -759,14 +760,14 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 					String(e.symbol).includes("/") ? (A(), x("small", ze, "/" + N(String(e.symbol).split("/")[1]), 1)) : b("", !0)
 				])]),
 				"cell-maxLeverage": F(({ value: e }) => [w(N(e ? e + "x" : "—"), 1)]),
-				"cell-maxOrder": F(({ value: e }) => [w(N(Number(e).toLocaleString(P(s))), 1)]),
-				"cell-symbolCap": F(({ value: e }) => [w(N(e ? Number(e).toLocaleString(P(s)) : E("未额外限制")), 1)]),
+				"cell-maxOrder": F(({ value: e }) => [w(N(Number(e).toLocaleString(P(c))), 1)]),
+				"cell-symbolCap": F(({ value: e }) => [w(N(e ? Number(e).toLocaleString(P(c)) : E("未额外限制")), 1)]),
 				"cell-name": F(({ value: e }) => [T(P(V), { type: "info" }, {
 					default: F(() => [w(N(E(String(e))), 1)]),
 					_: 2
 				}, 1024)]),
 				"cell-updatedAt": F(({ value: e }) => [w(N(e || "—"), 1)]),
-				"cell-on": F(({ row: e }) => [W.value === "copy-products" ? (A(), y(p, {
+				"cell-on": F(({ row: e }) => [W.value === "copy-products" ? (A(), y(t, {
 					key: 0,
 					t: E,
 					value: e.on,
@@ -790,7 +791,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 					size: "sm",
 					onClick: (t) => vt(e.index, !0)
 				}, {
-					default: F(() => [w(N(e.matched.length) + N(P(s) === "en-US" ? "" : " 人"), 1)]),
+					default: F(() => [w(N(e.matched.length) + N(P(c) === "en-US" ? "" : " 人"), 1)]),
 					_: 2
 				}, 1032, ["onClick"])]),
 				"cell-action": F(({ row: e }) => [T(P(I), {
@@ -825,7 +826,7 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				name: "toolbar-actions",
 				fn: F(() => [T(P(I), {
 					size: "sm",
-					onClick: r[1] ||= (e) => he.value = !0
+					onClick: i[1] ||= (e) => he.value = !0
 				}, {
 					default: F(() => [w(N(E("说明")), 1)]),
 					_: 1
@@ -886,33 +887,33 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						"onUpdate:modelValue"
 					]),
 					S("span", null, N(E(t.key.endsWith("days") ? "天" : "笔")), 1)
-				]))), 128)), (A(!0), x(_, null, M(Y(e), (t) => (A(), x("div", {
-					key: t.key,
+				]))), 128)), (A(!0), x(_, null, M(Y(e), (n) => (A(), x("div", {
+					key: n.key,
 					class: O(["copy-config-field", {
-						"switch-line": t.kind === "switch",
-						"single-number": t.key === "reapply"
+						"switch-line": n.kind === "switch",
+						"single-number": n.key === "reapply"
 					}])
 				}, [
-					S("div", null, [S("strong", null, N(E(t.label)), 1), t.hint && t.kind === "switch" ? (A(), x("small", Ne, N(E(t.hint)), 1)) : b("", !0)]),
-					t.kind === "switch" ? (A(), y(p, {
+					S("div", null, [S("strong", null, N(E(n.label)), 1), n.hint && n.kind === "switch" ? (A(), x("small", Ne, N(E(n.hint)), 1)) : b("", !0)]),
+					n.kind === "switch" ? (A(), y(t, {
 						key: 0,
-						label: E(t.label),
+						label: E(n.label),
 						t: E,
-						value: X.value[t.key],
-						disabled: U.value || et(t),
-						onChange: (e) => X.value[t.key] = e
+						value: X.value[n.key],
+						disabled: U.value || et(n),
+						onChange: (e) => X.value[n.key] = e
 					}, null, 8, [
 						"label",
 						"value",
 						"disabled",
 						"onChange"
-					])) : t.kind === "choice" ? (A(), y(P(ie), {
+					])) : n.kind === "choice" ? (A(), y(P(ie), {
 						key: 1,
-						"model-value": X.value[t.key],
-						options: bt(t.options),
-						disabled: U.value || et(t),
-						"aria-label": E(e.title) + " " + E(t.label),
-						"onUpdate:modelValue": (e) => X.value[t.key] = String(e)
+						"model-value": X.value[n.key],
+						options: bt(n.options),
+						disabled: U.value || et(n),
+						"aria-label": E(e.title) + " " + E(n.label),
+						"onUpdate:modelValue": (e) => X.value[n.key] = String(e)
 					}, null, 8, [
 						"model-value",
 						"options",
@@ -923,13 +924,13 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						key: 2,
 						size: "sm",
 						controls: !1,
-						"model-value": xt(X.value[t.key]),
-						disabled: U.value || et(t),
-						min: t.min,
-						max: t.max,
-						step: t.step,
-						"aria-label": E(e.title) + " " + E(t.label),
-						"onUpdate:modelValue": (e) => X.value[t.key] = String(e ?? "")
+						"model-value": xt(X.value[n.key]),
+						disabled: U.value || et(n),
+						min: n.min,
+						max: n.max,
+						step: n.step,
+						"aria-label": E(e.title) + " " + E(n.label),
+						"onUpdate:modelValue": (e) => X.value[n.key] = String(e ?? "")
 					}, null, 8, [
 						"model-value",
 						"disabled",
@@ -939,18 +940,18 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 						"aria-label",
 						"onUpdate:modelValue"
 					])),
-					t.hint && t.kind !== "switch" ? (A(), x("small", Pe, N(E(t.hint)), 1)) : b("", !0)
+					n.hint && n.kind !== "switch" ? (A(), x("small", Pe, N(E(n.hint)), 1)) : b("", !0)
 				], 2))), 128))]),
 				be(e).length ? (A(), x("small", Fe, N(E("勾选后检查该条件，未勾选不检查。")), 1)) : b("", !0)
-			]))), 128)), W.value === "copy-rules" ? (A(), x("section", Ie, [S("h3", null, N(E("固定规则说明")), 1), (A(!0), x(_, null, M(P(a), ([e, t]) => (A(), x("details", { key: e }, [S("summary", null, N(E(e)), 1), S("p", null, N(E(t)), 1)]))), 128))])) : b("", !0)])),
+			]))), 128)), W.value === "copy-rules" ? (A(), x("section", Ie, [S("h3", null, N(E("固定规则说明")), 1), (A(!0), x(_, null, M(P(o), ([e, t]) => (A(), x("details", { key: e }, [S("summary", null, N(E(e)), 1), S("p", null, N(E(t)), 1)]))), 128))])) : b("", !0)])),
 			W.value === "copy-display" ? (A(), y(P(R), {
 				key: 5,
 				modelValue: he.value,
-				"onUpdate:modelValue": r[5] ||= (e) => he.value = e,
+				"onUpdate:modelValue": i[5] ||= (e) => he.value = e,
 				title: E("标签判定说明"),
 				width: 620
 			}, {
-				default: F(() => [S("dl", Be, [(A(!0), x(_, null, M(P(n), ([e, t]) => (A(), x(_, { key: e }, [S("dt", null, N(E(e)), 1), S("dd", null, N(E(t)), 1)], 64))), 128))])]),
+				default: F(() => [S("dl", Be, [(A(!0), x(_, null, M(P(r), ([e, t]) => (A(), x(_, { key: e }, [S("dt", null, N(E(e)), 1), S("dd", null, N(E(t)), 1)], 64))), 128))])]),
 				_: 1
 			}, 8, ["modelValue", "title"])) : b("", !0),
 			T(P(R), {
@@ -960,14 +961,14 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 				"model-value": !!Z.value,
 				title: Z.value && E(Z.value.title),
 				width: 620,
-				"onUpdate:modelValue": r[8] ||= (e) => !e && (Z.value = void 0)
+				"onUpdate:modelValue": i[8] ||= (e) => !e && (Z.value = void 0)
 			}, {
 				footer: F(() => [
 					Z.value?.kind === "coin" ? (A(), x("small", Je, N(E(Z.value.product === "合约" ? "仅影响新增交易，已有仓位继续处理。" : "超限跳过本笔，不缩小金额；已有订单继续开奖。")), 1)) : b("", !0),
 					Z.value?.kind === "tag" ? (A(), x("small", Ye, N(E("仅调整当前业务标签的排序和开关，判定条件固定")), 1)) : b("", !0),
 					T(P(I), {
 						disabled: U.value,
-						onClick: r[7] ||= (e) => Z.value = void 0
+						onClick: i[7] ||= (e) => Z.value = void 0
 					}, {
 						default: F(() => [w(N(Z.value?.kind === "matched" ? E("关闭") : E("取消")), 1)]),
 						_: 1
@@ -1025,13 +1026,13 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 							options: bt(["开启", "关闭"]),
 							disabled: U.value || e.locked,
 							"aria-label": E(e.label),
-							"onUpdate:modelValue": r[6] ||= (e) => Q.value.on = String(e)
+							"onUpdate:modelValue": i[6] ||= (e) => Q.value.on = String(e)
 						}, null, 8, [
 							"model-value",
 							"options",
 							"disabled",
 							"aria-label"
-						])) : e.kind === "switch" ? (A(), y(p, {
+						])) : e.kind === "switch" ? (A(), y(t, {
 							key: 1,
 							value: Q.value[e.key],
 							t: E,
@@ -1097,4 +1098,4 @@ var H = { class: "copy-player-config copy-config-form" }, ae = { class: "copy-co
 //#endregion
 export { Xe as default };
 
-//# sourceMappingURL=SettingsPreview-C8ikA6jT.js.map
+//# sourceMappingURL=SettingsPreview-Duq_q92F.js.map

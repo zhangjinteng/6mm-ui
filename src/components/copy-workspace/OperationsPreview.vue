@@ -2,7 +2,7 @@
 import { computed, onDeactivated, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { addDays, todayDateValue } from '../../shared/date'
-import { MmButton, MmDrawer, MmIcon, MmProTable, MmTag, MmTooltip } from '@work-gpt/6mm-ui'
+import { MmTable, MmButton, MmDrawer, MmIcon, MmProTable, MmTag, MmTooltip } from '@work-gpt/6mm-ui'
 import { columnWidth, downloadTable, tableColumns } from './finance-view'
 import type { QueryBarField, QueryBarSegmentedField, QueryBarValue } from '../query-bar'
 import type { TableSortState } from '../table'
@@ -241,7 +241,10 @@ function statusType(value:string){return /不足|异常/.test(value)?'danger':/�
 </script>
 
 <template>
- <section class="ops">
+ <MmTable v-if="isLedger && !data?.orders" :aria-label="title" :data="[]"
+    :columns="columns.filter(c => host !== 'merchant' || !['action','actions'].includes(c.key)).map(c => ({ ...c, sortable: false }))"
+    :empty-text="locale === 'en-US' ? 'Not connected to the copy trading service' : '此功能尚未接入跟单服务'" />
+  <section v-else class="ops">
 
   <MmProTable keep-empty-header :key="key" class="copy-full-list" :page-sizes="[20,50,100]" :columns-configurable="false" fill-height :aria-label="title" :columns="columns" :data="visible" :total="filtered.length" row-key="id"
    v-model:current-page="pageNumber" v-model:page-size="size" :filters="draft" @update:filters="updateDraft" v-model:sort="sort"

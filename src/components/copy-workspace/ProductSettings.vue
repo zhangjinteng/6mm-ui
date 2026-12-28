@@ -2,7 +2,7 @@
 import { computed, ref, watch, onMounted, onActivated, onDeactivated } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { settingEnglish } from './settings-locale'
-import { MmButton, MmCheckbox, MmDialog, MmIcon, MmInput, MmProTable, MmSelect } from '@work-gpt/6mm-ui'
+import { MmButton, MmCheckbox, MmDialog, MmIcon, MmInput, MmLoading, MmAlert, MmProTable, MmSelect } from '@work-gpt/6mm-ui'
 import type { QueryBarField, QueryBarValue } from '../query-bar'
 import SettingSwitch from './SettingSwitch.vue'
 import type { TableRow, TableSortState } from '../table'
@@ -70,10 +70,10 @@ const listFields = computed<QueryBarField[]>(() => [
           key: 'game',
           type: 'select' as const,
           label: t('预测玩法'),
-          width: 128,
+          width: 150,
           clearable: false,
           defaultValue: '全部玩法',
-          options: options(['全部玩法', ...games]),
+          options: [{ value: '全部玩法', label: locale.value === 'en-US' ? 'All prediction games' : '全部预测玩法' }, ...options(games)],
         },
       ]
     : []),
@@ -109,8 +109,8 @@ const coinCols = computed(() =>
     ...(business.value === '预测' ? [['product', '预测玩法']] : []),
     ['periodText', '开放周期'],
     ...(business.value === '合约' ? [['maxLeverage', '最高跟单杠杆']] : []),
-    ['maxOrder', business.value === '合约' ? '单笔保证金上限（U）' : '单笔下注上限（U）'],
-    ['symbolCap', business.value === '合约' ? '单合约保证金上限（U）' : '单币种未开奖上限（U）'],
+    ['maxOrder', business.value === '合约' ? '单笔保证金上限(U)' : '单笔下注上限(U)'],
+    ['symbolCap', business.value === '合约' ? '单合约保证金上限(U)' : '单币种未开奖上限(U)'],
     ['updatedAt', '更新时间'],
     ['on', '跟单状态'],
     ['action', '操作'],
@@ -183,7 +183,10 @@ onActivated(() => {
 })
 
 function duration(play: string, seconds: number) {
-  return String(play === 'UP_DOWN' ? seconds - 30 : seconds) + '秒'
+  const display = play === 'UP_DOWN' ? seconds - 30 : seconds
+  const minutes = display > 0 && display % 60 === 0
+  if (locale.value === 'en-US') return minutes ? display / 60 + ' min' : display + ' s'
+  return minutes ? display / 60 + '分钟' : display + '秒'
 }
 function amount(value: unknown) {
   if (!value) return '—'
@@ -313,9 +316,9 @@ function toggle(row: Product) {
 <template>
   <section class="mm-copy-settings copy-products" :class="{ 'copy-config-platform': host === 'platform' }">
     <template v-if="!doc">
-      <span v-if="loading">{{ t('正在读取币种目录') }}</span>
+      <MmLoading v-if="loading" :text="t('正在读取币种目录')" />
       <template v-else>
-        <span role="alert">{{ t(error) }}</span>
+        <MmAlert type="error" :closable="false" :title="t(error)" />
         <MmButton @click="reload()">{{ t('重试') }}</MmButton>
       </template>
     </template>
@@ -326,6 +329,7 @@ function toggle(row: Product) {
       fill-height
       :key="page"
       :aria-label="t('币种配置')"
+      :loading="loading"
       :columns="coinCols"
       :data="visibleRows"
       :sort="sorting"
@@ -347,13 +351,13 @@ function toggle(row: Product) {
       :empty-text="t(doc.products.length ? '没有符合筛选条件的币种' : '暂无可用币种')"
     >
       <template #toolbar-actions>
-        <span v-if="loading">{{ t('正在读取币种目录') }}</span>
         <span v-if="doc.errors.length" role="alert">{{ doc.errors.map((k) => names[k]).join('、') }} {{ t('目录不可用') }}</span>
         <span v-if="notice" role="status">{{ t(notice) }}</span>
         <span v-if="error && !editor" role="alert">{{ t(error) }}</span>
       </template>
       <template #cell-symbol="{ row }"
-        ><div class="copy-pair">
+        ><strong v-if="host === 'merchant'">{{ row.row.symbol }}</strong>
+        <div v-else class="copy-pair">
           <img v-if="symbolIcon?.(row.row.symbol)" :src="symbolIcon(row.row.symbol)" alt="" /><span
             v-else
             class="asset-mark"
@@ -463,6 +467,7 @@ function toggle(row: Product) {
 <style src="./settings-layout.css"></style>
 <style scoped>
 .copy-products {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;

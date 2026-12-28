@@ -1,19 +1,23 @@
 import { i as e, u as t } from "./Loading-D9ewRv2b.js";
-import { t as n } from "./management-Np0g7pLX.js";
-import { a as r, i, o as a, s as o, t as ee } from "./settings-layout.css_vue_type_style_index_0_src_true_lang--mfkbcIP.js";
+import { t as n } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-3RYHhVun.js";
+import { t as r } from "./management-3rF_NjUk.js";
+import { a as i, i as a, o, t as ee } from "./settings-catalog-BZtDiCEJ.js";
 import { Fragment as s, computed as c, createBlock as l, createCommentVNode as u, createElementBlock as d, createElementVNode as f, createTextVNode as p, createVNode as m, defineComponent as h, normalizeClass as te, onActivated as ne, onDeactivated as re, onMounted as ie, openBlock as g, ref as _, renderList as v, toDisplayString as y, unref as b, watch as ae, withCtx as x } from "vue";
-import { MmButton as S, MmCheckbox as oe, MmDialog as se, MmIcon as ce, MmInput as le, MmProTable as ue, MmSelect as de } from "@work-gpt/6mm-ui";
+import { MmAlert as oe, MmButton as S, MmCheckbox as se, MmDialog as ce, MmIcon as le, MmInput as ue, MmLoading as de, MmProTable as fe, MmSelect as pe } from "@work-gpt/6mm-ui";
 //#region src/components/copy-workspace/ProductSettings.vue?vue&type=script&setup=true&lang.ts
-var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
-	key: 1,
+var me = {
+	key: 0,
 	role: "alert"
+}, he = {
+	key: 1,
+	role: "status"
 }, ge = {
 	key: 2,
-	role: "status"
-}, _e = {
-	key: 3,
 	role: "alert"
-}, ve = { class: "copy-pair" }, ye = ["src"], be = {
+}, _e = { key: 0 }, ve = {
+	key: 1,
+	class: "copy-pair"
+}, ye = ["src"], be = {
 	key: 1,
 	class: "asset-mark",
 	"aria-hidden": "true"
@@ -37,9 +41,9 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 	setup(e) {
 		let h = e, w = {
 			CONTRACT: "合约",
-			UP_DOWN: i[0],
-			HIGH_LOW: i[1],
-			GRID: i[2]
+			UP_DOWN: a[0],
+			HIGH_LOW: a[1],
+			GRID: a[2]
 		}, { locale: T } = t(), E = (e) => T.value === "en-US" ? o(e) : e, D = _("合约"), O = _("全部玩法"), k = _(""), A = _("全部状态"), j = _(""), M = _(""), N = _({}), P = _(1), F = _(20), De = c(() => [
 			{
 				key: "business",
@@ -53,10 +57,13 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 				key: "game",
 				type: "select",
 				label: E("预测玩法"),
-				width: 128,
+				width: 150,
 				clearable: !1,
 				defaultValue: "全部玩法",
-				options: L(["全部玩法", ...i])
+				options: [{
+					value: "全部玩法",
+					label: T.value === "en-US" ? "All prediction games" : "全部预测玩法"
+				}, ...L(a)]
 			}] : [],
 			{
 				key: "keyword",
@@ -94,8 +101,8 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			...D.value === "预测" ? [["product", "预测玩法"]] : [],
 			["periodText", "开放周期"],
 			...D.value === "合约" ? [["maxLeverage", "最高跟单杠杆"]] : [],
-			["maxOrder", D.value === "合约" ? "单笔保证金上限（U）" : "单笔下注上限（U）"],
-			["symbolCap", D.value === "合约" ? "单合约保证金上限（U）" : "单币种未开奖上限（U）"],
+			["maxOrder", D.value === "合约" ? "单笔保证金上限(U)" : "单笔下注上限(U)"],
+			["symbolCap", D.value === "合约" ? "单合约保证金上限(U)" : "单币种未开奖上限(U)"],
 			["updatedAt", "更新时间"],
 			["on", "跟单状态"],
 			["action", "操作"]
@@ -117,7 +124,7 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 		}))), R = _({
 			key: "",
 			order: null
-		}), Ae = c(() => new Intl.Collator(T.value, { numeric: !0 })), { busy: z, submit: je } = n(), B = _(), V = _(!1), H = _(), U = _({}), W = _([]), G = 0, K = !1, q = c(() => V.value || z.value);
+		}), Ae = c(() => new Intl.Collator(T.value, { numeric: !0 })), { busy: z, submit: je } = r(), B = _(), V = _(!1), H = _(), U = _({}), W = _([]), G = 0, K = !1, q = c(() => V.value || z.value);
 		function J(e) {
 			return !!h.save && !!B.value?.canWrite && e.writable;
 		}
@@ -146,7 +153,8 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			K && (K = !1, Y());
 		});
 		function X(e, t) {
-			return String(e === "UP_DOWN" ? t - 30 : t) + "秒";
+			let n = e === "UP_DOWN" ? t - 30 : t, r = n > 0 && n % 60 == 0;
+			return T.value === "en-US" ? r ? n / 60 + " min" : n + " s" : r ? n / 60 + "分钟" : n + "秒";
 		}
 		function Me(e) {
 			if (!e) return "—";
@@ -159,23 +167,23 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 		}
 		let Q = c(() => {
 			let e = k.value.trim().toUpperCase(), t = (B.value?.products ?? []).map((e) => {
-				let t = w[e.play], n = e.values, i = r(t) ? n.periods.map((t) => X(e.play, t)).join(" / ") || "—" : t === "合约" ? "永续合约" : "原玩法时间窗";
+				let t = w[e.play], n = e.values, r = i(t) ? n.periods.map((t) => X(e.play, t)).join(" / ") || "—" : t === "合约" ? "永续合约" : "原玩法时间窗";
 				return {
 					id: e.section,
 					row: e,
 					product: t,
 					symbol: e.pair,
-					periodText: i,
+					periodText: r,
 					maxLeverage: n.maxLeverage,
 					maxOrder: n.singleLimit,
 					symbolCap: n.openLimit,
 					updatedAt: e.updatedAt,
 					on: n.enabled ? "开启" : "关闭"
 				};
-			}).filter((t) => (D.value === "合约" ? t.product === "合约" : t.product !== "合约" && (O.value === "全部玩法" || O.value === t.product)) && (t.symbol.toUpperCase().includes(e) || t.row.symbol.includes(e)) && (A.value === "全部状态" || t.on === A.value)), { key: n, order: i } = R.value;
-			if (!i) return t;
+			}).filter((t) => (D.value === "合约" ? t.product === "合约" : t.product !== "合约" && (O.value === "全部玩法" || O.value === t.product)) && (t.symbol.toUpperCase().includes(e) || t.row.symbol.includes(e)) && (A.value === "全部状态" || t.on === A.value)), { key: n, order: r } = R.value;
+			if (!r) return t;
 			let a = (e) => ["maxOrder", "symbolCap"].includes(n) ? Z(e) : String(e ?? "");
-			return t.sort((e, t) => Ae.value.compare(a(e[n]), a(t[n])) * (i === "asc" ? 1 : -1));
+			return t.sort((e, t) => Ae.value.compare(a(e[n]), a(t[n])) * (r === "asc" ? 1 : -1));
 		});
 		ae([Q, F], () => {
 			P.value = Math.min(P.value, Math.max(1, Math.ceil(Q.value.length / F.value)));
@@ -208,14 +216,14 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			if (!J(e) || !h.save || q.value || !B.value?.target) return;
 			j.value = M.value = "";
 			let { target: n } = B.value;
-			if (t.enabled && (e.caps.enabled ? r(w[e.play]) && !t.periods.length ? M.value = "请至少开放一个原玩法周期" : !t.singleLimit || (e.play === "CONTRACT" ? !t.maxLeverage : !t.openLimit) ? M.value = "请先补全币种配置" : e.play !== "CONTRACT" && Z(t.openLimit) < Z(t.singleLimit) && (M.value = "未开奖金额上限不能低于单笔下注上限") : M.value = "上级或本级未开放", M.value)) return;
-			let i = G, a = await je(h.save, C, {
+			if (t.enabled && (e.caps.enabled ? i(w[e.play]) && !t.periods.length ? M.value = "请至少开放一个原玩法周期" : !t.singleLimit || (e.play === "CONTRACT" ? !t.maxLeverage : !t.openLimit) ? M.value = "请先补全币种配置" : e.play !== "CONTRACT" && Z(t.openLimit) < Z(t.singleLimit) && (M.value = "未开奖金额上限不能低于单笔下注上限") : M.value = "上级或本级未开放", M.value)) return;
+			let r = G, a = await je(h.save, C, {
 				target: n,
 				section: e.section,
 				version: e.version,
 				changes: t
 			});
-			if (i === G) {
+			if (r === G) {
 				if (!a) {
 					M.value = "保存失败，请检查权限、版本和限制后刷新";
 					return;
@@ -249,12 +257,13 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 				enabled: !e.values.enabled
 			});
 		}
-		return (t, n) => (g(), d("section", { class: te(["mm-copy-settings copy-products", { "copy-config-platform": e.host === "platform" }]) }, [B.value ? (g(), l(b(ue), {
+		return (t, r) => (g(), d("section", { class: te(["mm-copy-settings copy-products", { "copy-config-platform": e.host === "platform" }]) }, [B.value ? (g(), l(b(fe), {
 			"keep-empty-header": "",
 			class: "copy-full-list",
 			"fill-height": "",
 			key: C,
 			"aria-label": E("币种配置"),
+			loading: V.value,
 			columns: ke.value,
 			data: Pe.value,
 			sort: R.value,
@@ -269,21 +278,20 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			"columns-configurable": !1,
 			"filter-drawer": !1,
 			refreshable: !0,
-			onRefresh: n[1] ||= (e) => !q.value && Y(B.value.target),
+			onRefresh: r[1] ||= (e) => !q.value && Y(B.value.target),
 			"auto-refreshable": !1,
 			"current-page": P.value,
-			"onUpdate:currentPage": n[2] ||= (e) => P.value = e,
+			"onUpdate:currentPage": r[2] ||= (e) => P.value = e,
 			"page-size": F.value,
-			"onUpdate:pageSize": n[3] ||= (e) => F.value = e,
+			"onUpdate:pageSize": r[3] ||= (e) => F.value = e,
 			"empty-text": E(B.value.products.length ? "没有符合筛选条件的币种" : "暂无可用币种")
 		}, {
 			"toolbar-actions": x(() => [
-				V.value ? (g(), d("span", me, y(E("正在读取币种目录")), 1)) : u("", !0),
-				B.value.errors.length ? (g(), d("span", he, y(B.value.errors.map((e) => w[e]).join("、")) + " " + y(E("目录不可用")), 1)) : u("", !0),
-				j.value ? (g(), d("span", ge, y(E(j.value)), 1)) : u("", !0),
-				M.value && !H.value ? (g(), d("span", _e, y(E(M.value)), 1)) : u("", !0)
+				B.value.errors.length ? (g(), d("span", me, y(B.value.errors.map((e) => w[e]).join("、")) + " " + y(E("目录不可用")), 1)) : u("", !0),
+				j.value ? (g(), d("span", he, y(E(j.value)), 1)) : u("", !0),
+				M.value && !H.value ? (g(), d("span", ge, y(E(M.value)), 1)) : u("", !0)
 			]),
-			"cell-symbol": x(({ row: t }) => [f("div", ve, [
+			"cell-symbol": x(({ row: t }) => [e.host === "merchant" ? (g(), d("strong", _e, y(t.row.symbol), 1)) : (g(), d("div", ve, [
 				e.symbolIcon?.(t.row.symbol) ? (g(), d("img", {
 					key: 0,
 					src: e.symbolIcon(t.row.symbol),
@@ -291,13 +299,13 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 				}, null, 8, ye)) : (g(), d("span", be, y(t.symbol[0]), 1)),
 				f("strong", null, y(t.symbol.split("/")[0]), 1),
 				f("small", null, "/" + y(t.symbol.split("/")[1]), 1)
-			])]),
+			]))]),
 			"cell-periodText": x(({ value: e }) => [p(y(E(String(e))), 1)]),
 			"cell-maxLeverage": x(({ value: e }) => [p(y(e ? e + "x" : "—"), 1)]),
 			"cell-maxOrder": x(({ value: e }) => [p(y(Me(e)), 1)]),
 			"cell-symbolCap": x(({ row: e, value: t }) => [p(y(t ? Me(t) : e.product === "合约" ? E("未额外限制") : "—"), 1)]),
 			"cell-updatedAt": x(({ value: e }) => [p(y(e ? new Date(String(e)).toLocaleString(b(T), { hour12: !1 }) : "—"), 1)]),
-			"cell-on": x(({ row: e }) => [m(a, {
+			"cell-on": x(({ row: e }) => [m(n, {
 				t: E,
 				value: e.on,
 				label: e.symbol + " " + e.product + " " + E("跟单状态"),
@@ -317,7 +325,7 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 				disabled: q.value || !J(e.row),
 				onClick: (t) => Ie(e.row)
 			}, {
-				icon: x(() => [m(b(ce), {
+				icon: x(() => [m(b(le), {
 					name: "square-pen",
 					size: 15
 				})]),
@@ -331,6 +339,7 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			_: 1
 		}, 8, [
 			"aria-label",
+			"loading",
 			"columns",
 			"data",
 			"sort",
@@ -340,23 +349,30 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			"current-page",
 			"page-size",
 			"empty-text"
-		])) : (g(), d(s, { key: 0 }, [V.value ? (g(), d("span", fe, y(E("正在读取币种目录")), 1)) : (g(), d(s, { key: 1 }, [f("span", pe, y(E(M.value)), 1), m(b(S), { onClick: n[0] ||= (e) => Y() }, {
+		])) : (g(), d(s, { key: 0 }, [V.value ? (g(), l(b(de), {
+			key: 0,
+			text: E("正在读取币种目录")
+		}, null, 8, ["text"])) : (g(), d(s, { key: 1 }, [m(b(oe), {
+			type: "error",
+			closable: !1,
+			title: E(M.value)
+		}, null, 8, ["title"]), m(b(S), { onClick: r[0] ||= (e) => Y() }, {
 			default: x(() => [p(y(E("重试")), 1)]),
 			_: 1
-		})], 64))], 64)), m(b(se), {
+		})], 64))], 64)), m(b(ce), {
 			"overlay-class": "copy-coin-overlay",
 			"panel-class": "copy-coin-dialog",
 			subtitle: H.value && E(H.value.play === "CONTRACT" ? "只设置该合约的新增限制" : H.value.play === "GRID" ? "沿用原格子的价格区间和时间窗" : "只设置当前游戏、当前币种的新增限制"),
 			"model-value": !!H.value,
 			title: H.value && H.value.symbol + " · " + w[H.value.play] + "带单规则",
 			width: 620,
-			"onUpdate:modelValue": n[6] ||= (e) => !b(z) && !e && (H.value = void 0)
+			"onUpdate:modelValue": r[6] ||= (e) => !b(z) && !e && (H.value = void 0)
 		}, {
 			footer: x(() => [
 				f("small", Ee, y(E(H.value?.play === "CONTRACT" ? "仅影响新增交易，已有仓位继续处理。" : "超限跳过本笔，不缩小金额；已有订单继续开奖。")), 1),
 				m(b(S), {
 					disabled: b(z),
-					onClick: n[5] ||= (e) => H.value = void 0
+					onClick: r[5] ||= (e) => H.value = void 0
 				}, {
 					default: x(() => [p(y(E("取消")), 1)]),
 					_: 1
@@ -375,19 +391,19 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 				class: "mm-copy-settings-field"
 			}, [
 				f("span", null, y(E(e.label)), 1),
-				e.key === "on" ? (g(), l(b(de), {
+				e.key === "on" ? (g(), l(b(pe), {
 					key: 0,
 					"model-value": U.value.on,
 					options: L(["开启", "关闭"]),
 					disabled: b(z) || e.locked,
 					"aria-label": E(e.label),
-					"onUpdate:modelValue": n[4] ||= (e) => U.value.on = String(e)
+					"onUpdate:modelValue": r[4] ||= (e) => U.value.on = String(e)
 				}, null, 8, [
 					"model-value",
 					"options",
 					"disabled",
 					"aria-label"
-				])) : (g(), l(b(le), {
+				])) : (g(), l(b(ue), {
 					key: 1,
 					modelValue: U.value[e.key],
 					"onUpdate:modelValue": (t) => U.value[e.key] = t,
@@ -402,9 +418,9 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 					"placeholder"
 				])),
 				e.hint ? (g(), d("small", we, y(E(e.hint)), 1)) : u("", !0)
-			]))), 128)), b(r)(w[H.value.play]) ? (g(), d("fieldset", Te, [
+			]))), 128)), b(i)(w[H.value.play]) ? (g(), d("fieldset", Te, [
 				f("legend", null, y(E("可跟单周期")), 1),
-				(g(!0), d(s, null, v(H.value.caps.periods, (e) => (g(), l(b(oe), {
+				(g(!0), d(s, null, v(H.value.caps.periods, (e) => (g(), l(b(se), {
 					key: e,
 					"model-value": W.value.includes(e),
 					disabled: b(z),
@@ -426,8 +442,8 @@ var fe = { key: 0 }, pe = { role: "alert" }, me = { key: 0 }, he = {
 			"title"
 		])], 2));
 	}
-}), [["__scopeId", "data-v-58b53fa5"]]);
+}), [["__scopeId", "data-v-ada0caf7"]]);
 //#endregion
 export { w as default };
 
-//# sourceMappingURL=ProductSettings-ry4qRFRf.js.map
+//# sourceMappingURL=ProductSettings-D9-WlM0G.js.map

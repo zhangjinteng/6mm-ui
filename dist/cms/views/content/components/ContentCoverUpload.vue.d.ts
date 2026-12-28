@@ -20,8 +20,8 @@ declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {
     "onBusy-change"?: ((value: boolean) => any) | undefined;
     "onUpdate:mediaId"?: ((value: string | null) => any) | undefined;
 }>, {
-    disabled: boolean;
     label: string;
+    disabled: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const _default: typeof __VLS_export;
 export default _default;

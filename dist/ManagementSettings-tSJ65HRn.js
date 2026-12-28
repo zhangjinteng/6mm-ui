@@ -1,5 +1,5 @@
-import { i as e, u as t } from "./Loading-D9ewRv2b.js";
-import { t as n } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-3RYHhVun.js";
+import { _ as e, t } from "./_plugin-vue_export-helper-sov_keps.js";
+import { t as n } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-fGW8j9VL.js";
 import { n as r, t as ee } from "./management-3rF_NjUk.js";
 import { Fragment as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, createElementVNode as l, createSlots as u, createTextVNode as d, createVNode as f, defineComponent as p, mergeProps as m, normalizeClass as te, onMounted as ne, onUnmounted as re, openBlock as h, ref as g, renderList as _, resolveDynamicComponent as ie, toDisplayString as v, unref as y, withCtx as b, withModifiers as x } from "vue";
 import { Crown as ae, FlaskConical as oe, Gem as se, Medal as ce, Power as le, RotateCcw as ue, Save as de, Settings2 as fe, ShieldCheck as pe, Star as me, UserCheck as he, UserRoundPlus as ge } from "@lucide/vue";
@@ -14,7 +14,7 @@ var Oe = ["aria-busy"], ke = { class: "copy-config-head" }, Ae = { class: "icon-
 }, Ie = { class: "compact" }, Le = { key: 0 }, Re = ["aria-label"], ze = { class: "copy-config-section" }, Be = ["aria-label"], Ve = { class: "copy-config-grid switches" }, He = {
 	key: 0,
 	class: "icon"
-}, Ue = ["aria-label"], We = { key: 2 }, Ge = { key: 0 }, Ke = { class: "copy-config-section" }, qe = { class: "copy-config-grid" }, Je = ["aria-label"], Ye = { class: "copy-config-section" }, Xe = { class: "copy-config-grid switches" }, Ze = { class: "copy-config-field switch-line" }, Qe = { class: "icon" }, $e = { class: "copy-config-grid simulation" }, et = ["aria-label"], tt = { class: "copy-config-section" }, nt = ["data-product"], rt = ["aria-label"], it = { class: "copy-config-grid" }, at = { class: "copy-config-section" }, ot = { class: "compact" }, st = { class: "scope" }, ct = { class: "copy-config-section" }, lt = ["aria-label"], ut = { class: "copy-config-section" }, dt = ["aria-label"], ft = { class: "badge" }, pt = { class: "copy-config-grid" }, mt = { key: 1 }, ht = /*#__PURE__*/ e(/* @__PURE__ */ p({
+}, Ue = ["aria-label"], We = { key: 2 }, Ge = { key: 0 }, Ke = { class: "copy-config-section" }, qe = { class: "copy-config-grid" }, Je = ["aria-label"], Ye = { class: "copy-config-section" }, Xe = { class: "copy-config-grid switches" }, Ze = { class: "copy-config-field switch-line" }, Qe = { class: "icon" }, $e = { class: "copy-config-grid simulation" }, et = ["aria-label"], tt = { class: "copy-config-section" }, nt = ["data-product"], rt = ["aria-label"], it = { class: "copy-config-grid" }, at = { class: "copy-config-section" }, ot = { class: "compact" }, st = { class: "scope" }, ct = { class: "copy-config-section" }, lt = ["aria-label"], ut = { class: "copy-config-section" }, dt = ["aria-label"], ft = { class: "badge" }, pt = { class: "copy-config-grid" }, mt = { key: 1 }, ht = /*#__PURE__*/ t(/* @__PURE__ */ p({
 	__name: "ManagementSettings",
 	props: {
 		host: {},
@@ -22,8 +22,8 @@ var Oe = ["aria-busy"], ke = { class: "copy-config-head" }, Ae = { class: "icon-
 		load: { type: Function },
 		save: { type: Function }
 	},
-	setup(e) {
-		let p = e, { locale: ht } = t(), E = a(() => ht.value === "en-US"), D = (e, t) => E.value ? t : e, { busy: O, failed: k, submit: gt } = ee(), A = g(!1), _t = g(!1), j = g(""), M = g(), N = g({}), P = 0, vt = !0;
+	setup(t) {
+		let p = t, { locale: ht } = e(), E = a(() => ht.value === "en-US"), D = (e, t) => E.value ? t : e, { busy: O, failed: k, submit: gt } = ee(), A = g(!1), _t = g(!1), j = g(""), M = g(), N = g({}), P = 0, vt = !0;
 		re(() => {
 			vt = !1, P++;
 		}), ne(() => I());
@@ -706,4 +706,4 @@ var Oe = ["aria-busy"], ke = { class: "copy-config-head" }, Ae = { class: "icon-
 //#endregion
 export { ht as default };
 
-//# sourceMappingURL=ManagementSettings-Dlgz5lFg.js.map
+//# sourceMappingURL=ManagementSettings-tSJ65HRn.js.map

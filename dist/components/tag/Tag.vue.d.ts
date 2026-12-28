@@ -10,10 +10,10 @@ declare const __VLS_base: import('vue').DefineComponent<TagProps, {}, {}, {}, {}
 }, string, import('vue').PublicProps, Readonly<TagProps> & Readonly<{
     onClose?: ((event: MouseEvent) => any) | undefined;
 }>, {
-    disabled: boolean;
     size: import('./types').TagSize;
-    type: import('./types').TagType;
     round: boolean;
+    type: import('./types').TagType;
+    disabled: boolean;
     closable: boolean;
     effect: import('./types').TagEffect;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

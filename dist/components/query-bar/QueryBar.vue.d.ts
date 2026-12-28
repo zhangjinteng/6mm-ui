@@ -44,10 +44,10 @@ declare const __VLS_base: import('vue').DefineComponent<QueryBarProps, {
     onQuery?: ((value: QueryBarValue) => any) | undefined;
     "onReturn-context"?: ((context: QueryBarReturnContext) => any) | undefined;
 }>, {
+    loading: boolean;
+    size: import('../..').FormControlSize;
     disabled: boolean;
     modelValue: QueryBarValue;
-    size: import('../..').FormControlSize;
-    loading: boolean;
     fields: QueryBarField[];
     returnContext: QueryBarReturnContext;
     showReset: boolean;

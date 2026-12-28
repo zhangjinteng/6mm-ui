@@ -25,13 +25,13 @@ declare const __VLS_base: import('vue').DefineComponent<DatePickerProps, {}, {},
     onInvalid?: ((input: string) => any) | undefined;
     "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {
-    clearable: boolean;
+    size: import('../..').FormControlSize;
+    type: import('./types').DatePickerType;
     disabled: boolean;
+    status: import('../..').FormControlStatus;
+    clearable: boolean;
     modelValue: DatePickerValue;
     readonly: boolean;
-    size: import('../..').FormControlSize;
-    status: import('../..').FormControlStatus;
-    type: import('./types').DatePickerType;
     open: boolean;
     disabledDate: (date: string) => boolean;
     max: string;

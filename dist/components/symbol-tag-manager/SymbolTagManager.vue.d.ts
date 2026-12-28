@@ -10,8 +10,8 @@ declare const __VLS_export: import('vue').DefineComponent<SymbolTagManagerProps,
     "onAction-success"?: ((action: "update" | "delete" | "translations" | "create" | "translation-config", row?: SymbolTagRow | undefined) => any) | undefined;
 }>, {
     locale: "en-US" | "zh-CN" | string;
-    labels: Partial<SymbolTagManagerLabels>;
     canCreate: boolean;
+    labels: Partial<SymbolTagManagerLabels>;
     canDelete: boolean;
     canUpdate: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;

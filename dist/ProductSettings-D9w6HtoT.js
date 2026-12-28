@@ -1,5 +1,5 @@
-import { i as e, u as t } from "./Loading-D9ewRv2b.js";
-import { t as n } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-3RYHhVun.js";
+import { _ as e, t } from "./_plugin-vue_export-helper-sov_keps.js";
+import { t as n } from "./settings-layout.css_vue_type_style_index_0_src_true_lang-fGW8j9VL.js";
 import { t as r } from "./management-3rF_NjUk.js";
 import { a as i, i as a, o, t as ee } from "./settings-catalog-BZtDiCEJ.js";
 import { Fragment as s, computed as c, createBlock as l, createCommentVNode as u, createElementBlock as d, createElementVNode as f, createTextVNode as p, createVNode as m, defineComponent as h, normalizeClass as te, onActivated as ne, onDeactivated as re, onMounted as ie, openBlock as g, ref as _, renderList as v, toDisplayString as y, unref as b, watch as ae, withCtx as x } from "vue";
@@ -30,7 +30,7 @@ var me = {
 }, Ce = { class: "mm-copy-settings-fields" }, we = { key: 2 }, Te = {
 	key: 0,
 	class: "copy-coin-periods"
-}, Ee = { class: "copy-coin-footer" }, C = "copy-products", w = /*#__PURE__*/ e(/* @__PURE__ */ h({
+}, Ee = { class: "copy-coin-footer" }, C = "copy-products", w = /*#__PURE__*/ t(/* @__PURE__ */ h({
 	__name: "ProductSettings",
 	props: {
 		host: {},
@@ -38,13 +38,13 @@ var me = {
 		load: { type: Function },
 		save: { type: Function }
 	},
-	setup(e) {
-		let h = e, w = {
+	setup(t) {
+		let h = t, w = {
 			CONTRACT: "合约",
 			UP_DOWN: a[0],
 			HIGH_LOW: a[1],
 			GRID: a[2]
-		}, { locale: T } = t(), E = (e) => T.value === "en-US" ? o(e) : e, D = _("合约"), O = _("全部玩法"), k = _(""), A = _("全部状态"), j = _(""), M = _(""), N = _({}), P = _(1), F = _(20), De = c(() => [
+		}, { locale: T } = e(), E = (e) => T.value === "en-US" ? o(e) : e, D = _("合约"), O = _("全部玩法"), k = _(""), A = _("全部状态"), j = _(""), M = _(""), N = _({}), P = _(1), F = _(20), De = c(() => [
 			{
 				key: "business",
 				type: "segmented",
@@ -257,7 +257,7 @@ var me = {
 				enabled: !e.values.enabled
 			});
 		}
-		return (t, r) => (g(), d("section", { class: te(["mm-copy-settings copy-products", { "copy-config-platform": e.host === "platform" }]) }, [B.value ? (g(), l(b(fe), {
+		return (e, r) => (g(), d("section", { class: te(["mm-copy-settings copy-products", { "copy-config-platform": t.host === "platform" }]) }, [B.value ? (g(), l(b(fe), {
 			"keep-empty-header": "",
 			class: "copy-full-list",
 			"fill-height": "",
@@ -291,14 +291,14 @@ var me = {
 				j.value ? (g(), d("span", he, y(E(j.value)), 1)) : u("", !0),
 				M.value && !H.value ? (g(), d("span", ge, y(E(M.value)), 1)) : u("", !0)
 			]),
-			"cell-symbol": x(({ row: t }) => [e.host === "merchant" ? (g(), d("strong", _e, y(t.row.symbol), 1)) : (g(), d("div", ve, [
-				e.symbolIcon?.(t.row.symbol) ? (g(), d("img", {
+			"cell-symbol": x(({ row: e }) => [t.host === "merchant" ? (g(), d("strong", _e, y(e.row.symbol), 1)) : (g(), d("div", ve, [
+				t.symbolIcon?.(e.row.symbol) ? (g(), d("img", {
 					key: 0,
-					src: e.symbolIcon(t.row.symbol),
+					src: t.symbolIcon(e.row.symbol),
 					alt: ""
-				}, null, 8, ye)) : (g(), d("span", be, y(t.symbol[0]), 1)),
-				f("strong", null, y(t.symbol.split("/")[0]), 1),
-				f("small", null, "/" + y(t.symbol.split("/")[1]), 1)
+				}, null, 8, ye)) : (g(), d("span", be, y(e.symbol[0]), 1)),
+				f("strong", null, y(e.symbol.split("/")[0]), 1),
+				f("small", null, "/" + y(e.symbol.split("/")[1]), 1)
 			]))]),
 			"cell-periodText": x(({ value: e }) => [p(y(E(String(e))), 1)]),
 			"cell-maxLeverage": x(({ value: e }) => [p(y(e ? e + "x" : "—"), 1)]),
@@ -349,10 +349,7 @@ var me = {
 			"current-page",
 			"page-size",
 			"empty-text"
-		])) : (g(), d(s, { key: 0 }, [V.value ? (g(), l(b(de), {
-			key: 0,
-			text: E("正在读取币种目录")
-		}, null, 8, ["text"])) : (g(), d(s, { key: 1 }, [m(b(oe), {
+		])) : (g(), d(s, { key: 0 }, [V.value ? (g(), l(b(de), { key: 0 })) : (g(), d(s, { key: 1 }, [m(b(oe), {
 			type: "error",
 			closable: !1,
 			title: E(M.value)
@@ -442,8 +439,8 @@ var me = {
 			"title"
 		])], 2));
 	}
-}), [["__scopeId", "data-v-ada0caf7"]]);
+}), [["__scopeId", "data-v-1688b8ec"]]);
 //#endregion
 export { w as default };
 
-//# sourceMappingURL=ProductSettings-D9-WlM0G.js.map
+//# sourceMappingURL=ProductSettings-D9w6HtoT.js.map

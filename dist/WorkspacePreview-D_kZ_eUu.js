@@ -1,6 +1,6 @@
-import { t as e } from "./ApplicationsPreview-0ktYZPgq.js";
-import { wi as t } from "./src-BwYmwKle.js";
-import { i as n, u as r } from "./Loading-D9ewRv2b.js";
+import { t as e } from "./ApplicationsPreview-BdhtY0X7.js";
+import { _ as t, t as n } from "./_plugin-vue_export-helper-sov_keps.js";
+import { wi as r } from "./src-CJFRTm60.js";
 import { t as i } from "./navigation-B01eDV0w.js";
 import { KeepAlive as a, computed as o, createBlock as s, createCommentVNode as c, createElementBlock as l, defineAsyncComponent as u, defineComponent as d, openBlock as f, resolveDynamicComponent as p, toDisplayString as m, unref as h } from "vue";
 //#region src/components/copy-workspace/WorkspacePreview.vue?vue&type=script&setup=true&lang.ts
@@ -21,7 +21,7 @@ var g = { class: "copy-workspace" }, _ = {
 	},
 	emits: ["navigate"],
 	setup(n, { emit: d }) {
-		let y = u(() => import("./ProductSettings-D9-WlM0G.js").then((e) => e.default)), b = u(() => import("./ManagementSettings-Dlgz5lFg.js").then((e) => e.default)), x = u(() => import("./RecordsTable-BkN7ugBy.js").then((e) => e.default)), S = u(() => import("./PeoplePreview-CtCBxafC.js").then((e) => e.default)), C = u(() => import("./OperationsPreview-k5uSJ95R.js").then((e) => e.default)), w = u(() => import("./SettingsPreview-Duq_q92F.js").then((e) => e.default)), T = u(() => import("./AccountsPreview-B3bLWK-g.js").then((e) => e.default)), E = u(() => import("./ReportsPreview-CcQEMVIJ.js").then((e) => e.default)), { locale: D } = r(), O = n, k = o(() => O.data?.host === O.host ? O.data : void 0), A = d, j = o(() => i(O.host, O.page)), M = {
+		let y = u(() => import("./ProductSettings-D9w6HtoT.js").then((e) => e.default)), b = u(() => import("./ManagementSettings-tSJ65HRn.js").then((e) => e.default)), x = u(() => import("./RecordsTable-Cfa-SnNc.js").then((e) => e.default)), S = u(() => import("./PeoplePreview-D6kMgc6O.js").then((e) => e.default)), C = u(() => import("./OperationsPreview-B7rfF-qZ.js").then((e) => e.default)), w = u(() => import("./SettingsPreview-DuiNM6l5.js").then((e) => e.default)), T = u(() => import("./AccountsPreview-CPkj39OV.js").then((e) => e.default)), E = u(() => import("./ReportsPreview-oXGvunZ0.js").then((e) => e.default)), { locale: D } = t(), O = n, k = o(() => O.data?.host === O.host ? O.data : void 0), A = d, j = o(() => i(O.host, O.page)), M = {
 			applications: e,
 			people: S,
 			operations: C,
@@ -33,7 +33,7 @@ var g = { class: "copy-workspace" }, _ = {
 			let n = i(O.host, e);
 			n && A("navigate", n.id, t);
 		}
-		return (e, r) => (f(), l("div", g, [
+		return (e, t) => (f(), l("div", g, [
 			j.value?.id === "copy-products" && k.value?.readSettings ? (f(), s(h(y), {
 				key: JSON.stringify([
 					n.host,
@@ -84,7 +84,7 @@ var g = { class: "copy-workspace" }, _ = {
 				"host",
 				"page",
 				"reference"
-			])) : j.value?.id === "copy-display" && k.value && !k.value.settings ? (f(), s(h(t), {
+			])) : j.value?.id === "copy-display" && k.value && !k.value.settings ? (f(), s(h(r), {
 				key: 3,
 				"aria-label": h(D) === "en-US" ? j.value.en : j.value.name,
 				columns: [
@@ -155,4 +155,4 @@ var g = { class: "copy-workspace" }, _ = {
 //#endregion
 export { y as default };
 
-//# sourceMappingURL=WorkspacePreview-odeQjeMg.js.map
+//# sourceMappingURL=WorkspacePreview-D_kZ_eUu.js.map

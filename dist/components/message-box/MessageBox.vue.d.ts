@@ -8,8 +8,8 @@ declare const __VLS_export: import('vue').DefineComponent<MessageBoxProps, {}, {
     onAction?: ((action: MessageBoxAction, value: string) => any) | undefined;
     "onUpdate:inputValue"?: ((value: string) => any) | undefined;
 }>, {
-    modelValue: boolean;
     type: import('./types').MessageBoxType;
+    modelValue: boolean;
     closeOnEscape: boolean;
     message: string;
     closeOnClickModal: boolean;

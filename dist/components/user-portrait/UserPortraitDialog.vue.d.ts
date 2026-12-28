@@ -9,33 +9,33 @@ type __VLS_Props = {
     marketPrices: Record<string, number>;
     directUserLabel?: '平台用户' | '白标直属用户';
 };
-declare var __VLS_27: {
+declare var __VLS_32: {
     portrait: UserPortrait;
-}, __VLS_53: {}, __VLS_67: {
+}, __VLS_58: {}, __VLS_72: {
     symbol: any;
-}, __VLS_76: {
+}, __VLS_81: {
     symbol: any;
-}, __VLS_85: {
+}, __VLS_90: {
     symbol: any;
-}, __VLS_94: {
+}, __VLS_99: {
     symbol: any;
-}, __VLS_110: {
+}, __VLS_115: {
     symbol: any;
 };
 type __VLS_Slots = {} & {
-    actions?: (props: typeof __VLS_27) => any;
+    actions?: (props: typeof __VLS_32) => any;
 } & {
-    password?: (props: typeof __VLS_53) => any;
+    password?: (props: typeof __VLS_58) => any;
 } & {
-    symbol?: (props: typeof __VLS_67) => any;
+    symbol?: (props: typeof __VLS_72) => any;
 } & {
-    symbol?: (props: typeof __VLS_76) => any;
+    symbol?: (props: typeof __VLS_81) => any;
 } & {
-    symbol?: (props: typeof __VLS_85) => any;
+    symbol?: (props: typeof __VLS_90) => any;
 } & {
-    symbol?: (props: typeof __VLS_94) => any;
+    symbol?: (props: typeof __VLS_99) => any;
 } & {
-    symbol?: (props: typeof __VLS_110) => any;
+    symbol?: (props: typeof __VLS_115) => any;
 };
 declare const __VLS_base: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (value: boolean) => any;

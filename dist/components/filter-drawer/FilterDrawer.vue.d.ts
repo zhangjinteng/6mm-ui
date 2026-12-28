@@ -31,11 +31,11 @@ declare const __VLS_base: import('vue').DefineComponent<FilterDrawerProps, Filte
     onQuery?: ((value: QueryBarValue) => any) | undefined;
     "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {
+    loading: boolean;
+    size: number | string;
     disabled: boolean;
     modelValue: QueryBarValue;
-    size: number | string;
     open: boolean;
-    loading: boolean;
     fields: import('..').QueryBarField[];
     subtitle: string;
     activeCount: number;

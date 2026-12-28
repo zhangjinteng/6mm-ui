@@ -1,4 +1,4 @@
-import { i as e, u as t } from "./Loading-D9ewRv2b.js";
+import { _ as e, t } from "./_plugin-vue_export-helper-sov_keps.js";
 import { Fragment as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createSlots as c, createTextVNode as l, createVNode as u, defineComponent as d, openBlock as f, ref as p, renderList as ee, toDisplayString as m, unref as h, vModelText as te, watch as g, withCtx as _, withDirectives as ne } from "vue";
 import { MmAlert as re, MmButton as v, MmCard as y, MmDrawer as ie, MmEmpty as ae, MmIcon as oe, MmInfoGrid as se, MmInfoGridItem as ce, MmLoading as le, MmProTable as ue, MmTable as de, MmTag as b } from "@work-gpt/6mm-ui";
 //#region \0rolldown/runtime.js
@@ -569,8 +569,8 @@ var ge = { class: "copy-applications" }, _e = ["title", "onClick"], ve = ["title
 		host: {},
 		data: {}
 	},
-	setup(e) {
-		let { locale: d } = t(), x = (e) => he(e, d.value), S = e, C = r(() => S.data?.host === S.host ? S.data : void 0), w = r(() => S.host === "platform"), T = r(() => C.value?.applications ?? []), D = p(1), O = p(20), k = p({}), j = p({}), M = p(), N = p(), P = p(!1), F = p(!1), I = p(), L = p(""), R = p(""), z = p(""), B = r(() => me(T.value, k.value)), V = p({
+	setup(t) {
+		let { locale: d } = e(), x = (e) => he(e, d.value), S = t, C = r(() => S.data?.host === S.host ? S.data : void 0), w = r(() => S.host === "platform"), T = r(() => C.value?.applications ?? []), D = p(1), O = p(20), k = p({}), j = p({}), M = p(), N = p(), P = p(!1), F = p(!1), I = p(), L = p(""), R = p(""), z = p(""), B = r(() => me(T.value, k.value)), V = p({
 			key: "",
 			order: null
 		}), H = r(() => C.value?.queryApplications), U = p([]), W = p(0), G = p(!1), K = p(!1), q = p(0), J = p(0), Ne = r(() => H.value ? W.value : B.value.length), Pe = r(() => H.value ? U.value : pe(B.value, V.value.key, V.value.order, d.value).slice((D.value - 1) * O.value, D.value * O.value));
@@ -906,10 +906,7 @@ var ge = { class: "copy-applications" }, _e = ["title", "onClick"], ve = ["title
 					e || (M.value = void 0);
 				}
 			}, {
-				default: _(() => [P.value ? (f(), i(h(le), {
-					key: 0,
-					text: x("正在加载申请详情")
-				}, null, 8, ["text"])) : F.value ? (f(), o("div", xe, [u(h(re), {
+				default: _(() => [P.value ? (f(), i(h(le), { key: 0 })) : F.value ? (f(), o("div", xe, [u(h(re), {
 					type: "error",
 					closable: !1,
 					title: x("申请详情加载失败")
@@ -1050,8 +1047,8 @@ var ge = { class: "copy-applications" }, _e = ["title", "onClick"], ve = ["title
 			}, 8, ["model-value", "title"])
 		]));
 	}
-}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ e(M, [["__scopeId", "data-v-46afa4a9"]]);
+}), N = /* @__PURE__ */ S({ default: () => P }), P = /*#__PURE__*/ t(M, [["__scopeId", "data-v-b0197a62"]]);
 //#endregion
 export { O as a, D as c, E as i, C as l, N as n, k as o, he as r, T as s, P as t, pe as u };
 
-//# sourceMappingURL=ApplicationsPreview-0ktYZPgq.js.map
+//# sourceMappingURL=ApplicationsPreview-BdhtY0X7.js.map

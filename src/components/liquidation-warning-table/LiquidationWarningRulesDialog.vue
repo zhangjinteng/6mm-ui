@@ -15,11 +15,9 @@
         <div v-if="loadError" class="warning-rules-dialog__retry">
             <mm-button size="sm" @click="loadRules">重新加载</mm-button>
         </div>
-        <div v-if="loading" class="warning-rules-dialog__loading" role="status">
-            正在加载预警规则…
-        </div>
+        <MmLoading v-if="loading" />
 
-        <div class="warning-rules-summary" aria-label="预警规则概要">
+        <div v-if="!loading" class="warning-rules-summary" aria-label="预警规则概要">
             <div class="warning-rules-summary__item is-warning">
                 <span>进入预警</span>
                 <strong>{{
@@ -42,6 +40,7 @@
         </div>
 
         <mm-form
+            v-if="!loading"
             ref="formRef"
             :model="formData"
             :rules="formRules"
@@ -144,6 +143,7 @@ import { computed, reactive, ref, shallowRef } from 'vue'
 import { MmAlert } from '../alert'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
+import { MmLoading } from '../loading'
 import { MmForm, MmFormItem, type FormExpose } from '../form'
 import type { FormRules } from '../../shared/form'
 import { MmInput } from '../input'
@@ -405,11 +405,6 @@ defineExpose({ open })
 }
 .warning-rules-dialog__retry {
     margin: var(--mm-space-3) 0;
-}
-.warning-rules-dialog__loading {
-    margin-bottom: var(--mm-space-3);
-    color: var(--mm-color-text-muted);
-    font-size: var(--mm-font-size-sm);
 }
 .warning-rules-dialog__footer {
     display: flex;

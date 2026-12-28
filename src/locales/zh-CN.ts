@@ -184,7 +184,7 @@ export const zhCN: MmUILocale = {
       copied: "已复制",
       collapse: "收起",
       expand: "展开",
-      loading: "加载中",
+      loading: "加载中…",
       noData: "暂无数据",
       query: "查询",
       reset: "重置",

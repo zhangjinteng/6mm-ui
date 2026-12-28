@@ -45,7 +45,7 @@
             :close-on-click-modal="false"
         >
             <div class="feedback-detail" :aria-busy="loading">
-                <p v-if="loading" role="status">正在读取反馈…</p>
+                <MmLoading v-if="loading" />
                 <MmAlert v-if="error" type="error" :closable="false" :description="error" />
                 <template v-if="detail && !loading">
                     <dl class="feedback-info">
@@ -134,6 +134,7 @@ import {
     MmProTable,
     MmButton,
     MmIcon,
+    MmLoading,
     MmTag,
     MmDialog,
     MmAlert,
@@ -335,9 +336,13 @@ onBeforeUnmount(() => {
     flex-direction: column;
 }
 .feedback-detail {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+.feedback-detail[aria-busy="true"] {
+    min-height: 300px;
 }
 .feedback-info {
     display: grid;

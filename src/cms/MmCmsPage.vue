@@ -7,7 +7,7 @@
       <span>各站点内容独立管理</span>
     </header>
     <p v-if="error" role="alert">{{ error }}</p>
-    <p v-else-if="loading" role="status">正在加载站点…</p>
+    <div v-else-if="loading" class="mm-cms-page__loading" aria-busy="true"><MmLoading /></div>
     <div v-else-if="runtime.mode === 'white_label' && (!inlineSite || sitesResolved) && !selected?.space_id">
       <p>{{ selected ? '该站点尚未初始化内容空间。' : '暂无可管理的内容站点。' }}</p>
       <button v-if="selected && canInitialize" type="button" :disabled="initializing" @click="initialize">初始化空内容空间</button>
@@ -17,6 +17,7 @@
 </template>
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { MmLoading } from '../components/loading'
 import { cmsRuntimeKey, type CmsRuntime, type CmsSite, type CmsSiteContext } from './runtime'
 import { createCmsSiteTransport } from './site-transport'
 import NewsCategories from './views/content/news/categories/index.vue'
@@ -103,6 +104,7 @@ onBeforeUnmount(() => { active = false; inlineTransport.invalidate(); controller
 <style scoped>
 .mm-cms-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 .mm-cms-page > :last-child { flex: 1; min-height: 0; }
+.mm-cms-page > .mm-cms-page__loading { position: relative; min-height: 280px; }
 /* A routed page may sit inside an auto-height scrollbar view. In viewport mode
    establish our own definite height, then give only the remainder to the page. */
 .mm-cms-page.is-viewport {

@@ -9,12 +9,12 @@
             <template v-if="mode !== 'GRID'">
             <el-select v-if="targets.length > 1" v-model="siteId" :placeholder="t('predictionPages.siteConfig.chooseSite')" :aria-label="t('predictionPages.siteConfig.site')" :disabled="busy || dirty || !!pending || !!legacyPending"><el-option v-for="(site, index) in targets" :key="site.site_id" :label="t('predictionPages.siteConfig.siteNumber', { n: index + 1 })" :value="site.site_id" /></el-select>
             <p v-if="!canRead" role="alert">{{ t('predictionPages.noPermission') }}</p>
+            <PredictionLoadingRegion v-else-if="workspaceLoading" :loading="workspaceLoading" min-height="max(280px, calc(100dvh - 220px))" />
             <div v-else class="config-layout">
                 <aside class="symbol-directory" :aria-label="t('predictionPages.symbolDirectory')">
                     <h3>{{ t('predictionPages.ownerConfig.pairs') }} <small>{{ t('predictionPages.ownerConfig.pairCount', { count: directory.length }) }}</small></h3>
                     <el-input v-model="symbolSearch" clearable :aria-label="t('predictionPages.searchSymbol')" :placeholder="t('predictionPages.searchSymbol')" />
                     <p v-if="directoryError" class="catalog-error" role="alert">{{ t(directoryError) }}<el-button size="small" :disabled="dirty || busy || !!pending || listLoading" @click="loadSite">{{ t('predictionPages.siteConfig.retryDirectory') }}</el-button></p>
-                    <p v-if="catalogLoading || listLoading" role="status">{{ t('predictionPages.loading') }}</p>
                     <div v-if="catalogError" class="catalog-error" role="alert"><p>{{ t(catalogError) }}</p><el-button data-action="retry-catalog" size="small" :disabled="catalogLoading" @click="loadCatalog">{{ t('predictionPages.retry') }}</el-button></div>
                     <p v-if="!catalogLoading && !catalogError && !visibleSymbols.length" role="status">{{ !targets.length ? t('predictionPages.siteConfig.noSites') : !siteId ? t('predictionPages.siteConfig.chooseSiteHint') : !symbols.length ? t('predictionPages.siteConfig.noPairs') : t('predictionPages.siteConfig.noMatch') }}</p>
                     <div class="symbol-list">
@@ -38,7 +38,6 @@
                 </aside>
                 <main class="config-content">
                     <header class="config-title"><div><h3>{{ symbol || t('predictionPages.selectSymbol') }} · {{ t('predictionPages.games.' + game) }}</h3><p>{{ t('predictionPages.ownerConfig.merchantScope') }}</p></div><div class="config-title-actions"><span v-if="dirty" class="draft-label" data-dirty="true">{{ t('predictionPages.unsaved') }}</span><el-button v-if="canEdit" data-action="save" type="primary" :loading="busy" :disabled="!editable" @click="save">{{ t('predictionPages.ownerConfig.save') }}</el-button></div></header>
-                    <p v-if="loading" role="status">{{ t('predictionPages.loading') }}</p>
                     <p v-if="error" role="alert">{{ t(error) }}<el-button v-if="canRead" :disabled="loading || catalogLoading || busy || dirty || !!pending || !!legacyPending" @click="refresh">{{ t('predictionPages.retry') }}</el-button></p>
                     <p v-if="!operator" role="alert">{{ t('predictionPages.identityError') }}</p>
                     <p v-if="unconfigured">{{ t('predictionPages.siteConfig.unconfiguredHint') }}</p>
@@ -54,6 +53,7 @@
                         <p v-else>{{ t('predictionPages.otherPending') }}</p>
                     </el-alert>
                     <p v-if="message" role="status">{{ t(message.key) }}<template v-if="message.code"> · {{ message.code }}</template></p>
+                    <PredictionLoadingRegion v-if="loading" class="config-loading" :loading="loading" />
                     <template v-if="config">
                         <p v-if="!aggregateEnabled">{{ t('predictionPages.ownerConfig.symbolDisabled') }}</p><p v-if="config.adjustments.length">{{ t('predictionPages.siteConfig.adjusted') }}</p>
                         <p v-if="!canEdit">{{ t('predictionPages.readOnlyConfig') }}</p>
@@ -77,6 +77,7 @@
     </el-config-provider>
 </template>
 <script setup lang="ts">
+import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
 import { ElConfigProvider, ElButton, ElSelect, ElOption, ElInput, ElSwitch, ElAlert } from 'element-plus'
 
 import { useAgentConfigRuntime } from '../../../../runtime'
@@ -125,6 +126,8 @@ const symbolEnabledLabel = computed(() => t('predictionPages.siteConfig.enablePa
 const boundPending = computed(() => pending.value && actor.value && pending.value.operator_id === actor.value.operator_id && pending.value.agent_id === actor.value.agent_id && pending.value.body.site_id === siteId.value && pending.value.body.game_type === game.value && pending.value.body.symbol === symbol.value ? pending.value : null)
 const legacyActor = ref<SiteActor | null>(null)
 const legacyBound = computed(() => legacyPending.value && legacyActor.value && legacyPending.value.operator_id === operator.value && legacyPending.value.operator_id === legacyActor.value.operator_id && legacyPending.value.agent_id === legacyActor.value.agent_id)
+// Once the directory is usable, background prefetches should not block symbol selection.
+const workspaceLoading = computed(() => catalogLoading.value || (listLoading.value && !directory.value.length && !symbol.value && !directoryError.value))
 const editable = computed(() => canRead.value && canEdit.value && actor.value?.operator_id === operator.value && !!config.value && (game.value === 'UP_DOWN' ? rows.value.length === 5 : rows.value.length > 0) && !error.value && !pending.value && !legacyPending.value && !storageError.value && !busy.value && !loading.value)
 const activeRow = computed(() => rows.value.find(r => r.duration_seconds === selectedRoom.value))
 const activeRule = computed(() => config.value?.effective.rules.find(r => r.duration_seconds === selectedRoom.value))
@@ -399,7 +402,7 @@ h2, h3, h4, p { margin: 0; } .page-heading { margin-bottom: 20px; } h2 { font-si
 .symbol-list { max-height:max(300px, calc(100dvh - 340px)); overflow-y:auto; }
 .symbol-option:not(:disabled):hover { background: var(--el-fill-color-light); } .symbol-entry.selected { border-color: var(--el-color-primary-light-5); background: var(--el-color-primary-light-9); }
 .symbol-status { color: var(--el-text-color-secondary); font-size: 12px; } .draft-label { color: var(--el-color-warning); font-size: 12px; }
-.config-content { min-width: 0; padding: 20px; } .config-content > p, .catalog-error { margin: 12px 0; } .catalog-error { color: var(--el-color-danger); font-size: 12px; }
+.config-content { min-width: 0; padding: 20px; display: flex; flex-direction: column; } .config-loading { flex: 1; } .config-content > p, .catalog-error { margin: 12px 0; } .catalog-error { color: var(--el-color-danger); font-size: 12px; }
 .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin: 20px 0; } dt { color: var(--el-text-color-secondary); font-size: 12px; margin-bottom: 6px; } dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .room-tabs { display: flex; gap: 10px; margin: 20px 0 16px; flex-wrap: wrap; } .room-tabs button { border: 1px solid var(--el-border-color); border-radius: 6px; background: var(--el-bg-color); color: inherit; padding: 9px 18px; cursor: pointer; }
 .room-tabs button.active { color: var(--el-color-primary); background: var(--el-color-primary-light-9); border-color: var(--el-color-primary-light-5); }

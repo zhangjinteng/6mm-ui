@@ -3,7 +3,7 @@
     :model-value="modelValue"
     :close-on-click-modal="false"
     panel-class="mm-tag-translation-dialog"
-    :show-close="!busy"
+    :show-close="!translating && !saving"
     width="920px"
     @update:model-value="emit('update:modelValue', $event)"
   >
@@ -42,8 +42,8 @@
         <MmSegmented v-model="statusFilter" :disabled="busy" :options="statusOptions" size="sm" />
       </div>
 
-      <div v-if="loading" class="mm-tag-translation__loading" role="status">
-        <MmIcon name="loader-circle" :size="18" />{{ copy.loading }}
+      <div v-if="loading" class="mm-tag-translation__loading">
+        <MmLoading />
       </div>
       <MmMultilingualFields v-else class="mm-tag-translation__fields" :locales="editorLocales"
         :fields="[{ key: 'name', label: copy.name, maxLength: 100 }]" :values="editorValues"
@@ -56,7 +56,7 @@
       <div class="mm-tag-translation__footer">
         <span><MmIcon name="circle-help" :size="13" />{{ copy.translateHint }}</span>
         <div>
-          <MmButton :disabled="busy" @click="emit('update:modelValue', false)">{{ copy.cancel }}</MmButton>
+          <MmButton :disabled="translating || saving" @click="emit('update:modelValue', false)">{{ copy.cancel }}</MmButton>
           <MmButton :disabled="loading || saving || pendingCount === 0" :loading="translating" @click="translateAll">
             <template #icon><MmIcon name="globe" :size="14" /></template>{{ copy.translateAll }}
           </MmButton>
@@ -79,6 +79,7 @@ import type { AlertType } from "../alert";
 import MmButton from "../button/Button.vue";
 import MmDialog from "../dialog/Dialog.vue";
 import MmIcon from "../icon/Icon.vue";
+import { MmLoading } from "../loading";
 import MmSegmented from "../segmented/Segmented.vue";
 import MmSelect from "../select/Select.vue";
 import type { SelectOption } from "../select";
@@ -111,7 +112,7 @@ const emit = defineEmits<{
 const zh = {
   name: '标签名称',
   all: "全部", apply: "应用到表单", cancel: "取消", chooseSource: "请选择翻译源", configured: "已配置", failed: "失败",
-  loadFailed: "标签多语言加载失败", loading: "正在加载标签语言", noMatches: "当前状态下没有语言", original: "原文", pending: "待完善", source: "翻译来源",
+  loadFailed: "标签多语言加载失败", noMatches: "当前状态下没有语言", original: "原文", pending: "待完善", source: "翻译来源",
   sourceRequired: "请先填写翻译源语言内容", title: "标签多语言", translateAll: "Google 一键翻译", translateFailed: "部分语言翻译失败，可重试或手动填写。",
   translateHint: "仅翻译空白项 · 应用后保存主表单", translateSuccess: "空白语言已翻译，请检查后应用。", unwritten: "未填写", written: "已配置",
   saveFailed: "标签多语言保存失败", saved: "标签多语言已保存",
@@ -119,7 +120,7 @@ const zh = {
 const en = {
   name: 'Tag name',
   all: "All", apply: "Apply to Form", cancel: "Cancel", chooseSource: "Choose source language", configured: "Configured", failed: "Failed",
-  loadFailed: "Failed to load tag languages", loading: "Loading tag languages", noMatches: "No languages in this state", original: "Source", pending: "Pending", source: "Translation source",
+  loadFailed: "Failed to load tag languages", noMatches: "No languages in this state", original: "Source", pending: "Pending", source: "Translation source",
   sourceRequired: "Enter the source language value first", title: "Tag Languages", translateAll: "Translate with Google", translateFailed: "Some languages failed. Retry or enter them manually.",
   translateHint: "Only blank values are translated · Apply to save", translateSuccess: "Blank languages translated. Review them before applying.", unwritten: "Empty", written: "Configured",
   saveFailed: "Failed to save tag languages", saved: "Tag languages saved",
@@ -276,8 +277,7 @@ async function save() {
 .mm-tag-translation__grid{display:grid;max-height:520px;overflow:auto;padding:12px 20px 20px;gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr));overscroll-behavior:contain}
 .mm-tag-translation__language{display:grid;align-content:start;gap:7px;padding:10px 0;border-bottom:1px solid var(--mm-color-line)}.mm-tag-translation__language-head{display:flex;min-width:0;align-items:center;gap:7px}.mm-tag-translation__language-head strong{font-size:12px}.mm-tag-translation__language-head code{color:var(--mm-color-text-subtle);font:10px/1.2 var(--mm-font-family-mono)}.mm-tag-translation__language-head>span{margin-left:auto;font-size:10px;font-weight:var(--mm-font-weight-semibold)}
 .mm-tag-translation__language-head .is-configured{color:var(--mm-color-success)}.mm-tag-translation__language-head .is-empty{color:var(--mm-color-text-subtle)}.mm-tag-translation__language-head .is-failed{color:var(--mm-color-danger)}
-.mm-tag-translation__failure{overflow:hidden;color:var(--mm-color-danger);font-size:10px;text-overflow:ellipsis;white-space:nowrap}.mm-tag-translation__loading,.mm-tag-translation__empty{display:flex;min-height:360px;align-items:center;justify-content:center;gap:8px;color:var(--mm-color-text-subtle);font-size:12px}.mm-tag-translation__loading .mm-icon{animation:mm-tag-translation-spin .8s linear infinite}
+.mm-tag-translation__failure{overflow:hidden;color:var(--mm-color-danger);font-size:10px;text-overflow:ellipsis;white-space:nowrap}.mm-tag-translation__loading,.mm-tag-translation__empty{display:flex;min-height:360px;align-items:center;justify-content:center;gap:8px;color:var(--mm-color-text-subtle);font-size:12px}.mm-tag-translation__loading{position:relative}
 .mm-tag-translation__footer{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px}.mm-tag-translation__footer>span{display:flex;align-items:center;gap:6px;color:var(--mm-color-text-subtle);font-size:11px}.mm-tag-translation__footer>div{display:flex;gap:8px}
-@keyframes mm-tag-translation-spin{to{transform:rotate(360deg)}}
 @media(max-width:720px){.mm-tag-translation-dialog{width:calc(100vw - 20px)!important}.mm-tag-translation__toolbar{align-items:stretch;flex-direction:column}.mm-tag-translation__source{flex-wrap:wrap}.mm-tag-translation__source .mm-select{min-width:0;width:100%}.mm-tag-translation__grid{grid-template-columns:1fr}.mm-tag-translation__footer{align-items:stretch;flex-direction:column}.mm-tag-translation__footer>div{justify-content:flex-end;flex-wrap:wrap}}
 </style>

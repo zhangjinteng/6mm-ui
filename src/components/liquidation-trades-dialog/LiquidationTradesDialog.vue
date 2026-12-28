@@ -5,6 +5,7 @@ import { useLocale } from '../../composables/use-locale'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmIcon } from '../icon'
+import { MmLoading } from '../loading'
 import { MmLink } from '../link'
 import { MmPagination } from '../pagination'
 import { MmTag } from '../tag'
@@ -274,9 +275,8 @@ watch(
           <span>{{ copy.tradeDetailsSummary(tradeTotal, formatDecimal(tradeQuantitySummary, 8)) }}</span>
         </div>
 
-        <div v-if="loading" class="mm-liquidation-trades-dialog__state" role="status">
-          <MmIcon class="is-loading" name="loader-circle" :size="22" />
-          <span>{{ copy.tradeLoading }}</span>
+        <div v-if="loading" class="mm-liquidation-trades-dialog__state">
+          <MmLoading />
         </div>
         <div v-else-if="loadError" class="mm-liquidation-trades-dialog__state is-error" role="alert">
           <MmIcon name="alert" :size="20" />

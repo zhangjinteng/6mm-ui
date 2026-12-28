@@ -24,7 +24,7 @@ const copy = computed(() => english.value ? {
   services: 'Services & content', servicesDescription: 'Site content entry points and white-label customer support',
   serviceHint: 'Entry switches only hide frontend links. Customer service changes take effect immediately for all sites.',
   ranking: 'Trading ranking', rankingDescription: 'Show trading competition rankings, progress and reward tiers', path: 'Activities / Trading ranking',
-  enabled: 'Enabled', disabled: 'Disabled', count: 'enabled', loading: 'Loading feature switches…',
+  enabled: 'Enabled', disabled: 'Disabled', count: 'enabled',
   loadError: 'Could not load feature switches.', retry: 'Reload', discardReload: 'Discard and reload',
   saveError: 'Could not save. Your changes are preserved. Reload if this configuration changed elsewhere.',
   saved: 'Current settings are saved', dirty: (count: number) => `${count} setting(s) changed, pending save`, readonly: 'Read-only: you do not have permission to save.',
@@ -35,7 +35,7 @@ const copy = computed(() => english.value ? {
   services: '服务与内容', servicesDescription: '当前站点的内容入口与白标客服服务',
   serviceHint: '入口开关仅隐藏前端入口；6MM客服即时生效，并影响当前白标所有站点。',
   ranking: '交易排行', rankingDescription: '展示交易竞赛排名、进度和奖励档位', path: '活动 / 交易排行',
-  enabled: '已启用', disabled: '已关闭', count: '已启用', loading: '正在读取功能开关…', loadError: '功能开关读取失败', retry: '重新加载',
+  enabled: '已启用', disabled: '已关闭', count: '已启用', loadError: '功能开关读取失败', retry: '重新加载',
   discardReload: '放弃并重新加载', saveError: '保存失败，修改已保留；如配置已被其他操作员修改，请放弃并重新加载后再保存。',
   saved: '当前配置已保存', dirty: (count: number) => `已修改 ${count} 项配置，待保存`, readonly: '当前为只读模式，暂无保存权限。',
   discard: '放弃修改', cancel: '取消', close: '关闭', save: '保存配置', switchTitle: '放弃未保存的开关修改？', switchSite: '切换站点',
@@ -131,7 +131,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
       <div class="mm-tenant-feature-settings__updated"><span><MmIcon name="clock" :size="12" />{{ copy.updated }}</span><time>{{ updatedAt }}</time></div>
     </header>
     <div class="mm-tenant-feature-settings__body">
-      <MmLoading v-if="loading" :text="copy.loading" />
+      <MmLoading v-if="loading" />
       <div v-else-if="loadFailed" class="mm-tenant-feature-settings__empty" role="alert"><p>{{ copy.loadError }}</p><MmButton @click="load(requestedSiteId)">{{ copy.retry }}</MmButton></div>
       <div v-else-if="detail" class="mm-tenant-feature-settings__content">
         <div class="mm-tenant-feature-settings__summary"><div><h2>{{ copy.frontend }}</h2><p>{{ kyc ? (english ? 'KYC rules apply to the selected site. Save to apply changes.' : 'KYC 规则按站点生效，修改后请保存配置。') : customerService ? copy.serviceHint : copy.hint }}</p></div><span class="mm-tenant-feature-settings__count">{{ enabledCount }} / {{ featureCodes.length + (customerService ? 1 : 0) + (kyc ? 1 : 0) }} {{ copy.count }}</span></div>
@@ -169,11 +169,11 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: saving, isBusy: busy })
     </div>
     <footer class="mm-tenant-feature-settings__footer">
       <span v-if="saveError && (!fullPage || kyc)" class="mm-tenant-feature-settings__feedback is-error" role="alert">{{ saveError }}</span>
-      <span v-else-if="detail" class="mm-tenant-feature-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty(changedCount) : copy.saved }}</span>
+      <span v-else-if="detail && !loading && !loadFailed" class="mm-tenant-feature-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty(changedCount) : copy.saved }}</span>
       <span v-else class="mm-tenant-feature-settings__feedback" />
       <MmButton v-if="saveError" :disabled="busy" @click="load(detail?.site_id)">{{ copy.discardReload }}</MmButton>
       <MmButton v-if="fullPage" :disabled="busy || !dirty || !editable" @click="discard">{{ copy.discard }}</MmButton>
-      <MmButton v-else :disabled="busy" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
+      <MmButton v-else :disabled="busy && !loading" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
       <MmButton variant="primary" :loading="saving" :disabled="busy || !detail || !dirty || !editable || loadFailed || !!invalidKyc" @click="save">
         <template #icon><MmIcon name="save" :size="14" /></template>
         {{ copy.save }}

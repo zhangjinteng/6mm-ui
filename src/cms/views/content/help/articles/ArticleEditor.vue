@@ -54,11 +54,7 @@
                 >
             </div>
         </header>
-        <div v-if="loading" class="article-editor__loading" role="status">
-            <MmIcon name="loader-circle" class="help-spin" :size="28" /><span
-                >正在读取文章资料...</span
-            >
-        </div>
+        <div v-if="loading" class="article-editor__loading"><MmLoading /></div>
         <div v-else-if="loadFailed" class="article-editor__failure">
             <MmAlert type="error" :description="error" :closable="false" /><MmButton @click="load"
                 >重新加载</MmButton
@@ -327,6 +323,7 @@ import { onBeforeCmsLeave as onBeforeRouteLeave } from "../../../../runtime"
 import {
     MmButton,
     MmIcon,
+    MmLoading,
     MmAlert,
     MmForm,
     MmFormItem,
@@ -755,11 +752,8 @@ onBeforeUnmount(() => {
     background: var(--mm-color-soft);
 }
 .article-editor__loading {
+    position: relative;
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
 }
 .article-editor__failure,
 .article-editor__error {
@@ -770,14 +764,6 @@ onBeforeUnmount(() => {
     gap: 16px;
     justify-items: start;
 }
-.help-spin {
-    animation: help-spin 1s linear infinite;
-}
-@keyframes help-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
 @media (max-width: 800px) {
     .article-editor__body {
         grid-template-columns: 1fr;
@@ -787,11 +773,6 @@ onBeforeUnmount(() => {
     }
     .article-editor__content {
         padding: 18px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .help-spin {
-        animation: none;
     }
 }
 </style>

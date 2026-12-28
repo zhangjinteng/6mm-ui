@@ -70,7 +70,7 @@ watch(period, load, { immediate: true })
     <div v-if="errors.length" class="mm-business-dashboard__warning" role="status">{{ errors.join('、') }}数据暂不可用 <MmButton size="sm" variant="text" @click="load">重试</MmButton></div>
     <div v-if="failed" class="mm-business-dashboard__empty"><MmEmpty description="加载失败，请稍后重试"><MmButton size="sm" variant="primary" @click="load">重新加载</MmButton></MmEmpty></div>
     <div v-else-if="loading" class="mm-business-dashboard__loading">
-      <MmLoading :backdrop="false" />
+      <MmLoading />
     </div>
     <template v-else-if="data">
       <h1 class="mm-business-dashboard__title">{{ currentTitle }}</h1>

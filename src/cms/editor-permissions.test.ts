@@ -3,10 +3,11 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { cmsRuntimeKey, type CmsRuntime } from './runtime'
 
-vi.mock('../index', () => {
+vi.mock('../index', async () => {
+  const { MmLoading } = await import('../components/loading')
   const control = defineComponent({ inheritAttrs: false, setup: (_, ctx) => () => h('div', ctx.attrs, [ctx.slots.default?.(), ctx.slots.footer?.()]) })
   const button = defineComponent({ inheritAttrs: false, setup: (_, ctx) => () => h('button', ctx.attrs, ctx.slots.default?.()) })
-  return { ...Object.fromEntries(['MmButton', 'MmIcon', 'MmAlert', 'MmForm', 'MmFormItem', 'MmInput', 'MmInputNumber', 'MmSelect', 'MmCheckbox', 'MmDialog', 'MmRichTextEditor'].map(key => [key, key === 'MmButton' ? button : control])), message: { success: vi.fn() } }
+  return { MmLoading, ...Object.fromEntries(['MmButton', 'MmIcon', 'MmAlert', 'MmForm', 'MmFormItem', 'MmInput', 'MmInputNumber', 'MmSelect', 'MmCheckbox', 'MmDialog', 'MmRichTextEditor'].map(key => [key, key === 'MmButton' ? button : control])), message: { success: vi.fn() } }
 })
 vi.mock('./views/content/components/ContentCoverUpload.vue', () => ({ default: defineComponent({ render: () => h('div') }) }))
 import NewsEditor from './views/content/news/list/ArticleEditor.vue'
@@ -57,6 +58,14 @@ describe.each(modules)('%s shared white-label editor', (module, Editor, idProp) 
       expect(setup.form.category_id).toBe('8')
       wrapper.unmount()
     }
+  })
+  it('keeps the header outside the loading area until the form is ready', async () => {
+    const wrapper = editor([`cms_${module}:lists`], true)
+    expect(wrapper.get('header').find('[data-mm-component="loading"]').exists()).toBe(false)
+    expect(wrapper.get('header + div [data-mm-component="loading"]').attributes('role')).toBe('status')
+    await flushPromises()
+    expect(wrapper.find('[data-mm-component="loading"]').exists()).toBe(false)
+    wrapper.unmount()
   })
   it('list-only permission does not expose save/delete/publication controls', async () => {
     const wrapper = editor([`cms_${module}:lists`], true)

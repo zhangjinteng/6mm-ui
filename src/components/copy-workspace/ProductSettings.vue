@@ -316,7 +316,7 @@ function toggle(row: Product) {
 <template>
   <section class="mm-copy-settings copy-products" :class="{ 'copy-config-platform': host === 'platform' }">
     <template v-if="!doc">
-      <MmLoading v-if="loading" :text="t('正在读取币种目录')" />
+      <MmLoading v-if="loading" />
       <template v-else>
         <MmAlert type="error" :closable="false" :title="t(error)" />
         <MmButton @click="reload()">{{ t('重试') }}</MmButton>

@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
     <label v-if="detail && siteOptions.length > 1" class="mm-tenant-seo-settings__site">站点<MmSelect :model-value="detail.site_id" :options="siteOptions" aria-label="配置站点" :disabled="saving || loading" @update:model-value="selectSite(String($event))" /></label>
     <p v-else-if="detail" class="mm-tenant-seo-settings__site">站点：{{ detail.site_name }} · {{ detail.site_id }}</p>
             <div class="seo-editor" :aria-busy="loading">
-                <mm-loading v-if="loading" :backdrop="false" text="正在读取 SEO 配置" />
+                <mm-loading v-if="loading" />
                 <div v-else-if="loadFailed" class="seo-error">
                     <mm-alert type="error" :closable="false" description="SEO 配置读取失败" />
                     <mm-button @click="loadDetail">重新加载</mm-button>
@@ -520,9 +520,9 @@ onBeforeUnmount(() => {
 
   </div>
   <footer class="mm-tenant-seo-settings__footer">
-    <span class="mm-tenant-seo-settings__feedback">{{ loading ? '正在读取 SEO 配置' : loadFailed ? 'SEO 配置读取失败' : !canSave ? '当前为只读模式' : dirty ? '配置已修改，待保存' : '当前配置已保存' }}</span>
+    <span class="mm-tenant-seo-settings__feedback">{{ loading ? '' : loadFailed ? 'SEO 配置读取失败' : !canSave ? '当前为只读模式' : dirty ? '配置已修改，待保存' : '当前配置已保存' }}</span>
 
-                <mm-button class="seo-footer-button" :disabled="saving || loading || (fullPage && !dirty)" @click="fullPage ? discard() : requestClose()">{{
+                <mm-button class="seo-footer-button" :disabled="saving || (fullPage && (loading || !dirty))" @click="fullPage ? discard() : requestClose()">{{
                     fullPage ? '放弃修改' : canSave ? '取消' : '关闭'
                 }}</mm-button>
                 <mm-button
@@ -564,7 +564,6 @@ onBeforeUnmount(() => {
 </template>
 <style scoped>
 .seo-editor {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -951,7 +950,7 @@ h3 {
 .mm-tenant-seo-settings__header h1 { margin: 0 0 5px; font-size: 17px; }
 .mm-tenant-seo-settings__header p { margin: 0; font-size: 12px; color: var(--mm-color-text-muted); }
 .mm-tenant-seo-settings__updated { display: grid; gap: 6px; margin-left: auto; text-align: right; font-size: 11px; color: var(--mm-color-text-muted); }
-.mm-tenant-seo-settings__body { flex: 1; min-height: 160px; overflow: auto; padding: 20px 22px; }
+.mm-tenant-seo-settings__body { position: relative; flex: 1; min-height: 160px; overflow: auto; padding: 20px 22px; }
 .is-page .seo-editor, .is-page .mm-tenant-seo-settings__site { max-width: 1180px; margin-inline: auto; }
 .mm-tenant-seo-settings__site { display: flex; gap: 12px; align-items: center; margin: 0 0 18px; font-size: 12px; }
 .mm-tenant-seo-settings__site .mm-select { width: 340px; max-width: calc(100% - 50px); }

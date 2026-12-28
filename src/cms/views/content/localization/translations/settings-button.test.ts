@@ -46,6 +46,31 @@ describe('CMS translation settings entry (Agent and Platform)', () => {
   })
 })
 
+it('moves a single loader from the translation list to its first detail and clears it on failure', async () => {
+  let resolveList!: (result: Awaited<ReturnType<typeof api.getTranslationList>>) => void
+  let rejectDetail!: (error: Error) => void
+  api.getTranslationList.mockReturnValueOnce(new Promise(resolve => { resolveList = resolve }))
+  api.getTranslationDetail.mockReturnValueOnce(new Promise((_, reject) => { rejectDetail = reject }))
+  const w = mount(Page, { global: { stubs: { teleport: true }, provide: {
+    [cmsRuntimeKey as symbol]: { mode: 'white_label', hasPermission: () => true },
+  } } })
+  const spinner = '[data-mm-component="loading"]'
+  try {
+    await flushPromises()
+    expect(w.get('.content-browser__list').find(spinner).exists()).toBe(true)
+    resolveList({ lists: [{ id: '1', title: '课程', done: 0, total: 1 }], count: 1 })
+    await flushPromises()
+    expect(w.findAll(spinner)).toHaveLength(1)
+    expect(w.get('.translation-editor').find(spinner).exists()).toBe(true)
+    rejectDetail(new Error('无法读取译文'))
+    await flushPromises()
+    expect(w.find(spinner).exists()).toBe(false)
+    expect(w.get('.translation-editor').text()).toContain('重新加载')
+  } finally {
+    w.unmount()
+  }
+})
+
 describe('translation jobs on HTTP', () => {
   it('opens both dialogs and keeps a different UUID for each confirmed action', async () => {
     const getRandomValues = globalThis.crypto.getRandomValues.bind(globalThis.crypto)

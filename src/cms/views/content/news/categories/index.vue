@@ -53,11 +53,7 @@
             :before-close="beforeClose"
         >
             <div class="taxonomy-editor" :aria-busy="loading">
-                <div v-if="loading" class="taxonomy-editor__loading" role="status">
-                    <MmIcon name="loader-circle" class="news-spin" :size="24" /><span
-                        >正在读取{{ noun }}...</span
-                    >
-                </div>
+                <MmLoading v-if="loading" />
                 <MmAlert v-if="error" type="error" :closable="false" :description="error" />
                 <MmForm
                     v-if="!loading && !loadFailed"
@@ -176,6 +172,7 @@ import {
     MmProTable,
     MmButton,
     MmIcon,
+    MmLoading,
     MmDialog,
     MmForm,
     MmFormItem,
@@ -462,6 +459,7 @@ onBeforeUnmount(() => {
     color: var(--mm-color-text-muted);
 }
 .taxonomy-editor {
+    position: relative;
     min-height: 300px;
     display: flex;
     flex-direction: column;
@@ -475,26 +473,5 @@ onBeforeUnmount(() => {
 .taxonomy-editor__field {
     width: 100%;
     min-width: 0;
-}
-.taxonomy-editor__loading {
-    min-height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--mm-color-text-muted);
-}
-.news-spin {
-    animation: news-spin 1s linear infinite;
-}
-@keyframes news-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .news-spin {
-        animation: none;
-    }
 }
 </style>

@@ -103,6 +103,38 @@ describe('shared game configuration host boundary', () => {
       wrapper.unmount()
     }
   })
+  it('delays the grid loader and keeps it in the detail pane even before a snapshot exists', async () => {
+    const adapter = agent()
+    vi.mocked(adapter.grid.initializeGridMerchant).mockResolvedValue({ created: 0 })
+    vi.mocked(adapter.grid.gridConfigSymbols).mockResolvedValue(['BTCUSDT'])
+    vi.mocked(adapter.grid.gridConfigCatalog).mockResolvedValue({ sites: [{
+      site_id: 'site-a', can_edit: true, can_edit_limits: false,
+      products: [{ symbol: 'BTCUSDT', enabled: true, default_enabled: true }],
+    }] })
+    let fail!: (error: Error) => void
+    vi.mocked(adapter.grid.gridConfigSite).mockReturnValue(new Promise((_, reject) => { fail = reject }))
+    const wrapper = mount(MmPredictionGameConfig, { props: { adapter, context: context(), symbolComponent } })
+    try {
+      await flushPromises()
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      await wrapper.findAll('.game-tabs button')[2]!.trigger('click')
+      await flushPromises()
+      const spinner = '[data-mm-component="loading"]'
+      await vi.advanceTimersByTimeAsync(149)
+      expect(wrapper.find(spinner).exists()).toBe(false)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(wrapper.findAll(spinner)).toHaveLength(1)
+      expect(wrapper.get('.config-panel ' + spinner).text()).toBe('加载中…')
+      fail(new Error('detail unavailable'))
+      await flushPromises()
+      expect(wrapper.find(spinner).exists()).toBe(false)
+      expect(wrapper.text()).toContain('detail unavailable')
+    } finally {
+      wrapper.unmount()
+      vi.useRealTimers()
+    }
+  })
+
   it('uses only the selected host adapter and never writes on initial render', async () => {
     const adapter = platform()
     const wrapper = mount(MmPredictionGameConfig, { props: { adapter, context: context(), symbolComponent } })

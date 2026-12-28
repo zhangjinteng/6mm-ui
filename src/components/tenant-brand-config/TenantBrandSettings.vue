@@ -29,7 +29,7 @@ const copy = computed(() => english.value ? {
   title: 'Brand settings', description: 'Manage site domains, templates and brand appearance.', updated: 'Last updated',
   tab: 'Domains', templates: 'Templates', appearance: 'Brand appearance', titleDomains: 'Access domains', add: 'Add domain', site: 'Site', address: 'Access domain', type: 'Domain type',
   primary: 'Primary domain', backup: 'Backup domain', setPrimary: 'Set primary domain', remove: 'Remove domain',
-  emptySites: 'No sites are configured.', empty: 'No access domains.', loading: 'Loading domain settings…',
+  emptySites: 'No sites are configured.', empty: 'No access domains.',
   loadFailed: 'Could not load domain settings.', saveFailed: 'Could not save. Your changes are preserved; reload if this configuration changed elsewhere.',
   reload: 'Reload', discardReload: 'Discard and reload', save: 'Save settings', saved: 'Current settings are saved', dirty: 'You have unsaved changes',
   readonly: 'Read-only: you do not have permission to save.', discard: 'Discard changes', cancel: 'Cancel', close: 'Close',
@@ -39,7 +39,7 @@ const copy = computed(() => english.value ? {
   title: '品牌配置', description: '管理所属站点的域名、模板和品牌外观。', updated: '最近更新',
   tab: '域名', templates: '模板', appearance: '品牌外观', titleDomains: '访问域名', add: '添加域名', site: '站点', address: '访问域名', type: '域名类型',
   primary: '主域名', backup: '备用域名', setPrimary: '设为主域名', remove: '删除域名',
-  emptySites: '尚未配置站点', empty: '暂无访问域名', loading: '正在读取域名配置…',
+  emptySites: '尚未配置站点', empty: '暂无访问域名',
   loadFailed: '域名配置读取失败', saveFailed: '保存失败，修改已保留；如配置已被其他操作员修改，请放弃并重新加载后再保存。',
   reload: '重新加载', discardReload: '放弃并重新加载', save: '保存配置', saved: '当前配置已保存', dirty: '有未保存的修改',
   readonly: '当前为只读模式，暂无保存权限。', discard: '放弃修改', cancel: '取消', close: '关闭',
@@ -104,7 +104,8 @@ const showDomainRoles = ref(false)
 const showDomainRoleSettings = computed(() => detail.value?.show_primary_domain_settings !== false)
 const hasRoleToggle = computed(() => props.fullPage && !manualDomains.value && !!props.bindingRequest)
 const canEditDomains = computed(() => editable.value && (manualDomains.value || !!props.bindingRequest))
-const busy = computed(() => loading.value || saving.value || uploading.value || emailBusy.value)
+const isSaving = computed(() => saving.value || uploading.value || emailBusy.value)
+const busy = computed(() => loading.value || isSaving.value)
 const brandDirty = computed(() => !!selectedSite.value && (nameChanged.value || templateId.value !== savedTemplateId.value
   || colorOverride.value !== (selectedSite.value.color_primary ?? null)
   || logoText.value.trim() !== (selectedSite.value.logo_text ?? '')
@@ -287,7 +288,7 @@ function uploadError(error: unknown): void {
 function beforeUnload(event: BeforeUnloadEvent): void { if (dirty.value || uploading.value) { event.preventDefault(); event.returnValue = '' } }
 onMounted(() => { window.addEventListener('beforeunload', beforeUnload); void load() })
 onBeforeUnmount(() => { disposed = true; controller?.abort(); window.removeEventListener('beforeunload', beforeUnload) })
-defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
+defineExpose({ hasUnsavedChanges: dirty, isSaving })
 </script>
 
 <template>
@@ -306,7 +307,7 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       </button>
     </div>
     <div :id="`${id}-panel`" role="tabpanel" :aria-labelledby="`${id}-tab-${activeTab}`" class="mm-tenant-brand-settings__body">
-      <MmLoading v-if="loading" :text="copy.loading" />
+      <MmLoading v-if="loading" />
       <div v-else-if="loadFailed" role="alert" class="mm-tenant-brand-settings__empty"><p>{{ copy.loadFailed }}</p><MmButton @click="load">{{ copy.reload }}</MmButton></div>
       <div v-else-if="detail" class="mm-tenant-brand-settings__content">
         <label v-if="detail.sites.length > 1" class="mm-tenant-brand-settings__site"><span>{{ copy.site }}</span>
@@ -441,14 +442,15 @@ defineExpose({ hasUnsavedChanges: dirty, isSaving: busy })
       </div>
     </div>
     <footer v-if="activeTab !== 'email'" class="mm-tenant-brand-settings__footer">
-      <span v-if="saveError && (!fullPage || uploadFailed)" class="mm-tenant-brand-settings__feedback is-error" role="alert">{{ saveError }}</span>
+      <span v-if="loading || loadFailed || !detail" class="mm-tenant-brand-settings__feedback" />
+      <span v-else-if="saveError && (!fullPage || uploadFailed)" class="mm-tenant-brand-settings__feedback is-error" role="alert">{{ saveError }}</span>
       <span v-else-if="editable && endpointsPending && !dirty" class="mm-tenant-brand-settings__feedback" role="status">
         {{ english ? 'Save to publish the private service addresses.' : '内网服务地址尚未发布，请保存配置。' }}
       </span>
       <span v-else class="mm-tenant-brand-settings__feedback" role="status"><MmIcon :name="dirty ? 'alert' : 'circle-check'" :size="14" />{{ !editable ? copy.readonly : dirty ? copy.dirty : copy.saved }}</span>
       <MmButton v-if="saveError" :disabled="busy" @click="load">{{ copy.discardReload }}</MmButton>
       <MmButton v-if="fullPage" :disabled="busy || !brandDraftDirty || !editable" @click="discard">{{ copy.discard }}</MmButton>
-      <MmButton v-else :disabled="busy" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
+      <MmButton v-else :disabled="isSaving" @click="emit('close')">{{ editable ? copy.cancel : copy.close }}</MmButton>
       <MmButton v-if="editable" variant="primary" :loading="saving" :disabled="!canSaveBrand" @click="confirmSave">
         <template #icon><MmIcon name="save" :size="14" /></template>
         {{ copy.save }}

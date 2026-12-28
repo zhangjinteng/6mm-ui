@@ -6,11 +6,11 @@
     <p v-if="legacyBlocked" role="alert">{{ t('predictionPages.ownerConfig.legacyBlocked') }}</p>
     <p v-if="storageError" role="alert">{{ t('predictionPages.storageError') }}</p>
     <GridConfig v-if="mode==='GRID'" ref="gridRef" :actor="actor" class="grid-mode" />
+    <PredictionLoadingRegion v-else-if="loading" class="config-loading" :loading="loading" />
     <div v-else class="config-layout">
         <aside class="symbol-directory" :aria-label="t('predictionPages.ownerConfig.pairs')">
             <h3>{{ t('predictionPages.ownerConfig.pairs') }} <small>{{ t('predictionPages.ownerConfig.pairCount', { count: items.filter(visibleConfig).length }) }}</small></h3>
             <MmInput v-model="search" :placeholder="t('predictionPages.searchSymbol')" :aria-label="t('predictionPages.searchSymbol')" clearable />
-            <p v-if="loading" role="status">{{ t('predictionPages.loading') }}</p>
             <div v-if="loadError" class="catalog-error" role="alert">{{ t(loadError) }} <el-button size="small" :disabled="busy||!!pending||loading" @click="load">{{ t('predictionPages.ownerConfig.reload') }}</el-button></div>
             <div class="symbol-list">
                 <div v-for="item in visible" :key="item.symbol" class="symbol-entry" :class="{selected:item.symbol===symbol}">
@@ -65,6 +65,7 @@
 </section>
 </template>
 <script setup lang="ts">
+import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
 import { ElButton, ElSwitch, ElFormItem, ElMessage } from 'element-plus'
 import { MmInput } from '../../../../ui'
 
@@ -201,6 +202,7 @@ h3,h4,p { margin:0; }
 .game-tabs :deep(.el-button > span) { display:block; white-space:normal; }
 .game-tabs strong { font-size:13px; font-weight:700; }
 .game-tabs small { display:block; margin-top:5px; font-size:10px; font-weight:400; line-height:14px; color:var(--el-text-color-secondary); }
+.config-loading { flex:1; }
 .config-layout { display:grid; grid-template-columns:290px minmax(0,1fr); flex:1; min-height:0; border:1px solid var(--el-border-color-lighter); border-radius:8px; overflow:hidden; background:var(--el-bg-color); }
 .symbol-directory { min-height:0; padding:14px 10px 10px; border-right:1px solid var(--el-border-color-lighter); display:flex; flex-direction:column; }
 .symbol-directory h3 { display:flex; justify-content:space-between; align-items:center; margin:2px 3px 10px; font-size:13px; font-weight:700; }

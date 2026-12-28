@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { MmButton } from '../button'
 import { MmIcon } from '../icon'
+import { MmLoading } from '../loading'
 import type { TenantCustomerServiceDetail, TenantCustomerServiceTransport } from './model'
 
 defineOptions({ name: 'MmTenantCustomerServiceCard' })
@@ -12,13 +13,13 @@ const { locale } = useLocale()
 const copy = computed(() => locale.value === 'en-US' ? {
   name: '6MM Customer Service', description: 'Manage customer service for this white label.',
   scope: 'Effective immediately · Applies to all sites of this white label',
-  loading: 'Loading…', writing: 'Processing…', enabled: 'Enabled', disabled: 'Disabled', pending: 'Needs verification', failed: 'Operation failed',
+  writing: 'Processing…', enabled: 'Enabled', disabled: 'Disabled', pending: 'Needs verification', failed: 'Operation failed',
   ready: 'Customer service is not configured. Contact the platform administrator.', unsupported: 'Another provider is configured. Contact the platform administrator.',
   error: 'Could not load the customer-service status.', uncertain: 'The operation was not confirmed. Reload the status before trying again.',
   reload: 'Reload status', verify: 'Verify', readonly: 'You do not have permission to change customer service.', cooldown: 'Please wait before verifying again.',
 } : {
   name: '6MM客服', description: '管理当前白标的客服功能。', scope: '即时生效 · 影响当前白标所有站点',
-  loading: '加载中', writing: '处理中', enabled: '已启用', disabled: '已关闭', pending: '待核验', failed: '操作失败',
+  writing: '处理中', enabled: '已启用', disabled: '已关闭', pending: '待核验', failed: '操作失败',
   ready: '客服服务未配置，请联系平台管理员。', unsupported: '已有其他客服服务商，请联系平台管理员处理。',
   error: '客服状态读取失败。', uncertain: '操作结果未确认，请先重新加载状态后核验。', reload: '重新加载状态', verify: '核验',
   readonly: '当前账号没有修改客服的权限。', cooldown: '核验冷却中，请稍后操作。',
@@ -37,7 +38,6 @@ const retryable = computed(() => {
 const disabled = computed(() => props.disabled || busy.value || !detail.value || !editable.value || failedRead.value || uncertain.value || unresolved.value || (!detail.value.enabled && !detail.value.service_ready) || detail.value.binding_status === 'unsupported')
 const status = computed(() => {
   if (writing.value) return copy.value.writing
-  if (reading.value) return copy.value.loading
   if (uncertain.value || unresolved.value || failedRead.value) return copy.value.pending
   if (detail.value?.operation?.status === 'failed') return copy.value.failed
   return detail.value?.enabled ? copy.value.enabled : copy.value.disabled
@@ -91,10 +91,11 @@ defineExpose({ reload: load, isBusy: busy })
 
 <template>
   <div class="mm-tenant-customer" data-mm-component="tenant-customer-service" :aria-busy="busy">
+    <MmLoading v-if="reading && !writing" />
     <article class="mm-tenant-feature-settings__card" :class="{ 'is-enabled': detail?.enabled && !unresolved && !uncertain }" data-service-code="customer_service">
       <span class="mm-tenant-feature-settings__card-icon"><MmIcon name="message-square-more" :size="20" /></span>
       <div class="mm-tenant-feature-settings__card-copy"><h4>{{ copy.name }}</h4><p>{{ copy.description }}</p><small>{{ copy.scope }}</small></div>
-      <div class="mm-tenant-feature-settings__controls"><span role="status">{{ status }}</span>
+      <div class="mm-tenant-feature-settings__controls"><span v-if="!reading || writing" role="status">{{ status }}</span>
         <button type="button" class="mm-tenant-feature-settings__switch" role="switch" :aria-label="copy.name" :aria-checked="detail?.enabled ?? false" :disabled="disabled" @click="toggle()"><span /></button>
       </div>
     </article>
@@ -108,7 +109,7 @@ defineExpose({ reload: load, isBusy: busy })
 </template>
 
 <style scoped>
-.mm-tenant-customer { min-width: 0; }
+.mm-tenant-customer { position: relative; min-width: 0; }
 .mm-tenant-customer__hint { margin: 8px 0 0; color: var(--mm-color-text-muted); font-size: 11px; line-height: 1.7; }
 .mm-tenant-customer__feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; color: var(--mm-color-warning, #a65c00); font-size: 12px; }
 .mm-tenant-customer__feedback p { flex-basis: 100%; margin: 0; line-height: 1.7; }

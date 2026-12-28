@@ -19,6 +19,13 @@
 .mm-dialog__close:hover { color: var(--mm-color-text); background: var(--mm-color-soft); }
 .mm-dialog__close:focus-visible { outline: none; box-shadow: var(--mm-focus-ring); }
 .mm-dialog__body { min-height: 0; padding: 18px; overflow: auto; color: var(--mm-color-text-muted); font-size: var(--mm-font-size-sm); line-height: 1.6; }
+/* A direct loading child covers only the visible dialog or drawer body. */
+.mm-dialog__body:has(> .mm-loading) {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: min(240px, 40dvh);
+  overflow: hidden;
+}
 .mm-dialog__footer { display: flex; min-height: 56px; padding: 12px 18px; flex: 0 0 auto; gap: var(--mm-space-2); align-items: center; justify-content: flex-end; border-top: 1px solid var(--mm-color-line); }
 
 @media (max-width: 600px) {

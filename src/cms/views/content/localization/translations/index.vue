@@ -158,7 +158,10 @@
             </div>
         </nav>
 
-        <main class="translation-workspace surface">
+        <main v-if="loading && !metadata" class="translation-workspace surface">
+            <MmLoading />
+        </main>
+        <main v-else class="translation-workspace surface">
             <aside class="content-browser">
                 <div class="content-browser__header">
                     <div>
@@ -177,8 +180,12 @@
                         ><template #prefix><MmIcon name="search" :size="14" /></template
                     ></MmInput>
                 </div>
-                <div class="content-browser__list" :aria-busy="listLoading">
-                    <p v-if="listLoading" class="region-status" role="status">加载内容中…</p>
+                <div
+                    class="content-browser__list"
+                    :aria-busy="showListLoading"
+                    :inert="(detailLoading && listLoading) || undefined"
+                >
+                    <MmLoading v-if="showListLoading" />
                     <template v-else>
                         <button
                             v-for="row in rows"
@@ -234,10 +241,7 @@
             </aside>
 
             <section class="translation-editor" :aria-busy="detailLoading">
-                <div v-if="detailLoading" class="editor-state" role="status">
-                    <MmIcon name="loader-circle" :size="28" />
-                    <p>加载译文中…</p>
-                </div>
+                <MmLoading v-if="detailLoading" />
                 <template v-else-if="detail">
                     <header class="translation-editor__header">
                         <div class="translation-editor__title">
@@ -334,7 +338,7 @@
                         </div>
                     </div>
                 </template>
-                <div v-else class="editor-state">
+                <div v-else-if="!showListLoading" class="editor-state">
                     <MmEmpty
                         :description="
                             error ? '内容加载失败，可点击刷新重试' : '选择左侧内容开始翻译'
@@ -421,6 +425,7 @@ import {
     MmEmpty,
     MmFormItem,
     MmIcon,
+    MmLoading,
     MmInput,
     MmProgress,
     MmSelect,
@@ -491,6 +496,8 @@ let pollTimer: ReturnType<typeof setTimeout> | undefined,
 const canEdit = computed(() => hasPermission(['cms_translation:edit']))
 const canConfig = computed(() => hasPermission(['cms_translation:config']))
 const canTranslate = computed(() => hasPermission(['cms_translation:translate']))
+// loadList awaits the first detail. Show a single indicator in the pane still waiting for data.
+const showListLoading = computed(() => (loading.value || listLoading.value) && !detailLoading.value)
 const busy = computed(() => saving.value || configSaving.value || submittingJob.value)
 const dirty = computed(() => editsFor(detail.value, values.value).length > 0)
 const overall = computed(() => percent(metadata.value?.done || 0, metadata.value?.total || 0))
@@ -1019,6 +1026,11 @@ h1 {
     padding: 0 5px;
     line-height: 16px;
     font-size: 10px;
+}
+.translation-workspace,
+.content-browser__list,
+.translation-editor {
+    position: relative;
 }
 .translation-workspace {
     display: grid;

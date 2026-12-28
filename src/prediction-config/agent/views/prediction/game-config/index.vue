@@ -1,6 +1,10 @@
 <template>
     <p v-if="!allowed" role="alert">{{ t('predictionPages.siteConfig.accountPermission') }}</p>
-    <p v-else-if="loading" role="status">{{ t('predictionPages.siteConfig.reading') }}</p>
+    <PredictionLoadingRegion
+        v-else-if="loading"
+        :loading="loading"
+        min-height="max(420px, calc(100dvh - var(--mm-navbar-height, 64px) - 24px))"
+    />
     <div v-else-if="error" role="alert">{{ t('predictionPages.siteConfig.accountLoadFailed') }} <el-button @click="load()">{{ t('predictionPages.retry') }}</el-button></div>
     <template v-else-if="model?.config_model === 'OWNER_V1' || model?.config_model === 'SCOPED_OWNER_V1'">
         <OwnerConfig :key="`${session}:${model.actor.config_site_id ?? ''}`" :actor="model.actor" />
@@ -9,6 +13,7 @@
     <p v-else role="alert">{{ t('predictionPages.siteConfig.unsupportedMode') }}</p>
 </template>
 <script setup lang="ts">
+import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
 import { ElButton } from 'element-plus'
 import { computed, ref, shallowRef, watch, onBeforeUnmount } from 'vue'
 import { useAgentConfigRuntime, useConfigLocale, useConfigUser } from '../../../../runtime'

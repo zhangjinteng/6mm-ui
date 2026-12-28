@@ -184,7 +184,7 @@ export const enUS: MmUILocale = {
       copied: "Copied",
       collapse: "Collapse",
       expand: "Expand",
-      loading: "Loading",
+      loading: "Loading…",
       noData: "No data",
       query: "Search",
       reset: "Reset",

@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <PredictionLoadingRegion :text="t('predictionPages.loading')" :loading="catalogLoading" min-height="0px" class="grid-loading-region">
+        <PredictionLoadingRegion :loading="catalogLoading" :hide-content="catalogLoading" min-height="0px" class="grid-loading-region">
         <div class="grid-layout">
             <aside class="symbol-panel">
                 <div class="panel-heading"><strong>{{ gridText('tradingPairs') }}</strong><span>{{ gridText('pairCount', { count: filteredProducts.length }) }}</span></div>
@@ -46,7 +46,9 @@
                     </header>
                     <p v-if="snapshot.requested_agent_id !== '0'" class="parameter-description">{{ gridText('sourceLimits', { source: snapshot.inherited ? gridText('inherited') : gridText('merchant'), rate: snapshot.default_target_rtp ? `${ratioToPercent(snapshot.default_target_rtp)}%` : '—', minimum: snapshot.default_min_order_amount ?? '—', maximum: snapshot.default_max_order_amount ?? '—' }) }}</p>
                     <el-alert v-if="!whiteLabel && snapshot.default_enabled === false" :title="gridText('platformDisabled')" type="info" :closable="false" />
-                    <PredictionLoadingRegion :text="t('predictionPages.loading')" :loading="detailLoading">
+                </template>
+                <PredictionLoadingRegion class="grid-config__detail" :loading="detailLoading && !catalogLoading" :hide-content="detailLoading && !snapshot">
+                    <template v-if="snapshot && draft">
                         <article v-if="snapshot.layout" class="parameter-card" data-price-precision>
                             <header class="parameter-heading"><h3>{{ gridText('pricePrecision') }}</h3><p class="parameter-description">{{ gridText('platformReadOnly') }}</p></header>
                             <div class="fields"><label><span>{{ gridText('decimals', { value: snapshot.layout.price_decimals == null ? gridText('decimalsUnset') : gridText('decimalPlaces', { count: snapshot.layout.price_decimals }) }) }}</span></label></div>
@@ -65,8 +67,8 @@
                             </div>
                         </article>
                         <el-alert v-if="!canSavePermission" :title="gridText('readOnly')" type="info" :closable="false" />
-                    </PredictionLoadingRegion>
-                </template>
+                    </template>
+                </PredictionLoadingRegion>
             </main>
         </div>
         </PredictionLoadingRegion>
@@ -511,6 +513,7 @@ defineExpose({ hasBlockingWork: blockingWork, confirmLeave, refresh, loading: ca
 .symbol-button :deep(.symbol-display__name), .symbol-button :deep(.symbol-cell__text) { color:var(--el-text-color-primary); font-size:11px; font-weight:700; }
 .symbol-button :deep(.symbol-display__icon), .symbol-button :deep(.symbol-display__placeholder), .symbol-button :deep(.symbol-cell__icon) { position:absolute; left:7px; top:50%; transform:translateY(-50%); width:26px!important; height:26px!important; flex-basis:26px!important; }
 .config-panel { min-width:0; padding:14px; }
+.grid-config__detail.is-loading { height:100%; }
 .config-heading { flex-wrap:wrap; margin:-14px -14px 12px; padding:18px 16px; border-bottom:1px solid var(--el-border-color-lighter); }
 .config-heading h2 { font-size:15px; font-weight:700; line-height:19px; }
 .config-heading p { margin-top:4px; color:var(--el-text-color-secondary); font-size:10px; }

@@ -57,11 +57,7 @@
                 </div>
             </div>
         </header>
-        <div v-if="loading" class="course-editor__loading" role="status">
-            <MmIcon name="loader-circle" class="academy-spin" :size="28" /><span
-                >正在读取课程资料...</span
-            >
-        </div>
+        <div v-if="loading" class="course-editor__loading"><MmLoading /></div>
         <div v-else-if="loadFailed" class="course-editor__failure">
             <MmAlert type="error" :description="error" :closable="false" /><MmButton @click="load"
                 >重新加载</MmButton
@@ -280,6 +276,7 @@ import { onBeforeCmsLeave as onBeforeRouteLeave } from "../../../../runtime"
 import {
     MmButton,
     MmIcon,
+    MmLoading,
     MmAlert,
     MmForm,
     MmFormItem,
@@ -743,11 +740,8 @@ onBeforeUnmount(() => {
     background: var(--mm-color-soft);
 }
 .course-editor__loading {
+    position: relative;
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
 }
 .course-editor__failure {
     padding: 16px;
@@ -756,14 +750,6 @@ onBeforeUnmount(() => {
     display: grid;
     gap: 16px;
     justify-items: start;
-}
-.academy-spin {
-    animation: academy-spin 1s linear infinite;
-}
-@keyframes academy-spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 @media (max-width: 800px) {
     .course-editor__body {
@@ -774,11 +760,6 @@ onBeforeUnmount(() => {
     }
     .course-editor__content {
         padding: 18px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .academy-spin {
-        animation: none;
     }
 }
 </style>

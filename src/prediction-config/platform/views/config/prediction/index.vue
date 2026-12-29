@@ -20,16 +20,14 @@
             automatic-reason="通过总后台设置币种全周期开关" :payload="switchPayload" :send="sendSwitch"
             :hide-button="!!selectedRow || !switchPending" hide-success hide-pending-details
             @pending="switchPending=$event" @busy="switchBusy=$event" @success="switched" />
-        <div v-if="uiMode !== 'GRID' && error"><el-alert :title="error" type="error" :closable="false" /><el-button :loading="loading" @click="refresh">重试</el-button></div>
-        <div v-if="uiMode !== 'GRID' && catalogError" class="catalog-error">
-            <el-alert
-                :title="`币种目录加载失败：${catalogError}`"
-                type="warning"
-                :closable="false"
-            /><el-button aria-label="重试币种目录" :loading="catalogLoading" @click="loadCatalog"
-                >重试币种目录</el-button
-            >
-        </div>
+        <MmAlert v-if="uiMode !== 'GRID' && error" class="config-alert" :title="error" :type="allowed ? 'error' : 'warning'">
+            <template #action><el-button :loading="loading" @click="refresh">重试</el-button></template>
+        </MmAlert>
+        <MmAlert v-if="uiMode !== 'GRID' && catalogError" class="config-alert" :title="`币种目录加载失败：${catalogError}`" type="error">
+            <template #action>
+                <el-button aria-label="重试币种目录" :loading="catalogLoading" @click="loadCatalog">重试币种目录</el-button>
+            </template>
+        </MmAlert>
         <PredictionLoadingRegion
             v-if="uiMode !== 'GRID' && allowed"
             class="prediction-page__loading-workspace"
@@ -93,10 +91,9 @@
                             >未保存</span
                         >
                     </div>
-                    <el-empty
+                    <MmDataState kind="empty"
                         v-if="!loading && !catalogLoading && !error && !catalogError && !filteredRows.length"
-                        description="暂无符合条件的交易对"
-                        :image-size="56"
+                        title="暂无符合条件的交易对"
                     />
                 </div>
             </PredictionLoadingRegion>
@@ -135,7 +132,7 @@
                     external-save
                     @success="updateSavedRow"
                 />
-                <el-empty v-else-if="!loading && !catalogLoading && !error" description="请选择交易对查看配置" />
+                <MmDataState kind="empty" v-else-if="!loading && !catalogLoading && !error" title="请选择交易对查看配置" />
             </main>
         </div>
         </PredictionLoadingRegion>
@@ -144,17 +141,18 @@
 </template>
 
 <script lang="ts" setup name="config-prediction">
-import { ElButton, ElAlert, ElTag, ElSwitch, ElEmpty } from 'element-plus'
+import { MmDataState } from '@work-gpt/6mm-ui'
+import { ElButton, ElTag, ElSwitch, ElEmpty } from 'element-plus'
 
 import { usePlatformConfigRuntime } from '../../../../runtime'
 const { predictionConfigurationList, predictionConfigurationSave } = usePlatformConfigRuntime().api
 const { symbols: readSymbols } = usePlatformConfigRuntime().api
 
-import { MmInput } from '../../../../ui'
+import { MmAlert, MmInput } from '../../../../ui'
 import { configurationEnabled, configuredRoomDurations } from './form'
 import { sortConfigSymbols } from '../../grid/config/directory'
 import { computed, ref, shallowRef, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
-import { ElMessage } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
 import WritePanel from '../../prediction/components/WritePanel.vue'
 import type { PlatformSettingsCommand } from './types'
 import PredictionEdit from './edit.vue'
@@ -429,7 +427,7 @@ const selectMode = async (value: UiMode) => {
     if (uiMode.value === value || switchBusy.value || switchPending.value) return
     if (uiMode.value === 'GRID' && gridRef.value && !(await gridRef.value.confirmLeave())) return
     if (uiMode.value !== 'GRID' && (editorState.value?.dirty || editorState.value?.pending)) {
-        ElMessage.warning('请先处理当前未保存修改或待确认操作')
+        mmMessage.warning('请先处理当前未保存修改或待确认操作')
         return
     }
     selectionSequence++
@@ -447,7 +445,7 @@ const selectMode = async (value: UiMode) => {
 }
 const openEdit = async (row: PredictionRow, useListSnapshot = false) => {
     if (!useListSnapshot && (editorState.value?.saving || editorState.value?.pending || editorState.value?.dirty || switchBusy.value || switchPending.value)) {
-        ElMessage.warning('请先处理当前未保存修改或待确认操作')
+        mmMessage.warning('请先处理当前未保存修改或待确认操作')
         return
     }
     const selectionActor = String(user.userInfo.id || '')
@@ -756,14 +754,9 @@ onBeforeUnmount(() => {
         padding: 14px;
     }
 }
-.catalog-error {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 10px 14px;
-}
-.catalog-error .el-alert {
-    flex: 1;
+.config-alert {
+    margin: 10px 14px 0;
+    flex-shrink: 0;
 }
 .symbol-panel :deep(.symbol-display__name) {
     color: var(--el-text-color-primary);

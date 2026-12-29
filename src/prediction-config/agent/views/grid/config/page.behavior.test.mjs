@@ -10,7 +10,11 @@ import {persistPending,readPending} from './model.ts'
 const root=dirname(fileURLToPath(import.meta.url)),src=resolve(root,'../../..')
 const output=await build({stdin:{contents:compileScript(parse(await readFile(resolve(root,'index.vue'),'utf8')).descriptor,{id:'grid-directory'}).content.replace(/import \{ El(?!MessageBox)[^\n]+from 'element-plus'\n/g,''),resolveDir:root,loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',plugins:[{name:'fixtures',setup(b){
  b.onResolve({filter:/runtime$/},a=>({path:a.path,namespace:'sdk-runtime'}));
- b.onLoad({filter:/.*/,namespace:'sdk-runtime'},()=>({contents:`export const useConfigSymbol=()=>({});export const useConfigUser=()=>globalThis.__gridPage.user;export const useConfigBeforeLeave=()=>{};export const useAgentConfigRuntime=()=>({grid:new Proxy({}, {get:(_,key)=>(...a)=>globalThis.__gridPage.api[key](...a)})});`}));
+ b.onLoad({filter:/.*/,namespace:'sdk-runtime'},()=>({resolveDir:root,contents:`
+ import { configText } from '../../../../runtime.ts'
+ export { configText }
+ export const useConfigLocale=()=>({locale:{value:'zh-CN'},t:(key,params)=>configText(undefined,key,params),te:key=>configText(undefined,key)!==key})
+ export const useConfigSymbol=()=>({});export const useConfigUser=()=>globalThis.__gridPage.user;export const useConfigBeforeLeave=()=>{};export const useAgentConfigRuntime=()=>({grid:new Proxy({}, {get:(_,key)=>(...a)=>globalThis.__gridPage.api[key](...a)})});`}));
 
  b.onResolve({filter:/^vue$/},()=>({path:import.meta.resolve('vue'),external:true}))
  b.onResolve({filter:/^(vue-router|element-plus|@\/stores\/modules\/user|@\/api\/grid\/config)$/},a=>({path:a.path,namespace:'fixture'}))

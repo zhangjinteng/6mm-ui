@@ -1,18 +1,22 @@
 <template>
     <section class="grid-config" data-grid-config="agent">
 
-        <el-alert v-if="permissionError" :title="permissionError" type="warning" :closable="false" />
-        <el-alert v-else-if="storageError" :title="gridText('storageCorrupt')" type="error" :closable="false" />
-        <el-alert v-else-if="foreignPending" :title="gridText('foreignPending')" type="error" :closable="false" />
-        <div v-if="error"><el-alert :title="error" type="error" :closable="false" /><el-button :loading="catalogLoading || detailLoading" :disabled="busy || !!pending" @click="refresh">{{ t('predictionPages.retry') }}</el-button></div>
-        <el-alert v-if="message" :title="message" :type="messageType" :closable="false" />
-        <div v-if="boundPending" class="pending-bar">
-            <div><strong>{{ gridText('pendingTitle') }}</strong><small>{{ boundPending.command.site_id }} · {{ boundPending.command.symbol }} · {{ boundPending.command.client_request_id }}</small></div>
-            <div class="pending-actions">
-                <el-button type="warning" :loading="busy" :disabled="!pendingCanQuery || reviewingRecovery" @click="queryReceipt">{{ gridText('queryReceipt') }}</el-button>
-                <el-button v-if="pendingCanRecover || reviewingRecovery" type="warning" :disabled="!pendingCanRecover" @click="recoverOriginal">{{ gridText('recoverOriginal') }}</el-button>
-            </div>
-        </div>
+        <MmAlert v-if="permissionError" :title="permissionError" type="warning" />
+        <MmAlert v-else-if="storageError" :title="gridText('storageCorrupt')" type="error" />
+        <MmAlert v-else-if="foreignPending" :title="gridText('foreignPending')" type="error" />
+        <MmDataState kind="failed" v-if="error" :title="error">
+            <template #action><el-button :loading="catalogLoading || detailLoading" :disabled="busy || !!pending" @click="refresh">{{ t('predictionPages.retry') }}</el-button></template>
+        </MmDataState>
+        <MmAlert v-if="message" :title="message" :type="messageType" />
+        <MmAlert v-if="boundPending" type="warning" :title="gridText('pendingTitle')">
+            {{ boundPending.command.site_id }} · {{ boundPending.command.symbol }} · {{ boundPending.command.client_request_id }}
+            <template #action>
+                <div class="pending-actions">
+                    <el-button type="warning" :loading="busy" :disabled="!pendingCanQuery || reviewingRecovery" @click="queryReceipt">{{ gridText('queryReceipt') }}</el-button>
+                    <el-button v-if="pendingCanRecover || reviewingRecovery" type="warning" :disabled="!pendingCanRecover" @click="recoverOriginal">{{ gridText('recoverOriginal') }}</el-button>
+                </div>
+            </template>
+        </MmAlert>
 
         <PredictionLoadingRegion :loading="catalogLoading" :hide-content="catalogLoading" min-height="0px" class="grid-loading-region">
         <div class="grid-layout">
@@ -21,7 +25,9 @@
                 <el-select v-if="sites.length > 1" v-model="siteId" :aria-label="gridText('selectSite')" :disabled="blockingWork" @change="selectSite">
                     <el-option v-for="site in sites" :key="site.site_id" :label="site.site_id" :value="site.site_id" />
                 </el-select>
-                <p v-if="directoryUnavailable" class="directory-error" role="alert">{{ gridText('directoryUnavailable') }}<el-button link type="primary" :disabled="blockingWork" @click="refresh">{{ t('predictionPages.retry') }}</el-button></p>
+                <MmAlert v-if="directoryUnavailable" type="error" :title="gridText('directoryUnavailable')">
+                    <template #action><el-button link type="primary" :disabled="blockingWork" @click="refresh">{{ t('predictionPages.retry') }}</el-button></template>
+                </MmAlert>
                 <MmInput v-model="keyword" clearable :placeholder="gridText('searchPairs')" :aria-label="gridText('searchPairs')" />
                 <div class="symbol-list">
                     <div v-for="product in filteredProducts" :key="product.symbol" class="symbol-row" :class="{ active: product.symbol === symbol }">
@@ -32,20 +38,20 @@
                         <el-switch v-else :model-value="displayEnabled(product)" :disabled="switchDisabled(product)" :aria-label="gridText('enablePair', { symbol: product.symbol })" @change="changeEnabled(product, $event)" />
                         <small v-if="product.symbol === symbol && dirty">{{ gridText('unsaved') }}</small>
                     </div>
-                    <el-empty v-if="!catalogLoading && selectedSite && !filteredProducts.length" :description="gridText('noProducts')" :image-size="56" />
+                    <MmDataState kind="empty" v-if="!catalogLoading && selectedSite && !filteredProducts.length" :title="gridText('noProducts')" />
                 </div>
             </aside>
 
             <main class="config-panel">
-                <el-empty v-if="!catalogLoading && !sites.length && !error" :description="gridText('noSites')" />
-                <el-empty v-else-if="selectedSite && !symbol" :description="gridText('selectPair')" />
+                <MmDataState kind="empty" v-if="!catalogLoading && !sites.length && !error" :title="gridText('noSites')" />
+                <MmDataState kind="empty" v-else-if="selectedSite && !symbol" :title="gridText('selectPair')" />
                 <template v-else-if="snapshot && draft">
                     <header class="config-heading">
                         <div><h2>{{ gridText('heading', { symbol: snapshot.symbol }) }}</h2><p data-config-updated-at>{{ gridText('updated', { time: configUpdatedAt }) }}</p><p v-if="sites.length > 1">{{ gridText('currentSite', { site: snapshot.site_id }) }}</p></div>
                         <div class="config-heading__actions"><el-button @click="guideVisible = true">{{ gridText('guideButton') }}</el-button><el-button v-if="canSavePermission" type="primary" :loading="busy" :disabled="!editable" @click="reviewSave">{{ gridText('saveButton') }}</el-button></div>
                     </header>
                     <p v-if="snapshot.requested_agent_id !== '0'" class="parameter-description">{{ gridText('sourceLimits', { source: snapshot.inherited ? gridText('inherited') : gridText('merchant'), rate: snapshot.default_target_rtp ? `${ratioToPercent(snapshot.default_target_rtp)}%` : '—', minimum: snapshot.default_min_order_amount ?? '—', maximum: snapshot.default_max_order_amount ?? '—' }) }}</p>
-                    <el-alert v-if="!whiteLabel && snapshot.default_enabled === false" :title="gridText('platformDisabled')" type="info" :closable="false" />
+                    <MmAlert v-if="!whiteLabel && snapshot.default_enabled === false" :title="gridText('platformDisabled')" type="info" />
                 </template>
                 <PredictionLoadingRegion class="grid-config__detail" :loading="detailLoading && !catalogLoading" :hide-content="detailLoading && !snapshot">
                     <template v-if="snapshot && draft">
@@ -66,7 +72,7 @@
                                 <label><span>{{ gridText('maxStake') }}<ParameterHelp :label="gridText('maxStake')" :help-label="gridText('helpLabel', { label: gridText('maxStake') })" :content="gridText('maxStakeHelp')" /></span><DecimalInput :input-component="MmInput" v-model="draft.max_order_amount" :disabled="!editable" inputmode="decimal" @input="invalidateMessage"><template #append>USDT</template></DecimalInput></label>
                             </div>
                         </article>
-                        <el-alert v-if="!canSavePermission" :title="gridText('readOnly')" type="info" :closable="false" />
+                        <MmAlert v-if="!canSavePermission" :title="gridText('readOnly')" type="info" />
                     </template>
                 </PredictionLoadingRegion>
             </main>
@@ -77,8 +83,9 @@
 </template>
 
 <script setup lang="ts">
-import { ElAlert, ElButton, ElSelect, ElOption, ElSwitch, ElEmpty } from 'element-plus'
-import { MmInput } from '../../../../ui'
+import { MmDataState } from '@work-gpt/6mm-ui'
+import { ElButton, ElSelect, ElOption, ElSwitch, ElEmpty } from 'element-plus'
+import { MmAlert, MmInput } from '../../../../ui'
 import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
 
 import { useAgentConfigRuntime, useConfigLocale } from '../../../../runtime'
@@ -90,7 +97,8 @@ import { timestamp as formatConfigTime } from '../../prediction/shared/format'
 import DecimalInput from '../../../../platform/views/prediction/components/DecimalInput.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useConfigBeforeLeave as onBeforeRouteLeave } from '../../../../runtime'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
 import ParameterHelp from '../../../../platform/views/prediction/components/ParameterHelp.vue'
 import GridGuide from '../../../../platform/views/prediction/components/GridGuide.vue'
 import { useConfigSymbol } from '../../../../runtime'
@@ -130,7 +138,7 @@ const getError = ref<() => string>()
 const error = computed(() => getError.value?.() ?? '')
 const getMessage = ref<() => string>()
 const message = computed(() => getMessage.value?.() ?? '')
-const messageType = ref<'success' | 'warning' | 'info'>('info')
+const messageType = ref<'success' | 'warning' | 'info' | 'error'>('info')
 const pending = ref<PendingGridCommand | null>(null)
 const storageError = ref(false)
 const recoverablePending = ref('')
@@ -327,7 +335,7 @@ async function reviewSave() {
     } catch (problem) {
         if (problem instanceof Error && problem.message === 'EMPTY_CHANGES') {
             getMessage.value = undefined
-            ElMessage.success(gridText('saved'))
+            mmMessage.success(gridText('saved'))
             return
         }
         messageType.value = 'warning'
@@ -408,7 +416,7 @@ async function send(original: PendingGridCommand, mode: 'save' | 'receipt' | 're
             if (savedOperator === operator.value) {
                 messageType.value = 'warning'
                 getMessage.value = error.value ? () => gridText('savedRefreshFailed') : undefined
-                if (!error.value) ElMessage.success(gridText('saved'))
+                if (!error.value) mmMessage.success(gridText('saved'))
             }
         } else if (mode === 'recover' && result.status === 'rejected' && (result.error as { error_code?: string })?.error_code === 'VERSION_CONFLICT') {
             if (!result.journalCleared || pending.value || storageError.value) {
@@ -426,7 +434,7 @@ async function send(original: PendingGridCommand, mode: 'save' | 'receipt' | 're
                 }
             }
         } else {
-            messageType.value = result.status === 'unknown' ? 'warning' : 'info'
+            messageType.value = result.status === 'unknown' ? 'warning' : 'error'
             if (mode === 'receipt' && isUnconfirmedReceipt(result.error) && JSON.stringify(boundPending.value) === JSON.stringify(original)) {
                 recoverablePending.value = JSON.stringify(original)
                 getMessage.value = () => gridText('receiptMissing')
@@ -498,7 +506,7 @@ defineExpose({ hasBlockingWork: blockingWork, confirmLeave, refresh, loading: ca
 .grid-loading-region { flex:1; min-height:0; }
 .grid-layout { display:grid; grid-template-columns:290px minmax(0,1fr); min-height:520px; border:1px solid var(--el-border-color-lighter); border-radius:8px; background:var(--el-bg-color); overflow:hidden; }
 .symbol-panel { min-width:0; padding:14px 10px 10px; border-right:1px solid var(--el-border-color-lighter); }
-.panel-heading,.config-heading,.pending-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.panel-heading,.config-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .panel-heading { margin:2px 3px 10px; font-size:13px; font-weight:700; }
 .panel-heading span,small { color:var(--el-text-color-secondary); font-size:10px; font-weight:400; }
 .symbol-panel > :deep(.mm-input) { margin:0; flex-shrink:0; }
@@ -532,13 +540,9 @@ h2,h3,p { margin:0; }
 .fields label { min-width:0; }
 .fields label>span:not(.mm-input) { display:block; margin-bottom:6px; color:var(--el-text-color-primary); font-size:10px; font-weight:650; line-height:14px; }
 .fields small { display:block; margin-top:6px; font-size:10px; line-height:16px; }
-.layout-notice { padding:0 12px 12px; color:var(--el-text-color-secondary); font-size:10px; line-height:16px; }
-.directory-error { color:var(--el-color-warning); font-size:11px; line-height:1.6; }
 .symbol-unconfigured { color:var(--el-text-color-secondary); font-size:11px; }
-.pending-bar { flex-wrap:wrap; padding:12px 16px; border:1px solid var(--el-color-warning-light-5); border-radius:8px; background:var(--el-color-warning-light-9); }
 .pending-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .pending-actions .el-button { margin-left:0; }
-.pending-bar small { display:block; margin-top:5px; overflow-wrap:anywhere; }
 /* 桌面配置区与涨跌、自选共用剩余高度，两栏分别滚动。 */
 @media (min-width: 761px) {
     .grid-config.grid-mode { flex:1; min-height:0; overflow:hidden; }

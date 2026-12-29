@@ -29,6 +29,20 @@ const rows: AccountRow[] = [
 ];
 
 describe("MmProTable", () => {
+  it("keeps cached rows and a retry action visible until the refresh succeeds", async () => {
+    const wrapper = mount(ProTable, {
+      props: { columns, data: rows, total: 2, error: "network unavailable" },
+    });
+    const alert = wrapper.get('[data-mm-data-state="stale"][role="alert"]');
+    expect(alert.text()).toContain("network unavailable");
+    expect(wrapper.text()).toContain("alice");
+    await alert.get(".mm-data-state__action button").trigger("click");
+    expect(wrapper.emitted("retry")).toHaveLength(1);
+    await wrapper.setProps({ error: "" });
+    expect(wrapper.find('[data-mm-data-state="stale"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("renders the optional header before the query workspace without changing the default markup", () => {
     const withoutHeader = mount(ProTable, {
       props: { columns, data: rows, total: 2 },
@@ -498,12 +512,46 @@ describe("MmProTable", () => {
     expect(wrapper.get('[data-pro-table-state="empty"]').text()).toContain(
       "暂无记录",
     );
-    await wrapper.get('[data-pro-table-action="refresh"]').trigger("click");
+    expect(wrapper.find('[data-pro-table-action="refresh"]').exists()).toBe(false);
+    await wrapper.get('[data-pro-table-tool="refresh"]').trigger("click");
     expect(wrapper.emitted("refresh")).toHaveLength(1);
 
     wrapper.findComponent(MmSelect).vm.$emit("update:modelValue", 10);
     await nextTick();
     expect(wrapper.emitted("update:autoRefreshSeconds")?.at(-1)).toEqual([10]);
+  });
+
+  it("clears filters with the existing reset event and keeps field defaults", async () => {
+    const wrapper = mount(ProTable, {
+      props: {
+        columns, data: [], currentPage: 2,
+        filters: { keyword: "alice", scope: "active" },
+        queryFields: [
+          { type: "keyword", key: "keyword", label: "Keyword" },
+          { type: "keyword", key: "scope", label: "Scope", defaultValue: "active" },
+        ],
+      },
+    });
+    expect(wrapper.get('[data-mm-data-state="filtered"]').text()).toContain("未找到匹配结果");
+    await wrapper.get('[data-pro-table-action="clear"]').trigger("click");
+    expect(wrapper.emitted("reset")).toEqual([[{ keyword: "", scope: "active" }]]);
+    expect(wrapper.emitted("update:currentPage")?.at(-1)).toEqual([1]);
+    expect(wrapper.emitted("retry")).toBeUndefined();
+    await wrapper.setProps({ filters: { keyword: "", scope: "active" } });
+    expect(wrapper.find('[data-mm-data-state="empty"]').exists()).toBe(true);
+  });
+
+  it("keeps the rows and exposes the last update in the stale warning", async () => {
+    const wrapper = mount(ProTable, {
+      props: { columns, data: rows, error: "offline", lastUpdatedAt: "10:42" },
+    });
+    const warning = wrapper.get('[data-mm-data-state="stale"]');
+    expect(warning.text()).toContain("10:42");
+    expect(warning.text()).toContain("offline");
+    expect(wrapper.find(".mm-table tbody tr").exists()).toBe(true);
+    expect(wrapper.find('[data-mm-data-state="failed"]').exists()).toBe(false);
+    await warning.get("button").trigger("click");
+    expect(wrapper.emitted("retry")).toHaveLength(1);
   });
 
   it("disables automatic refresh independently while preserving manual refresh", async () => {

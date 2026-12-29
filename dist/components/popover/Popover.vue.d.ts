@@ -12,7 +12,7 @@ declare var __VLS_1: {
         'aria-expanded'?: undefined;
     } | {
         'aria-controls': string | undefined;
-        'aria-expanded': "false" | "true";
+        'aria-expanded': "true" | "false";
         'aria-describedby'?: undefined;
     };
 }, __VLS_9: {
@@ -39,9 +39,9 @@ declare const __VLS_base: import('vue').DefineComponent<PopoverProps, {
     onOpen?: (() => any) | undefined;
     "onVisible-change"?: ((value: boolean) => any) | undefined;
 }>, {
+    disabled: boolean;
     width: number | string;
     role: string;
-    disabled: boolean;
     modelValue: boolean;
     closeDelay: number;
     closeOnClickOutside: boolean;

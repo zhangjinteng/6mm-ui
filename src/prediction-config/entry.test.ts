@@ -6,7 +6,9 @@ const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'u
 describe('prediction configuration package boundary', () => {
   it('owns the styles of the controls used by the optional entry', () => {
     const entry = source('./index.ts')
-    for (const name of ['alert', 'button', 'card', 'dialog', 'drawer', 'empty', 'form', 'form-item', 'icon', 'input', 'message', 'message-box', 'option', 'popover', 'select', 'switch', 'tag']) {
+    expect(entry).not.toContain('element-plus/es/components/alert/style/css')
+    expect(source('./ui.ts')).toContain("export { MmAlert } from '../components/alert'")
+    for (const name of ['button', 'card', 'dialog', 'drawer', 'empty', 'form', 'form-item', 'icon', 'input', 'message', 'message-box', 'option', 'popover', 'select', 'switch', 'tag']) {
       expect(entry).toContain(`element-plus/es/components/${name}/style/css`)
     }
   })

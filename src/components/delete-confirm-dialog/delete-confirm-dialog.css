@@ -1,0 +1,127 @@
+.mm-dialog__overlay.mm-delete-confirm-overlay {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  padding: 14px;
+  background: rgb(15 25 42 / 36%);
+  backdrop-filter: blur(3px);
+}
+
+:is(.dark, [data-mm-theme="dark"]) .mm-delete-confirm-overlay.has-mask {
+  background: rgb(2 6 11 / 62%);
+}
+
+.mm-dialog__panel.mm-delete-confirm {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--mm-color-line);
+  border-radius: 8px;
+  box-shadow: 0 3px 6px #0b19330a, 0 20px 52px -12px #0b193344;
+  overflow-wrap: anywhere;
+}
+
+.mm-delete-confirm > .mm-dialog__header {
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 14px 20px;
+  gap: 12px;
+}
+
+.mm-delete-confirm .mm-dialog__title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.mm-delete-confirm .mm-dialog__subtitle {
+  color: var(--mm-color-text-muted);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.5;
+  white-space: normal;
+  max-height: min(72px, 20dvh);
+  overflow: auto;
+}
+
+.mm-delete-confirm .mm-dialog__close {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 6px;
+}
+
+.mm-delete-confirm .mm-dialog__close .mm-icon {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.mm-delete-confirm > .mm-dialog__body {
+  padding: 20px;
+  overscroll-behavior: contain;
+}
+
+.mm-delete-confirm__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 2px 0;
+}
+
+.mm-delete-confirm__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--mm-color-danger-soft);
+  color: var(--mm-color-danger);
+}
+
+.mm-delete-confirm__content strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.4;
+  color: var(--mm-color-text);
+}
+
+.mm-delete-confirm__content p {
+  margin: 5px 0 0;
+  color: var(--mm-color-text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.mm-delete-confirm__content + .mm-alert { margin-top: 12px; }
+
+.mm-delete-confirm > .mm-dialog__footer {
+  box-sizing: border-box;
+  padding: 14px 20px;
+  gap: 10px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--mm-color-soft) 78%, var(--mm-color-panel));
+}
+
+.mm-delete-confirm .mm-dialog__footer .mm-button {
+  min-width: 76px;
+  min-height: 35px;
+  padding-inline: 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 580;
+}
+
+.mm-delete-confirm .mm-button--danger {
+  color: white;
+  background: #c8353e;
+  border-color: #c8353e;
+  box-shadow: 0 2px 4px rgb(200 53 62 / 16%);
+}
+
+.mm-delete-confirm .mm-button:disabled {
+  opacity: 0.48;
+  box-shadow: none;
+}

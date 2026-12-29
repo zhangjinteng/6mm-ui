@@ -14,8 +14,8 @@ declare const __VLS_base: import('vue').DefineComponent<InputNumberProps, {}, {}
     onFocus?: ((event: FocusEvent) => any) | undefined;
     "onUpdate:modelValue"?: ((value: number | null) => any) | undefined;
 }>, {
-    size: import('../..').FormControlSize;
     disabled: boolean;
+    size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
     modelValue: number | null;
     readonly: boolean;

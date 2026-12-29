@@ -31,9 +31,10 @@ declare const __VLS_base: import('vue').DefineComponent<DialogProps, DialogExpos
     onClosed?: (() => any) | undefined;
     onOpened?: (() => any) | undefined;
 }>, {
-    width: number | string;
     title: string;
     mask: boolean;
+    width: number | string;
+    kind: "dialog" | "drawer";
     modelValue: boolean;
     closeOnEscape: boolean;
     teleportTo: string | HTMLElement;
@@ -41,7 +42,6 @@ declare const __VLS_base: import('vue').DefineComponent<DialogProps, DialogExpos
     ariaDescribedby: string;
     beforeClose: import('./types').DialogBeforeClose;
     closeOnClickModal: boolean;
-    kind: "dialog" | "drawer";
     lockScroll: boolean;
     overlayClass: string;
     panelStyle: import('vue').CSSProperties;

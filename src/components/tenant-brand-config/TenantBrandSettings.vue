@@ -116,10 +116,11 @@ const endpointsPending = computed(() => manualRoles.value && selectedSite.value?
 const publishedWithoutDomains = computed(() => !!selectedSite.value && selectedSite.value.config_version !== '0' && selectedSite.value.domains.length === 0)
 const emptyDomainDraft = computed(() => selectedSite.value?.domains.length === 0 && draft.value.length === 0)
 const removingLast = computed(() => manualDomains.value && detail.value?.can_remove_last_manual_domain === true
-  && selectedSite.value?.domains.filter(row => !row.domain.includes(':')).length === 1 && selectedSite.value.config_version !== '0' && draft.value.length === 0)
+  && selectedSite.value?.domains.filter(row => !row.domain_role || row.domain_role === 'website' || !row.domain.includes(':')).length === 1
+  && selectedSite.value.config_version !== '0' && draft.value.length === 0)
 const validationError = computed(() => {
   if (removingLast.value && brandDirty.value) return english.value ? 'Save brand changes separately before removing the last domain.' : '解绑最后一个域名须单独保存，请先恢复域名并保存品牌修改。'
-  return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value, manualRoles.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
+  return (!emptyDomainDraft.value && !removingLast.value && brandDomainError(draft.value, english.value, manualDomains.value)) || (validColor.value ? '' : english.value ? 'Enter a color in #RRGGBB format.' : '请输入 #RRGGBB 格式的主题色。')
 })
 const canSaveBrand = computed(() => editable.value && !busy.value && !!selectedSite.value && !loadFailed.value
   && !nameError.value && !validationError.value && (brandDraftDirty.value || endpointsPending.value))

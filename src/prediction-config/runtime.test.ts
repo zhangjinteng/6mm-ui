@@ -135,6 +135,26 @@ describe('shared game configuration host boundary', () => {
     }
   })
 
+  it.each(['platform', 'agent'] as const)('keeps the %s inline error and retry together until the request succeeds', async role => {
+    const adapter = role === 'platform' ? platform() : agent()
+    const request = adapter.role === 'platform' ? adapter.api.symbols : adapter.api.ownerConfigurationModel
+    vi.mocked(request).mockRejectedValueOnce(new Error('unavailable'))
+    const wrapper = mount(MmPredictionGameConfig, { props: { adapter, context: context(), symbolComponent } })
+    try {
+      await flushPromises()
+      const alert = wrapper.get('[data-mm-component="alert"].mm-alert--error')
+      expect(alert.attributes('role')).toBe('alert')
+      expect(alert.find('.mm-alert__icon').exists()).toBe(true)
+      expect(alert.find('.mm-alert__close').exists()).toBe(false)
+      await alert.get('.mm-alert__action button').trigger('click')
+      await flushPromises()
+      expect(request).toHaveBeenCalledTimes(2)
+      expect(wrapper.find('.mm-alert--error').exists()).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('uses only the selected host adapter and never writes on initial render', async () => {
     const adapter = platform()
     const wrapper = mount(MmPredictionGameConfig, { props: { adapter, context: context(), symbolComponent } })
@@ -152,6 +172,9 @@ describe('shared game configuration host boundary', () => {
       await flushPromises()
       expect(adapter.api.ownerConfigurationModel).not.toHaveBeenCalled()
       expect(adapter.api.ownerConfigurations).not.toHaveBeenCalled()
+      const alert = wrapper.get('[data-mm-component="alert"]')
+      expect(alert.classes()).toContain(actor.operatorId ? 'mm-alert--warning' : 'mm-alert--error')
+      expect(alert.find('.mm-alert__close').exists()).toBe(false)
       wrapper.unmount()
     }
   })

@@ -19,8 +19,8 @@ declare const __VLS_base: import('vue').DefineComponent<AutocompleteProps, {}, {
     onFocus?: ((event: FocusEvent) => any) | undefined;
     "onUpdate:modelValue"?: ((value: string) => any) | undefined;
 }>, {
-    size: import('../..').FormControlSize;
     disabled: boolean;
+    size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
     clearable: boolean;
     modelValue: string;

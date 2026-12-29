@@ -18,9 +18,9 @@ declare const __VLS_base: import('vue').DefineComponent<SelectProps, {}, {}, {},
     "onUpdate:modelValue"?: ((value: SelectValue | SelectValue[]) => any) | undefined;
     "onVisible-change"?: ((value: boolean) => any) | undefined;
 }>, {
+    disabled: boolean;
     loading: boolean;
     size: import('../..').FormControlSize;
-    disabled: boolean;
     status: import('../..').FormControlStatus;
     clearable: boolean;
     modelValue: SelectValue | SelectValue[];

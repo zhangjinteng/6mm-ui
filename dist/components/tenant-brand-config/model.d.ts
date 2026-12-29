@@ -138,4 +138,4 @@ export interface TenantEmailAdapter {
 }
 export declare function normalizeBrandDomains(rows: BrandDomain[]): BrandDomain[];
 export declare function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean;
-export declare function brandDomainError(rows: BrandDomain[], english?: boolean, manualRoles?: boolean): string;
+export declare function brandDomainError(rows: BrandDomain[], english?: boolean, manualDomains?: boolean): string;

@@ -10,8 +10,8 @@ declare const __VLS_base: import('vue').DefineComponent<RadioGroupProps, {}, {},
     onChange?: ((value: RadioValue) => any) | undefined;
     "onUpdate:modelValue"?: ((value: RadioValue) => any) | undefined;
 }>, {
-    size: import('../..').FormControlSize;
     disabled: boolean;
+    size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
     modelValue: RadioValue;
     readonly: boolean;

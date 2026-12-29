@@ -2,8 +2,10 @@
   <MmDialog :model-value="modelValue" title="翻译配置" :subtitle="subtitle"
     width="560px" :close-on-click-modal="false" :before-close="() => !actionPending"
     @update:model-value="emit('update:modelValue', $event)">
-    <MmAlert v-if="error" type="error">{{ error }}
-      <MmButton size="sm" :disabled="busy" @click="load">重新加载配置</MmButton>
+    <MmAlert v-if="error" type="error" :title="error">
+      <template #action>
+        <MmButton size="sm" :disabled="busy" @click="load">重新加载配置</MmButton>
+      </template>
     </MmAlert>
     <div v-if="loading" class="mm-translation-settings__loading">
       <MmLoading />

@@ -13,12 +13,12 @@ interface BalanceUser {
 declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {
     open: (userId: number | string, type?: "dec" | "inc", nowBalance?: number | string, userContext?: BalanceUser, initialAccount?: "contract" | "funding") => void;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
-    close: (...args: any[]) => void;
     success: (...args: any[]) => void;
+    close: (...args: any[]) => void;
     reconciled: (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{
-    onClose?: ((...args: any[]) => any) | undefined;
     onSuccess?: ((...args: any[]) => any) | undefined;
+    onClose?: ((...args: any[]) => any) | undefined;
     onReconciled?: ((...args: any[]) => any) | undefined;
 }>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const _default: typeof __VLS_export;

@@ -218,6 +218,7 @@ export const zhCN: MmUILocale = {
       today: "今日",
       yesterday: "昨日",
     },
+    deleteConfirm: { target: "操作对象：", cancel: "取消", confirm: "确认删除" },
     dialog: {
       close: "关闭对话框",
       label: "对话框",
@@ -300,6 +301,9 @@ export const zhCN: MmUILocale = {
       autoRefreshInterval: "自动刷新间隔",
       columns: "显示字段",
       columnsMatrix: "COLUMN MATRIX",
+      cachedData: "当前显示上一次成功加载的数据。",
+      cachedDataAt: (time) => `当前显示 ${time} 的数据。`,
+      clearFilters: "清除筛选",
       emptyDescription: "当前没有可展示的数据。",
       emptyTitle: "暂无记录",
       errorDescription: "暂时无法获取数据，请稍后重试。",

@@ -55,11 +55,11 @@
             </div>
         </header>
         <div v-if="loading" class="article-editor__loading"><MmLoading /></div>
-        <div v-else-if="loadFailed" class="article-editor__failure">
-            <MmAlert type="error" :description="error" :closable="false" /><MmButton @click="load"
-                >重新加载</MmButton
-            >
-        </div>
+        <MmDataState v-else-if="loadFailed" kind="failed" :description="error">
+            <template #action>
+                <MmButton size="sm" variant="primary" @click="load">重新加载</MmButton>
+            </template>
+        </MmDataState>
         <template v-else>
             <div v-if="error" class="article-editor__error">
                 <MmAlert type="error" :description="error" :closable="false" />
@@ -265,34 +265,15 @@
                 ><MmButton variant="primary" @click="seoOpen = false">确定</MmButton></template
             ></MmDialog
         >
-        <MmDialog
+        <MmDeleteConfirmDialog
             v-model="deleteOpen"
-            title="确认删除"
-            :subtitle="`操作对象：${form.title || '未命名文章'}`"
-            width="460px"
-            panel-class="help-delete-dialog"
-            :close-on-click-modal="false"
-            :before-close="() => !saving"
-        >
-            <template #header-actions>
-                <span class="help-delete-dialog__icon" aria-hidden="true">
-                    <MmIcon name="shield-alert" :size="18" color="var(--mm-color-danger)" />
-                </span>
-            </template>
-            <MmAlert
-                class="help-delete-dialog__notice"
-                type="warning"
-                :closable="false"
-                :show-icon="false"
-                description="确定删除这条文章吗？删除后将不再展示，请谨慎操作。"
-            />
-            <template #footer
-                ><MmButton :disabled="saving" @click="deleteOpen = false">取消</MmButton
-                ><MmButton variant="warning" :loading="saving" @click="removeArticle"
-                    >确认删除</MmButton
-                ></template
-            >
-        </MmDialog>
+            title="删除帮助文章"
+            :target="savedTitle || form.id"
+            message="确认删除该帮助文章？"
+            description="删除后，该文章将不再展示，请谨慎操作。"
+            :loading="saving"
+            @confirm="removeArticle"
+        />
         <MmDialog v-model="discardOpen" title="放弃未保存的修改？" width="360px"
             ><template #footer
                 ><MmButton @click="discardOpen = false">继续编辑</MmButton
@@ -312,6 +293,7 @@
     </section>
 </template>
 <script setup lang="ts">
+import { MmDataState } from '../../../../../components/data-state'
 import { useCmsRuntime } from "../../../../runtime"
 import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
 import { useCmsCreateScope } from '../../components/useCmsCreateScope'
@@ -330,6 +312,7 @@ import {
     MmInput,
     MmInputNumber,
     MmSelect,
+    MmDeleteConfirmDialog,
     MmDialog,
     MmRichTextEditor,
     message
@@ -348,6 +331,7 @@ const loading = ref(true),
     seoOpen = ref(false),
     discardOpen = ref(false),
     unpublishOpen = ref(false),
+    savedTitle = ref(''),
     deleteOpen = ref(false)
 const editorSourceName = ref(useCmsRuntime().mode === 'white_label' ? '当前站点内容' : '平台默认内容模板')
 const metadata = ref<HelpMetadata>(),
@@ -484,6 +468,7 @@ async function load() {
             metadata.value = await getHelpMetadata(current.signal, { space_id: String(data.space_id) })
             editorSourceName.value = String(data.cms_source_name || '—')
             if (current.signal.aborted) return
+            savedTitle.value = data.title
             for (const key of ['id', 'row_version', 'title', 'sort_order', 'is_enabled'] as const)
                 Object.assign(form, { [key]: data[key] })
             form.category_id = data.category_id || ''
@@ -584,61 +569,6 @@ onBeforeUnmount(() => {
 })
 </script>
 <style scoped>
-:global(.help-delete-dialog .mm-dialog__header) {
-    min-height: 68px;
-    padding: 0 16px;
-}
-:global(.help-delete-dialog .mm-dialog__header-actions) {
-    order: -1;
-}
-:global(.help-delete-dialog .mm-dialog__title) {
-    font-size: 16px;
-}
-:global(.help-delete-dialog .mm-dialog__heading) {
-    flex: 1;
-    min-width: 0;
-}
-:global(.help-delete-dialog .mm-dialog__subtitle) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-:global(.help-delete-dialog .mm-dialog__close) {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--mm-color-line-strong);
-}
-:global(.help-delete-dialog .mm-dialog__body) {
-    min-height: 84px;
-    padding: 16px;
-}
-:global(.help-delete-dialog .mm-dialog__footer) {
-    min-height: 54px;
-    padding: 10px 16px;
-    background: var(--mm-color-soft);
-}
-:global(.help-delete-dialog .mm-dialog__footer .mm-button) {
-    min-width: 76px;
-}
-.help-delete-dialog__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    color: var(--mm-color-danger);
-    background: var(--mm-color-danger-soft);
-}
-.help-delete-dialog__notice {
-    border-left-width: 1px;
-    border-radius: 6px;
-}
-.help-delete-dialog__notice :deep(.mm-alert__description) {
-    margin-top: 0;
-    color: var(--mm-color-warning);
-    font-size: 11px;
-}
 .article-editor__pending,
 .article-editor__save-error {
     font-size: 12px;

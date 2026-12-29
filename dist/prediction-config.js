@@ -1,6 +1,5 @@
-import { _ as e, n as t, t as n, u as r } from "./_plugin-vue_export-helper-sov_keps.js";
-import { Fragment as i, computed as a, createBlock as o, createCommentVNode as s, createElementBlock as c, createElementVNode as l, createSlots as u, createTextVNode as d, createVNode as f, defineComponent as p, inject as m, mergeModels as h, mergeProps as g, nextTick as _, normalizeClass as ee, normalizeStyle as te, onBeforeUnmount as ne, onMounted as re, openBlock as v, provide as y, ref as b, renderList as ie, renderSlot as x, resolveDynamicComponent as S, shallowRef as ae, toDisplayString as C, toRaw as w, unref as T, useModel as E, watch as oe, withCtx as D, withKeys as O, withModifiers as k } from "vue";
-import "element-plus/es/components/alert/style/css";
+import { a as e, b as t, i as n, n as r, p as i, t as a } from "./Alert-DuXqfNf-.js";
+import { Fragment as o, computed as s, createBlock as c, createCommentVNode as l, createElementBlock as u, createElementVNode as d, createSlots as f, createTextVNode as p, createVNode as m, defineComponent as h, inject as g, mergeModels as _, mergeProps as v, nextTick as ee, normalizeClass as te, normalizeStyle as y, onBeforeUnmount as ne, onMounted as re, openBlock as b, provide as ie, ref as x, renderList as ae, renderSlot as S, resolveDynamicComponent as C, shallowRef as oe, toDisplayString as w, toRaw as T, unref as E, useModel as se, watch as ce, withCtx as D, withKeys as O, withModifiers as k } from "vue";
 import "element-plus/es/components/button/style/css";
 import "element-plus/es/components/card/style/css";
 import "element-plus/es/components/dialog/style/css";
@@ -17,12 +16,13 @@ import "element-plus/es/components/popover/style/css";
 import "element-plus/es/components/select/style/css";
 import "element-plus/es/components/switch/style/css";
 import "element-plus/es/components/tag/style/css";
-import { ElAlert as A, ElButton as j, ElCard as M, ElConfigProvider as N, ElDialog as P, ElDrawer as F, ElEmpty as se, ElForm as I, ElFormItem as L, ElIcon as R, ElInput as z, ElMessage as ce, ElMessageBox as le, ElOption as ue, ElPopover as B, ElSelect as de, ElSwitch as fe, ElTag as V, useFormDisabled as H } from "element-plus";
-import { QuestionFilled as U } from "@element-plus/icons-vue";
-import W from "element-plus/es/locale/lang/en";
-import pe from "element-plus/es/locale/lang/zh-cn";
+import { MmDataState as A } from "@work-gpt/6mm-ui";
+import { ElButton as j, ElCard as le, ElConfigProvider as M, ElDialog as N, ElDrawer as P, ElForm as ue, ElFormItem as F, ElIcon as I, ElInput as de, ElMessageBox as fe, ElOption as pe, ElPopover as L, ElSelect as me, ElSwitch as he, ElTag as R, useFormDisabled as z } from "element-plus";
+import { QuestionFilled as B } from "@element-plus/icons-vue";
+import ge from "element-plus/es/locale/lang/en";
+import V from "element-plus/es/locale/lang/zh-cn";
 //#region src/prediction-config/locales/prediction-config-grid.ts
-var me = {
+var H = {
 	"zh-CN": {
 		storageCorrupt: "本机保存的待确认操作记录已损坏或不可用，请停止操作并联系管理员核验",
 		foreignPending: "检测到其他账号尚未确认的预测网格配置操作，当前账号不可覆盖，请切回原账号查询回执",
@@ -387,7 +387,7 @@ var me = {
 		},
 		helpLabel: "About {label}"
 	}
-}, he = {
+}, _e = {
 	"zh-CN": {
 		chooseGame: "选择预测玩法",
 		legacyBlocked: "发现旧配置模式尚未确认的请求，已保留原请求。请联系管理员核对原操作回执后完成迁移，当前暂停新配置保存。",
@@ -508,7 +508,7 @@ var me = {
 		cannotSave: "Could not save. Check amounts, odds limits and any pending request.",
 		saved: "Saved successfully"
 	}
-}, G = {
+}, ve = {
 	"zh-CN": {
 		chooseSite: "请选择配置站点",
 		site: "配置站点",
@@ -627,20 +627,20 @@ var me = {
 		roomConfirmAdd: "Confirm addition",
 		removeRoomLabel: "Remove room {room}"
 	}
-}, ge = {
+}, ye = {
 	"zh-CN": {
 		operatorIdentityUnavailable: "无法确认当前操作人身份",
-		ownerConfig: he["zh-CN"],
-		siteConfig: G["zh-CN"],
-		gridConfig: me["zh-CN"]
+		ownerConfig: _e["zh-CN"],
+		siteConfig: ve["zh-CN"],
+		gridConfig: H["zh-CN"]
 	},
 	"en-US": {
 		operatorIdentityUnavailable: "Unable to verify the current operator.",
-		ownerConfig: he["en-US"],
-		siteConfig: G["en-US"],
-		gridConfig: me["en-US"]
+		ownerConfig: _e["en-US"],
+		siteConfig: ve["en-US"],
+		gridConfig: H["en-US"]
 	}
-}, _e = { predictionPages: {
+}, U = { predictionPages: {
 	cancel: "取消",
 	confirmOriginal: "确认原请求",
 	fields: {
@@ -679,40 +679,40 @@ var me = {
 	unavailableConfig: "配置不可用",
 	unconfigured: "未配置",
 	unsaved: "未保存",
-	...ge["zh-CN"]
+	...ye["zh-CN"]
 } };
-function ve(e) {
-	let t = _e;
+function be(e) {
+	let t = U;
 	for (let n of e.split(".")) {
 		if (!t || typeof t != "object" || !Object.hasOwn(t, n)) return;
 		t = t[n];
 	}
 	return typeof t == "string" ? t : void 0;
 }
-function ye(e, t, n) {
+function xe(e, t, n) {
 	let r = e?.(t, n);
 	if (r && r !== t) return r;
-	let i = ve(t) ?? t;
+	let i = be(t) ?? t;
 	return n ? i.replace(/\{(\w+)\}/g, (e, t) => String(n[t] ?? e)) : i;
 }
-var K = Symbol("MmPredictionGameConfig");
-function q() {
-	let e = m(K);
+var W = Symbol("MmPredictionGameConfig");
+function G() {
+	let e = g(W);
 	if (!e) throw Error("Prediction configuration runtime is missing");
 	return e;
 }
-function be() {
-	let { adapter: e } = q();
+function Se() {
+	let { adapter: e } = G();
 	if (e.role !== "platform") throw Error("Platform configuration adapter required");
 	return e;
 }
-function xe() {
-	let { adapter: e } = q();
+function Ce() {
+	let { adapter: e } = G();
 	if (e.role !== "agent") throw Error("Agent configuration adapter required");
 	return e;
 }
-function Se() {
-	let e = q();
+function we() {
+	let e = G();
 	return {
 		get userInfo() {
 			return {
@@ -728,30 +728,30 @@ function Se() {
 		}
 	};
 }
-function Ce() {
-	return q().symbolComponent;
-}
-function we(e) {
-	q().registerBeforeLeave?.(e);
-}
 function Te() {
-	let e = q();
+	return G().symbolComponent;
+}
+function Ee(e) {
+	G().registerBeforeLeave?.(e);
+}
+function De() {
+	let e = G();
 	return {
-		locale: a(() => e.locale),
-		t: (t, n) => ye(e.translate, t, n),
-		te: (t) => !!(e.hasTranslation?.(t) || ve(t))
+		locale: s(() => e.locale),
+		t: (t, n) => xe(e.translate, t, n),
+		te: (t) => !!(e.hasTranslation?.(t) || be(t))
 	};
 }
 //#endregion
 //#region src/prediction-config/platform/views/prediction/format.ts
-var Ee = 9223372036854775807n;
-function De(e, t = Ee, n = !0) {
+var Oe = 9223372036854775807n;
+function ke(e, t = Oe, n = !0) {
 	return typeof e == "string" && /^(0|[1-9]\d*)$/.test(e) && BigInt(e) <= t && (n || e !== "0");
 }
-function Oe(e) {
-	return e == null ? "未提供" : De(e, 8640000000000000n) ? new Date(Number(e)).toLocaleString("zh-CN", { hour12: !1 }) : `${String(e)}（无法显示时间）`;
+function Ae(e) {
+	return e == null ? "未提供" : ke(e, 8640000000000000n) ? new Date(Number(e)).toLocaleString("zh-CN", { hour12: !1 }) : `${String(e)}（无法显示时间）`;
 }
-function ke(e, t = "UP_DOWN") {
+function je(e, t = "UP_DOWN") {
 	let n = {
 		35: "5",
 		40: "10",
@@ -761,56 +761,56 @@ function ke(e, t = "UP_DOWN") {
 	};
 	return t === "UP_DOWN" ? n[e] ? `${n[e]}秒` : `历史周期${e}秒` : `${e}秒`;
 }
-function Ae(e) {
+function Me(e) {
 	return e instanceof Error || e && typeof e == "object" && "message" in e && typeof e.message == "string" ? e.message : "暂时无法获取确定结果，请稍后刷新或核验原操作";
 }
 //#endregion
 //#region src/prediction-config/platform/views/config/prediction/form.ts
-var je = /^(?:0|[1-9]\d*)(?:\.\d+)?$/, Me = /^[1-9]\d*$/, Ne = /^\d+$/, Pe = [
+var Ne = /^(?:0|[1-9]\d*)(?:\.\d+)?$/, Pe = /^[1-9]\d*$/, Fe = /^\d+$/, Ie = [
 	"35",
 	"40",
 	"45",
 	"60",
 	"90"
-], Fe = [
+], Le = [
 	"5",
 	"10",
 	"15",
 	"30",
 	"60"
-], Ie = (e) => {
+], Re = (e) => {
 	if (e === "GAME_TYPE_UP_DOWN") return "UP_DOWN";
 	if (e === "GAME_TYPE_HIGH_LOW") return "HIGH_LOW";
 	throw Error(`不支持的预测玩法类型：${e || "空"}`);
-}, Le = (e) => ({
+}, ze = (e) => ({
 	default_value: e.default_value,
 	minimum_value: e.minimum_value,
 	maximum_value: e.maximum_value,
 	agent_editable: e.agent_editable
-}), J = (e) => ({
+}), Be = (e) => ({
 	default_value: e.default_value,
 	minimum_value: e.minimum_value,
 	maximum_value: e.maximum_value,
 	agent_editable: e.agent_editable
-}), Re = (e) => {
+}), Ve = (e) => {
 	let t = {
 		enabled_by_default: e.enabled_by_default,
 		display_order: e.display_order,
-		minimum_stake: Le(e.minimum_stake),
-		maximum_stake: Le(e.maximum_stake),
+		minimum_stake: ze(e.minimum_stake),
+		maximum_stake: ze(e.maximum_stake),
 		retired: e.retired
 	};
 	return e.stake_tier_id && (t.stake_tier_id = e.stake_tier_id), t;
-}, ze = (e, t) => {
+}, K = (e, t) => {
 	let n = e.stake_tiers ?? [], r = n.find((e) => !e.retired) ?? n[0], i = e[t] ?? r?.[t];
 	if (!i) throw Error(`周期 ${e.duration_seconds || "--"} 秒缺少${t === "minimum_stake" ? "最低" : "最高"}下注限制配置，请刷新后重试`);
 	return i;
-}, Be = (e) => {
+}, He = (e) => {
 	let t = {
 		duration_seconds: e.duration_seconds,
 		enabled_by_default: e.enabled_by_default,
-		minimum_stake: Le(ze(e, "minimum_stake")),
-		maximum_stake: Le(ze(e, "maximum_stake")),
+		minimum_stake: ze(K(e, "minimum_stake")),
+		maximum_stake: ze(K(e, "maximum_stake")),
 		settlement_display_seconds: e.settlement_display_seconds,
 		price_rule: {
 			max_age_milliseconds: e.price_rule.max_age_milliseconds,
@@ -818,19 +818,19 @@ var je = /^(?:0|[1-9]\d*)(?:\.\d+)?$/, Me = /^[1-9]\d*$/, Ne = /^\d+$/, Pe = [
 			price_decimals: e.price_rule.price_decimals === void 0 ? 3 : e.price_rule.price_decimals
 		}
 	};
-	e.market_id && (t.market_id = e.market_id), e.bet_open_seconds && (t.bet_open_seconds = J(e.bet_open_seconds)), e.target_payout_rate && (t.target_payout_rate = Le(e.target_payout_rate)), e.minimum_odds && (t.minimum_odds = {
+	e.market_id && (t.market_id = e.market_id), e.bet_open_seconds && (t.bet_open_seconds = Be(e.bet_open_seconds)), e.target_payout_rate && (t.target_payout_rate = ze(e.target_payout_rate)), e.minimum_odds && (t.minimum_odds = {
 		default_value: "1",
 		minimum_value: "1",
 		maximum_value: "1",
 		agent_editable: !1
-	}), e.maximum_odds && (t.maximum_odds = Le(e.maximum_odds)), e.fixed_odds && (t.fixed_odds = Le(e.fixed_odds));
+	}), e.maximum_odds && (t.maximum_odds = ze(e.maximum_odds)), e.fixed_odds && (t.fixed_odds = ze(e.fixed_odds));
 	let n = e.stake_tiers ?? [];
-	return n.length > 0 && (t.stake_tiers = n.map(Re)), t;
+	return n.length > 0 && (t.stake_tiers = n.map(Ve)), t;
 };
-function Ve(e) {
-	let t = e.rules.map(Be);
+function Ue(e) {
+	let t = e.rules.map(He);
 	if (new Set(t.map((e) => e.duration_seconds)).size !== t.length) throw Error("自选周期重复");
-	return Fe.map((e) => {
+	return Le.map((e) => {
 		let n = t.find((t) => t.duration_seconds === e);
 		if (n) return n;
 		let r = e === "60" ? "5000" : "3000";
@@ -860,22 +860,22 @@ function Ve(e) {
 		};
 	});
 }
-function He(e) {
+function We(e) {
 	let t = e.rules[0];
 	if (!t) throw Error("当前配置没有可编辑周期");
 	return {
-		game_type: Ie(t.game_type),
+		game_type: Re(t.game_type),
 		symbol: t.symbol,
 		based_on_template_version: e.template_version,
-		enabled: nt(e),
-		rules: (t.game_type === "GAME_TYPE_HIGH_LOW" ? Ve(e) : e.rules.map(Be)).map((t) => ({
+		enabled: it(e),
+		rules: (t.game_type === "GAME_TYPE_HIGH_LOW" ? Ue(e) : e.rules.map(He)).map((t) => ({
 			...t,
-			enabled_by_default: tt(e) || t.enabled_by_default
+			enabled_by_default: rt(e) || t.enabled_by_default
 		}))
 	};
 }
-function Ue(e, t, n) {
-	e = Ke(e);
+function Ge(e, t, n) {
+	e = Je(e);
 	let r = structuredClone(e.rules);
 	if (e.game_type === "UP_DOWN") for (let [t, n] of r.entries()) {
 		let r = e.rules[t], i = n.stake_tiers?.find((e) => !e.retired);
@@ -893,34 +893,34 @@ function Ue(e, t, n) {
 		}
 	};
 }
-function We(e, t = e.is_new === !0) {
-	e = Ke(e);
+function Ke(e, t = e.is_new === !0) {
+	e = Je(e);
 	let n = [];
-	e.symbol || n.push("交易对不能为空"), De(e.based_on_template_version) || n.push("配置版本无效"), e.rules.length === 0 && n.push("至少保留一个周期"), e.game_type === "UP_DOWN" && [...e.rules.map((e) => e.duration_seconds)].sort().join(",") !== Pe.join(",") && n.push("涨跌配置必须包含5、10、15、30、60秒五个固定房间"), e.game_type === "HIGH_LOW" && [...e.rules.map((e) => e.duration_seconds)].sort().join(",") !== [...Fe].sort().join(",") && n.push("自选配置必须包含5、10、15、30、60秒五个固定房间"), new Set(e.rules.map((e) => e.price_rule.price_decimals)).size > 1 && n.push("同一币种各周期的价格小数位必须一致");
+	e.symbol || n.push("交易对不能为空"), ke(e.based_on_template_version) || n.push("配置版本无效"), e.rules.length === 0 && n.push("至少保留一个周期"), e.game_type === "UP_DOWN" && [...e.rules.map((e) => e.duration_seconds)].sort().join(",") !== Ie.join(",") && n.push("涨跌配置必须包含5、10、15、30、60秒五个固定房间"), e.game_type === "HIGH_LOW" && [...e.rules.map((e) => e.duration_seconds)].sort().join(",") !== [...Le].sort().join(",") && n.push("自选配置必须包含5、10、15、30、60秒五个固定房间"), new Set(e.rules.map((e) => e.price_rule.price_decimals)).size > 1 && n.push("同一币种各周期的价格小数位必须一致");
 	let r = /* @__PURE__ */ new Set();
 	return e.rules.forEach((i) => {
 		let a = `${i.duration_seconds || "--"} 秒周期`;
-		Me.test(i.duration_seconds) || n.push(`${a}的周期必须是正整数`), r.has(i.duration_seconds) && n.push(`周期 ${i.duration_seconds} 秒重复`), r.add(i.duration_seconds);
+		Pe.test(i.duration_seconds) || n.push(`${a}的周期必须是正整数`), r.has(i.duration_seconds) && n.push(`周期 ${i.duration_seconds} 秒重复`), r.add(i.duration_seconds);
 		let o = i.price_rule.price_decimals;
-		o !== void 0 && (typeof o != "number" || !Number.isInteger(o) || o < 0 || o > 8) && n.push("价格小数位必须是0～8的整数"), qe(i.settlement_display_seconds, `${a}的结算展示时间`, n), qe(i.price_rule.max_age_milliseconds, `${a}的行情最大年龄`, n), qe(i.price_rule.late_arrival_grace_milliseconds, `${a}的行情延迟宽限`, n), Ye(i.minimum_stake, a, "最低下注额", n), Ye(i.maximum_stake, a, "最高下注额", n);
+		o !== void 0 && (typeof o != "number" || !Number.isInteger(o) || o < 0 || o > 8) && n.push("价格小数位必须是0～8的整数"), Ye(i.settlement_display_seconds, `${a}的结算展示时间`, n), Ye(i.price_rule.max_age_milliseconds, `${a}的行情最大年龄`, n), Ye(i.price_rule.late_arrival_grace_milliseconds, `${a}的行情延迟宽限`, n), Ze(i.minimum_stake, a, "最低下注额", n), Ze(i.maximum_stake, a, "最高下注额", n);
 		let s = i.minimum_stake?.default_value, c = i.maximum_stake?.default_value, l = /^(0|[1-9]\d{0,17})(\.\d{1,18})?$/;
-		typeof s != "string" || typeof c != "string" || !l.test(s) || !l.test(c) || Xe(s, "0") <= 0 || Xe(c, "0") <= 0 ? n.push(`${a}的单笔限额必须为正数，整数及小数最多18位`) : Xe(s, c) > 0 && n.push(`${a}的最小额不能大于最大额`), e.game_type === "UP_DOWN" ? (((e, t) => !!e && e.agent_editable === !1 && [
+		typeof s != "string" || typeof c != "string" || !l.test(s) || !l.test(c) || Qe(s, "0") <= 0 || Qe(c, "0") <= 0 ? n.push(`${a}的单笔限额必须为正数，整数及小数最多18位`) : Qe(s, c) > 0 && n.push(`${a}的最小额不能大于最大额`), e.game_type === "UP_DOWN" ? (((e, t) => !!e && e.agent_editable === !1 && [
 			e.minimum_value,
 			e.default_value,
 			e.maximum_value
-		].every((e) => typeof e == "string" && je.test(e) && Xe(e, t) === 0))(i.bet_open_seconds, "30") || n.push("下注开放固定30秒且不可由代理调整"), (!t && !i.market_id || i.stake_tiers?.filter((e) => !e.retired).length !== 1) && n.push("房间配置不完整，请重新加载"), i.stake_tiers?.filter((e) => !e.retired).forEach((e) => {
+		].every((e) => typeof e == "string" && Ne.test(e) && Qe(e, t) === 0))(i.bet_open_seconds, "30") || n.push("下注开放固定30秒且不可由代理调整"), (!t && !i.market_id || i.stake_tiers?.filter((e) => !e.retired).length !== 1) && n.push("房间配置不完整，请重新加载"), i.stake_tiers?.filter((e) => !e.retired).forEach((e) => {
 			!t && !e.stake_tier_id && n.push("房间标识无效");
 		}), [
 			i.target_payout_rate,
 			i.minimum_odds,
 			i.maximum_odds
-		].some((e) => e?.agent_editable !== !1) && n.push("返奖率和赔率不能由代理调整"), Je(i.bet_open_seconds, a, "下注开放时间", n), Ye(i.target_payout_rate, a, "目标返奖率", n), typeof i.target_payout_rate?.default_value == "string" && je.test(i.target_payout_rate.default_value) && Xe(i.target_payout_rate.default_value, "1") >= 0 && n.push(`${a}的目标返奖率必须小于 100%`), Ye(i.minimum_odds, a, "最低赔率", n), Ye(i.maximum_odds, a, "最高赔率", n), i.stake_tiers?.length || n.push(`${a}的房间配置不完整`), i.stake_tiers?.forEach((e, t) => {
+		].some((e) => e?.agent_editable !== !1) && n.push("返奖率和赔率不能由代理调整"), Xe(i.bet_open_seconds, a, "下注开放时间", n), Ze(i.target_payout_rate, a, "目标返奖率", n), typeof i.target_payout_rate?.default_value == "string" && Ne.test(i.target_payout_rate.default_value) && Qe(i.target_payout_rate.default_value, "1") >= 0 && n.push(`${a}的目标返奖率必须小于 100%`), Ze(i.minimum_odds, a, "最低赔率", n), Ze(i.maximum_odds, a, "最高赔率", n), i.stake_tiers?.length || n.push(`${a}的房间配置不完整`), i.stake_tiers?.forEach((e, t) => {
 			let r = `${a}历史设置 ${t + 1}`;
-			Ye(e.minimum_stake, r, "最低下注额", n), Ye(e.maximum_stake, r, "最高下注额", n);
-		})) : (Ye(i.fixed_odds, a, "固定赔率", n), typeof i.fixed_odds?.default_value == "string" && je.test(i.fixed_odds.default_value) && Xe(i.fixed_odds.default_value, "2") >= 0 && n.push(`${a}的固定赔率必须小于 2`));
+			Ze(e.minimum_stake, r, "最低下注额", n), Ze(e.maximum_stake, r, "最高下注额", n);
+		})) : (Ze(i.fixed_odds, a, "固定赔率", n), typeof i.fixed_odds?.default_value == "string" && Ne.test(i.fixed_odds.default_value) && Qe(i.fixed_odds.default_value, "2") >= 0 && n.push(`${a}的固定赔率必须小于 2`));
 	}), [...new Set(n)];
 }
-function Ge(e, t, n) {
+function qe(e, t, n) {
 	if (e.length <= 3) return e.join("；");
 	let r = (e) => t === "UP_DOWN" ? String(Number(e) - 30) : e, i = `${n} 秒周期`, a = e.filter((e) => e.startsWith(i)), o = [...new Set(e.flatMap((e) => {
 		let t = /^(\d+) 秒周期/.exec(e);
@@ -928,7 +928,7 @@ function Ge(e, t, n) {
 	}))], s = [...e.filter((e) => !/^\d+ 秒周期/.test(e)).slice(0, 1), ...a.slice(0, 2)];
 	return a.length > 2 && s.push(`${r(n)} 秒周期还有 ${a.length - 2} 项需检查`), o.length && s.push(`请补全 ${o.map(r).join("、")} 秒周期参数`), s.join("；").slice(0, 180);
 }
-function Ke(e) {
+function Je(e) {
 	if (!e.is_new) return e;
 	let t = structuredClone(e);
 	for (let e of t.rules) {
@@ -938,10 +938,25 @@ function Ke(e) {
 	}
 	return t;
 }
-function qe(e, t, n) {
-	De(e) || n.push(`${t}必须是非负整数`);
+function Ye(e, t, n) {
+	ke(e) || n.push(`${t}必须是非负整数`);
 }
-function Je(e, t, n, r) {
+function Xe(e, t, n, r) {
+	if (!e) {
+		r.push(`${t}缺少${n}`);
+		return;
+	}
+	if ([
+		e.minimum_value,
+		e.default_value,
+		e.maximum_value
+	].some((e) => typeof e != "string" || !Fe.test(e))) {
+		r.push(`${t}的${n}必须是非负整数`);
+		return;
+	}
+	(Qe(e.minimum_value, e.default_value) > 0 || Qe(e.default_value, e.maximum_value) > 0) && r.push(`${t}的${n}默认值必须处于上下限之间`);
+}
+function Ze(e, t, n, r) {
 	if (!e) {
 		r.push(`${t}缺少${n}`);
 		return;
@@ -951,47 +966,32 @@ function Je(e, t, n, r) {
 		e.default_value,
 		e.maximum_value
 	].some((e) => typeof e != "string" || !Ne.test(e))) {
-		r.push(`${t}的${n}必须是非负整数`);
-		return;
-	}
-	(Xe(e.minimum_value, e.default_value) > 0 || Xe(e.default_value, e.maximum_value) > 0) && r.push(`${t}的${n}默认值必须处于上下限之间`);
-}
-function Ye(e, t, n, r) {
-	if (!e) {
-		r.push(`${t}缺少${n}`);
-		return;
-	}
-	if ([
-		e.minimum_value,
-		e.default_value,
-		e.maximum_value
-	].some((e) => typeof e != "string" || !je.test(e))) {
 		r.push(`${t}的${n}必须是非负十进制字符串`);
 		return;
 	}
-	(Xe(e.minimum_value, e.default_value) > 0 || Xe(e.default_value, e.maximum_value) > 0) && r.push(`${t}的${n}默认值必须处于上下限之间`);
+	(Qe(e.minimum_value, e.default_value) > 0 || Qe(e.default_value, e.maximum_value) > 0) && r.push(`${t}的${n}默认值必须处于上下限之间`);
 }
-function Xe(e, t) {
+function Qe(e, t) {
 	let [n, r = ""] = e.split("."), [i, a = ""] = t.split("."), o = n.replace(/^0+(?=\d)/, ""), s = i.replace(/^0+(?=\d)/, "");
 	if (o.length !== s.length) return o.length > s.length ? 1 : -1;
 	if (o !== s) return o > s ? 1 : -1;
 	let c = Math.max(r.length, a.length), l = r.padEnd(c, "0"), u = a.padEnd(c, "0");
 	return l === u ? 0 : l > u ? 1 : -1;
 }
-function Ze(e, t) {
-	if (!je.test(e)) return e;
+function $e(e, t) {
+	if (!Ne.test(e)) return e;
 	let [n, r = ""] = e.split("."), i = n + r, a = n.length + t;
 	return (a <= 0 ? "0." + "0".repeat(-a) + i : a >= i.length ? i + "0".repeat(a - i.length) : i.slice(0, a) + "." + i.slice(a)).replace(/^0+(?=\d)/, "");
 }
-var Qe = (e) => Ze(e, 2), $e = (e) => Ze(e, -2);
-function et(e, t, n) {
+var et = (e) => $e(e, 2), tt = (e) => $e(e, -2);
+function nt(e, t, n) {
 	e[t].default_value = n;
 	for (let t of ["minimum_stake", "maximum_stake"]) e[t].minimum_value = e.minimum_stake.default_value, e[t].maximum_value = e.maximum_stake.default_value;
 }
-var tt = (e) => e.symbol_enabled === void 0 && !e.rules.some((e) => e.enabled_by_default), nt = (e) => e.symbol_enabled ?? e.rules.some((e) => e.enabled), rt = (e) => e.rules.filter((t) => tt(e) || t.enabled_by_default).map((e) => e.duration_seconds);
+var rt = (e) => e.symbol_enabled === void 0 && !e.rules.some((e) => e.enabled_by_default), it = (e) => e.symbol_enabled ?? e.rules.some((e) => e.enabled), at = (e) => e.rules.filter((t) => rt(e) || t.enabled_by_default).map((e) => e.duration_seconds);
 //#endregion
 //#region src/prediction-config/platform/views/grid/config/directory.ts
-function it(e, t) {
+function ot(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t.symbol, {
 		...t,
@@ -1005,9 +1005,9 @@ function it(e, t) {
 			configured: !1
 		});
 	}
-	return at([...n.values()], t);
+	return st([...n.values()], t);
 }
-function at(e, t, n = (e) => !!e.enabled) {
+function st(e, t, n = (e) => !!e.enabled) {
 	let r = /* @__PURE__ */ new Map();
 	for (let e of t) {
 		let t = e.trim().toUpperCase();
@@ -1017,7 +1017,7 @@ function at(e, t, n = (e) => !!e.enabled) {
 }
 //#endregion
 //#region src/prediction-config/platform/views/prediction/query.ts
-var ot = (e, t) => e.includes("*") || e.includes(t), st = {
+var ct = (e, t) => e.includes("*") || e.includes(t), lt = {
 	direction: ["UP", "DOWN"],
 	order_source: ["PLAYER", "MARKET_MAKER"],
 	business_status: [
@@ -1053,10 +1053,10 @@ var ot = (e, t) => e.includes("*") || e.includes(t), st = {
 	],
 	sort_direction: ["ASC", "DESC"]
 };
-st.result, st.sort_direction;
+lt.result, lt.sort_direction;
 //#endregion
 //#region src/prediction-config/submission-outcome.ts
-function ct(e, t) {
+function ut(e, t) {
 	if (!e || typeof e != "object") return;
 	let n = e, r = [n.control?.submission_outcome, n.detail?.control?.submission_outcome];
 	if (r.includes("UNVERIFIED") || n.client_request_id !== void 0 && n.client_request_id !== t) return "unverified";
@@ -1064,17 +1064,17 @@ function ct(e, t) {
 }
 //#endregion
 //#region src/prediction-config/platform/views/grid/config/journal.ts
-var lt = /^[1-9]\d*$/;
-function ut(e) {
+var dt = /^[1-9]\d*$/;
+function ft(e) {
 	return !!e && typeof e == "object" && !Array.isArray(e);
 }
-function dt(e, t) {
+function pt(e, t) {
 	if (!e) throw Error(t);
 }
-function ft(e, t) {
-	dt(Object.keys(e).length === t.length && t.every((t) => Object.hasOwn(e, t)), "PENDING_CORRUPT");
+function mt(e, t) {
+	pt(Object.keys(e).length === t.length && t.every((t) => Object.hasOwn(e, t)), "PENDING_CORRUPT");
 }
-function pt(e, t, n) {
+function ht(e, t, n) {
 	function r(e) {
 		if (e && typeof e == "object") {
 			Object.freeze(e);
@@ -1088,21 +1088,21 @@ function pt(e, t, n) {
 	function a(n) {
 		let i = n.getItem(e);
 		if (i === null) return null;
-		dt(i.length <= 32768, "PENDING_CORRUPT");
+		pt(i.length <= 32768, "PENDING_CORRUPT");
 		let a;
 		try {
 			a = JSON.parse(i);
 		} catch {
 			throw Error("PENDING_CORRUPT");
 		}
-		return dt(ut(a), "PENDING_CORRUPT"), ft(a, [
+		return pt(ft(a), "PENDING_CORRUPT"), mt(a, [
 			"schema",
 			"operator_id",
 			"command"
-		]), dt(a.schema === 1 && typeof a.operator_id == "string" && lt.test(a.operator_id), "PENDING_CORRUPT"), t(a.command), r(a);
+		]), pt(a.schema === 1 && typeof a.operator_id == "string" && dt.test(a.operator_id), "PENDING_CORRUPT"), t(a.command), r(a);
 	}
 	function o(n, r, o) {
-		dt(lt.test(r), "IDENTITY_UNCONFIRMED"), dt(a(n) === null, "PENDING_EXISTS"), t(o);
+		pt(dt.test(r), "IDENTITY_UNCONFIRMED"), pt(a(n) === null, "PENDING_EXISTS"), t(o);
 		let s = {
 			schema: 1,
 			operator_id: r,
@@ -1110,16 +1110,16 @@ function pt(e, t, n) {
 		};
 		n.setItem(e, JSON.stringify(s));
 		let c = a(n);
-		return dt(i(c, s), "PERSISTENCE_UNAVAILABLE"), c;
+		return pt(i(c, s), "PERSISTENCE_UNAVAILABLE"), c;
 	}
 	function s(e, n) {
-		return dt(lt.test(e), "IDENTITY_UNCONFIRMED"), t(n), r({
+		return pt(dt.test(e), "IDENTITY_UNCONFIRMED"), t(n), r({
 			operator_id: e,
 			command: structuredClone(n)
 		});
 	}
 	function c(e, n, r, i) {
-		return t(n.command), t(i), dt(n.operator_id === r && JSON.stringify(n.command) === JSON.stringify(i), "STALE_CONFIRMATION"), o(e, n.operator_id, n.command);
+		return t(n.command), t(i), pt(n.operator_id === r && JSON.stringify(n.command) === JSON.stringify(i), "STALE_CONFIRMATION"), o(e, n.operator_id, n.command);
 	}
 	function l(e, t) {
 		let n = a(e);
@@ -1132,7 +1132,7 @@ function pt(e, t, n) {
 		} : { status: "none" };
 	}
 	async function u(t, r, o, s) {
-		dt(i(a(t), r), "PENDING_CHANGED");
+		pt(i(a(t), r), "PENDING_CHANGED");
 		try {
 			let c = await s(o === "recover" ? "save" : o, structuredClone(r.command));
 			return n(c, r) ? (i(a(t), r) && t.removeItem(e), {
@@ -1143,7 +1143,7 @@ function pt(e, t, n) {
 				error: /* @__PURE__ */ Error("INVALID_RECEIPT")
 			};
 		} catch (n) {
-			if ((ut(n) ? n.operation_status : void 0) === "FAILED" && (o === "save" || o === "recover" && ut(n) && n.error_code === "VERSION_CONFLICT")) {
+			if ((ft(n) ? n.operation_status : void 0) === "FAILED" && (o === "save" || o === "recover" && ft(n) && n.error_code === "VERSION_CONFLICT")) {
 				let o = i(a(t), r);
 				return o && t.removeItem(e), {
 					status: "rejected",
@@ -1168,7 +1168,7 @@ function pt(e, t, n) {
 }
 //#endregion
 //#region src/prediction-config/grid-parameters.ts
-var mt = [
+var gt = [
 	"parameters_available",
 	"parameter_source",
 	"stored_parameters",
@@ -1177,18 +1177,18 @@ var mt = [
 	"default_global_parameters_source",
 	"default_min_multiplier",
 	"default_max_multiplier"
-], ht = [
+], _t = [
 	"target_rtp",
 	"min_multiplier",
 	"max_multiplier",
 	"min_order_amount",
 	"max_order_amount"
-], gt = (e) => !!e && typeof e == "object" && !Array.isArray(e), _t = (e) => {
+], vt = (e) => !!e && typeof e == "object" && !Array.isArray(e), yt = (e) => {
 	if (!e) throw Error("INVALID_GRID_CONFIGURATION");
-}, vt = (e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e) && (e.length < 19 || e.length === 19 && e <= "9223372036854775807");
-function yt(e) {
+}, bt = (e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e) && (e.length < 19 || e.length === 19 && e <= "9223372036854775807");
+function xt(e) {
 	if (e === null) return null;
-	_t(gt(e) && Object.keys(e).length === 3 && e.kind === "GLOBAL" && vt(e.version) && typeof e.effective_from_ms == "string" && /^[0-9]+$/.test(e.effective_from_ms));
+	yt(vt(e) && Object.keys(e).length === 3 && e.kind === "GLOBAL" && bt(e.version) && typeof e.effective_from_ms == "string" && /^[0-9]+$/.test(e.effective_from_ms));
 	let t = e;
 	return {
 		kind: "GLOBAL",
@@ -1196,18 +1196,18 @@ function yt(e) {
 		effective_from_ms: t.effective_from_ms
 	};
 }
-function bt(e, t) {
-	if (!mt.some((t) => t in e)) return;
-	if (_t(mt.every((t) => t in e)), e.parameters_available === !1) throw Error("CONFIG_PARAMETERS_UNAVAILABLE");
-	_t(e.parameters_available === !0 && [
+function St(e, t) {
+	if (!gt.some((t) => t in e)) return;
+	if (yt(gt.every((t) => t in e)), e.parameters_available === !1) throw Error("CONFIG_PARAMETERS_UNAVAILABLE");
+	yt(e.parameters_available === !0 && [
 		"GLOBAL",
 		"SITE",
 		"MERCHANT"
-	].includes(String(e.parameter_source)) && ["GLOBAL", "SITE"].includes(String(e.default_parameter_source))), _t(gt(e.stored_parameters) && Object.keys(e.stored_parameters).length === 5 && ht.every((t) => t in e.stored_parameters));
-	let n = e.stored_parameters, r = Object.fromEntries(ht.map((e) => [e, n[e] === null ? null : t(n[e])]));
-	_t(Object.values(r).every((t) => e.parameter_source === "GLOBAL" ? t === null : t !== null));
-	let i = yt(e.global_parameters_source), a = yt(e.default_global_parameters_source);
-	return _t(e.parameter_source === "GLOBAL" == (i !== null) && e.default_parameter_source === "GLOBAL" == (a !== null)), _t(!i || !a || i.version === a.version), {
+	].includes(String(e.parameter_source)) && ["GLOBAL", "SITE"].includes(String(e.default_parameter_source))), yt(vt(e.stored_parameters) && Object.keys(e.stored_parameters).length === 5 && _t.every((t) => t in e.stored_parameters));
+	let n = e.stored_parameters, r = Object.fromEntries(_t.map((e) => [e, n[e] === null ? null : t(n[e])]));
+	yt(Object.values(r).every((t) => e.parameter_source === "GLOBAL" ? t === null : t !== null));
+	let i = xt(e.global_parameters_source), a = xt(e.default_global_parameters_source);
+	return yt(e.parameter_source === "GLOBAL" == (i !== null) && e.default_parameter_source === "GLOBAL" == (a !== null)), yt(!i || !a || i.version === a.version), {
 		parameters_available: !0,
 		parameter_source: e.parameter_source,
 		stored_parameters: r,
@@ -1218,16 +1218,16 @@ function bt(e, t) {
 		default_max_multiplier: t(e.default_max_multiplier)
 	};
 }
-function xt(e) {
+function Ct(e) {
 	return e.global_parameters_source?.version ?? e.default_global_parameters_source?.version;
 }
 //#endregion
 //#region src/prediction-config/platform/views/grid/config/model.ts
-function St(e, t = !0) {
+function wt(e, t = !0) {
 	let n = structuredClone(e);
 	return t && n.layout?.editable && n.layout.price_decimals == null && (n.layout.price_decimals = 3), n;
 }
-var Ct = "grid.config.pending.v1", wt = /^(0|[1-9]\d*)(?:\.(\d+))?$/, Tt = /^[1-9]\d*$/, Et = /^[A-Z0-9]{2,32}$/, Dt = [
+var Tt = "grid.config.pending.v1", Et = /^(0|[1-9]\d*)(?:\.(\d+))?$/, Dt = /^[1-9]\d*$/, Ot = /^[A-Z0-9]{2,32}$/, kt = [
 	"site_id",
 	"symbol",
 	"based_on_layout_version",
@@ -1235,7 +1235,7 @@ var Ct = "grid.config.pending.v1", wt = /^(0|[1-9]\d*)(?:\.(\d+))?$/, Tt = /^[1-
 	"client_request_id",
 	"reason",
 	"changes"
-], Ot = [
+], At = [
 	"config_id",
 	"requested_agent_id",
 	"agent_id",
@@ -1248,15 +1248,15 @@ var Ct = "grid.config.pending.v1", wt = /^(0|[1-9]\d*)(?:\.(\d+))?$/, Tt = /^[1-
 	"default_target_rtp",
 	"default_min_order_amount",
 	"default_max_order_amount"
-], kt = [
+], jt = [
 	"based_on_config_id",
 	"based_on_default_version",
 	"based_on_default_resolution_epoch"
-], At = [
+], Mt = [
 	"price_band_width",
 	"column_duration_seconds",
 	"price_decimals"
-], jt = [
+], Nt = [
 	"enabled",
 	"target_rtp",
 	"min_multiplier",
@@ -1264,85 +1264,85 @@ var Ct = "grid.config.pending.v1", wt = /^(0|[1-9]\d*)(?:\.(\d+))?$/, Tt = /^[1-
 	"min_order_amount",
 	"max_order_amount"
 ];
-function Mt(e) {
+function Pt(e) {
 	return !!e && typeof e == "object" && !Array.isArray(e);
 }
-function Y(e, t = "INVALID_GRID_CONFIGURATION") {
+function q(e, t = "INVALID_GRID_CONFIGURATION") {
 	if (!e) throw Error(t);
 }
-function Nt(e, t) {
-	Y(Object.keys(e).length === t.length && Object.keys(e).every((e) => t.includes(e)), "PENDING_CORRUPT");
+function Ft(e, t) {
+	q(Object.keys(e).length === t.length && Object.keys(e).every((e) => t.includes(e)), "PENDING_CORRUPT");
 }
-function Pt(e, t) {
-	Y(typeof e == "string" && e.length <= 128 && wt.test(e), "INVALID_DECIMAL");
+function It(e, t) {
+	q(typeof e == "string" && e.length <= 128 && Et.test(e), "INVALID_DECIMAL");
 	let [n, r = ""] = e.split("."), i = n.replace(/^0+(?=\d)/, ""), a = r.replace(/0+$/, "");
-	return Y(t === void 0 || a.length <= t, "INVALID_DECIMAL"), a ? i + "." + a : i;
+	return q(t === void 0 || a.length <= t, "INVALID_DECIMAL"), a ? i + "." + a : i;
 }
-function Ft(e) {
-	let [t, n = ""] = Pt(e).split(".");
+function Lt(e) {
+	let [t, n = ""] = It(e).split(".");
 	return {
 		whole: t,
 		fraction: n
 	};
 }
-function It(e, t) {
-	let n = Ft(e), r = Ft(t);
+function Rt(e, t) {
+	let n = Lt(e), r = Lt(t);
 	if (n.whole.length !== r.whole.length) return n.whole.length > r.whole.length ? 1 : -1;
 	if (n.whole !== r.whole) return n.whole > r.whole ? 1 : -1;
 	let i = Math.max(n.fraction.length, r.fraction.length), a = n.fraction.padEnd(i, "0"), o = r.fraction.padEnd(i, "0");
 	return a === o ? 0 : a > o ? 1 : -1;
 }
-function Lt(e, t) {
-	let { whole: n, fraction: r } = Ft(e), i = n + r, a = n.length + t, o;
+function zt(e, t) {
+	let { whole: n, fraction: r } = Lt(e), i = n + r, a = n.length + t, o;
 	o = a <= 0 ? "0." + "0".repeat(-a) + i : a >= i.length ? i + "0".repeat(a - i.length) : i.slice(0, a) + "." + i.slice(a);
 	let [s, c = ""] = o.split("."), l = s.replace(/^0+(?=\d)/, "") || "0", u = c.replace(/0+$/, "");
 	return u ? l + "." + u : l;
 }
-function Rt(e) {
-	let t = Pt(e);
-	return Y(It(t, "0") > 0 && It(t, "1") <= 0, "INVALID_RTP"), Lt(t, 2);
+function Bt(e) {
+	let t = It(e);
+	return q(Rt(t, "0") > 0 && Rt(t, "1") <= 0, "INVALID_RTP"), zt(t, 2);
 }
-function zt(e) {
-	let t = Pt(e);
-	return Y(It(t, "0") > 0 && It(t, "100") < 0, "INVALID_RTP"), Lt(t, -2);
+function Vt(e) {
+	let t = It(e);
+	return q(Rt(t, "0") > 0 && Rt(t, "100") < 0, "INVALID_RTP"), zt(t, -2);
 }
-function Bt(e = globalThis.crypto) {
-	Y(e && typeof e.getRandomValues == "function", "SECURE_RANDOM_UNAVAILABLE");
+function Ht(e = globalThis.crypto) {
+	q(e && typeof e.getRandomValues == "function", "SECURE_RANDOM_UNAVAILABLE");
 	let t = e.getRandomValues(/* @__PURE__ */ new Uint8Array(16));
-	Y(t instanceof Uint8Array && t.length === 16, "SECURE_RANDOM_UNAVAILABLE"), t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
+	q(t instanceof Uint8Array && t.length === 16, "SECURE_RANDOM_UNAVAILABLE"), t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
 	let n = [...t].map((e) => e.toString(16).padStart(2, "0")).join("");
 	return `${n.slice(0, 8)}-${n.slice(8, 12)}-${n.slice(12, 16)}-${n.slice(16, 20)}-${n.slice(20)}`;
 }
-function Vt(e) {
-	return Y(typeof e == "string" && Tt.test(e) && It(e, "25") <= 0, "INVALID_LAYOUT_DURATION"), e;
-}
-function Ht(e) {
-	let t = Vt(e);
-	return Y(It(t, "10") <= 0, "INVALID_LAYOUT_DURATION"), t;
-}
-function Ut(e, t) {
-	let n = Pt(e, t);
-	return Y(It(n, "0") > 0, "INVALID_LAYOUT_WIDTH"), n;
+function Ut(e) {
+	return q(typeof e == "string" && Dt.test(e) && Rt(e, "25") <= 0, "INVALID_LAYOUT_DURATION"), e;
 }
 function Wt(e) {
+	let t = Ut(e);
+	return q(Rt(t, "10") <= 0, "INVALID_LAYOUT_DURATION"), t;
+}
+function Gt(e, t) {
+	let n = It(e, t);
+	return q(Rt(n, "0") > 0, "INVALID_LAYOUT_WIDTH"), n;
+}
+function Kt(e) {
 	if (typeof e != "string") return !1;
 	let t = /^(?:0|[1-9]\d*)\.(\d+)$/.exec(e)?.[1];
 	return t !== void 0 && t.length > 8;
 }
-function Gt(e) {
-	return Y(e === null || typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 18, "INVALID_LAYOUT_PRECISION"), e;
+function qt(e) {
+	return q(e === null || typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 18, "INVALID_LAYOUT_PRECISION"), e;
 }
-function Kt(e) {
-	return Y(typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 8, "INVALID_LAYOUT_PRECISION"), e;
+function Jt(e) {
+	return q(typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 8, "INVALID_LAYOUT_PRECISION"), e;
 }
-function qt(e, t) {
-	t != null && Y((Pt(e).split(".")[1] ?? "").length <= t, "INVALID_LAYOUT_PRECISION");
+function Yt(e, t) {
+	t != null && q((It(e).split(".")[1] ?? "").length <= t, "INVALID_LAYOUT_PRECISION");
 }
-function Jt(e, t) {
-	Y(5 + (Number(e) + 1) * Number(t) <= 120, "INVALID_LAYOUT_HORIZON");
+function Xt(e, t) {
+	q(5 + (Number(e) + 1) * Number(t) <= 120, "INVALID_LAYOUT_HORIZON");
 }
-function Yt(e) {
-	return Y(Mt(e), "INVALID_GRID_LAYOUT"), Nt(e, [
+function Zt(e) {
+	return q(Pt(e), "INVALID_GRID_LAYOUT"), Ft(e, [
 		"row_count",
 		"column_count",
 		"column_duration_seconds",
@@ -1351,26 +1351,26 @@ function Yt(e) {
 		"editable",
 		"affected_site_ids",
 		..."price_decimals" in e ? ["price_decimals"] : []
-	]), Y([
+	]), q([
 		e.row_count,
 		e.column_count,
 		e.column_duration_seconds
-	].every((e) => typeof e == "string" && e.length <= 128 && Tt.test(e)), "INVALID_GRID_LAYOUT"), Y(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_LAYOUT"), Y(typeof e.editable == "boolean", "INVALID_GRID_LAYOUT"), Y(Array.isArray(e.affected_site_ids) && e.affected_site_ids.every((e) => typeof e == "string" && e.length > 0 && e.length <= 64 && e.trim() === e), "INVALID_GRID_LAYOUT"), Y(new Set(e.affected_site_ids).size === e.affected_site_ids.length && (!e.editable || e.affected_site_ids.length > 0), "INVALID_GRID_LAYOUT"), {
+	].every((e) => typeof e == "string" && e.length <= 128 && Dt.test(e)), "INVALID_GRID_LAYOUT"), q(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_LAYOUT"), q(typeof e.editable == "boolean", "INVALID_GRID_LAYOUT"), q(Array.isArray(e.affected_site_ids) && e.affected_site_ids.every((e) => typeof e == "string" && e.length > 0 && e.length <= 64 && e.trim() === e), "INVALID_GRID_LAYOUT"), q(new Set(e.affected_site_ids).size === e.affected_site_ids.length && (!e.editable || e.affected_site_ids.length > 0), "INVALID_GRID_LAYOUT"), {
 		row_count: e.row_count,
 		column_count: e.column_count,
 		column_duration_seconds: e.column_duration_seconds,
-		price_band_width: Ut(e.price_band_width),
-		..."price_decimals" in e ? { price_decimals: Gt(e.price_decimals) } : {},
+		price_band_width: Gt(e.price_band_width),
+		..."price_decimals" in e ? { price_decimals: qt(e.price_decimals) } : {},
 		effective_from_ms: e.effective_from_ms,
 		editable: e.editable,
 		affected_site_ids: [...e.affected_site_ids]
 	};
 }
-function Xt(e, t, n = !1) {
-	return !!(n && e.layout?.editable && t.layout && At.some((n) => e.layout[n] !== t.layout[n]));
+function Qt(e, t, n = !1) {
+	return !!(n && e.layout?.editable && t.layout && Mt.some((n) => e.layout[n] !== t.layout[n]));
 }
-function Zt(e) {
-	Y(Mt(e), "INVALID_GRID_CONFIGURATION"), Nt(e, [
+function $t(e) {
+	q(Pt(e), "INVALID_GRID_CONFIGURATION"), Ft(e, [
 		"site_id",
 		"symbol",
 		"layout_version",
@@ -1383,10 +1383,10 @@ function Zt(e) {
 		"min_order_amount",
 		"max_order_amount",
 		..."layout" in e ? ["layout"] : [],
-		..."config_id" in e ? Ot : [],
-		...mt.filter((t) => t in e),
+		..."config_id" in e ? At : [],
+		...gt.filter((t) => t in e),
 		..."availability_version" in e ? ["availability_version"] : []
-	]), Y(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "INVALID_GRID_CONFIGURATION"), Y(typeof e.symbol == "string" && Et.test(e.symbol), "INVALID_GRID_CONFIGURATION"), Y([e.layout_version, e.site_version].every((e) => typeof e == "string" && Tt.test(e)), "INVALID_GRID_CONFIGURATION"), Y(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_CONFIGURATION"), Y(typeof e.enabled == "boolean", "INVALID_GRID_CONFIGURATION");
+	]), q(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "INVALID_GRID_CONFIGURATION"), q(typeof e.symbol == "string" && Ot.test(e.symbol), "INVALID_GRID_CONFIGURATION"), q([e.layout_version, e.site_version].every((e) => typeof e == "string" && Dt.test(e)), "INVALID_GRID_CONFIGURATION"), q(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_CONFIGURATION"), q(typeof e.enabled == "boolean", "INVALID_GRID_CONFIGURATION");
 	let t = {
 		site_id: e.site_id,
 		symbol: e.symbol,
@@ -1394,61 +1394,61 @@ function Zt(e) {
 		site_version: e.site_version,
 		effective_from_ms: e.effective_from_ms,
 		enabled: e.enabled,
-		target_rtp: Pt(e.target_rtp),
-		min_multiplier: Pt(e.min_multiplier, 2),
-		max_multiplier: Pt(e.max_multiplier, 2),
-		min_order_amount: Pt(e.min_order_amount, 8),
-		max_order_amount: Pt(e.max_order_amount, 8)
+		target_rtp: It(e.target_rtp),
+		min_multiplier: It(e.min_multiplier, 2),
+		max_multiplier: It(e.max_multiplier, 2),
+		min_order_amount: It(e.min_order_amount, 8),
+		max_order_amount: It(e.max_order_amount, 8)
 	};
-	if (Y(It(t.target_rtp, "0") > 0 && It(t.target_rtp, "1") <= 0, "INVALID_GRID_CONFIGURATION"), Y(It(t.min_multiplier, "1") >= 0 && It(t.max_multiplier, t.min_multiplier) >= 0, "INVALID_GRID_CONFIGURATION"), Y(It(t.min_order_amount, "0") > 0 && It(t.max_order_amount, t.min_order_amount) >= 0, "INVALID_GRID_CONFIGURATION"), "config_id" in e) {
+	if (q(Rt(t.target_rtp, "0") > 0 && Rt(t.target_rtp, "1") <= 0, "INVALID_GRID_CONFIGURATION"), q(Rt(t.min_multiplier, "1") >= 0 && Rt(t.max_multiplier, t.min_multiplier) >= 0, "INVALID_GRID_CONFIGURATION"), q(Rt(t.min_order_amount, "0") > 0 && Rt(t.max_order_amount, t.min_order_amount) >= 0, "INVALID_GRID_CONFIGURATION"), "config_id" in e) {
 		for (let n of [
 			"config_id",
 			"default_config_id",
 			"default_version",
 			"default_resolution_epoch"
-		]) Y(typeof e[n] == "string" && Tt.test(e[n]) && It(e[n], "9223372036854775807") <= 0), t[n] = e[n];
-		Y(typeof e.requested_agent_id == "string" && /^(0|[1-9][0-9]*)$/.test(e.requested_agent_id) && It(e.requested_agent_id, "9223372036854775807") <= 0), Y(e.agent_id === null || e.agent_id === e.requested_agent_id && e.agent_id !== "0"), t.requested_agent_id = e.requested_agent_id, t.agent_id = e.agent_id;
+		]) q(typeof e[n] == "string" && Dt.test(e[n]) && Rt(e[n], "9223372036854775807") <= 0), t[n] = e[n];
+		q(typeof e.requested_agent_id == "string" && /^(0|[1-9][0-9]*)$/.test(e.requested_agent_id) && Rt(e.requested_agent_id, "9223372036854775807") <= 0), q(e.agent_id === null || e.agent_id === e.requested_agent_id && e.agent_id !== "0"), t.requested_agent_id = e.requested_agent_id, t.agent_id = e.agent_id;
 		for (let n of [
 			"inherited",
 			"default_enabled",
 			"effective_enabled"
-		]) Y(typeof e[n] == "boolean"), t[n] = e[n];
+		]) q(typeof e[n] == "boolean"), t[n] = e[n];
 		for (let n of [
 			"default_target_rtp",
 			"default_min_order_amount",
 			"default_max_order_amount"
-		]) t[n] = Pt(e[n]);
+		]) t[n] = It(e[n]);
 	}
-	return "availability_version" in e && (Y(typeof e.availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.availability_version) && It(e.availability_version, "9223372036854775807") <= 0), t.availability_version = e.availability_version), Object.assign(t, bt(e, Pt)), "layout" in e && (t.layout = Yt(e.layout)), t;
+	return "availability_version" in e && (q(typeof e.availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.availability_version) && Rt(e.availability_version, "9223372036854775807") <= 0), t.availability_version = e.availability_version), Object.assign(t, St(e, It)), "layout" in e && (t.layout = Zt(e.layout)), t;
 }
-function Qt(e, t, n) {
-	let r = Zt(e);
-	return Y(r.site_id === t && r.symbol === n, "INVALID_GRID_TARGET"), r;
+function en(e, t, n) {
+	let r = $t(e);
+	return q(r.site_id === t && r.symbol === n, "INVALID_GRID_TARGET"), r;
 }
-function $t(e, t, n, r, i, a = !1) {
-	if (Mt(e) && e.site_version === "0") return en(e, t, n, r, i, a);
-	let o = Mt(e) && Mt(e.layout) ? e.layout.price_band_width : void 0, s = Mt(t) && Mt(t.layout) ? t.layout.price_band_width : void 0;
-	Y(o === s || !Wt(s), "INVALID_LAYOUT_PRECISION");
-	let c = Zt(e), l = Zt(t);
-	Y(c.site_id === l.site_id && c.symbol === l.symbol, "INVALID_GRID_TARGET"), Y(typeof n == "string" && n.length <= 500 && n.trim().length > 0 && !n.includes("\0"), "INVALID_REASON"), Y(typeof r == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(r), "INVALID_REQUEST_ID"), Y(c.config_id && c.default_version && c.default_resolution_epoch, "CONFIG_IDENTITY_REQUIRED"), Y(Ot.every((e) => c[e] === l[e]), "INVALID_GRID_TARGET"), Y(JSON.stringify(bt(c, Pt)) === JSON.stringify(bt(l, Pt)), "INVALID_GRID_TARGET");
+function tn(e, t, n, r, i, a = !1) {
+	if (Pt(e) && e.site_version === "0") return nn(e, t, n, r, i, a);
+	let o = Pt(e) && Pt(e.layout) ? e.layout.price_band_width : void 0, s = Pt(t) && Pt(t.layout) ? t.layout.price_band_width : void 0;
+	q(o === s || !Kt(s), "INVALID_LAYOUT_PRECISION");
+	let c = $t(e), l = $t(t);
+	q(c.site_id === l.site_id && c.symbol === l.symbol, "INVALID_GRID_TARGET"), q(typeof n == "string" && n.length <= 500 && n.trim().length > 0 && !n.includes("\0"), "INVALID_REASON"), q(typeof r == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(r), "INVALID_REQUEST_ID"), q(c.config_id && c.default_version && c.default_resolution_epoch, "CONFIG_IDENTITY_REQUIRED"), q(At.every((e) => c[e] === l[e]), "INVALID_GRID_TARGET"), q(JSON.stringify(St(c, It)) === JSON.stringify(St(l, It)), "INVALID_GRID_TARGET");
 	let u = {};
-	for (let e of jt) c[e] !== l[e] && (u[e] = l[e]);
-	for (let e of At) c.layout?.[e] !== l.layout?.[e] && (Y(a && c.layout?.editable && l.layout, "FIELD_FORBIDDEN"), u[e] = l.layout[e]);
-	if (c.requested_agent_id !== "0" && !(u.enabled === !1 && Object.keys(u).length === 1) && (Y(!l.enabled || c.default_enabled, "PLATFORM_LIMIT"), Y(It(l.target_rtp, c.default_target_rtp) <= 0 && It(l.min_order_amount, c.default_min_order_amount) >= 0 && It(l.max_order_amount, c.default_max_order_amount) <= 0, "PLATFORM_LIMIT")), At.some((e) => e in u)) {
+	for (let e of Nt) c[e] !== l[e] && (u[e] = l[e]);
+	for (let e of Mt) c.layout?.[e] !== l.layout?.[e] && (q(a && c.layout?.editable && l.layout, "FIELD_FORBIDDEN"), u[e] = l.layout[e]);
+	if (c.requested_agent_id !== "0" && !(u.enabled === !1 && Object.keys(u).length === 1) && (q(!l.enabled || c.default_enabled, "PLATFORM_LIMIT"), q(Rt(l.target_rtp, c.default_target_rtp) <= 0 && Rt(l.min_order_amount, c.default_min_order_amount) >= 0 && Rt(l.max_order_amount, c.default_max_order_amount) <= 0, "PLATFORM_LIMIT")), Mt.some((e) => e in u)) {
 		let e = c.layout;
-		"price_decimals" in u && Kt(u.price_decimals), qt(l.layout.price_band_width, l.layout.price_decimals), Ut(u.price_band_width ?? e.price_band_width, 18), "column_duration_seconds" in u && Ht(u.column_duration_seconds);
-		let t = Vt(u.column_duration_seconds ?? e.column_duration_seconds);
-		Y(It(e.row_count, "10000") <= 0 && It(e.column_count, "10000") <= 0 && Number(e.row_count) * Number(e.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), Jt(e.column_count, t);
+		"price_decimals" in u && Jt(u.price_decimals), Yt(l.layout.price_band_width, l.layout.price_decimals), Gt(u.price_band_width ?? e.price_band_width, 18), "column_duration_seconds" in u && Wt(u.column_duration_seconds);
+		let t = Ut(u.column_duration_seconds ?? e.column_duration_seconds);
+		q(Rt(e.row_count, "10000") <= 0 && Rt(e.column_count, "10000") <= 0 && Number(e.row_count) * Number(e.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), Xt(e.column_count, t);
 	}
 	if (!i && ("min_multiplier" in u || "max_multiplier" in u)) throw Error("FIELD_FORBIDDEN");
-	return Y(Object.keys(u).length > 0, "EMPTY_CHANGES"), {
+	return q(Object.keys(u).length > 0, "EMPTY_CHANGES"), {
 		site_id: c.site_id,
 		symbol: c.symbol,
 		based_on_layout_version: c.layout_version,
 		based_on_site_version: c.site_version,
 		based_on_config_id: c.config_id,
 		...c.requested_agent_id === "0" && u.enabled === !0 && c.availability_version !== void 0 ? { based_on_availability_version: c.availability_version } : {},
-		...xt(c) ? { based_on_global_version: xt(c) } : {},
+		...Ct(c) ? { based_on_global_version: Ct(c) } : {},
 		based_on_default_version: c.default_version,
 		based_on_default_resolution_epoch: c.default_resolution_epoch,
 		client_request_id: r,
@@ -1456,27 +1456,27 @@ function $t(e, t, n, r, i, a = !1) {
 		changes: u
 	};
 }
-function en(e, t, n, r, i, a) {
-	Y(i && a && Mt(t) && e.site_id === t.site_id && e.symbol === t.symbol, "INVALID_GRID_TARGET"), Y(e.layout_version === t.layout_version && t.site_version === "0", "INVALID_GRID_TARGET"), e.layout_version === "0" && Mt(t.layout) && Y(!Wt(t.layout.price_band_width), "INVALID_LAYOUT_PRECISION");
-	let o = Zt({
+function nn(e, t, n, r, i, a) {
+	q(i && a && Pt(t) && e.site_id === t.site_id && e.symbol === t.symbol, "INVALID_GRID_TARGET"), q(e.layout_version === t.layout_version && t.site_version === "0", "INVALID_GRID_TARGET"), e.layout_version === "0" && Pt(t.layout) && q(!Kt(t.layout.price_band_width), "INVALID_LAYOUT_PRECISION");
+	let o = $t({
 		...t,
 		enabled: !1,
 		site_version: "1",
 		layout_version: e.layout_version === "0" ? "1" : e.layout_version
 	}), s = { enabled: !1 };
-	for (let e of jt) e !== "enabled" && (s[e] = o[e]);
+	for (let e of Nt) e !== "enabled" && (s[e] = o[e]);
 	let c = [
 		"row_count",
 		"column_count",
-		...At
+		...Mt
 	];
 	if (e.layout_version === "0") {
-		Y(o.layout, "INVALID_GRID_LAYOUT"), Ht(o.layout.column_duration_seconds);
+		q(o.layout, "INVALID_GRID_LAYOUT"), Wt(o.layout.column_duration_seconds);
 		for (let e of c) e === "price_decimals" && o.layout.price_decimals == null || (s[e] = o.layout[e]);
-		qt(o.layout.price_band_width, o.layout.price_decimals);
+		Yt(o.layout.price_band_width, o.layout.price_decimals);
 	} else {
 		let t = e.layout;
-		Y(Mt(t) && o.layout && c.every((e) => t[e] === o.layout[e]), "FIELD_FORBIDDEN");
+		q(Pt(t) && o.layout && c.every((e) => t[e] === o.layout[e]), "FIELD_FORBIDDEN");
 	}
 	let l = {
 		site_id: o.site_id,
@@ -1487,56 +1487,56 @@ function en(e, t, n, r, i, a) {
 		reason: n,
 		changes: s
 	};
-	return tn(l), l;
+	return rn(l), l;
 }
-function tn(e) {
-	if (Y(Mt(e), "PENDING_CORRUPT"), Nt(e, [
-		...Dt,
-		..."based_on_config_id" in e ? kt : [],
+function rn(e) {
+	if (q(Pt(e), "PENDING_CORRUPT"), Ft(e, [
+		...kt,
+		..."based_on_config_id" in e ? jt : [],
 		..."based_on_global_version" in e ? ["based_on_global_version"] : [],
 		..."based_on_availability_version" in e ? ["based_on_availability_version"] : []
-	]), "based_on_availability_version" in e && Y(typeof e.based_on_availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_availability_version) && It(e.based_on_availability_version, "9223372036854775807") <= 0 && Mt(e.changes) && e.changes.enabled === !0, "PENDING_CORRUPT"), "based_on_global_version" in e && Y(typeof e.based_on_global_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_global_version) && It(e.based_on_global_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), "based_on_config_id" in e) for (let t of kt) Y(typeof e[t] == "string" && Tt.test(e[t]) && It(e[t], "9223372036854775807") <= 0, "PENDING_CORRUPT");
-	Y(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "PENDING_CORRUPT"), Y(typeof e.symbol == "string" && Et.test(e.symbol), "PENDING_CORRUPT");
+	]), "based_on_availability_version" in e && q(typeof e.based_on_availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_availability_version) && Rt(e.based_on_availability_version, "9223372036854775807") <= 0 && Pt(e.changes) && e.changes.enabled === !0, "PENDING_CORRUPT"), "based_on_global_version" in e && q(typeof e.based_on_global_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_global_version) && Rt(e.based_on_global_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), "based_on_config_id" in e) for (let t of jt) q(typeof e[t] == "string" && Dt.test(e[t]) && Rt(e[t], "9223372036854775807") <= 0, "PENDING_CORRUPT");
+	q(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "PENDING_CORRUPT"), q(typeof e.symbol == "string" && Ot.test(e.symbol), "PENDING_CORRUPT");
 	let t = e.based_on_site_version === "0";
-	Y(typeof e.based_on_layout_version == "string" && (Tt.test(e.based_on_layout_version) || t && e.based_on_layout_version === "0"), "PENDING_CORRUPT"), Y(typeof e.based_on_site_version == "string" && (t || Tt.test(e.based_on_site_version)), "PENDING_CORRUPT"), Y(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id), "PENDING_CORRUPT"), Y(typeof e.reason == "string" && e.reason.length <= 500 && e.reason.trim().length > 0 && !e.reason.includes("\0"), "PENDING_CORRUPT");
+	q(typeof e.based_on_layout_version == "string" && (Dt.test(e.based_on_layout_version) || t && e.based_on_layout_version === "0"), "PENDING_CORRUPT"), q(typeof e.based_on_site_version == "string" && (t || Dt.test(e.based_on_site_version)), "PENDING_CORRUPT"), q(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id), "PENDING_CORRUPT"), q(typeof e.reason == "string" && e.reason.length <= 500 && e.reason.trim().length > 0 && !e.reason.includes("\0"), "PENDING_CORRUPT");
 	let n = [
-		...jt,
-		...At,
+		...Nt,
+		...Mt,
 		...t ? ["row_count", "column_count"] : []
 	];
-	Y(Mt(e.changes) && Object.keys(e.changes).length > 0 && Object.keys(e.changes).every((e) => n.includes(e)), "PENDING_CORRUPT");
-	for (let [t, n] of Object.entries(e.changes)) t === "enabled" ? Y(typeof n == "boolean", "PENDING_CORRUPT") : t === "row_count" || t === "column_count" ? Y(typeof n == "string" && /^[1-9]\d{0,4}$/.test(n), "INVALID_GRID_LAYOUT") : t === "price_decimals" ? Kt(n) : t === "price_band_width" ? Ut(n, 18) : t === "column_duration_seconds" ? Vt(n) : Pt(n, t.includes("order_amount") ? 8 : t.includes("multiplier") ? 2 : void 0);
+	q(Pt(e.changes) && Object.keys(e.changes).length > 0 && Object.keys(e.changes).every((e) => n.includes(e)), "PENDING_CORRUPT");
+	for (let [t, n] of Object.entries(e.changes)) t === "enabled" ? q(typeof n == "boolean", "PENDING_CORRUPT") : t === "row_count" || t === "column_count" ? q(typeof n == "string" && /^[1-9]\d{0,4}$/.test(n), "INVALID_GRID_LAYOUT") : t === "price_decimals" ? Jt(n) : t === "price_band_width" ? Gt(n, 18) : t === "column_duration_seconds" ? Ut(n) : It(n, t.includes("order_amount") ? 8 : t.includes("multiplier") ? 2 : void 0);
 	if (t) {
-		Y(!("based_on_config_id" in e) && e.changes.enabled === !1, "PENDING_CORRUPT");
+		q(!("based_on_config_id" in e) && e.changes.enabled === !1, "PENDING_CORRUPT");
 		let t = e.based_on_layout_version === "0";
-		if (Nt(e.changes, [...jt, ...t ? [
+		if (Ft(e.changes, [...Nt, ...t ? [
 			"row_count",
 			"column_count",
-			...At.filter((t) => t !== "price_decimals" || Object.prototype.hasOwnProperty.call(e.changes, t))
-		] : []]), Zt({
-			...Object.fromEntries(jt.map((t) => [t, e.changes[t]])),
+			...Mt.filter((t) => t !== "price_decimals" || Object.prototype.hasOwnProperty.call(e.changes, t))
+		] : []]), $t({
+			...Object.fromEntries(Nt.map((t) => [t, e.changes[t]])),
 			site_id: e.site_id,
 			symbol: e.symbol,
 			site_version: "1",
 			layout_version: "1",
 			effective_from_ms: "0"
-		}), Y(It(e.based_on_layout_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), t) {
+		}), q(Rt(e.based_on_layout_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), t) {
 			let t = e.changes;
-			Y(Number(t.row_count) * Number(t.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), Ut(t.price_band_width, 8), Jt(t.column_count, t.column_duration_seconds);
+			q(Number(t.row_count) * Number(t.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), Gt(t.price_band_width, 8), Xt(t.column_count, t.column_duration_seconds);
 		}
 	}
 }
-function nn(e, t) {
-	return Mt(e) ? e.operation_status === "SUCCEEDED" && typeof e.operation_id == "string" && Tt.test(e.operation_id) && e.site_id === t.command.site_id && e.symbol === t.command.symbol && typeof e.layout_version == "string" && Tt.test(e.layout_version) && typeof e.site_version == "string" && Tt.test(e.site_version) && typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms) && typeof e.changed == "boolean" && [
+function an(e, t) {
+	return Pt(e) ? e.operation_status === "SUCCEEDED" && typeof e.operation_id == "string" && Dt.test(e.operation_id) && e.site_id === t.command.site_id && e.symbol === t.command.symbol && typeof e.layout_version == "string" && Dt.test(e.layout_version) && typeof e.site_version == "string" && Dt.test(e.site_version) && typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms) && typeof e.changed == "boolean" && [
 		"PENDING",
 		"DONE",
 		"NOT_REQUIRED"
 	].includes(String(e.cache_state)) : !1;
 }
-function rn(e) {
-	return Mt(e) && e.error_code === "RECEIPT_UNCONFIRMED" && e.operation_status === "UNKNOWN";
+function on(e) {
+	return Pt(e) && e.error_code === "RECEIPT_UNCONFIRMED" && e.operation_status === "UNKNOWN";
 }
-var { readPending: an, persistPending: on, captureSaveReview: sn, persistReviewedCommand: cn, pendingForActor: ln, attemptPending: un } = pt(Ct, tn, nn), dn = class {
+var { readPending: sn, persistPending: cn, captureSaveReview: ln, persistReviewedCommand: un, pendingForActor: dn, attemptPending: fn } = ht(Tt, rn, an), pn = class {
 	generation = 0;
 	controller;
 	next(e) {
@@ -1550,29 +1550,29 @@ var { readPending: an, persistPending: on, captureSaveReview: sn, persistReviewe
 	close() {
 		this.generation++, this.controller?.abort();
 	}
-}, fn = [
+}, mn = [
 	"game_type",
 	"symbol",
 	"based_on_template_version"
-], pn = {
-	"config.save": [...fn, "platform_template"],
+], hn = {
+	"config.save": [...mn, "platform_template"],
 	"config.availability": [
-		...fn,
+		...mn,
 		"action",
 		"enabled"
 	]
 };
-function mn(e, t) {
+function gn(e, t) {
 	let n = t;
 	return e === "routing.prepare" || e === "routing.cancel" ? n?.change?.receipt : e === "routing.commit" ? n?.binding?.receipt : n?.receipt;
 }
-var hn = class {
+var _n = class {
 	busy = !1;
 	key;
 	storage;
 	action;
 	constructor(e, t, n, r) {
-		if (!t || !pn[n] || !r) throw Error("无法确认当前操作上下文");
+		if (!t || !hn[n] || !r) throw Error("无法确认当前操作上下文");
 		this.storage = e, this.action = n, this.key = `prediction:pending:${encodeURIComponent(t)}:${n}:${encodeURIComponent(r)}`;
 	}
 	read() {
@@ -1584,13 +1584,13 @@ var hn = class {
 	}
 	validate(e) {
 		let t = [
-			...pn[this.action],
+			...hn[this.action],
 			"reason",
 			"client_request_id",
 			...this.action === "config.save" && e.action === "save_parameters" ? ["action"] : []
 		];
 		if (Object.keys(e).some((e) => !t.includes(e)) || typeof e.reason != "string" || !e.reason.trim() || e.reason.length > 500 || typeof e.client_request_id != "string" || !e.client_request_id || e.client_request_id.length > 128) throw Error("操作记录字段无效");
-		if (pn[this.action].some((t) => !Object.hasOwn(e, t))) throw Error("操作记录缺少必要字段");
+		if (hn[this.action].some((t) => !Object.hasOwn(e, t))) throw Error("操作记录缺少必要字段");
 		let n = (t) => typeof e[t] == "string" && !!e[t].trim() && e[t].length <= 128;
 		if (!["UP_DOWN", "HIGH_LOW"].includes(String(e.game_type)) || !n("symbol") || typeof e.based_on_template_version != "string" || !/^(0|[1-9]\d*)$/.test(e.based_on_template_version)) throw Error("配置操作记录无效");
 		if (this.action === "config.availability") {
@@ -1609,10 +1609,10 @@ var hn = class {
 				let t = e.stake_tiers?.find((e) => !e.retired);
 				t && (e.minimum_stake ??= t.minimum_stake, e.maximum_stake ??= t.maximum_stake);
 			}
-			if (We(r, t.enabled !== !0 && r.rules.every((e) => e.market_id === void 0 && (e.stake_tiers ?? []).every((e) => e.stake_tier_id === void 0))).length) throw Error("配置操作记录无效");
+			if (Ke(r, t.enabled !== !0 && r.rules.every((e) => e.market_id === void 0 && (e.stake_tiers ?? []).every((e) => e.stake_tier_id === void 0))).length) throw Error("配置操作记录无效");
 		}
 	}
-	begin(e, t = Bt()) {
+	begin(e, t = Ht()) {
 		if (this.read()) throw Error("上次操作结果尚未确定，请先核验原操作");
 		let n = JSON.parse(JSON.stringify({
 			...e,
@@ -1639,13 +1639,13 @@ var hn = class {
 		this.busy = !0;
 		try {
 			t.state = "submitting", t.attempted = !0, t.attemptGeneration = r, this.storage.setItem(this.key, JSON.stringify(t));
-			let n = await e(structuredClone(t.body)), i = mn(this.action, n);
+			let n = await e(structuredClone(t.body)), i = gn(this.action, n);
 			if (typeof i?.operation_id != "string" || !i.operation_id || i.client_request_id !== t.body.client_request_id || i.result !== "OPERATION_RESULT_SUCCEEDED") throw Error("未收到可核验的成功回执");
 			return this.ownsStoredIntent(t) && this.storage.removeItem(this.key), n;
 		} catch (e) {
 			let r = e, i = this.read();
 			if (!i || JSON.stringify(i.body) !== JSON.stringify(t.body)) throw e;
-			let a = ct(e, t.body.client_request_id), o = i.attemptGeneration === t.attemptGeneration, s = !n && a !== "unverified", c = this.action === "config.save" && r?.error_code === "ERROR_CODE_MARK_PRICE_UNAVAILABLE", l = s && (c || [
+			let a = ut(e, t.body.client_request_id), o = i.attemptGeneration === t.attemptGeneration, s = !n && a !== "unverified", c = this.action === "config.save" && r?.error_code === "ERROR_CODE_MARK_PRICE_UNAVAILABLE", l = s && (c || [
 				"ERROR_CODE_INVALID_ARGUMENT",
 				"ERROR_CODE_NOT_FOUND",
 				"ERROR_CODE_CONFLICT",
@@ -1657,13 +1657,7 @@ var hn = class {
 			this.busy = !1;
 		}
 	}
-}, gn = ["data-action"], _n = {
-	key: 2,
-	class: "pending-summary"
-}, vn = { key: 0 }, yn = {
-	key: 5,
-	role: "status"
-}, bn = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, vn = ["data-action"], yn = { key: 0 }, bn = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "WritePanel",
 	props: {
 		action: {},
@@ -1696,113 +1690,118 @@ var hn = class {
 		"busy"
 	],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, i = n, l = Se(), u = a(() => ot(l.perms, r.permission)), p = b(""), m = b(""), h = b(""), g = b(!1), _ = b(null), ee = b(""), te = a(() => !!((_.value || r.newAllowed) && (m.value && !r.hideError || _.value && !r.hidePendingDetails || !_.value && !r.automaticReason || u.value && !r.hideButton || h.value && !r.hideSuccess))), re, y = 0;
-		oe(g, (e) => i("busy", e), { flush: "sync" });
+		let r = e, i = n, o = we(), d = s(() => ct(o.perms, r.permission)), f = x(""), h = x(""), g = x(""), _ = x(!1), v = x(null), ee = x(""), te = s(() => !!((v.value || r.newAllowed) && (h.value && !r.hideError || v.value && !r.hidePendingDetails || !v.value && !r.automaticReason || d.value && !r.hideButton || g.value && !r.hideSuccess))), y, re = 0;
+		ce(_, (e) => i("busy", e), { flush: "sync" });
 		function ie() {
 			try {
-				_.value = re?.read() ?? null, i("pending", !!_.value);
+				v.value = y?.read() ?? null, i("pending", !!v.value);
 			} catch (e) {
-				ee.value = Ae(e), m.value = ee.value;
+				ee.value = Me(e), h.value = ee.value;
 			}
 		}
-		oe(() => [
+		ce(() => [
 			r.action,
 			r.target,
-			String(l.userInfo.id || "")
+			String(o.userInfo.id || "")
 		], () => {
-			if (y++, g.value = !1, p.value = "", m.value = "", h.value = "", ee.value = "", _.value = null, i("pending", !1), re = void 0, r.target) try {
-				re = new hn(sessionStorage, String(l.userInfo.id || ""), r.action, r.target), ie();
+			if (re++, _.value = !1, f.value = "", h.value = "", g.value = "", ee.value = "", v.value = null, i("pending", !1), y = void 0, r.target) try {
+				y = new _n(sessionStorage, String(o.userInfo.id || ""), r.action, r.target), ie();
 			} catch (e) {
-				ee.value = Ae(e), m.value = ee.value;
+				ee.value = Me(e), h.value = ee.value;
 			}
 		}, {
 			immediate: !0,
 			flush: "sync"
 		});
-		async function x() {
-			if (g.value || r.blocked || !u.value || !re || ee.value) return;
-			let e = re, t = y, n = String(l.userInfo.id || ""), a = r.action, o = r.target, s = r.send, c = () => t === y && re === e && n === String(l.userInfo.id || "") && a === r.action && o === r.target;
-			m.value = "", h.value = "";
+		async function ae() {
+			if (_.value || r.blocked || !d.value || !y || ee.value) return;
+			let e = y, t = re, n = String(o.userInfo.id || ""), a = r.action, s = r.target, c = r.send, l = () => t === re && y === e && n === String(o.userInfo.id || "") && a === r.action && s === r.target;
+			h.value = "", g.value = "";
 			try {
-				if (!_.value) {
+				if (!v.value) {
 					if (r.disabled || !r.newAllowed) return;
-					let t = r.automaticReason?.trim() || p.value.trim();
+					let t = r.automaticReason?.trim() || f.value.trim();
 					if (!t) throw Error("请填写操作原因");
 					e.begin({
 						...r.payload(),
 						reason: t
 					}), ie();
 				}
-				g.value = !0;
-				let t = await e.attempt(s);
-				if (!c()) return;
-				h.value = "操作已确认成功", p.value = "", i("success", t);
+				_.value = !0;
+				let t = await e.attempt(c);
+				if (!l()) return;
+				g.value = "操作已确认成功", f.value = "", i("success", t);
 			} catch (e) {
-				c() && (m.value = Ae(e));
+				l() && (h.value = Me(e));
 			} finally {
-				c() && (g.value = !1, ie());
+				l() && (_.value = !1, ie());
 			}
 		}
 		ne(() => {
-			y++, i("busy", !1);
+			re++, i("busy", !1);
 		});
 		function S() {
-			g.value || _.value || (h.value = "", ee.value || (m.value = ""));
+			_.value || v.value || (g.value = "", ee.value || (h.value = ""));
 		}
 		return t({
-			submit: x,
-			success: h,
-			error: m,
+			submit: ae,
+			success: g,
+			error: h,
 			clearFeedback: S
-		}), (t, n) => te.value ? (v(), c("section", {
+		}), (t, n) => te.value ? (b(), u("section", {
 			key: 0,
 			class: "prediction-write",
 			"data-action": e.action
 		}, [
-			m.value && !e.hideError ? (v(), o(T(A), {
+			h.value && !e.hideError ? (b(), c(E(a), {
 				key: 0,
-				title: m.value,
-				type: "error",
-				closable: !1,
-				"show-icon": ""
-			}, null, 8, ["title"])) : s("", !0),
-			_.value && !e.hidePendingDetails ? (v(), o(T(A), {
+				title: h.value,
+				type: "error"
+			}, null, 8, ["title"])) : l("", !0),
+			v.value && !e.hidePendingDetails ? (b(), c(E(a), {
 				key: 1,
 				title: "上次操作结果尚未确定。核验将使用原操作内容，不会重复创建新的操作。",
-				type: "warning",
-				closable: !1
-			})) : s("", !0),
-			_.value && !e.hidePendingDetails ? (v(), c("div", _n, [d(" 操作号：" + C(_.value.body.client_request_id), 1), e.automaticReason ? s("", !0) : (v(), c("span", vn, " · 原因：" + C(_.value.body.reason), 1))])) : !_.value && !e.automaticReason ? (v(), o(T(L), {
-				key: 3,
+				type: "warning"
+			}, {
+				default: D(() => [p(" 操作号：" + w(v.value.body.client_request_id), 1), e.automaticReason ? l("", !0) : (b(), u("span", yn, " · 原因：" + w(v.value.body.reason), 1))]),
+				_: 1
+			})) : !v.value && !e.automaticReason ? (b(), c(E(F), {
+				key: 2,
 				label: "操作原因",
 				required: ""
 			}, {
-				default: D(() => [f(T(z), {
-					modelValue: p.value,
-					"onUpdate:modelValue": n[0] ||= (e) => p.value = e,
+				default: D(() => [m(E(de), {
+					modelValue: f.value,
+					"onUpdate:modelValue": n[0] ||= (e) => f.value = e,
 					type: "textarea",
 					rows: 2,
 					maxlength: "500",
 					"show-word-limit": "",
 					placeholder: "请说明本次调整原因",
-					disabled: g.value || e.disabled
+					disabled: _.value || e.disabled
 				}, null, 8, ["modelValue", "disabled"])]),
 				_: 1
-			})) : s("", !0),
-			u.value && !e.hideButton ? (v(), o(T(j), {
-				key: 4,
+			})) : l("", !0),
+			d.value && !e.hideButton ? (b(), c(E(j), {
+				key: 3,
 				type: "primary",
-				loading: g.value,
-				disabled: g.value || e.blocked || !_.value && e.disabled || !!ee.value,
-				onClick: x
+				loading: _.value,
+				disabled: _.value || e.blocked || !v.value && e.disabled || !!ee.value,
+				onClick: ae
 			}, {
-				default: D(() => [d(C(_.value ? "核验原操作" : e.label), 1)]),
+				default: D(() => [p(w(v.value ? "核验原操作" : e.label), 1)]),
 				_: 1
-			}, 8, ["loading", "disabled"])) : s("", !0),
-			h.value && !e.hideSuccess ? (v(), c("p", yn, C(h.value), 1)) : s("", !0)
-		], 8, gn)) : s("", !0);
+			}, 8, ["loading", "disabled"])) : l("", !0),
+			g.value && !e.hideSuccess ? (b(), c(E(a), {
+				key: 4,
+				type: "success",
+				title: g.value,
+				closable: "",
+				onClose: n[1] ||= (e) => g.value = ""
+			}, null, 8, ["title"])) : l("", !0)
+		], 8, vn)) : l("", !0);
 	}
-}), [["__scopeId", "data-v-e2bd32a3"]]), xn = (e = !1) => ({
+}), [["__scopeId", "data-v-ef391abf"]]), xn = (e = !1) => ({
 	default_value: "",
 	minimum_value: "",
 	maximum_value: "",
@@ -1815,7 +1814,7 @@ function Sn(e, t, n) {
 		symbol: t,
 		based_on_template_version: n,
 		enabled: !1,
-		rules: (e === "UP_DOWN" ? Pe : Fe).map((t) => ({
+		rules: (e === "UP_DOWN" ? Ie : Le).map((t) => ({
 			duration_seconds: t,
 			enabled_by_default: !0,
 			minimum_stake: xn(!0),
@@ -1873,7 +1872,7 @@ function Cn(e, t, n) {
 }
 //#endregion
 //#region src/prediction-config/platform/views/prediction/components/PredictionLoadingRegion.vue?vue&type=script&setup=true&lang.ts
-var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
+var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "PredictionLoadingRegion",
 	props: {
 		as: { default: "div" },
@@ -1885,27 +1884,27 @@ var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
 		minHeight: { default: "280px" }
 	},
 	setup(e) {
-		let t = e, n = b(!1), i;
+		let t = e, n = x(!1), r;
 		function a() {
-			i !== void 0 && clearTimeout(i), i = void 0;
+			r !== void 0 && clearTimeout(r), r = void 0;
 		}
-		return oe(() => t.loading, (e) => {
-			a(), n.value = !1, e && (i = setTimeout(() => {
-				i = void 0, n.value = t.loading;
+		return ce(() => t.loading, (e) => {
+			a(), n.value = !1, e && (r = setTimeout(() => {
+				r = void 0, n.value = t.loading;
 			}, 150));
 		}, {
 			immediate: !0,
 			flush: "sync"
-		}), ne(a), (t, i) => (v(), o(S(e.as), {
-			class: ee(["prediction-loading-region", { "is-loading": e.loading }]),
-			style: te({ "--prediction-loading-min-height": e.minHeight }),
+		}), ne(a), (t, r) => (b(), c(C(e.as), {
+			class: te(["prediction-loading-region", { "is-loading": e.loading }]),
+			style: y({ "--prediction-loading-min-height": e.minHeight }),
 			"aria-busy": e.loading
 		}, {
-			default: D(() => [l("div", {
-				class: ee(["prediction-loading-region__content", { "is-hidden": e.hideContent }]),
+			default: D(() => [d("div", {
+				class: te(["prediction-loading-region__content", { "is-hidden": e.hideContent }]),
 				inert: e.loading || void 0,
 				"aria-hidden": e.hideContent || void 0
-			}, [x(t.$slots, "default", {}, void 0, !0)], 10, wn), f(T(r), { visible: n.value }, null, 8, ["visible"])]),
+			}, [S(t.$slots, "default", {}, void 0, !0)], 10, wn), m(E(i), { visible: n.value }, null, 8, ["visible"])]),
 			_: 3
 		}, 8, [
 			"class",
@@ -1913,7 +1912,7 @@ var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
 			"aria-busy"
 		]));
 	}
-}), [["__scopeId", "data-v-158e2d67"]]), En = { class: "prediction-help-copy" }, Dn = ["aria-label", "aria-expanded"], On = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}), [["__scopeId", "data-v-158e2d67"]]), En = { class: "prediction-help-copy" }, Dn = ["aria-label", "aria-expanded"], On = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "ParameterHelp",
 	props: {
 		label: {},
@@ -1921,7 +1920,7 @@ var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
 		helpLabel: {}
 	},
 	setup(e) {
-		let t = e, n = b(!1), r = {
+		let t = e, n = x(!1), r = {
 			下注开放时长: "场次开放后保持可下注的时间；倒计时结束立即封盘，不再接受新订单。本版固定为 30 秒。",
 			目标返奖率: "例如 90% 表示平台按 90% 的理论返奖水平计算赔率。",
 			最低赔率: "当前最低赔率用于接单校验，低于下限时无法受理；最终倍率以封盘为准。",
@@ -1933,8 +1932,8 @@ var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
 			最大下注金额: "用户创建一笔预测订单时允许输入的最高下注金额。",
 			周期: "用户选择的预测时长。不同周期独立配置；变更只影响新订单，历史订单保留原周期快照。",
 			房间启用: "保存后控制当前房间是否接受本站新订单，已受理订单仍按原规则结算。"
-		}, i = a(() => t.content ?? r[t.label] ?? "");
-		return (t, r) => i.value ? (v(), o(T(B), {
+		}, i = s(() => t.content ?? r[t.label] ?? "");
+		return (t, r) => i.value ? (b(), c(E(L), {
 			key: 0,
 			visible: n.value,
 			"onUpdate:visible": r[2] ||= (e) => n.value = e,
@@ -1943,20 +1942,20 @@ var wn = ["inert", "aria-hidden"], Tn = /*#__PURE__*/ n(/* @__PURE__ */ p({
 			width: 300,
 			title: e.label
 		}, {
-			reference: D(() => [l("button", {
+			reference: D(() => [d("button", {
 				type: "button",
 				class: "prediction-help-button",
 				"aria-label": e.helpLabel ?? `${e.label}说明`,
 				"aria-expanded": n.value,
 				onClick: r[0] ||= k(() => {}, ["stop"]),
 				onKeydown: r[1] ||= O(k((e) => n.value = !1, ["prevent"]), ["esc"])
-			}, [f(T(R), null, {
-				default: D(() => [f(T(U))]),
+			}, [m(E(I), null, {
+				default: D(() => [m(E(B))]),
 				_: 1
 			})], 40, Dn)]),
-			default: D(() => [l("p", En, C(i.value), 1)]),
+			default: D(() => [d("p", En, w(i.value), 1)]),
 			_: 1
-		}, 8, ["visible", "title"])) : s("", !0);
+		}, 8, ["visible", "title"])) : l("", !0);
 	}
 }), [["__scopeId", "data-v-c237af71"]]), kn = /^(0|[1-9][0-9]{0,35})(?:\.[0-9]{1,18})?$/;
 function An(e, t, n, r = "0", i) {
@@ -1986,7 +1985,7 @@ function jn(e, t) {
 }
 //#endregion
 //#region src/prediction-config/platform/views/prediction/components/DecimalInput.vue?vue&type=script&setup=true&lang.ts
-var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn = ["aria-label", "disabled"], Fn = /*#__PURE__*/ n(/* @__PURE__ */ p({
+var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn = ["aria-label", "disabled"], Fn = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	inheritAttrs: !1,
 	__name: "DecimalInput",
 	props: {
@@ -2006,55 +2005,55 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 		inputComponent: {}
 	},
 	emits: ["update:modelValue", "input"],
-	setup(t, { emit: n }) {
-		let r = t, { messages: i } = e(), s = z, c = n, f = H(), p = b(r.percentage ? jn(r.modelValue, 2) : r.modelValue);
-		oe(() => [r.modelValue, r.percentage], () => {
-			r.percentage && jn(p.value, -2) === r.modelValue || (p.value = r.percentage ? jn(r.modelValue, 2) : r.modelValue);
+	setup(e, { emit: n }) {
+		let r = e, { messages: i } = t(), a = de, o = n, l = z(), u = x(r.percentage ? jn(r.modelValue, 2) : r.modelValue);
+		ce(() => [r.modelValue, r.percentage], () => {
+			r.percentage && jn(u.value, -2) === r.modelValue || (u.value = r.percentage ? jn(r.modelValue, 2) : r.modelValue);
 		});
-		let m = (e) => An(p.value, r.step, e, r.min, r.max), h = a(() => m(1)), _ = a(() => m(-1));
-		function ee(e) {
-			if (f.value) return;
-			p.value = e;
+		let m = (e) => An(u.value, r.step, e, r.min, r.max), h = s(() => m(1)), g = s(() => m(-1));
+		function _(e) {
+			if (l.value) return;
+			u.value = e;
 			let t = r.percentage ? jn(e, -2) : e;
-			c("update:modelValue", t), c("input", t);
+			o("update:modelValue", t), o("input", t);
 		}
-		function te(e) {
-			if (f.value) return;
+		function ee(e) {
+			if (l.value) return;
 			let t = m(e);
-			t !== null && t !== p.value && ee(t);
+			t !== null && t !== u.value && _(t);
 		}
-		return (e, n) => (v(), o(S(t.inputComponent || T(s)), g({ class: "prediction-decimal-input" }, e.$attrs, {
-			modelValue: p.value,
-			disabled: T(f),
-			inputmode: e.$attrs.inputmode || "decimal",
-			"onUpdate:modelValue": ee,
-			onKeydown: [n[4] ||= O(k((e) => te(1), ["prevent"]), ["up"]), n[5] ||= O(k((e) => te(-1), ["prevent"]), ["down"])]
-		}), u({
-			suffix: D(() => [l("span", Mn, [l("button", {
+		return (t, n) => (b(), c(C(e.inputComponent || E(a)), v({ class: "prediction-decimal-input" }, t.$attrs, {
+			modelValue: u.value,
+			disabled: E(l),
+			inputmode: t.$attrs.inputmode || "decimal",
+			"onUpdate:modelValue": _,
+			onKeydown: [n[4] ||= O(k((e) => ee(1), ["prevent"]), ["up"]), n[5] ||= O(k((e) => ee(-1), ["prevent"]), ["down"])]
+		}), f({
+			suffix: D(() => [d("span", Mn, [d("button", {
 				type: "button",
 				tabindex: "-1",
-				"aria-label": T(i).input.increase,
-				disabled: T(f) || h.value === null || h.value === p.value,
+				"aria-label": E(i).input.increase,
+				disabled: E(l) || h.value === null || h.value === u.value,
 				onMousedown: n[0] ||= k(() => {}, ["prevent"]),
-				onClick: n[1] ||= (e) => te(1)
-			}, [...n[6] ||= [l("svg", {
+				onClick: n[1] ||= (e) => ee(1)
+			}, [...n[6] ||= [d("svg", {
 				viewBox: "0 0 12 12",
 				"aria-hidden": "true"
-			}, [l("path", { d: "m3 7 3-3 3 3" })], -1)]], 40, Nn), l("button", {
+			}, [d("path", { d: "m3 7 3-3 3 3" })], -1)]], 40, Nn), d("button", {
 				type: "button",
 				tabindex: "-1",
-				"aria-label": T(i).input.decrease,
-				disabled: T(f) || _.value === null || _.value === p.value,
+				"aria-label": E(i).input.decrease,
+				disabled: E(l) || g.value === null || g.value === u.value,
 				onMousedown: n[2] ||= k(() => {}, ["prevent"]),
-				onClick: n[3] ||= (e) => te(-1)
-			}, [...n[7] ||= [l("svg", {
+				onClick: n[3] ||= (e) => ee(-1)
+			}, [...n[7] ||= [d("svg", {
 				viewBox: "0 0 12 12",
 				"aria-hidden": "true"
-			}, [l("path", { d: "m3 5 3 3 3-3" })], -1)]], 40, Pn)])]),
+			}, [d("path", { d: "m3 5 3 3 3-3" })], -1)]], 40, Pn)])]),
 			_: 2
-		}, [t.unit || e.$slots.append ? {
+		}, [e.unit || t.$slots.append ? {
 			name: "append",
-			fn: D(() => [x(e.$slots, "append", {}, () => [d(C(t.unit), 1)], !0)]),
+			fn: D(() => [S(t.$slots, "append", {}, () => [p(w(e.unit), 1)], !0)]),
 			key: "0"
 		} : void 0]), 1040, [
 			"modelValue",
@@ -2065,9 +2064,9 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 }), [["__scopeId", "data-v-0c2a1894"]]), In = ["aria-label"], Ln = { class: "prediction-constraint__title" }, Rn = {
 	key: 0,
 	class: "constraint-description"
-}, zn = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, zn = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "constraint-editor",
-	props: /*@__PURE__*/ h({
+	props: /*@__PURE__*/ _({
 		title: {},
 		description: {},
 		disabled: {
@@ -2093,30 +2092,30 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 		modelModifiers: {}
 	}),
 	emits: ["update:modelValue"],
-	setup(e) {
-		let n = e, r = E(e, "modelValue"), i = a({
-			get: () => n.percentage ? Qe(r.value[n.field]) : r.value[n.field],
+	setup(t) {
+		let n = t, r = se(t, "modelValue"), i = s({
+			get: () => n.percentage ? et(r.value[n.field]) : r.value[n.field],
 			set: (e) => {
-				let t = r.value[n.field], i = n.percentage ? $e(e) : e;
+				let t = r.value[n.field], i = n.percentage ? tt(e) : e;
 				n.field === "default_value" && r.value.maximum_value === t && (n.agentLocked && r.value.minimum_value === t && (r.value.minimum_value = i), r.value.maximum_value = i), r.value[n.field] = i;
 			}
 		});
-		return (n, r) => (v(), c("div", {
-			class: ee(["prediction-constraint", { "is-compact": e.compact }]),
+		return (n, r) => (b(), u("div", {
+			class: te(["prediction-constraint", { "is-compact": t.compact }]),
 			role: "group",
-			"aria-label": e.title
+			"aria-label": t.title
 		}, [
-			l("div", Ln, [d(C(e.title), 1), f(On, { label: e.title }, null, 8, ["label"])]),
-			f(Fn, {
-				"input-component": T(t),
-				step: e.percentage ? "1" : "0.01",
+			d("div", Ln, [p(w(t.title), 1), m(On, { label: t.title }, null, 8, ["label"])]),
+			m(Fn, {
+				"input-component": E(e),
+				step: t.percentage ? "1" : "0.01",
 				modelValue: i.value,
 				"onUpdate:modelValue": r[0] ||= (e) => i.value = e,
-				"aria-label": e.title,
-				disabled: e.disabled
-			}, u({ _: 2 }, [e.percentage || e.unit ? {
+				"aria-label": t.title,
+				disabled: t.disabled
+			}, f({ _: 2 }, [t.percentage || t.unit ? {
 				name: "append",
-				fn: D(() => [d(C(e.percentage ? "%" : e.unit), 1)]),
+				fn: D(() => [p(w(t.percentage ? "%" : t.unit), 1)]),
 				key: "0"
 			} : void 0]), 1032, [
 				"input-component",
@@ -2125,7 +2124,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 				"aria-label",
 				"disabled"
 			]),
-			e.description ? (v(), c("p", Rn, C(e.description), 1)) : s("", !0)
+			t.description ? (b(), u("p", Rn, w(t.description), 1)) : l("", !0)
 		], 10, In));
 	}
 }), [["__scopeId", "data-v-a22ded5a"]]), Bn = { class: "fixed-room-controls" }, Vn = ["aria-label"], Hn = [
@@ -2140,7 +2139,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 ], Wn = {
 	key: 0,
 	class: "room-empty"
-}, Gn = { class: "dialog-context" }, Kn = { class: "dialog-description" }, qn = { class: "dialog-note" }, Jn = { class: "dialog-label" }, Yn = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Gn = { class: "dialog-context" }, Kn = { class: "dialog-description" }, qn = { class: "dialog-note" }, Jn = { class: "dialog-label" }, Yn = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "FixedRoomControls",
 	props: {
 		rooms: {},
@@ -2152,57 +2151,57 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 	},
 	emits: ["select", "change"],
 	setup(e, { emit: t }) {
-		let n = e, r = (e, t) => ye(n.translate, e, t), u = t, p = a(() => n.rooms.filter((e) => e.present)), m = a(() => n.rooms.filter((e) => !e.present && e.allowed)), h = b(""), g = b(), _ = b(""), te = b("");
-		function ne() {
+		let n = e, r = (e, t) => xe(n.translate, e, t), i = t, a = s(() => n.rooms.filter((e) => e.present)), f = s(() => n.rooms.filter((e) => !e.present && e.allowed)), h = x(""), g = x(), _ = x(""), v = x("");
+		function ee() {
 			h.value = "", g.value = void 0, _.value = "";
 		}
-		function re(e) {
-			n.disabled || !e.present || (te.value = n.context, g.value = e, h.value = "remove");
+		function y(e) {
+			n.disabled || !e.present || (v.value = n.context, g.value = e, h.value = "remove");
 		}
-		function y() {
-			n.disabled || !m.value.length || (te.value = n.context, _.value = m.value[0].key, h.value = "add");
+		function ne() {
+			n.disabled || !f.value.length || (v.value = n.context, _.value = f.value[0].key, h.value = "add");
 		}
-		function x() {
-			return !n.disabled && te.value === n.context;
+		function re() {
+			return !n.disabled && v.value === n.context;
+		}
+		function ie() {
+			let e = g.value?.key;
+			h.value === "remove" && re() && n.rooms.some((t) => t.key === e && t.present) && i("change", e, !1), ee();
 		}
 		function S() {
-			let e = g.value?.key;
-			h.value === "remove" && x() && n.rooms.some((t) => t.key === e && t.present) && u("change", e, !1), ne();
+			h.value === "add" && re() && f.value.some((e) => e.key === _.value) && i("change", _.value, !0), ee();
 		}
-		function ae() {
-			h.value === "add" && x() && m.value.some((e) => e.key === _.value) && u("change", _.value, !0), ne();
-		}
-		return oe(() => n.context, ne, { flush: "sync" }), (t, n) => (v(), c("div", Bn, [
-			l("div", {
+		return ce(() => n.context, ee, { flush: "sync" }), (t, n) => (b(), u("div", Bn, [
+			d("div", {
 				class: "room-tabs",
 				role: "group",
 				"aria-label": r("predictionPages.siteConfig.roomChoose")
-			}, [(v(!0), c(i, null, ie(p.value, (t) => (v(), c("span", {
+			}, [(b(!0), u(o, null, ae(a.value, (t) => (b(), u("span", {
 				key: t.key,
-				class: ee(["room-tag", { active: e.selected === t.key }])
-			}, [l("button", {
+				class: te(["room-tag", { active: e.selected === t.key }])
+			}, [d("button", {
 				type: "button",
 				"data-room-choice": t.key,
 				"aria-pressed": e.selected === t.key,
-				onClick: (e) => u("select", t.key)
-			}, C(t.label), 9, Hn), l("button", {
+				onClick: (e) => i("select", t.key)
+			}, w(t.label), 9, Hn), d("button", {
 				type: "button",
 				class: "room-remove",
 				"data-room-remove": t.key,
 				"aria-label": r("predictionPages.siteConfig.removeRoomLabel", { room: t.label }),
 				disabled: e.disabled,
-				onClick: (e) => re(t)
-			}, "×", 8, Un)], 2))), 128)), f(T(j), {
+				onClick: (e) => y(t)
+			}, "×", 8, Un)], 2))), 128)), m(E(j), {
 				class: "room-add",
 				"data-room-add": !0,
-				disabled: e.disabled || !m.value.length,
-				onClick: y
+				disabled: e.disabled || !f.value.length,
+				onClick: ne
 			}, {
-				default: D(() => [d("＋ " + C(r("predictionPages.siteConfig.roomAdd")), 1)]),
+				default: D(() => [p("＋ " + w(r("predictionPages.siteConfig.roomAdd")), 1)]),
 				_: 1
 			}, 8, ["disabled"])], 8, Vn),
-			p.value.length ? s("", !0) : (v(), c("p", Wn, C(r("predictionPages.siteConfig.roomEmpty")), 1)),
-			h.value ? (v(), o(T(P), {
+			a.value.length ? l("", !0) : (b(), u("p", Wn, w(r("predictionPages.siteConfig.roomEmpty")), 1)),
+			h.value ? (b(), c(E(N), {
 				key: 1,
 				"model-value": !0,
 				title: h.value === "remove" ? r("predictionPages.siteConfig.roomRemoveTitle") : r("predictionPages.siteConfig.roomAdd"),
@@ -2210,45 +2209,45 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 				"append-to-body": "",
 				class: "prediction-room-dialog mm-ui",
 				"close-on-click-modal": !1,
-				"onUpdate:modelValue": ne
+				"onUpdate:modelValue": ee
 			}, {
-				footer: D(() => [f(T(j), {
+				footer: D(() => [m(E(j), {
 					"data-room-cancel": !0,
-					onClick: ne
+					onClick: ee
 				}, {
-					default: D(() => [d(C(r("predictionPages.cancel")), 1)]),
+					default: D(() => [p(w(r("predictionPages.cancel")), 1)]),
 					_: 1
-				}), h.value === "remove" ? (v(), o(T(j), {
+				}), h.value === "remove" ? (b(), c(E(j), {
 					key: 0,
 					type: "danger",
 					"data-room-confirm": !0,
 					disabled: e.disabled,
-					onClick: S
+					onClick: ie
 				}, {
-					default: D(() => [d(C(r("predictionPages.siteConfig.roomRemove")), 1)]),
+					default: D(() => [p(w(r("predictionPages.siteConfig.roomRemove")), 1)]),
 					_: 1
-				}, 8, ["disabled"])) : (v(), o(T(j), {
+				}, 8, ["disabled"])) : (b(), c(E(j), {
 					key: 1,
 					type: "primary",
 					"data-room-add-confirm": !0,
 					disabled: e.disabled || !_.value,
-					onClick: ae
+					onClick: S
 				}, {
-					default: D(() => [d(C(r("predictionPages.siteConfig.roomConfirmAdd")), 1)]),
+					default: D(() => [p(w(r("predictionPages.siteConfig.roomConfirmAdd")), 1)]),
 					_: 1
 				}, 8, ["disabled"]))]),
-				default: D(() => [h.value === "remove" ? (v(), c(i, { key: 0 }, [
-					l("p", Gn, C(e.description) + " · " + C(p.value.find((e) => e.key === g.value?.key)?.label), 1),
-					l("p", Kn, C(r("predictionPages.siteConfig.roomRemoveDescription")), 1),
-					l("p", qn, C(r("predictionPages.siteConfig.roomRemoveNote")), 1)
-				], 64)) : (v(), c(i, { key: 1 }, [l("label", Jn, C(r("predictionPages.siteConfig.roomPeriod")), 1), f(T(de), {
+				default: D(() => [h.value === "remove" ? (b(), u(o, { key: 0 }, [
+					d("p", Gn, w(e.description) + " · " + w(a.value.find((e) => e.key === g.value?.key)?.label), 1),
+					d("p", Kn, w(r("predictionPages.siteConfig.roomRemoveDescription")), 1),
+					d("p", qn, w(r("predictionPages.siteConfig.roomRemoveNote")), 1)
+				], 64)) : (b(), u(o, { key: 1 }, [d("label", Jn, w(r("predictionPages.siteConfig.roomPeriod")), 1), m(E(me), {
 					modelValue: _.value,
 					"onUpdate:modelValue": n[0] ||= (e) => _.value = e,
 					placeholder: r("predictionPages.siteConfig.roomPlaceholder"),
 					style: { width: "100%" },
 					disabled: e.disabled
 				}, {
-					default: D(() => [(v(!0), c(i, null, ie(m.value, (e) => (v(), o(T(ue), {
+					default: D(() => [(b(!0), u(o, null, ae(f.value, (e) => (b(), c(E(pe), {
 						key: e.key,
 						value: e.key,
 						label: e.label
@@ -2260,7 +2259,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 					"disabled"
 				])], 64))]),
 				_: 1
-			}, 8, ["title"])) : s("", !0)
+			}, 8, ["title"])) : l("", !0)
 		]));
 	}
 }), [["__scopeId", "data-v-3996dd4d"]]), Xn = { class: "group-heading" }, Zn = { class: "field-caption" }, Qn = { class: "odds-fields" }, $n = ["data-room"], er = {
@@ -2269,7 +2268,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 }, tr = { class: "group-heading" }, nr = { class: "group-heading" }, rr = { class: "group-heading" }, ir = { class: "two-fields" }, ar = {
 	key: 2,
 	class: "editor-footer"
-}, or = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, or = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "edit",
 	props: {
 		inline: {
@@ -2282,251 +2281,247 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 		}
 	},
 	emits: ["success", "close"],
-	setup(e, { expose: n, emit: r }) {
-		let { predictionConfigurationDetail: u, predictionConfigurationList: p, predictionConfigurationSave: m } = be().api, h = e, g = b(), _ = b(), te = b(!1), re = b();
-		function y() {
-			_.value?.submit();
+	setup(t, { expose: n, emit: i }) {
+		let { predictionConfigurationDetail: f, predictionConfigurationList: h, predictionConfigurationSave: g } = Se().api, _ = t, v = x(), ee = x(), y = x(!1), re = x();
+		function ie() {
+			ee.value?.submit();
 		}
-		function x() {
+		function S() {
 			re.value?.scrollIntoView({
 				behavior: "smooth",
 				block: "start"
 			});
 		}
-		let ae = r, E = Se(), O = b(!1), k = b(!1), N = b(""), P = b(), se = b(!1), R = a(() => ot(E.perms, "prediction_config:edit")), z = b(""), le = b("UP_DOWN"), ue = b(""), B = a({
-			get: () => P.value?.rules[0]?.price_rule.price_decimals ?? void 0,
+		let oe = i, se = we(), O = x(!1), k = x(!1), A = x(""), M = x(), N = x(!1), I = s(() => ct(se.perms, "prediction_config:edit")), de = x(""), fe = x("UP_DOWN"), pe = x(""), L = s({
+			get: () => M.value?.rules[0]?.price_rule.price_decimals ?? void 0,
 			set: (e) => {
-				if (!(!P.value || !R.value || !Ce.value.ready || se.value || te.value)) for (let t of P.value.rules) t.price_rule.price_decimals = e ?? null;
+				if (!(!M.value || !I.value || !Te.value.ready || N.value || y.value)) for (let t of M.value.rules) t.price_rule.price_decimals = e ?? null;
 			}
-		}), de = b("");
-		oe(B, (e) => {
-			Number.isNaN(e) || (de.value = e == null ? "" : String(e));
+		}), me = x("");
+		ce(L, (e) => {
+			Number.isNaN(e) || (me.value = e == null ? "" : String(e));
 		}, {
 			immediate: !0,
 			flush: "sync"
 		});
-		let H = a({
-			get: () => de.value,
+		let z = s({
+			get: () => me.value,
 			set: (e) => {
-				!P.value || !R.value || !Ce.value.ready || se.value || te.value || (de.value = e, B.value = e === "" ? void 0 : /^[0-8]$/.test(e) ? Number(e) : NaN);
+				!M.value || !I.value || !Te.value.ready || N.value || y.value || (me.value = e, L.value = e === "" ? void 0 : /^[0-8]$/.test(e) ? Number(e) : NaN);
 			}
-		}), U = b(!1), W = a(() => P.value?.game_type === "UP_DOWN" ? [...P.value.rules].sort((e, t) => Pe.indexOf(e.duration_seconds) - Pe.indexOf(t.duration_seconds)) : P.value?.rules ?? []), pe = a(() => W.value.filter((e) => e.enabled_by_default)), me = a(() => W.value.map((e) => ({
+		}), B = x(!1), ge = s(() => M.value?.game_type === "UP_DOWN" ? [...M.value.rules].sort((e, t) => Ie.indexOf(e.duration_seconds) - Ie.indexOf(t.duration_seconds)) : M.value?.rules ?? []), V = s(() => ge.value.filter((e) => e.enabled_by_default)), H = s(() => ge.value.map((e) => ({
 			key: e.duration_seconds,
-			label: ke(e.duration_seconds, P.value?.game_type),
+			label: je(e.duration_seconds, M.value?.game_type),
 			present: e.enabled_by_default,
 			allowed: !0
-		}))), he = a(() => h.inline ? g.value?.enabled_by_default ? [g.value] : [] : pe.value);
-		function G(e) {
-			g.value = pe.value.find((t) => t.duration_seconds === e);
+		}))), _e = s(() => _.inline ? v.value?.enabled_by_default ? [v.value] : [] : V.value);
+		function ve(e) {
+			v.value = V.value.find((t) => t.duration_seconds === e);
 		}
-		function ge(e, t) {
-			if (!R.value || !Ce.value.ready || se.value || te.value) return;
-			let n = W.value.find((t) => t.duration_seconds === e);
-			!n || n.enabled_by_default === t || (n.enabled_by_default = t, g.value = t ? n : pe.value[0]);
+		function ye(e, t) {
+			if (!I.value || !Te.value.ready || N.value || y.value) return;
+			let n = ge.value.find((t) => t.duration_seconds === e);
+			!n || n.enabled_by_default === t || (n.enabled_by_default = t, v.value = t ? n : V.value[0]);
 		}
-		let _e = b(0), ve = b(0), ye = b(""), K = b(""), q, xe = a(() => String(E.userInfo.id || "")), Ce = a(() => ({
-			target: z.value,
-			generation: _e.value,
-			actor: ye.value,
-			enabled: P.value?.enabled,
-			roomDurations: pe.value.map((e) => e.duration_seconds),
+		let U = x(0), be = x(0), xe = x(""), W = x(""), G, Ce = s(() => String(se.userInfo.id || "")), Te = s(() => ({
+			target: de.value,
+			generation: U.value,
+			actor: xe.value,
+			enabled: M.value?.enabled,
+			roomDurations: V.value.map((e) => e.duration_seconds),
 			loading: k.value,
-			pending: se.value,
-			saving: te.value,
-			saveError: _.value?.error || "",
-			isNew: !!P.value?.is_new,
-			dirty: !!(P.value && K.value && JSON.stringify(P.value) !== K.value),
-			ready: !!(P.value && !k.value && !N.value && ve.value === _e.value && ye.value === xe.value && `${P.value.game_type}:${P.value.symbol}` === z.value)
+			pending: N.value,
+			saving: y.value,
+			saveError: ee.value?.error || "",
+			isNew: !!M.value?.is_new,
+			dirty: !!(M.value && W.value && JSON.stringify(M.value) !== W.value),
+			ready: !!(M.value && !k.value && !A.value && be.value === U.value && xe.value === Ce.value && `${M.value.game_type}:${M.value.symbol}` === de.value)
 		}));
-		oe(P, () => {
-			h.externalSave && !k.value && _.value?.clearFeedback();
+		ce(M, () => {
+			_.externalSave && !k.value && ee.value?.clearFeedback();
 		}, {
 			deep: !0,
 			flush: "sync"
 		});
-		function we(e, t) {
-			let n = P.value;
-			if (!n || !K.value || n.based_on_template_version !== e || !Ce.value.ready) return;
-			let r = JSON.parse(K.value);
-			n.based_on_template_version = r.based_on_template_version = t.template_version, t.rules[0]?.game_type === "GAME_TYPE_" + n.game_type && t.rules[0].symbol === n.symbol && (n.enabled = r.enabled = t.symbol_enabled), K.value = JSON.stringify(r);
+		function Ee(e, t) {
+			let n = M.value;
+			if (!n || !W.value || n.based_on_template_version !== e || !Te.value.ready) return;
+			let r = JSON.parse(W.value);
+			n.based_on_template_version = r.based_on_template_version = t.template_version, t.rules[0]?.game_type === "GAME_TYPE_" + n.game_type && t.rules[0].symbol === n.symbol && (n.enabled = r.enabled = t.symbol_enabled), W.value = JSON.stringify(r);
 		}
-		oe(() => [
-			xe.value,
-			ot(E.perms, "prediction_config:lists"),
-			R.value
+		ce(() => [
+			Ce.value,
+			ct(se.perms, "prediction_config:lists"),
+			I.value
 		], () => {
-			_e.value++, q?.abort(), k.value = !1;
+			U.value++, G?.abort(), k.value = !1;
 		}, { flush: "sync" });
-		function Te(e, t) {
-			if (!e.rules.length || e.rules.some((e) => e.game_type !== `GAME_TYPE_${le.value}` || e.symbol !== ue.value)) throw Error("返回配置与当前币种或玩法不匹配，请重新加载");
-			let n = g.value?.duration_seconds;
-			P.value = He(e), U.value = !1, K.value = JSON.stringify(P.value), ve.value = t, ye.value = xe.value, g.value = pe.value.find((e) => e.duration_seconds === n) || pe.value[0];
+		function De(e, t) {
+			if (!e.rules.length || e.rules.some((e) => e.game_type !== `GAME_TYPE_${fe.value}` || e.symbol !== pe.value)) throw Error("返回配置与当前币种或玩法不匹配，请重新加载");
+			let n = v.value?.duration_seconds;
+			M.value = We(e), B.value = !1, W.value = JSON.stringify(M.value), be.value = t, xe.value = Ce.value, v.value = V.value.find((e) => e.duration_seconds === n) || V.value[0];
 		}
-		async function Ee() {
-			if (!ot(E.perms, "prediction_config:lists")) return;
-			q?.abort(), q = new AbortController();
-			let e = ++_e.value, t = le.value, n = ue.value;
-			k.value = !0, N.value = "";
+		async function Oe() {
+			if (!ct(se.perms, "prediction_config:lists")) return;
+			G?.abort(), G = new AbortController();
+			let e = ++U.value, t = fe.value, n = pe.value;
+			k.value = !0, A.value = "";
 			try {
-				if (U.value) {
-					if (!R.value) throw Error("没有配置新增权限");
-					let r = await p({}, q.signal);
-					if (e !== _e.value) return;
+				if (B.value) {
+					if (!I.value) throw Error("没有配置新增权限");
+					let r = await h({}, G.signal);
+					if (e !== U.value) return;
 					let i = Cn(r, t, n);
-					return i.existing ? Te(i.existing, e) : (P.value = Sn(t, n, i.version), K.value = JSON.stringify(P.value), ve.value = e, ye.value = xe.value, g.value = pe.value[0]), e;
+					return i.existing ? De(i.existing, e) : (M.value = Sn(t, n, i.version), W.value = JSON.stringify(M.value), be.value = e, xe.value = Ce.value, v.value = V.value[0]), e;
 				}
-				let r = await u({
+				let r = await f({
 					game_type: t,
 					symbol: n
-				}, q.signal);
-				if (e === _e.value) return Te(r.configuration, e), e;
+				}, G.signal);
+				if (e === U.value) return De(r.configuration, e), e;
 			} catch (t) {
-				e === _e.value && (N.value = Ae(t));
+				e === U.value && (A.value = Me(t));
 			} finally {
-				e === _e.value && (k.value = !1);
+				e === U.value && (k.value = !1);
 			}
 		}
-		async function De(e, t, n, r = !1) {
-			if (le.value = e, ue.value = t, z.value = `${e}:${t}`, U.value = r, P.value = void 0, K.value = "", g.value = void 0, se.value = !1, O.value = !0, n && ot(E.perms, "prediction_config:lists")) {
-				q?.abort();
-				let e = ++_e.value;
-				k.value = !1, N.value = "";
+		async function ke(e, t, n, r = !1) {
+			if (fe.value = e, pe.value = t, de.value = `${e}:${t}`, B.value = r, M.value = void 0, W.value = "", v.value = void 0, N.value = !1, O.value = !0, n && ct(se.perms, "prediction_config:lists")) {
+				G?.abort();
+				let e = ++U.value;
+				k.value = !1, A.value = "";
 				try {
-					return Te(n, e), e;
+					return De(n, e), e;
 				} catch (e) {
-					N.value = Ae(e);
+					A.value = Me(e);
 					return;
 				}
 			}
-			return await Ee();
+			return await Oe();
 		}
-		function Oe() {
-			if (!P.value) throw Error("请先加载配置");
-			let e = We(w(P.value));
-			if (e.length) throw Error(Ge(e, P.value.game_type, g.value?.duration_seconds || P.value.rules[0]?.duration_seconds || ""));
-			let { client_request_id: t, reason: n, ...r } = Ue(w(P.value), "", "");
-			return h.inline ? {
+		function Ae() {
+			if (!M.value) throw Error("请先加载配置");
+			let e = Ke(T(M.value));
+			if (e.length) throw Error(qe(e, M.value.game_type, v.value?.duration_seconds || M.value.rules[0]?.duration_seconds || ""));
+			let { client_request_id: t, reason: n, ...r } = Ge(T(M.value), "", "");
+			return _.inline ? {
 				...r,
 				action: "save_parameters",
 				platform_template: { rules: r.platform_template.rules }
 			} : r;
 		}
-		async function je(e) {
-			let t = await m(e), n = t.configuration;
+		async function Ne(e) {
+			let t = await g(e), n = t.configuration;
 			if (!n?.rules?.length || n.rules.some((t) => t.symbol !== e.symbol || t.game_type !== "GAME_TYPE_" + e.game_type) || !/^[1-9]\d*$/.test(n.template_version)) throw Error("保存回执与当前币种或玩法不符，请核验原操作");
 			return {
 				...t,
 				priorVersion: e.based_on_template_version
 			};
 		}
-		function Me(e) {
-			ce.success("保存成功");
+		function Pe(e) {
+			r.success("保存成功");
 			let { configuration: t, priorVersion: n } = e;
-			if (P.value && BigInt(P.value.based_on_template_version) > BigInt(t.template_version)) {
-				Ee();
+			if (M.value && BigInt(M.value.based_on_template_version) > BigInt(t.template_version)) {
+				Oe();
 				return;
 			}
-			Te(t, _e.value), ae("success", t, n);
+			De(t, U.value), oe("success", t, n);
 		}
-		async function Ne() {
-			k.value || se.value || te.value || await Ee();
+		async function Fe() {
+			k.value || N.value || y.value || await Oe();
 		}
 		return ne(() => {
-			_e.value++, q?.abort();
+			U.value++, G?.abort();
 		}), n({
-			open: De,
-			focusSave: x,
-			saveConfig: y,
-			editingState: Ce,
-			appliedSwitch: we
-		}), (n, r) => !e.inline || O.value ? (v(), o(S(e.inline ? "section" : T(F)), {
+			open: ke,
+			focusSave: S,
+			saveConfig: ie,
+			editingState: Te,
+			appliedSwitch: Ee
+		}), (n, r) => !t.inline || O.value ? (b(), c(C(t.inline ? "section" : E(P)), {
 			key: 0,
-			class: ee(["mm-ui", { "prediction-edit-inline": e.inline }]),
+			class: te(["mm-ui", { "prediction-edit-inline": t.inline }]),
 			modelValue: O.value,
 			"onUpdate:modelValue": r[5] ||= (e) => O.value = e,
 			"close-on-click-modal": !1,
 			"destroy-on-close": "",
 			size: "min(1080px,96vw)",
 			title: "玩法配置",
-			onClosed: r[6] ||= (e) => ae("close")
+			onClosed: r[6] ||= (e) => oe("close")
 		}, {
 			default: D(() => [
-				N.value ? (v(), o(T(A), {
+				A.value ? (b(), c(E(a), {
 					key: 0,
-					title: N.value,
-					type: "error",
-					closable: !1
-				}, null, 8, ["title"])) : s("", !0),
-				e.externalSave && Ce.value.saveError ? (v(), o(T(A), {
+					title: A.value,
+					type: "error"
+				}, null, 8, ["title"])) : l("", !0),
+				t.externalSave && Te.value.saveError ? (b(), c(E(a), {
 					key: 1,
-					title: Ce.value.saveError,
-					type: se.value ? "warning" : "error",
-					closable: !1,
-					"show-icon": ""
-				}, null, 8, ["title", "type"])) : s("", !0),
-				f(Tn, {
+					title: Te.value.saveError,
+					type: N.value ? "warning" : "error"
+				}, null, 8, ["title", "type"])) : l("", !0),
+				m(Tn, {
 					loading: k.value,
-					"hide-content": k.value && !P.value,
-					"min-height": e.inline ? "0px" : "280px",
+					"hide-content": k.value && !M.value,
+					"min-height": t.inline ? "0px" : "280px",
 					class: "prediction-edit"
 				}, {
-					default: D(() => [l("div", {
+					default: D(() => [d("div", {
 						ref_key: "saveArea",
 						ref: re,
 						"data-config-save-area": "",
-						class: ee(["config-save-area", { "config-save-area--external": e.externalSave }])
-					}, [O.value && R.value ? (v(), o(bn, {
+						class: te(["config-save-area", { "config-save-area--external": t.externalSave }])
+					}, [O.value && I.value ? (b(), c(bn, {
 						key: 0,
 						ref_key: "writeRef",
-						ref: _,
-						"hide-button": e.externalSave,
+						ref: ee,
+						"hide-button": t.externalSave,
 						"hide-success": "",
-						"hide-pending-details": e.externalSave,
-						"hide-error": e.externalSave,
+						"hide-pending-details": t.externalSave,
+						"hide-error": t.externalSave,
 						action: "config.save",
-						target: z.value,
+						target: de.value,
 						permission: "prediction_config:edit",
 						label: "保存配置",
 						"automatic-reason": "通过总后台玩法配置页面保存配置",
-						disabled: k.value || !Ce.value.ready,
-						payload: Oe,
-						send: je,
-						onPending: r[0] ||= (e) => se.value = e,
-						onBusy: r[1] ||= (e) => te.value = e,
-						onSuccess: Me
+						disabled: k.value || !Te.value.ready,
+						payload: Ae,
+						send: Ne,
+						onPending: r[0] ||= (e) => N.value = e,
+						onBusy: r[1] ||= (e) => y.value = e,
+						onSuccess: Pe
 					}, null, 8, [
 						"hide-button",
 						"hide-pending-details",
 						"hide-error",
 						"target",
 						"disabled"
-					])) : s("", !0)], 2), P.value ? (v(), c(i, { key: 0 }, [
-						P.value.is_new ? (v(), o(T(A), {
+					])) : l("", !0)], 2), M.value ? (b(), u(o, { key: 0 }, [
+						M.value.is_new ? (b(), c(E(a), {
 							key: 0,
 							title: "首次配置需填写全部五个周期的必填参数；保存后币种保持关闭。",
-							type: "info",
-							closable: !1
-						})) : s("", !0),
-						f(T(M), {
+							type: "info"
+						})) : l("", !0),
+						m(E(le), {
 							shadow: "never",
 							class: "room-config"
 						}, {
-							header: D(() => [l("div", Xn, [l("div", null, [l("h3", null, C(P.value.game_type === "UP_DOWN" ? "房间配置" : "周期配置"), 1), l("p", null, C(P.value.symbol) + " · " + C(P.value.game_type === "UP_DOWN" ? "涨跌预测" : "自选预测"), 1)]), e.inline ? s("", !0) : (v(), o(T(fe), {
+							header: D(() => [d("div", Xn, [d("div", null, [d("h3", null, w(M.value.game_type === "UP_DOWN" ? "房间配置" : "周期配置"), 1), d("p", null, w(M.value.symbol) + " · " + w(M.value.game_type === "UP_DOWN" ? "涨跌预测" : "自选预测"), 1)]), t.inline ? l("", !0) : (b(), c(E(he), {
 								key: 0,
-								modelValue: P.value.enabled,
-								"onUpdate:modelValue": r[2] ||= (e) => P.value.enabled = e,
-								disabled: !R.value || se.value || P.value.is_new,
+								modelValue: M.value.enabled,
+								"onUpdate:modelValue": r[2] ||= (e) => M.value.enabled = e,
+								disabled: !I.value || N.value || M.value.is_new,
 								"active-text": "开放",
 								"inactive-text": "停用"
 							}, null, 8, ["modelValue", "disabled"]))])]),
-							default: D(() => [l("div", Zn, C(P.value.game_type === "UP_DOWN" ? "支持房间" : "支持周期"), 1), f(Yn, {
-								description: `${P.value.symbol} · ${P.value.game_type === "UP_DOWN" ? "涨跌预测" : "自选预测"}`,
-								rooms: me.value,
-								selected: g.value?.duration_seconds || "",
-								disabled: !R.value || !Ce.value.ready || se.value || te.value,
-								context: `${xe.value}:${z.value}:${_e.value}`,
-								onSelect: G,
-								onChange: ge
+							default: D(() => [d("div", Zn, w(M.value.game_type === "UP_DOWN" ? "支持房间" : "支持周期"), 1), m(Yn, {
+								description: `${M.value.symbol} · ${M.value.game_type === "UP_DOWN" ? "涨跌预测" : "自选预测"}`,
+								rooms: H.value,
+								selected: v.value?.duration_seconds || "",
+								disabled: !I.value || !Te.value.ready || N.value || y.value,
+								context: `${Ce.value}:${de.value}:${U.value}`,
+								onSelect: ve,
+								onChange: ye
 							}, null, 8, [
 								"description",
 								"rooms",
@@ -2536,17 +2531,17 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 							])]),
 							_: 1
 						}),
-						f(T(M), {
+						m(E(le), {
 							shadow: "never",
 							class: "config-group"
 						}, {
-							header: D(() => [...r[7] ||= [l("div", { class: "group-heading" }, [l("div", null, [l("h3", null, "价格精度"), l("p", null, "同一币种全部周期共用，变更只影响后续新场次或订单。")])], -1)]]),
-							default: D(() => [f(T(I), { "label-position": "top" }, {
-								default: D(() => [l("div", Qn, [f(T(L), { label: "价格小数位" }, {
-									default: D(() => [f(Fn, {
-										"input-component": T(t),
-										modelValue: H.value,
-										"onUpdate:modelValue": r[3] ||= (e) => H.value = e,
+							header: D(() => [...r[7] ||= [d("div", { class: "group-heading" }, [d("div", null, [d("h3", null, "价格精度"), d("p", null, "同一币种全部周期共用，变更只影响后续新场次或订单。")])], -1)]]),
+							default: D(() => [m(E(ue), { "label-position": "top" }, {
+								default: D(() => [d("div", Qn, [m(E(F), { label: "价格小数位" }, {
+									default: D(() => [m(Fn, {
+										"input-component": E(e),
+										modelValue: z.value,
+										"onUpdate:modelValue": r[3] ||= (e) => z.value = e,
 										min: "0",
 										max: "8",
 										step: "1",
@@ -2554,7 +2549,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 										inputmode: "numeric",
 										placeholder: "请输入 0～8 的整数",
 										"aria-label": "价格小数位",
-										disabled: !R.value || !Ce.value.ready || se.value || te.value
+										disabled: !I.value || !Te.value.ready || N.value || y.value
 									}, null, 8, [
 										"input-component",
 										"modelValue",
@@ -2563,42 +2558,42 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 									_: 1
 								})])]),
 								_: 1
-							}), r[8] ||= l("p", { class: "group-note" }, "可设置 0～8 位，未配置时默认填入 3 位，保存后生效。按所选位数截断，不四舍五入；0 表示整数，旧订单保留原规则。", -1)]),
+							}), r[8] ||= d("p", { class: "group-note" }, "可设置 0～8 位，未配置时默认填入 3 位，保存后生效。按所选位数截断，不四舍五入；0 表示整数，旧订单保留原规则。", -1)]),
 							_: 1
 						}),
-						f(T(I), {
+						m(E(ue), {
 							"label-position": "top",
-							disabled: !R.value || se.value
+							disabled: !I.value || N.value
 						}, {
-							default: D(() => [(v(!0), c(i, null, ie(he.value, (n, a) => (v(), c("section", {
-								key: n.market_id || a,
+							default: D(() => [(b(!0), u(o, null, ae(_e.value, (n, i) => (b(), u("section", {
+								key: n.market_id || i,
 								class: "rule",
 								"data-room": n.duration_seconds
 							}, [
-								e.inline ? s("", !0) : (v(), c("div", er, [l("strong", null, C(T(ke)(n.duration_seconds, P.value.game_type)) + C(P.value.game_type === "UP_DOWN" ? "房间" : ""), 1)])),
-								P.value.game_type === "UP_DOWN" ? (v(), o(T(M), {
+								t.inline ? l("", !0) : (b(), u("div", er, [d("strong", null, w(E(je)(n.duration_seconds, M.value.game_type)) + w(M.value.game_type === "UP_DOWN" ? "房间" : ""), 1)])),
+								M.value.game_type === "UP_DOWN" ? (b(), c(E(le), {
 									key: 1,
 									shadow: "never",
 									class: "config-group round-time-summary"
 								}, {
-									header: D(() => [l("div", tr, [l("div", null, [l("h3", null, " 场次时间 · " + C(T(ke)(n.duration_seconds, P.value.game_type)) + "房间 ", 1), r[9] ||= l("p", null, "每个场次的下注开放时间固定为 30 秒", -1)]), f(T(V), { size: "small" }, {
-										default: D(() => [d(C(T(ke)(n.duration_seconds, P.value.game_type)), 1)]),
+									header: D(() => [d("div", tr, [d("div", null, [d("h3", null, " 场次时间 · " + w(E(je)(n.duration_seconds, M.value.game_type)) + "房间 ", 1), r[9] ||= d("p", null, "每个场次的下注开放时间固定为 30 秒", -1)]), m(E(R), { size: "small" }, {
+										default: D(() => [p(w(E(je)(n.duration_seconds, M.value.game_type)), 1)]),
 										_: 2
 									}, 1024)])]),
 									_: 2
-								}, 1024)) : s("", !0),
-								f(T(M), {
+								}, 1024)) : l("", !0),
+								m(E(le), {
 									shadow: "never",
 									class: "config-group"
 								}, {
-									header: D(() => [l("div", nr, [l("div", null, [l("h3", null, " 赔率配置 · " + C(T(ke)(n.duration_seconds, P.value.game_type)), 1), l("p", null, C(P.value.game_type === "UP_DOWN" ? "上涨赔率 = 1 + 目标返奖率 × 下跌池 ÷（上涨池＋本次下注）；下跌赔率反向计算。下注期间为预计倍率，封盘后锁定最终倍率。" : "用户下单时按当前周期固定赔率锁定，订单存储赔率快照"), 1)]), f(T(V), {
+									header: D(() => [d("div", nr, [d("div", null, [d("h3", null, " 赔率配置 · " + w(E(je)(n.duration_seconds, M.value.game_type)), 1), d("p", null, w(M.value.game_type === "UP_DOWN" ? "上涨赔率 = 1 + 目标返奖率 × 下跌池 ÷（上涨池＋本次下注）；下跌赔率反向计算。下注期间为预计倍率，封盘后锁定最终倍率。" : "用户下单时按当前周期固定赔率锁定，订单存储赔率快照"), 1)]), m(E(R), {
 										size: "small",
 										effect: "plain"
 									}, {
-										default: D(() => [d(C(P.value.game_type === "UP_DOWN" ? "动态赔率" : "固定赔率"), 1)]),
+										default: D(() => [p(w(M.value.game_type === "UP_DOWN" ? "动态赔率" : "固定赔率"), 1)]),
 										_: 1
 									})])]),
-									default: D(() => [l("div", { class: ee(["odds-fields", { "one-field": P.value.game_type === "HIGH_LOW" }]) }, [P.value.game_type === "HIGH_LOW" && n.fixed_odds ? (v(), o(zn, {
+									default: D(() => [d("div", { class: te(["odds-fields", { "one-field": M.value.game_type === "HIGH_LOW" }]) }, [M.value.game_type === "HIGH_LOW" && n.fixed_odds ? (b(), c(zn, {
 										key: 0,
 										modelValue: n.fixed_odds,
 										"onUpdate:modelValue": (e) => n.fixed_odds = e,
@@ -2606,7 +2601,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 										unit: "x",
 										title: "固定赔率",
 										description: "上涨和下跌使用相同赔率，且必须小于 2"
-									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : s("", !0), P.value.game_type === "UP_DOWN" ? (v(), c(i, { key: 1 }, [n.target_payout_rate ? (v(), o(zn, {
+									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : l("", !0), M.value.game_type === "UP_DOWN" ? (b(), u(o, { key: 1 }, [n.target_payout_rate ? (b(), c(zn, {
 										key: 0,
 										modelValue: n.target_payout_rate,
 										"onUpdate:modelValue": (e) => n.target_payout_rate = e,
@@ -2615,7 +2610,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 										percentage: "",
 										title: "目标返奖率",
 										description: "例如 90%：按对方资金池的 90% 计算可分配收益，且必须小于 100%"
-									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : s("", !0), n.maximum_odds ? (v(), o(zn, {
+									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : l("", !0), n.maximum_odds ? (b(), c(zn, {
 										key: 1,
 										modelValue: n.maximum_odds,
 										"onUpdate:modelValue": (e) => n.maximum_odds = e,
@@ -2624,45 +2619,45 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 										unit: "x",
 										title: "最高赔率",
 										description: "最终结算倍率不高于此值"
-									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : s("", !0)], 64)) : s("", !0)], 2)]),
+									}, null, 8, ["modelValue", "onUpdate:modelValue"])) : l("", !0)], 64)) : l("", !0)], 2)]),
 									_: 2
 								}, 1024),
-								f(T(M), {
+								m(E(le), {
 									shadow: "never",
 									class: "config-group"
 								}, {
-									header: D(() => [l("div", rr, [l("div", null, [l("h3", null, " 下注限制 · " + C(T(ke)(n.duration_seconds, P.value.game_type)), 1), l("p", null, C(P.value.symbol) + " 当前" + C(P.value.game_type === "UP_DOWN" ? "房间" : "周期") + "的单笔下注范围 ", 1)]), f(T(V), { size: "small" }, {
-										default: D(() => [d(C(T(ke)(n.duration_seconds, P.value.game_type)), 1)]),
+									header: D(() => [d("div", rr, [d("div", null, [d("h3", null, " 下注限制 · " + w(E(je)(n.duration_seconds, M.value.game_type)), 1), d("p", null, w(M.value.symbol) + " 当前" + w(M.value.game_type === "UP_DOWN" ? "房间" : "周期") + "的单笔下注范围 ", 1)]), m(E(R), { size: "small" }, {
+										default: D(() => [p(w(E(je)(n.duration_seconds, M.value.game_type)), 1)]),
 										_: 2
 									}, 1024)])]),
-									default: D(() => [l("div", ir, [f(T(L), { label: "单笔最小额（USDT）" }, {
-										label: D(() => [r[10] ||= d("单笔最小额（USDT）", -1), f(On, {
+									default: D(() => [d("div", ir, [m(E(F), { label: "单笔最小额（USDT）" }, {
+										label: D(() => [r[10] ||= p("单笔最小额（USDT）", -1), m(On, {
 											label: "单笔最小额",
 											content: "此房间允许的最低单笔下注额。商户可在总后台单笔范围内调整自己的最小额和最大额。"
 										})]),
-										default: D(() => [f(Fn, {
-											"input-component": T(t),
+										default: D(() => [m(Fn, {
+											"input-component": E(e),
 											"aria-label": "单笔最小额",
 											unit: "USDT",
 											"model-value": n.minimum_stake.default_value,
-											"onUpdate:modelValue": (e) => T(et)(n, "minimum_stake", e)
+											"onUpdate:modelValue": (e) => E(nt)(n, "minimum_stake", e)
 										}, null, 8, [
 											"input-component",
 											"model-value",
 											"onUpdate:modelValue"
 										])]),
 										_: 2
-									}, 1024), f(T(L), { label: "单笔最大额（USDT）" }, {
-										label: D(() => [r[11] ||= d("单笔最大额（USDT）", -1), f(On, {
+									}, 1024), m(E(F), { label: "单笔最大额（USDT）" }, {
+										label: D(() => [r[11] ||= p("单笔最大额（USDT）", -1), m(On, {
 											label: "单笔最大额",
 											content: "此房间允许的最高单笔下注额。修改生效后，对应房间的商户限额重置为总后台范围。"
 										})]),
-										default: D(() => [f(Fn, {
-											"input-component": T(t),
+										default: D(() => [m(Fn, {
+											"input-component": E(e),
 											"aria-label": "单笔最大额",
 											unit: "USDT",
 											"model-value": n.maximum_stake.default_value,
-											"onUpdate:modelValue": (e) => T(et)(n, "maximum_stake", e)
+											"onUpdate:modelValue": (e) => E(nt)(n, "maximum_stake", e)
 										}, null, 8, [
 											"input-component",
 											"model-value",
@@ -2675,44 +2670,44 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 							], 8, $n))), 128))]),
 							_: 1
 						}, 8, ["disabled"])
-					], 64)) : s("", !0)]),
+					], 64)) : l("", !0)]),
 					_: 1
 				}, 8, [
 					"loading",
 					"hide-content",
 					"min-height"
 				]),
-				N.value || !e.inline || Ce.value.dirty ? (v(), c("div", ar, [
-					Ce.value.dirty ? (v(), o(T(j), {
+				A.value || !t.inline || Te.value.dirty ? (b(), u("div", ar, [
+					Te.value.dirty ? (b(), c(E(j), {
 						key: 0,
 						"data-config-discard": !0,
-						disabled: k.value || se.value || te.value,
-						onClick: Ne
+						disabled: k.value || N.value || y.value,
+						onClick: Fe
 					}, {
-						default: D(() => [...r[12] ||= [d("放弃修改并重新加载", -1)]]),
+						default: D(() => [...r[12] ||= [p("放弃修改并重新加载", -1)]]),
 						_: 1
-					}, 8, ["disabled"])) : s("", !0),
-					N.value ? (v(), o(T(j), {
+					}, 8, ["disabled"])) : l("", !0),
+					A.value ? (b(), c(E(j), {
 						key: 1,
 						disabled: k.value,
-						onClick: Ee
+						onClick: Oe
 					}, {
-						default: D(() => [...r[13] ||= [d("重试", -1)]]),
+						default: D(() => [...r[13] ||= [p("重试", -1)]]),
 						_: 1
-					}, 8, ["disabled"])) : s("", !0),
-					e.inline ? s("", !0) : (v(), o(T(j), {
+					}, 8, ["disabled"])) : l("", !0),
+					t.inline ? l("", !0) : (b(), c(E(j), {
 						key: 2,
 						onClick: r[4] ||= (e) => O.value = !1
 					}, {
-						default: D(() => [...r[14] ||= [d("关闭", -1)]]),
+						default: D(() => [...r[14] ||= [p("关闭", -1)]]),
 						_: 1
 					}))
-				])) : s("", !0)
+				])) : l("", !0)
 			]),
 			_: 1
-		}, 40, ["class", "modelValue"])) : s("", !0);
+		}, 40, ["class", "modelValue"])) : l("", !0);
 	}
-}), [["__scopeId", "data-v-09646975"]]), sr = { class: "guide-title" }, cr = { class: "guide-subtitle" }, lr = { class: "guide-body" }, ur = { class: "guide-metrics" }, dr = { class: "guide-note" }, fr = { class: "guide-columns" }, pr = { class: "guide-example" }, mr = { class: "guide-formulas" }, hr = { class: "guide-example" }, gr = { class: "guide-note" }, _r = { class: "guide-equation" }, vr = { class: "guide-example" }, yr = { class: "guide-footer" }, br = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}), [["__scopeId", "data-v-4f93053b"]]), sr = { class: "guide-title" }, cr = { class: "guide-subtitle" }, lr = { class: "guide-body" }, ur = { class: "guide-metrics" }, dr = { class: "guide-note" }, fr = { class: "guide-columns" }, pr = { class: "guide-example" }, mr = { class: "guide-formulas" }, hr = { class: "guide-example" }, gr = { class: "guide-note" }, _r = { class: "guide-equation" }, vr = { class: "guide-example" }, yr = { class: "guide-footer" }, br = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "GridGuide",
 	props: {
 		modelValue: {
@@ -2723,7 +2718,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 	},
 	emits: ["update:modelValue"],
 	setup(e) {
-		let { t } = Te(), n = (e) => t(`predictionPages.gridConfig.guide.${e}`), r = E(e, "modelValue"), s = a(() => [
+		let { t } = De(), n = (e) => t(`predictionPages.gridConfig.guide.${e}`), r = se(e, "modelValue"), i = s(() => [
 			{
 				title: n("volatilityTitle"),
 				expression: "rₖ = ln(Pₖ ÷ Pₖ₋₁)\nσ = √[ Σ(rₖ − r̄)² ÷ (M − 1) ]",
@@ -2750,7 +2745,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 				explanation: n("finalProbabilityExplanation")
 			}
 		]);
-		return (e, t) => (v(), o(T(P), {
+		return (e, t) => (b(), c(E(N), {
 			modelValue: r.value,
 			"onUpdate:modelValue": t[1] ||= (e) => r.value = e,
 			title: n("title"),
@@ -2759,91 +2754,91 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 			"append-to-body": "",
 			"destroy-on-close": ""
 		}, {
-			header: D(() => [l("h2", sr, C(n("title")), 1), l("p", cr, C(n("subtitle")), 1)]),
-			footer: D(() => [l("div", yr, [l("span", null, C(n("summary")), 1), f(T(j), {
+			header: D(() => [d("h2", sr, w(n("title")), 1), d("p", cr, w(n("subtitle")), 1)]),
+			footer: D(() => [d("div", yr, [d("span", null, w(n("summary")), 1), m(E(j), {
 				type: "primary",
 				onClick: t[0] ||= (e) => r.value = !1
 			}, {
-				default: D(() => [d(C(n("close")), 1)]),
+				default: D(() => [p(w(n("close")), 1)]),
 				_: 1
 			})])]),
-			default: D(() => [l("div", lr, [
-				l("div", ur, [
-					l("article", null, [
-						l("span", null, C(n("size")), 1),
-						t[2] ||= l("strong", null, "10 × 10", -1),
-						l("small", null, C(n("dimensions")), 1)
+			default: D(() => [d("div", lr, [
+				d("div", ur, [
+					d("article", null, [
+						d("span", null, w(n("size")), 1),
+						t[2] ||= d("strong", null, "10 × 10", -1),
+						d("small", null, w(n("dimensions")), 1)
 					]),
-					l("article", null, [
-						l("span", null, C(n("columnTime")), 1),
-						l("strong", null, C(n("twoSeconds")), 1),
-						l("small", null, C(n("cellWindow")), 1)
+					d("article", null, [
+						d("span", null, w(n("columnTime")), 1),
+						d("strong", null, w(n("twoSeconds")), 1),
+						d("small", null, w(n("cellWindow")), 1)
 					]),
-					l("article", null, [
-						l("span", null, C(n("horizon")), 1),
-						l("strong", null, C(n("twentySeconds")), 1),
-						l("small", null, C(n("horizonHint")), 1)
+					d("article", null, [
+						d("span", null, w(n("horizon")), 1),
+						d("strong", null, w(n("twentySeconds")), 1),
+						d("small", null, w(n("horizonHint")), 1)
 					]),
-					l("article", null, [
-						l("span", null, C(n("placeOrder")), 1),
-						l("strong", null, C(n("tapCell")), 1),
-						l("small", null, C(n("oneOrder")), 1)
+					d("article", null, [
+						d("span", null, w(n("placeOrder")), 1),
+						d("strong", null, w(n("tapCell")), 1),
+						d("small", null, w(n("oneOrder")), 1)
 					])
 				]),
-				l("p", dr, C(n("exampleNotice")), 1),
-				l("section", null, [l("header", null, [t[3] ||= l("b", null, "01", -1), l("div", null, [l("h3", null, C(n("axesTitle")), 1), l("p", null, C(n("axesIntro")), 1)])]), l("div", fr, [l("article", null, [l("h4", null, C(n("xAxis")), 1), l("p", null, C(n("xAxisDetail")), 1)]), l("article", null, [l("h4", null, C(n("yAxis")), 1), l("p", null, C(n("yAxisDetail")), 1)])])]),
-				l("section", null, [
-					l("header", null, [t[4] ||= l("b", null, "02", -1), l("div", null, [l("h3", null, C(n("hitTitle")), 1), l("p", null, C(n("hitIntro")), 1)])]),
-					l("article", pr, [
-						l("h4", null, C(n("example")), 1),
-						l("p", null, C(n("sampleOrder")), 1),
-						l("p", null, [f(T(V), { type: "success" }, {
-							default: D(() => [d(C(n("hit")), 1)]),
+				d("p", dr, w(n("exampleNotice")), 1),
+				d("section", null, [d("header", null, [t[3] ||= d("b", null, "01", -1), d("div", null, [d("h3", null, w(n("axesTitle")), 1), d("p", null, w(n("axesIntro")), 1)])]), d("div", fr, [d("article", null, [d("h4", null, w(n("xAxis")), 1), d("p", null, w(n("xAxisDetail")), 1)]), d("article", null, [d("h4", null, w(n("yAxis")), 1), d("p", null, w(n("yAxisDetail")), 1)])])]),
+				d("section", null, [
+					d("header", null, [t[4] ||= d("b", null, "02", -1), d("div", null, [d("h3", null, w(n("hitTitle")), 1), d("p", null, w(n("hitIntro")), 1)])]),
+					d("article", pr, [
+						d("h4", null, w(n("example")), 1),
+						d("p", null, w(n("sampleOrder")), 1),
+						d("p", null, [m(E(R), { type: "success" }, {
+							default: D(() => [p(w(n("hit")), 1)]),
 							_: 1
-						}), d(" " + C(n("priceInside")), 1)]),
-						l("p", null, [f(T(V), { type: "success" }, {
-							default: D(() => [d(C(n("hit")), 1)]),
+						}), p(" " + w(n("priceInside")), 1)]),
+						d("p", null, [m(E(R), { type: "success" }, {
+							default: D(() => [p(w(n("hit")), 1)]),
 							_: 1
-						}), d(" " + C(n("priceCrosses")), 1)]),
-						l("p", null, [f(T(V), { type: "danger" }, {
-							default: D(() => [d(C(n("miss")), 1)]),
+						}), p(" " + w(n("priceCrosses")), 1)]),
+						d("p", null, [m(E(R), { type: "danger" }, {
+							default: D(() => [p(w(n("miss")), 1)]),
 							_: 1
-						}), d(" " + C(n("priceOutside")), 1)])
+						}), p(" " + w(n("priceOutside")), 1)])
 					]),
-					l("p", null, C(n("hitWindow")), 1)
+					d("p", null, w(n("hitWindow")), 1)
 				]),
-				l("section", null, [
-					l("header", null, [t[5] ||= l("b", null, "03", -1), l("div", null, [l("h3", null, C(n("probabilityTitle")), 1), l("p", null, C(n("probabilityIntro")), 1)])]),
-					l("ol", null, [
-						l("li", null, [l("strong", null, C(n("spotStep")), 1), d(C(n("spotDetail")), 1)]),
-						l("li", null, [l("strong", null, C(n("volatilityStep")), 1), d(C(n("volatilityDetail")), 1)]),
-						l("li", null, [l("strong", null, C(n("simulateStep")), 1), d(C(n("simulateDetail")), 1)]),
-						l("li", null, [l("strong", null, C(n("countStep")), 1), d(C(n("countDetail")), 1)])
+				d("section", null, [
+					d("header", null, [t[5] ||= d("b", null, "03", -1), d("div", null, [d("h3", null, w(n("probabilityTitle")), 1), d("p", null, w(n("probabilityIntro")), 1)])]),
+					d("ol", null, [
+						d("li", null, [d("strong", null, w(n("spotStep")), 1), p(w(n("spotDetail")), 1)]),
+						d("li", null, [d("strong", null, w(n("volatilityStep")), 1), p(w(n("volatilityDetail")), 1)]),
+						d("li", null, [d("strong", null, w(n("simulateStep")), 1), p(w(n("simulateDetail")), 1)]),
+						d("li", null, [d("strong", null, w(n("countStep")), 1), p(w(n("countDetail")), 1)])
 					]),
-					l("article", mr, [l("h4", null, [d(C(n("formulaTitle")) + " ", 1), l("small", null, C(n("timeUnit")), 1)]), (v(!0), c(i, null, ie(s.value, (e) => (v(), c("div", { key: e.title }, [
-						l("h4", null, C(e.title), 1),
-						l("pre", null, C(e.expression), 1),
-						l("p", null, C(e.explanation), 1)
+					d("article", mr, [d("h4", null, [p(w(n("formulaTitle")) + " ", 1), d("small", null, w(n("timeUnit")), 1)]), (b(!0), u(o, null, ae(i.value, (e) => (b(), u("div", { key: e.title }, [
+						d("h4", null, w(e.title), 1),
+						d("pre", null, w(e.expression), 1),
+						d("p", null, w(e.explanation), 1)
 					]))), 128))]),
-					l("article", hr, [
-						l("h4", null, C(n("workedExample")), 1),
-						l("p", null, C(n("stepExample")), 1),
-						l("strong", null, C(n("sumExample")), 1),
-						l("p", null, C(n("complementExample")), 1),
-						l("p", null, C(n("futureCell")), 1)
+					d("article", hr, [
+						d("h4", null, w(n("workedExample")), 1),
+						d("p", null, w(n("stepExample")), 1),
+						d("strong", null, w(n("sumExample")), 1),
+						d("p", null, w(n("complementExample")), 1),
+						d("p", null, w(n("futureCell")), 1)
 					]),
-					l("p", gr, C(n("probabilityNote")), 1)
+					d("p", gr, w(n("probabilityNote")), 1)
 				]),
-				l("section", null, [
-					l("header", null, [t[6] ||= l("b", null, "04", -1), l("div", null, [l("h3", null, C(n("oddsTitle")), 1), l("p", null, C(n("oddsIntro")), 1)])]),
-					l("div", _r, C(n("oddsFormula")), 1),
-					l("article", vr, [l("p", null, C(n("payoutExample")), 1), l("p", null, C(n("roundingExample")), 1)]),
-					l("p", null, C(n("oddsBounds")), 1)
+				d("section", null, [
+					d("header", null, [t[6] ||= d("b", null, "04", -1), d("div", null, [d("h3", null, w(n("oddsTitle")), 1), d("p", null, w(n("oddsIntro")), 1)])]),
+					d("div", _r, w(n("oddsFormula")), 1),
+					d("article", vr, [d("p", null, w(n("payoutExample")), 1), d("p", null, w(n("roundingExample")), 1)]),
+					d("p", null, w(n("oddsBounds")), 1)
 				]),
-				l("section", null, [l("header", null, [t[7] ||= l("b", null, "05", -1), l("div", null, [l("h3", null, C(n("consistencyTitle")), 1), l("p", null, C(n("consistencyIntro")), 1)])]), l("ul", null, [
-					l("li", null, [l("strong", null, C(n("markPrice")), 1), d(" " + C(n("markPriceDetail")), 1)]),
-					l("li", null, [l("strong", null, C(n("lockOrder")), 1), d(" " + C(n("lockOrderDetail")), 1)]),
-					l("li", null, [l("strong", null, C(n("dataGaps")), 1), d(" " + C(n("dataGapsDetail")), 1)])
+				d("section", null, [d("header", null, [t[7] ||= d("b", null, "05", -1), d("div", null, [d("h3", null, w(n("consistencyTitle")), 1), d("p", null, w(n("consistencyIntro")), 1)])]), d("ul", null, [
+					d("li", null, [d("strong", null, w(n("markPrice")), 1), p(" " + w(n("markPriceDetail")), 1)]),
+					d("li", null, [d("strong", null, w(n("lockOrder")), 1), p(" " + w(n("lockOrderDetail")), 1)]),
+					d("li", null, [d("strong", null, w(n("dataGaps")), 1), p(" " + w(n("dataGapsDetail")), 1)])
 				])])
 			])]),
 			_: 1
@@ -2853,7 +2848,7 @@ var Mn = { class: "decimal-step-controls" }, Nn = ["aria-label", "disabled"], Pn
 //#endregion
 //#region src/prediction-config/platform/views/grid/config/creation.ts
 function xr(e, t) {
-	let n = e, r = (e) => typeof e == "string" && /^(0|[1-9]\d{0,18})$/.test(e) && It(e, "9223372036854775807") <= 0;
+	let n = e, r = (e) => typeof e == "string" && /^(0|[1-9]\d{0,18})$/.test(e) && Rt(e, "9223372036854775807") <= 0;
 	if (!n || n.symbol !== t || !/^[A-Z0-9]{2,32}$/.test(t) || !r(n.site_id) || n.site_id === "0" || !r(n.layout_version)) throw Error("INVALID_GRID_TARGET");
 	let i = n.layout_version === "0";
 	if (i !== (n.layout === null)) throw Error("INVALID_GRID_LAYOUT");
@@ -2865,7 +2860,7 @@ function xr(e, t) {
 		effective_from_ms: "0",
 		editable: !0,
 		affected_site_ids: [n.site_id]
-	} : Yt({
+	} : Zt({
 		...n.layout,
 		effective_from_ms: "0",
 		editable: !1,
@@ -2891,77 +2886,67 @@ function xr(e, t) {
 var Sr = {
 	class: "grid-config mm-ui",
 	"data-grid-config": "platform"
-}, Cr = { key: 3 }, wr = {
-	key: 5,
-	class: "pending-bar"
-}, Tr = { class: "pending-actions" }, Er = { class: "grid-layout" }, Dr = { class: "symbol-panel" }, Or = { class: "panel-heading" }, kr = {
-	key: 1,
-	class: "directory-error",
-	role: "alert"
-}, Ar = { class: "symbol-list" }, jr = ["disabled", "onClick"], Mr = {
+}, Cr = { class: "pending-actions" }, wr = { class: "grid-layout" }, Tr = { class: "symbol-panel" }, Er = { class: "panel-heading" }, Dr = { class: "symbol-list" }, Or = ["disabled", "onClick"], kr = {
 	key: 0,
 	class: "symbol-unconfigured"
-}, Nr = { key: 2 }, Pr = { class: "config-panel" }, Fr = {
+}, Ar = { key: 2 }, jr = { class: "config-panel" }, Mr = {
 	key: 0,
 	class: "config-heading"
-}, Ir = { "data-config-updated-at": "" }, Lr = { key: 0 }, Rr = { class: "config-heading__actions" }, zr = { class: "grid-config__parameters" }, Br = { class: "parameter-card" }, Vr = {
+}, Nr = { "data-config-updated-at": "" }, Pr = { key: 0 }, Fr = { class: "config-heading__actions" }, Ir = { class: "grid-config__parameters" }, Lr = { class: "parameter-card" }, Rr = {
 	key: 0,
 	class: "field-error",
 	role: "alert"
-}, Hr = {
-	key: 0,
-	class: "layout-notice"
-}, Ur = {
+}, zr = {
 	key: 0,
 	class: "parameter-card",
 	"data-price-precision": ""
-}, Wr = { class: "parameter-card" }, Gr = { class: "parameter-card" }, Kr = { class: "parameter-heading" }, qr = { class: "parameter-description" }, Jr = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Br = { class: "parameter-card" }, Vr = { class: "parameter-card" }, Hr = { class: "parameter-heading" }, Ur = { class: "parameter-description" }, Wr = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "index",
-	setup(e, { expose: n }) {
-		let { gridConfigSymbols: r, gridConfigCatalog: u, gridConfigCreation: p, gridConfigReceipt: m, gridConfigSite: h, saveGridConfig: g } = be().grid, _ = Ce(), te = Se(), re = (e) => te.perms.includes("*") || te.perms.includes(e), y = a(() => re("grid_config:read")), x = a(() => re("grid_config:save")), S = a(() => {
-			let e = String(te.userInfo.id || "");
+	setup(t, { expose: n }) {
+		let { gridConfigSymbols: i, gridConfigCatalog: f, gridConfigCreation: h, gridConfigReceipt: g, gridConfigSite: _, saveGridConfig: v } = Se().grid, ee = Te(), y = we(), re = (e) => y.perms.includes("*") || y.perms.includes(e), ie = s(() => re("grid_config:read")), S = s(() => re("grid_config:save")), C = s(() => {
+			let e = String(y.userInfo.id || "");
 			return /^[1-9]\d*$/.test(e) ? e : "";
-		}), ae = b([]), E = b(""), O = b(""), M = b(""), N = b(null), P = b(null), F = b(""), R = b("通过预测网格配置页面保存配置"), z = b(!1), B = b(!1), V = b(!1), H = b(!1), U = b(!1), W = b(""), pe = b(""), me = b("info"), he = b(null), G = b(!1), ge = b(""), _e = b(!1), ve = new dn(), ye = new dn(), K = new dn(), q, xe = 0, Te = a(() => y.value ? S.value ? "" : "无法确认当前操作人身份" : "当前账号没有预测网格配置查询权限"), Ee = a(() => ae.value.find((e) => e.site_id === E.value)), De = b([]), ke = b(""), Ae = a(() => it(Ee.value?.products ?? [], De.value)), je = a(() => {
-			let e = M.value.trim().toUpperCase();
-			return Ae.value.filter((t) => !e || t.symbol.includes(e));
-		}), Me = a(() => N.value?.site_version === "0"), Ne = a(() => y.value && x.value && !!S.value && B.value && !ke.value && !V.value && !he.value && !G.value && !U.value);
-		function Pe(e) {
-			if (!e || !P.value) return !1;
-			if (Me.value) return JSON.stringify(e) !== JSON.stringify(P.value) || F.value !== "";
+		}), oe = x([]), se = x(""), O = x(""), le = x(""), M = x(null), N = x(null), P = x(""), I = x("通过预测网格配置页面保存配置"), de = x(!1), L = x(!1), R = x(!1), z = x(!1), B = x(!1), ge = x(""), V = x(""), H = x("info"), _e = x(null), ve = x(!1), ye = x(""), U = x(!1), be = new pn(), xe = new pn(), W = new pn(), G, Ce = 0, De = s(() => ie.value ? C.value ? "" : "无法确认当前操作人身份" : "当前账号没有预测网格配置查询权限"), Oe = s(() => oe.value.find((e) => e.site_id === se.value)), ke = x([]), je = x(""), Me = s(() => ot(Oe.value?.products ?? [], ke.value)), Ne = s(() => {
+			let e = le.value.trim().toUpperCase();
+			return Me.value.filter((t) => !e || t.symbol.includes(e));
+		}), Pe = s(() => M.value?.site_version === "0"), Fe = s(() => ie.value && S.value && !!C.value && L.value && !je.value && !R.value && !_e.value && !ve.value && !B.value);
+		function Ie(e) {
+			if (!e || !N.value) return !1;
+			if (Pe.value) return JSON.stringify(e) !== JSON.stringify(N.value) || P.value !== "";
 			try {
-				return Xt(e, P.value, !0) || Rt(e.target_rtp) !== F.value || [
+				return Qt(e, N.value, !0) || Bt(e.target_rtp) !== P.value || [
 					"enabled",
 					"min_multiplier",
 					"max_multiplier",
 					"min_order_amount",
 					"max_order_amount"
-				].some((t) => e[t] !== P.value[t]);
+				].some((t) => e[t] !== N.value[t]);
 			} catch {
 				return !0;
 			}
 		}
-		let Fe = a(() => Pe(N.value)), Ie = a(() => Pe(N.value ? St(w(N.value), x.value) : null)), Le = a(() => he.value ? he.value.operator_id === S.value ? "bound" : "foreign" : "none"), J = a(() => Le.value === "bound" ? he.value : null), Re = a(() => Le.value === "foreign"), ze = a(() => Ie.value || !!he.value || U.value), Be = a(() => y.value && x.value && (Me.value || !!Ee.value?.can_edit) && !!S.value && !!N.value && !he.value && !G.value && !H.value && !U.value), Ve = a(() => Be.value && !!N.value?.layout?.editable), He = a({
+		let Le = s(() => Ie(M.value)), Re = s(() => Ie(M.value ? wt(T(M.value), S.value) : null)), ze = s(() => _e.value ? _e.value.operator_id === C.value ? "bound" : "foreign" : "none"), Be = s(() => ze.value === "bound" ? _e.value : null), Ve = s(() => ze.value === "foreign"), K = s(() => Re.value || !!_e.value || B.value), He = s(() => ie.value && S.value && (Pe.value || !!Oe.value?.can_edit) && !!C.value && !!M.value && !_e.value && !ve.value && !z.value && !B.value), Ue = s(() => He.value && !!M.value?.layout?.editable), We = s({
 			get: () => {
-				let e = P.value?.layout?.price_decimals;
+				let e = N.value?.layout?.price_decimals;
 				return e != null && (e <= 8 || Number.isNaN(e)) ? e : void 0;
 			},
 			set: (e) => {
-				!Ve.value || !P.value?.layout || (P.value.layout.price_decimals = e ?? null, dt());
+				!Ue.value || !N.value?.layout || (N.value.layout.price_decimals = e ?? null, pt());
 			}
-		}), Ue = b("");
-		oe(He, (e) => {
-			Number.isNaN(e) || (Ue.value = e == null ? "" : String(e));
+		}), Ge = x("");
+		ce(We, (e) => {
+			Number.isNaN(e) || (Ge.value = e == null ? "" : String(e));
 		}, {
 			immediate: !0,
 			flush: "sync"
 		});
-		let We = a({
-			get: () => Ue.value,
+		let Ke = s({
+			get: () => Ge.value,
 			set: (e) => {
-				Ve.value && (Ue.value = e, He.value = e === "" ? void 0 : /^[0-8]$/.test(e) ? Number(e) : NaN);
+				Ue.value && (Ge.value = e, We.value = e === "" ? void 0 : /^[0-8]$/.test(e) ? Number(e) : NaN);
 			}
-		}), Ge = a(() => !!Ve.value && !!P.value?.layout && N.value?.layout?.price_band_width !== P.value.layout.price_band_width && Wt(P.value.layout.price_band_width)), Ke = a(() => Be.value && (Me.value || !!Ee.value?.can_edit_limits)), qe = a(() => !!J.value && y.value && x.value && (J.value.command.based_on_site_version === "0" || ae.value.some((e) => e.site_id === J.value.command.site_id && e.can_edit && e.products.some((e) => e.symbol === J.value.command.symbol)))), Je = a(() => qe.value && B.value && !V.value && !H.value && !U.value && !G.value && !_e.value && ge.value === JSON.stringify(J.value));
-		function Ye(e) {
+		}), qe = s(() => !!Ue.value && !!N.value?.layout && M.value?.layout?.price_band_width !== N.value.layout.price_band_width && Kt(N.value.layout.price_band_width)), Je = s(() => He.value && (Pe.value || !!Oe.value?.can_edit_limits)), Ye = s(() => !!Be.value && ie.value && S.value && (Be.value.command.based_on_site_version === "0" || oe.value.some((e) => e.site_id === Be.value.command.site_id && e.can_edit && e.products.some((e) => e.symbol === Be.value.command.symbol)))), Xe = s(() => Ye.value && L.value && !R.value && !z.value && !B.value && !ve.value && !U.value && ye.value === JSON.stringify(Be.value));
+		function Ze(e) {
 			let t = e;
 			return {
 				INVALID_LAYOUT: "网格区间超出允许范围，请检查价格区间和每列时长后重试",
@@ -2980,11 +2965,11 @@ var Sr = {
 				EMPTY_CHANGES: "配置没有实际变化，无需保存"
 			}[t?.error_code || t?.message || ""] || [t?.message || "预测网格配置请求失败", t?.error_code].filter(Boolean).join(" · ");
 		}
-		let Xe = a(() => {
-			let e = [N.value?.effective_from_ms, N.value?.layout?.effective_from_ms].filter((e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e)).reduce((e, t) => BigInt(e) > BigInt(t) ? e : t, "0");
-			return e === "0" ? "未提供" : Oe(e);
+		let Qe = s(() => {
+			let e = [M.value?.effective_from_ms, M.value?.layout?.effective_from_ms].filter((e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e)).reduce((e, t) => BigInt(e) > BigInt(t) ? e : t, "0");
+			return e === "0" ? "未提供" : Ae(e);
 		});
-		function Ze(e) {
+		function $e(e) {
 			if (!e || !Array.isArray(e.sites)) throw Error("币种目录返回格式不正确");
 			let t = /* @__PURE__ */ new Set();
 			for (let n of e.sites) {
@@ -2998,111 +2983,111 @@ var Sr = {
 			}
 			return e.sites;
 		}
-		function Qe() {
-			try {
-				let e = ln(sessionStorage, S.value);
-				he.value = e.pending ?? null, G.value = !1;
-			} catch {
-				G.value = !0, he.value = null;
-			}
-		}
-		function $e() {
-			return `${S.value}:${E.value}:${O.value}`;
-		}
 		function et() {
-			ye.close(), N.value = null, P.value = null, F.value = "", R.value = "通过预测网格配置页面保存配置", H.value = !1;
-		}
-		async function tt(e) {
-			if (ve.close(), K.close(), ge.value = "", B.value = !1, et(), ae.value = [], De.value = [], ke.value = "", E.value = "", O.value = "", M.value = "", W.value = "", pe.value = "", Qe(), Te.value || G.value) return;
-			let t = ve.next(S.value);
-			V.value = !0;
 			try {
-				let [n, i] = await Promise.allSettled([u(t.signal), r(t.signal)]);
-				if (!t.current(S.value)) return;
-				if (i.status === "fulfilled" && Array.isArray(i.value) && i.value.every((e) => typeof e == "string") ? De.value = i.value : ke.value = "通用币种目录暂不可用，当前仅显示已授权的网格配置。", n.status === "rejected") throw n.reason;
-				ae.value = Ze(n.value), B.value = !0;
-				let a = J.value ?? (e ? { command: e } : null), o = a && (a.command.based_on_site_version === "0" || ae.value.some((e) => e.site_id === a.command.site_id)) ? a.command.site_id : ae.value[0]?.site_id || "";
-				E.value = o;
-				let s = ae.value.find((e) => e.site_id === o), c = a && a.command.site_id === o && (a.command.based_on_site_version === "0" || s?.products.some((e) => e.symbol === a.command.symbol)) ? a.command.symbol : Ae.value.find((e) => e.configured)?.symbol || "";
-				O.value = c, c && s?.products.some((e) => e.symbol === c) && (q = st());
-			} catch (e) {
-				t.current(S.value) && (W.value = Ye(e));
-			} finally {
-				t.current(S.value) && (V.value = !1);
+				let e = dn(sessionStorage, C.value);
+				_e.value = e.pending ?? null, ve.value = !1;
+			} catch {
+				ve.value = !0, _e.value = null;
 			}
 		}
-		function nt(e) {
-			ze.value || (et(), E.value = e, O.value = Ae.value.find((e) => e.configured)?.symbol || "", O.value && (q = st()));
+		function tt() {
+			return `${C.value}:${se.value}:${O.value}`;
 		}
-		function rt(e) {
-			if (e === O.value && (N.value || H.value) || ze.value) return;
-			let t = Ae.value.find((t) => t.symbol === e);
-			!t || !t.configured && !Ne.value || (et(), W.value = "", O.value = e, q = t.configured ? st() : at());
+		function nt() {
+			xe.close(), M.value = null, N.value = null, P.value = "", I.value = "通过预测网格配置页面保存配置", z.value = !1;
 		}
-		async function at() {
-			if (et(), !Ne.value || !O.value) return;
-			let e = O.value, t = ye.next($e());
-			H.value = !0;
+		async function rt(e) {
+			if (be.close(), W.close(), ye.value = "", L.value = !1, nt(), oe.value = [], ke.value = [], je.value = "", se.value = "", O.value = "", le.value = "", ge.value = "", V.value = "", et(), De.value || ve.value) return;
+			let t = be.next(C.value);
+			R.value = !0;
 			try {
-				let n = await p(e, t.signal);
-				if (!t.current($e()) || !x.value) return;
-				let r = xr(n, e);
-				N.value = r, P.value = St(r, x.value), H.value = !1, E.value = r.site_id;
+				let [n, r] = await Promise.allSettled([f(t.signal), i(t.signal)]);
+				if (!t.current(C.value)) return;
+				if (r.status === "fulfilled" && Array.isArray(r.value) && r.value.every((e) => typeof e == "string") ? ke.value = r.value : je.value = "通用币种目录暂不可用，当前仅显示已授权的网格配置。", n.status === "rejected") throw n.reason;
+				oe.value = $e(n.value), L.value = !0;
+				let a = Be.value ?? (e ? { command: e } : null), o = a && (a.command.based_on_site_version === "0" || oe.value.some((e) => e.site_id === a.command.site_id)) ? a.command.site_id : oe.value[0]?.site_id || "";
+				se.value = o;
+				let s = oe.value.find((e) => e.site_id === o), c = a && a.command.site_id === o && (a.command.based_on_site_version === "0" || s?.products.some((e) => e.symbol === a.command.symbol)) ? a.command.symbol : Me.value.find((e) => e.configured)?.symbol || "";
+				O.value = c, c && s?.products.some((e) => e.symbol === c) && (G = lt());
 			} catch (e) {
-				t.current($e()) && (W.value = Ye(e));
+				t.current(C.value) && (ge.value = Ze(e));
 			} finally {
-				t.current($e()) && (H.value = !1);
+				t.current(C.value) && (R.value = !1);
 			}
 		}
-		function ot() {
-			!Me.value || he.value || U.value || (et(), O.value = "", pe.value = "");
+		function it(e) {
+			K.value || (nt(), se.value = e, O.value = Me.value.find((e) => e.configured)?.symbol || "", O.value && (G = lt()));
+		}
+		function at(e) {
+			if (e === O.value && (M.value || z.value) || K.value) return;
+			let t = Me.value.find((t) => t.symbol === e);
+			!t || !t.configured && !Fe.value || (nt(), ge.value = "", O.value = e, G = t.configured ? lt() : st());
 		}
 		async function st() {
-			if (et(), !y.value || !E.value || !O.value) return;
-			let e = E.value, t = O.value, n = $e(), r = ye.next(n);
-			H.value = !0;
+			if (nt(), !Fe.value || !O.value) return;
+			let e = O.value, t = xe.next(tt());
+			z.value = !0;
 			try {
-				let n = await h(e, t, r.signal);
-				if (!r.current($e())) return;
-				let i = Qt(n, e, t);
-				N.value = i, P.value = St(i, x.value), F.value = Rt(i.target_rtp);
+				let n = await h(e, t.signal);
+				if (!t.current(tt()) || !S.value) return;
+				let r = xr(n, e);
+				M.value = r, N.value = wt(r, S.value), z.value = !1, se.value = r.site_id;
 			} catch (e) {
-				r.current($e()) && (W.value = Ye(e));
+				t.current(tt()) && (ge.value = Ze(e));
 			} finally {
-				r.current($e()) && (H.value = !1);
+				t.current(tt()) && (z.value = !1);
 			}
 		}
-		function ct(e) {
-			return e.symbol === O.value && P.value ? P.value.enabled : e.enabled;
+		function ct() {
+			!Pe.value || _e.value || B.value || (nt(), O.value = "", V.value = "");
 		}
-		function lt(e) {
-			return !Ee.value?.products.some((t) => t.symbol === e.symbol) || !x.value || !Ee.value?.can_edit || H.value || U.value || !!he.value || G.value || Ie.value && e.symbol !== O.value;
+		async function lt() {
+			if (nt(), !ie.value || !se.value || !O.value) return;
+			let e = se.value, t = O.value, n = tt(), r = xe.next(n);
+			z.value = !0;
+			try {
+				let n = await _(e, t, r.signal);
+				if (!r.current(tt())) return;
+				let i = en(n, e, t);
+				M.value = i, N.value = wt(i, S.value), P.value = Bt(i.target_rtp);
+			} catch (e) {
+				r.current(tt()) && (ge.value = Ze(e));
+			} finally {
+				r.current(tt()) && (z.value = !1);
+			}
 		}
-		async function ut(e, t) {
-			typeof t != "boolean" || lt(e) || (e.symbol !== O.value && (rt(e.symbol), await q), P.value && P.value.symbol === e.symbol && !lt(e) && (P.value.enabled = t, dt()));
+		function ut(e) {
+			return e.symbol === O.value && N.value ? N.value.enabled : e.enabled;
 		}
-		function dt() {
-			pe.value = "";
+		function dt(e) {
+			return !Oe.value?.products.some((t) => t.symbol === e.symbol) || !S.value || !Oe.value?.can_edit || z.value || B.value || !!_e.value || ve.value || Re.value && e.symbol !== O.value;
 		}
-		async function ft() {
-			if (!Be.value || !N.value || !P.value || !S.value) return;
+		async function ft(e, t) {
+			typeof t != "boolean" || dt(e) || (e.symbol !== O.value && (at(e.symbol), await G), N.value && N.value.symbol === e.symbol && !dt(e) && (N.value.enabled = t, pt()));
+		}
+		function pt() {
+			V.value = "";
+		}
+		async function mt() {
+			if (!He.value || !M.value || !N.value || !C.value) return;
 			let e;
 			try {
-				e = $t(N.value, {
-					...P.value,
-					target_rtp: zt(F.value)
-				}, R.value, Bt(), Me.value || !!Ee.value?.can_edit_limits, !0);
+				e = tn(M.value, {
+					...N.value,
+					target_rtp: Vt(P.value)
+				}, I.value, Ht(), Pe.value || !!Oe.value?.can_edit_limits, !0);
 			} catch (e) {
 				if (e instanceof Error && e.message === "EMPTY_CHANGES") {
-					pe.value = "", ce.success("保存成功");
+					V.value = "", r.success("保存成功");
 					return;
 				}
-				me.value = "warning", pe.value = Ye(e);
+				H.value = "warning", V.value = Ze(e);
 				return;
 			}
-			let t = sn(S.value, e), n = _t(), r = "price_band_width" in e.changes || "column_duration_seconds" in e.changes || "price_decimals" in e.changes, i = Me.value ? " 首次创建后保持关闭。" : r ? ` 公共网格区间修改将影响站点：${N.value.layout.affected_site_ids.join("、")}。` : "";
+			let t = ln(C.value, e), n = yt(), i = "price_band_width" in e.changes || "column_duration_seconds" in e.changes || "price_decimals" in e.changes, a = Pe.value ? " 首次创建后保持关闭。" : i ? ` 公共网格区间修改将影响站点：${M.value.layout.affected_site_ids.join("、")}。` : "";
 			try {
-				await le.confirm(`确认保存 ${e.site_id} / ${e.symbol} 的 ${Object.keys(e.changes).length} 项修改？${i}`, "确认预测网格配置", {
+				await fe.confirm(`确认保存 ${e.site_id} / ${e.symbol} 的 ${Object.keys(e.changes).length} 项修改？${a}`, "确认预测网格配置", {
 					type: "warning",
 					confirmButtonText: "确认保存",
 					cancelButtonText: "取消"
@@ -3110,42 +3095,42 @@ var Sr = {
 			} catch {
 				return;
 			}
-			if (Qe(), !Be.value || !N.value || !P.value || n !== _t()) {
-				me.value = "warning", pe.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
-				return;
-			}
-			let a;
-			try {
-				a = $t(N.value, {
-					...P.value,
-					target_rtp: zt(F.value)
-				}, R.value, t.command.client_request_id, Me.value || !!Ee.value?.can_edit_limits, !0);
-			} catch {
-				me.value = "warning", pe.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
+			if (et(), !He.value || !M.value || !N.value || n !== yt()) {
+				H.value = "warning", V.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
 				return;
 			}
 			let o;
 			try {
-				o = cn(sessionStorage, t, S.value, a), Qe();
-			} catch (e) {
-				if (e?.message === "STALE_CONFIRMATION") {
-					me.value = "warning", pe.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
-					return;
-				}
-				G.value = !0;
+				o = tn(M.value, {
+					...N.value,
+					target_rtp: Vt(P.value)
+				}, I.value, t.command.client_request_id, Pe.value || !!Oe.value?.can_edit_limits, !0);
+			} catch {
+				H.value = "warning", V.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
 				return;
 			}
-			ht(o, "save");
-		}
-		async function pt() {
-			Qe(), !(!J.value || !qe.value || U.value || _e.value) && ht(J.value, "receipt");
-		}
-		async function mt() {
-			if (Qe(), !Je.value || !J.value) return;
-			let e = J.value;
-			_e.value = !0;
+			let s;
 			try {
-				await le.confirm(`确认恢复 ${e.command.site_id} / ${e.command.symbol} 的原请求 ${e.command.client_request_id}？将沿用原编号和原参数；已提交则返回原回执，尚未提交则保存原配置，不使用当前页面的新修改。`, "恢复原配置请求", {
+				s = un(sessionStorage, t, C.value, o), et();
+			} catch (e) {
+				if (e?.message === "STALE_CONFIRMATION") {
+					H.value = "warning", V.value = "确认期间账号、目标或编辑状态已变化，本次保存已取消";
+					return;
+				}
+				ve.value = !0;
+				return;
+			}
+			_t(s, "save");
+		}
+		async function ht() {
+			et(), !(!Be.value || !Ye.value || B.value || U.value) && _t(Be.value, "receipt");
+		}
+		async function gt() {
+			if (et(), !Xe.value || !Be.value) return;
+			let e = Be.value;
+			U.value = !0;
+			try {
+				await fe.confirm(`确认恢复 ${e.command.site_id} / ${e.command.symbol} 的原请求 ${e.command.client_request_id}？将沿用原编号和原参数；已提交则返回原回执，尚未提交则保存原配置，不使用当前页面的新修改。`, "恢复原配置请求", {
 					type: "warning",
 					confirmButtonText: "确认恢复",
 					cancelButtonText: "取消"
@@ -3153,298 +3138,313 @@ var Sr = {
 			} catch {
 				return;
 			} finally {
-				_e.value = !1;
+				U.value = !1;
 			}
-			if (Qe(), !Je.value || JSON.stringify(e) !== JSON.stringify(J.value)) {
-				me.value = "warning", pe.value = "确认期间账号、权限或原请求已变化，本次恢复已取消，请重新查询原操作回执";
+			if (et(), !Xe.value || JSON.stringify(e) !== JSON.stringify(Be.value)) {
+				H.value = "warning", V.value = "确认期间账号、权限或原请求已变化，本次恢复已取消，请重新查询原操作回执";
 				return;
 			}
-			await ht(e, "recover");
+			await _t(e, "recover");
 		}
-		async function ht(e, t) {
-			let n = ++xe, r = $e(), i = K.next(r);
-			U.value = !0, ge.value = "", pe.value = "";
+		async function _t(e, t) {
+			let n = ++Ce, i = tt(), a = W.next(i);
+			B.value = !0, ye.value = "", V.value = "";
 			try {
-				let n = await un(sessionStorage, e, t, (e, t) => e === "save" ? g(t) : m(t));
-				if (!i.current($e())) return;
-				if (Qe(), n.status === "success") {
-					let e = S.value;
-					R.value = "通过预测网格配置页面保存配置", U.value = !1, await tt(), e === S.value && (me.value = "warning", pe.value = W.value ? "配置已保存；最新配置刷新失败，请手动刷新" : "", W.value || ce.success("保存成功"));
-				} else if (t === "recover" && n.status === "rejected" && n.error?.error_code === "VERSION_CONFLICT") if (!n.journalCleared || he.value || G.value) me.value = "warning", pe.value = "旧请求已明确拒绝，但本机待确认记录已变化，请重新核对当前记录";
+				let n = await fn(sessionStorage, e, t, (e, t) => e === "save" ? v(t) : g(t));
+				if (!a.current(tt())) return;
+				if (et(), n.status === "success") {
+					let e = C.value;
+					I.value = "通过预测网格配置页面保存配置", B.value = !1, await rt(), e === C.value && (H.value = "warning", V.value = ge.value ? "配置已保存；最新配置刷新失败，请手动刷新" : "", ge.value || r.success("保存成功"));
+				} else if (t === "recover" && n.status === "rejected" && n.error?.error_code === "VERSION_CONFLICT") if (!n.journalCleared || _e.value || ve.value) H.value = "warning", V.value = "旧请求已明确拒绝，但本机待确认记录已变化，请重新核对当前记录";
 				else {
-					let t = S.value;
-					if (await tt(e.command), E.value && O.value && q && await q, t === S.value) {
-						me.value = "warning";
-						let t = E.value === e.command.site_id && O.value === e.command.symbol && ae.value.some((t) => t.site_id === e.command.site_id && t.products.some((t) => t.symbol === e.command.symbol));
-						pe.value = "旧请求未生效，配置版本已变化；已清除旧待确认记录。" + (t ? W.value || !N.value ? "最新配置刷新失败，请手动刷新" : "请以当前配置为准" : `原目标当前不可见（${e.command.site_id} / ${e.command.symbol}），请核对权限和配置`);
+					let t = C.value;
+					if (await rt(e.command), se.value && O.value && G && await G, t === C.value) {
+						H.value = "warning";
+						let t = se.value === e.command.site_id && O.value === e.command.symbol && oe.value.some((t) => t.site_id === e.command.site_id && t.products.some((t) => t.symbol === e.command.symbol));
+						V.value = "旧请求未生效，配置版本已变化；已清除旧待确认记录。" + (t ? ge.value || !M.value ? "最新配置刷新失败，请手动刷新" : "请以当前配置为准" : `原目标当前不可见（${e.command.site_id} / ${e.command.symbol}），请核对权限和配置`);
 					}
 				}
-				else me.value = n.status === "unknown" ? "warning" : "info", t === "receipt" && rn(n.error) && JSON.stringify(J.value) === JSON.stringify(e) ? (ge.value = JSON.stringify(e), pe.value = "未找到原操作回执，可使用原编号和原参数恢复请求") : t === "recover" ? pe.value = "恢复尚未确认，原请求已保留，请重新查询原操作回执 · " + Ye(n.error) : pe.value = n.status === "unknown" ? "原操作结果仍待确认，请使用原请求查询回执" : "保存已明确拒绝，可修正后重新提交 · " + Ye(n.error);
+				else H.value = n.status === "unknown" ? "warning" : "error", t === "receipt" && on(n.error) && JSON.stringify(Be.value) === JSON.stringify(e) ? (ye.value = JSON.stringify(e), V.value = "未找到原操作回执，可使用原编号和原参数恢复请求") : t === "recover" ? V.value = "恢复尚未确认，原请求已保留，请重新查询原操作回执 · " + Ze(n.error) : V.value = n.status === "unknown" ? "原操作结果仍待确认，请使用原请求查询回执" : "保存已明确拒绝，可修正后重新提交 · " + Ze(n.error);
 			} catch (e) {
-				i.current($e()) && (Qe(), me.value = "warning", pe.value = "原操作结果仍待确认 · " + Ye(e));
+				a.current(tt()) && (et(), H.value = "warning", V.value = "原操作结果仍待确认 · " + Ze(e));
 			} finally {
-				n === xe && (U.value = !1, Qe());
+				n === Ce && (B.value = !1, et());
 			}
 		}
-		async function gt() {
-			if (!ze.value) return !0;
+		async function vt() {
+			if (!K.value) return !0;
 			try {
-				return await le.confirm("当前有未保存修改或待确认操作，离开不会删除原记录。仍要离开吗？", "离开预测网格配置", { type: "warning" }), !0;
+				return await fe.confirm("当前有未保存修改或待确认操作，离开不会删除原记录。仍要离开吗？", "离开预测网格配置", { type: "warning" }), !0;
 			} catch {
 				return !1;
 			}
 		}
-		function _t() {
+		function yt() {
 			return JSON.stringify({
-				operator: S.value,
-				site: E.value,
+				operator: C.value,
+				site: se.value,
 				symbol: O.value,
-				snapshot: N.value,
-				draft: P.value,
-				rtp: F.value,
-				reason: R.value
+				snapshot: M.value,
+				draft: N.value,
+				rtp: P.value,
+				reason: I.value
 			});
 		}
-		async function vt() {
-			if (!U.value) {
-				if (Ie.value) {
-					let e = _t();
+		async function bt() {
+			if (!B.value) {
+				if (Re.value) {
+					let e = yt();
 					try {
-						await le.confirm("刷新会丢弃当前未保存修改，仍要刷新吗？", "刷新预测网格配置", { type: "warning" });
+						await fe.confirm("刷新会丢弃当前未保存修改，仍要刷新吗？", "刷新预测网格配置", { type: "warning" });
 					} catch {
 						return;
 					}
-					if (U.value || e !== _t()) {
-						me.value = "warning", pe.value = "确认期间编辑状态已变化，本次刷新已取消";
+					if (B.value || e !== yt()) {
+						H.value = "warning", V.value = "确认期间编辑状态已变化，本次刷新已取消";
 						return;
 					}
 				}
-				await tt();
+				await rt();
 			}
 		}
-		function yt(e) {
-			ze.value && (e.preventDefault(), e.returnValue = "");
+		function xt(e) {
+			K.value && (e.preventDefault(), e.returnValue = "");
 		}
-		return oe(() => [
-			S.value,
-			y.value,
-			x.value
-		], () => tt(), { immediate: !0 }), we(gt), window.addEventListener("beforeunload", yt), ne(() => {
-			ge.value = "", B.value = !1, ve.close(), ye.close(), K.close(), window.removeEventListener("beforeunload", yt);
+		return ce(() => [
+			C.value,
+			ie.value,
+			S.value
+		], () => rt(), { immediate: !0 }), Ee(vt), window.addEventListener("beforeunload", xt), ne(() => {
+			ye.value = "", L.value = !1, be.close(), xe.close(), W.close(), window.removeEventListener("beforeunload", xt);
 		}), n({
-			hasBlockingWork: ze,
-			confirmLeave: gt,
-			refresh: vt,
-			loading: V
-		}), (e, n) => (v(), c("section", Sr, [
-			Te.value ? (v(), o(T(A), {
+			hasBlockingWork: K,
+			confirmLeave: vt,
+			refresh: bt,
+			loading: R
+		}), (t, n) => (b(), u("section", Sr, [
+			De.value ? (b(), c(E(a), {
 				key: 0,
-				title: Te.value,
-				type: "warning",
-				closable: !1
-			}, null, 8, ["title"])) : G.value ? (v(), o(T(A), {
+				title: De.value,
+				type: "warning"
+			}, null, 8, ["title"])) : ve.value ? (b(), c(E(a), {
 				key: 1,
 				title: "本机保存的待确认操作记录已损坏或不可用，请停止操作并联系管理员核验",
-				type: "error",
-				closable: !1
-			})) : Re.value ? (v(), o(T(A), {
+				type: "error"
+			})) : Ve.value ? (b(), c(E(a), {
 				key: 2,
 				title: "检测到其他账号尚未确认的预测网格配置操作，当前账号不可覆盖，请切回原账号查询回执",
-				type: "error",
-				closable: !1
-			})) : s("", !0),
-			W.value ? (v(), c("div", Cr, [f(T(A), {
-				title: W.value,
-				type: "error",
-				closable: !1
-			}, null, 8, ["title"]), f(T(j), {
-				loading: V.value || H.value,
-				disabled: U.value || !!he.value,
-				onClick: vt
+				type: "error"
+			})) : l("", !0),
+			ge.value ? (b(), c(E(A), {
+				key: 3,
+				kind: "failed",
+				title: ge.value
 			}, {
-				default: D(() => [...n[16] ||= [d("重试", -1)]]),
+				action: D(() => [m(E(j), {
+					loading: R.value || z.value,
+					disabled: B.value || !!_e.value,
+					onClick: bt
+				}, {
+					default: D(() => [...n[16] ||= [p("重试", -1)]]),
+					_: 1
+				}, 8, ["loading", "disabled"])]),
 				_: 1
-			}, 8, ["loading", "disabled"])])) : s("", !0),
-			pe.value ? (v(), o(T(A), {
+			}, 8, ["title"])) : l("", !0),
+			V.value ? (b(), c(E(a), {
 				key: 4,
-				title: pe.value,
-				type: me.value,
-				closable: !1
-			}, null, 8, ["title", "type"])) : s("", !0),
-			J.value ? (v(), c("div", wr, [l("div", null, [n[17] ||= l("strong", null, "原配置操作结果待确认", -1), l("small", null, C(J.value.command.site_id) + " · " + C(J.value.command.symbol) + " · " + C(J.value.command.client_request_id), 1)]), l("div", Tr, [f(T(j), {
+				title: V.value,
+				type: H.value
+			}, null, 8, ["title", "type"])) : l("", !0),
+			Be.value ? (b(), c(E(a), {
+				key: 5,
 				type: "warning",
-				loading: U.value,
-				disabled: !qe.value || _e.value,
-				onClick: pt
+				title: "原配置操作结果待确认"
 			}, {
-				default: D(() => [...n[18] ||= [d("查询原操作回执", -1)]]),
+				action: D(() => [d("div", Cr, [m(E(j), {
+					type: "warning",
+					loading: B.value,
+					disabled: !Ye.value || U.value,
+					onClick: ht
+				}, {
+					default: D(() => [...n[17] ||= [p("查询原操作回执", -1)]]),
+					_: 1
+				}, 8, ["loading", "disabled"]), Xe.value || U.value ? (b(), c(E(j), {
+					key: 0,
+					type: "warning",
+					disabled: !Xe.value,
+					onClick: gt
+				}, {
+					default: D(() => [...n[18] ||= [p("恢复原请求", -1)]]),
+					_: 1
+				}, 8, ["disabled"])) : l("", !0)])]),
+				default: D(() => [p(w(Be.value.command.site_id) + " · " + w(Be.value.command.symbol) + " · " + w(Be.value.command.client_request_id) + " ", 1)]),
 				_: 1
-			}, 8, ["loading", "disabled"]), Je.value || _e.value ? (v(), o(T(j), {
-				key: 0,
-				type: "warning",
-				disabled: !Je.value,
-				onClick: mt
-			}, {
-				default: D(() => [...n[19] ||= [d("恢复原请求", -1)]]),
-				_: 1
-			}, 8, ["disabled"])) : s("", !0)])])) : s("", !0),
-			f(Tn, {
-				loading: V.value,
-				"hide-content": V.value,
+			})) : l("", !0),
+			m(Tn, {
+				loading: R.value,
+				"hide-content": R.value,
 				"min-height": "0px",
 				class: "grid-loading-workspace"
 			}, {
-				default: D(() => [l("div", Er, [l("aside", Dr, [
-					l("div", Or, [n[20] ||= l("strong", null, "币种配置", -1), l("span", null, C(je.value.length) + " 条", 1)]),
-					ae.value.length > 1 ? (v(), o(T(de), {
+				default: D(() => [d("div", wr, [d("aside", Tr, [
+					d("div", Er, [n[19] ||= d("strong", null, "币种配置", -1), d("span", null, w(Ne.value.length) + " 条", 1)]),
+					oe.value.length > 1 ? (b(), c(E(me), {
 						key: 0,
-						modelValue: E.value,
-						"onUpdate:modelValue": n[0] ||= (e) => E.value = e,
+						modelValue: se.value,
+						"onUpdate:modelValue": n[0] ||= (e) => se.value = e,
 						"aria-label": "选择站点",
-						disabled: ze.value,
-						onChange: nt
+						disabled: K.value,
+						onChange: it
 					}, {
-						default: D(() => [(v(!0), c(i, null, ie(ae.value, (e) => (v(), o(T(ue), {
+						default: D(() => [(b(!0), u(o, null, ae(oe.value, (e) => (b(), c(E(pe), {
 							key: e.site_id,
 							label: e.site_id,
 							value: e.site_id
 						}, null, 8, ["label", "value"]))), 128))]),
 						_: 1
-					}, 8, ["modelValue", "disabled"])) : s("", !0),
-					ke.value ? (v(), c("p", kr, [d(C(ke.value), 1), f(T(j), {
-						link: "",
-						type: "primary",
-						disabled: ze.value,
-						onClick: vt
+					}, 8, ["modelValue", "disabled"])) : l("", !0),
+					je.value ? (b(), c(E(a), {
+						key: 1,
+						type: "error",
+						title: je.value
 					}, {
-						default: D(() => [...n[21] ||= [d("重试", -1)]]),
+						action: D(() => [m(E(j), {
+							link: "",
+							type: "primary",
+							disabled: K.value,
+							onClick: bt
+						}, {
+							default: D(() => [...n[20] ||= [p("重试", -1)]]),
+							_: 1
+						}, 8, ["disabled"])]),
 						_: 1
-					}, 8, ["disabled"])])) : s("", !0),
-					f(T(t), {
-						modelValue: M.value,
-						"onUpdate:modelValue": n[1] ||= (e) => M.value = e,
+					}, 8, ["title"])) : l("", !0),
+					m(E(e), {
+						modelValue: le.value,
+						"onUpdate:modelValue": n[1] ||= (e) => le.value = e,
 						clearable: "",
 						placeholder: "搜索交易对",
 						"aria-label": "搜索交易对"
 					}, null, 8, ["modelValue"]),
-					l("div", Ar, [(v(!0), c(i, null, ie(je.value, (e) => (v(), c("div", {
+					d("div", Dr, [(b(!0), u(o, null, ae(Ne.value, (e) => (b(), u("div", {
 						key: e.symbol,
-						class: ee(["symbol-row", { active: e.symbol === O.value }])
+						class: te(["symbol-row", { active: e.symbol === O.value }])
 					}, [
-						l("button", {
+						d("button", {
 							type: "button",
 							class: "symbol-button",
-							disabled: !e.configured && !Ne.value || ze.value && e.symbol !== O.value,
-							onClick: (t) => rt(e.symbol)
-						}, [f(T(_), { symbol: e.symbol }, null, 8, ["symbol"])], 8, jr),
-						e.configured ? (v(), o(T(fe), {
+							disabled: !e.configured && !Fe.value || K.value && e.symbol !== O.value,
+							onClick: (t) => at(e.symbol)
+						}, [m(E(ee), { symbol: e.symbol }, null, 8, ["symbol"])], 8, Or),
+						e.configured ? (b(), c(E(he), {
 							key: 1,
-							"model-value": ct(e),
-							disabled: lt(e),
+							"model-value": ut(e),
+							disabled: dt(e),
 							"aria-label": `${e.symbol} 开放配置`,
-							onChange: (t) => ut(e, t)
+							onChange: (t) => ft(e, t)
 						}, null, 8, [
 							"model-value",
 							"disabled",
 							"aria-label",
 							"onChange"
-						])) : (v(), c("span", Mr, "未配置")),
-						e.symbol === O.value && Fe.value ? (v(), c("small", Nr, "未保存")) : s("", !0)
-					], 2))), 128)), !V.value && Ee.value && !je.value.length ? (v(), o(T(se), {
+						])) : (b(), u("span", kr, "未配置")),
+						e.symbol === O.value && Le.value ? (b(), u("small", Ar, "未保存")) : l("", !0)
+					], 2))), 128)), !R.value && Oe.value && !Ne.value.length ? (b(), c(E(A), {
 						key: 0,
-						description: "当前站点没有已授权的预测网格产品",
-						"image-size": 56
-					})) : s("", !0)])
-				]), l("main", Pr, [N.value && P.value ? (v(), c("header", Fr, [l("div", null, [
-					l("h2", null, C(N.value.symbol) + " · 预测网格", 1),
-					l("p", Ir, "更新时间 " + C(Xe.value), 1),
-					Me.value || ae.value.length > 1 ? (v(), c("p", Lr, "当前站点：" + C(N.value.site_id), 1)) : s("", !0)
-				]), l("div", Rr, [
-					Me.value ? (v(), o(T(j), {
+						kind: "empty",
+						title: "当前站点没有已授权的预测网格产品"
+					})) : l("", !0)])
+				]), d("main", jr, [M.value && N.value ? (b(), u("header", Mr, [d("div", null, [
+					d("h2", null, w(M.value.symbol) + " · 预测网格", 1),
+					d("p", Nr, "更新时间 " + w(Qe.value), 1),
+					Pe.value || oe.value.length > 1 ? (b(), u("p", Pr, "当前站点：" + w(M.value.site_id), 1)) : l("", !0)
+				]), d("div", Fr, [
+					Pe.value ? (b(), c(E(j), {
 						key: 0,
-						disabled: !!he.value || U.value,
-						onClick: ot
+						disabled: !!_e.value || B.value,
+						onClick: ct
 					}, {
-						default: D(() => [...n[22] ||= [d("取消新增", -1)]]),
+						default: D(() => [...n[21] ||= [p("取消新增", -1)]]),
 						_: 1
-					}, 8, ["disabled"])) : s("", !0),
-					f(T(j), { onClick: n[2] ||= (e) => z.value = !0 }, {
-						default: D(() => [...n[23] ||= [d("玩法说明", -1)]]),
+					}, 8, ["disabled"])) : l("", !0),
+					m(E(j), { onClick: n[2] ||= (e) => de.value = !0 }, {
+						default: D(() => [...n[22] ||= [p("玩法说明", -1)]]),
 						_: 1
 					}),
-					x.value ? (v(), o(T(j), {
+					S.value ? (b(), c(E(j), {
 						key: 1,
 						type: "primary",
-						loading: U.value,
-						disabled: !Be.value || !Fe.value || Ge.value,
-						onClick: ft
+						loading: B.value,
+						disabled: !He.value || !Le.value || qe.value,
+						onClick: mt
 					}, {
-						default: D(() => [...n[24] ||= [d("保存配置", -1)]]),
+						default: D(() => [...n[23] ||= [p("保存配置", -1)]]),
 						_: 1
-					}, 8, ["loading", "disabled"])) : s("", !0)
-				])])) : s("", !0), f(Tn, {
-					loading: H.value && !V.value,
-					"hide-content": H.value && !N.value,
+					}, 8, ["loading", "disabled"])) : l("", !0)
+				])])) : l("", !0), m(Tn, {
+					loading: z.value && !R.value,
+					"hide-content": z.value && !M.value,
 					"min-height": "0px",
 					class: "grid-config__detail"
 				}, {
-					default: D(() => [!V.value && !H.value && !N.value && !O.value && !W.value ? (v(), o(T(se), {
+					default: D(() => [!R.value && !z.value && !M.value && !O.value && !ge.value ? (b(), c(E(A), {
 						key: 0,
-						description: Ne.value ? "请选择币种填写配置，首次保存后保持关闭" : "当前账号暂无已配置的产品"
-					}, null, 8, ["description"])) : !V.value && !H.value && !W.value && Ee.value && !O.value ? (v(), o(T(se), {
+						kind: "empty",
+						title: Fe.value ? "请选择币种填写配置，首次保存后保持关闭" : "当前账号暂无已配置的产品"
+					}, null, 8, ["title"])) : !R.value && !z.value && !ge.value && Oe.value && !O.value ? (b(), c(E(A), {
 						key: 1,
-						description: "请选择交易对查看配置"
-					})) : N.value && P.value ? (v(), c(i, { key: 2 }, [Me.value ? (v(), o(T(A), {
+						kind: "empty",
+						title: "请选择交易对查看配置"
+					})) : M.value && N.value ? (b(), u(o, { key: 2 }, [Pe.value ? (b(), c(E(a), {
 						key: 0,
 						title: "请填写参数后保存，首次保存后保持关闭；确认配置后再单独开启。",
-						type: "info",
-						closable: !1
-					})) : s("", !0), l("div", zr, [
-						l("article", Br, [n[29] ||= l("header", { class: "parameter-heading" }, [l("h3", null, "网格区间配置"), l("p", { class: "parameter-description" }, "网格区间由平台按币种统一设置，修改后自动用于该币种下的商户交易。")], -1), P.value.layout ? (v(), c(i, { key: 0 }, [f(T(I), {
+						type: "info"
+					})) : l("", !0), d("div", Ir, [
+						d("article", Lr, [n[28] ||= d("header", { class: "parameter-heading" }, [d("h3", null, "网格区间配置"), d("p", { class: "parameter-description" }, "网格区间由平台按币种统一设置，修改后自动用于该币种下的商户交易。")], -1), N.value.layout ? (b(), u(o, { key: 0 }, [m(E(ue), {
 							"label-position": "top",
 							class: "fields limit-fields",
 							onSubmit: n[5] ||= k(() => {}, ["prevent"])
 						}, {
-							default: D(() => [f(T(L), { label: "纵向格子区间（USDT）" }, {
-								label: D(() => [n[25] ||= d("纵向格子区间（USDT）", -1), f(On, {
+							default: D(() => [m(E(F), { label: "纵向格子区间（USDT）" }, {
+								label: D(() => [n[24] ||= p("纵向格子区间（USDT）", -1), m(On, {
 									label: "纵向格子区间",
 									content: "每个格子覆盖的价格区间宽度，最多保留 8 位小数。数值越大，每格覆盖的价格范围越宽；保存时会根据最新标记价检查安全范围。"
 								})]),
-								default: D(() => [f(Fn, {
-									"input-component": T(t),
-									modelValue: P.value.layout.price_band_width,
-									"onUpdate:modelValue": n[3] ||= (e) => P.value.layout.price_band_width = e,
-									disabled: !Ve.value,
+								default: D(() => [m(Fn, {
+									"input-component": E(e),
+									modelValue: N.value.layout.price_band_width,
+									"onUpdate:modelValue": n[3] ||= (e) => N.value.layout.price_band_width = e,
+									disabled: !Ue.value,
 									inputmode: "decimal",
 									"aria-label": "纵向格子区间",
-									onInput: dt
+									onInput: pt
 								}, {
-									append: D(() => [...n[26] ||= [d("USDT", -1)]]),
+									append: D(() => [...n[25] ||= [p("USDT", -1)]]),
 									_: 1
 								}, 8, [
 									"input-component",
 									"modelValue",
 									"disabled"
-								]), Ge.value ? (v(), c("small", Vr, "精度不规范，最多保留 8 位小数")) : s("", !0)]),
+								]), qe.value ? (b(), u("small", Rr, "精度不规范，最多保留 8 位小数")) : l("", !0)]),
 								_: 1
-							}), f(T(L), { label: "横向格子区间（秒）" }, {
-								label: D(() => [n[27] ||= d("横向格子区间（秒）", -1), f(On, {
+							}), m(E(F), { label: "横向格子区间（秒）" }, {
+								label: D(() => [n[26] ||= p("横向格子区间（秒）", -1), m(On, {
 									label: "横向格子区间",
 									content: "每列格子覆盖的时间长度，可填 1 至 10 秒整数；全部列连同起始等待时间不能超过 120 秒。"
 								})]),
-								default: D(() => [f(Fn, {
-									"input-component": T(t),
-									modelValue: P.value.layout.column_duration_seconds,
-									"onUpdate:modelValue": n[4] ||= (e) => P.value.layout.column_duration_seconds = e,
-									disabled: !Ve.value,
+								default: D(() => [m(Fn, {
+									"input-component": E(e),
+									modelValue: N.value.layout.column_duration_seconds,
+									"onUpdate:modelValue": n[4] ||= (e) => N.value.layout.column_duration_seconds = e,
+									disabled: !Ue.value,
 									inputmode: "numeric",
 									min: "1",
 									max: "10",
 									step: "1",
 									"aria-label": "横向格子区间",
-									onInput: dt
+									onInput: pt
 								}, {
-									append: D(() => [...n[28] ||= [d("秒", -1)]]),
+									append: D(() => [...n[27] ||= [p("秒", -1)]]),
 									_: 1
 								}, 8, [
 									"input-component",
@@ -3454,32 +3454,35 @@ var Sr = {
 								_: 1
 							})]),
 							_: 1
-						}), N.value.layout?.editable ? s("", !0) : (v(), c("p", Hr, C(Me.value ? "该币种已有公共网格区间，首次创建将直接沿用。" : "当前账号无法修改该币种全部受影响站点的公共网格区间，仅可查看。"), 1))], 64)) : (v(), o(T(A), {
+						}), M.value.layout?.editable ? l("", !0) : (b(), c(E(a), {
+							key: 0,
+							type: "info",
+							title: Pe.value ? "该币种已有公共网格区间，首次创建将直接沿用。" : "当前账号无法修改该币种全部受影响站点的公共网格区间，仅可查看。"
+						}, null, 8, ["title"]))], 64)) : (b(), c(E(a), {
 							key: 1,
 							title: "当前接口未返回网格区间，请刷新后重试；暂不支持编辑网格区间。",
-							type: "info",
-							closable: !1
+							type: "info"
 						}))]),
-						P.value.layout ? (v(), c("article", Ur, [
-							n[30] ||= l("header", { class: "parameter-heading" }, [l("h3", null, "价格精度"), l("p", { class: "parameter-description" }, "由平台按币种统一设置，保存后用于后续新订单。")], -1),
-							f(T(I), {
+						N.value.layout ? (b(), u("article", zr, [
+							n[29] ||= d("header", { class: "parameter-heading" }, [d("h3", null, "价格精度"), d("p", { class: "parameter-description" }, "由平台按币种统一设置，保存后用于后续新订单。")], -1),
+							m(E(ue), {
 								"label-position": "top",
 								class: "fields odds-fields",
 								onSubmit: n[7] ||= k(() => {}, ["prevent"])
 							}, {
-								default: D(() => [f(T(L), { label: "价格小数位" }, {
-									default: D(() => [f(Fn, {
-										"input-component": T(t),
-										modelValue: We.value,
-										"onUpdate:modelValue": n[6] ||= (e) => We.value = e,
+								default: D(() => [m(E(F), { label: "价格小数位" }, {
+									default: D(() => [m(Fn, {
+										"input-component": E(e),
+										modelValue: Ke.value,
+										"onUpdate:modelValue": n[6] ||= (e) => Ke.value = e,
 										min: "0",
 										max: "8",
 										step: "1",
 										unit: "位",
 										inputmode: "numeric",
 										"aria-label": "价格小数位",
-										disabled: !Ve.value,
-										placeholder: (N.value.layout?.price_decimals ?? 0) > 8 ? `当前 ${N.value.layout.price_decimals} 位` : "请输入 0～8 的整数"
+										disabled: !Ue.value,
+										placeholder: (M.value.layout?.price_decimals ?? 0) > 8 ? `当前 ${M.value.layout.price_decimals} 位` : "请输入 0～8 的整数"
 									}, null, 8, [
 										"input-component",
 										"modelValue",
@@ -3490,105 +3493,105 @@ var Sr = {
 								})]),
 								_: 1
 							}),
-							n[31] ||= l("p", { class: "precision-note" }, "可设置 0～8 位，未配置时默认填入 3 位，保存后生效。按所选位数截断，不四舍五入；0 表示整数，旧订单保留原规则。", -1)
-						])) : s("", !0),
-						l("article", Wr, [n[41] ||= l("header", { class: "parameter-heading" }, [l("h3", null, "赔率配置"), l("p", { class: "parameter-description" }, "命中概率由标记价、实时波动率及格子的价格和时间边界计算；格子赔率 = 目标返奖率 ÷ 命中概率")], -1), f(T(I), {
+							n[30] ||= d("p", { class: "precision-note" }, "可设置 0～8 位，未配置时默认填入 3 位，保存后生效。按所选位数截断，不四舍五入；0 表示整数，旧订单保留原规则。", -1)
+						])) : l("", !0),
+						d("article", Br, [n[40] ||= d("header", { class: "parameter-heading" }, [d("h3", null, "赔率配置"), d("p", { class: "parameter-description" }, "命中概率由标记价、实时波动率及格子的价格和时间边界计算；格子赔率 = 目标返奖率 ÷ 命中概率")], -1), m(E(ue), {
 							"label-position": "top",
 							class: "fields odds-fields",
 							onSubmit: n[11] ||= k(() => {}, ["prevent"])
 						}, {
 							default: D(() => [
-								f(T(L), { label: "目标返奖率" }, {
-									label: D(() => [n[32] ||= d("目标返奖率", -1), f(On, {
+								m(E(F), { label: "目标返奖率" }, {
+									label: D(() => [n[31] ||= p("目标返奖率", -1), m(On, {
 										label: "目标返奖率",
 										content: "例如 97%：命中概率为 20% 时，计算赔率为 4.85x。"
 									})]),
-									default: D(() => [f(Fn, {
-										"input-component": T(t),
-										modelValue: F.value,
-										"onUpdate:modelValue": n[8] ||= (e) => F.value = e,
-										disabled: !Be.value,
+									default: D(() => [m(Fn, {
+										"input-component": E(e),
+										modelValue: P.value,
+										"onUpdate:modelValue": n[8] ||= (e) => P.value = e,
+										disabled: !He.value,
 										inputmode: "decimal",
 										"aria-label": "目标返奖率",
-										onInput: dt
+										onInput: pt
 									}, {
-										append: D(() => [...n[33] ||= [d("%", -1)]]),
+										append: D(() => [...n[32] ||= [p("%", -1)]]),
 										_: 1
 									}, 8, [
 										"input-component",
 										"modelValue",
 										"disabled"
-									]), n[34] ||= l("small", null, "例如 97%：命中概率为 20% 时，计算赔率为 4.85x", -1)]),
+									]), n[33] ||= d("small", null, "例如 97%：命中概率为 20% 时，计算赔率为 4.85x", -1)]),
 									_: 1
 								}),
-								f(T(L), { label: "最低赔率" }, {
-									label: D(() => [n[35] ||= d("最低赔率", -1), f(On, {
+								m(E(F), { label: "最低赔率" }, {
+									label: D(() => [n[34] ||= p("最低赔率", -1), m(On, {
 										label: "最低赔率",
 										content: "当前币种报价允许的最低倍率。"
 									})]),
-									default: D(() => [f(Fn, {
-										"input-component": T(t),
-										modelValue: P.value.min_multiplier,
-										"onUpdate:modelValue": n[9] ||= (e) => P.value.min_multiplier = e,
+									default: D(() => [m(Fn, {
+										"input-component": E(e),
+										modelValue: N.value.min_multiplier,
+										"onUpdate:modelValue": n[9] ||= (e) => N.value.min_multiplier = e,
 										step: "0.01",
-										disabled: !Ke.value,
+										disabled: !Je.value,
 										inputmode: "decimal",
 										"aria-label": "最低赔率",
-										onInput: dt
+										onInput: pt
 									}, {
-										append: D(() => [...n[36] ||= [d("x", -1)]]),
+										append: D(() => [...n[35] ||= [p("x", -1)]]),
 										_: 1
 									}, 8, [
 										"input-component",
 										"modelValue",
 										"disabled"
-									]), n[37] ||= l("small", null, "计算赔率不会低于此值", -1)]),
+									]), n[36] ||= d("small", null, "计算赔率不会低于此值", -1)]),
 									_: 1
 								}),
-								f(T(L), { label: "最高赔率" }, {
-									label: D(() => [n[38] ||= d("最高赔率", -1), f(On, {
+								m(E(F), { label: "最高赔率" }, {
+									label: D(() => [n[37] ||= p("最高赔率", -1), m(On, {
 										label: "最高赔率",
 										content: "当前币种报价允许的最高倍率。原型中超过此值的格子不可下注，不强制压低赔率；实际是否可下注以当前格子报价为准。"
 									})]),
-									default: D(() => [f(Fn, {
-										"input-component": T(t),
-										modelValue: P.value.max_multiplier,
-										"onUpdate:modelValue": n[10] ||= (e) => P.value.max_multiplier = e,
+									default: D(() => [m(Fn, {
+										"input-component": E(e),
+										modelValue: N.value.max_multiplier,
+										"onUpdate:modelValue": n[10] ||= (e) => N.value.max_multiplier = e,
 										step: "0.01",
-										disabled: !Ke.value,
+										disabled: !Je.value,
 										inputmode: "decimal",
 										"aria-label": "最高赔率",
-										onInput: dt
+										onInput: pt
 									}, {
-										append: D(() => [...n[39] ||= [d("x", -1)]]),
+										append: D(() => [...n[38] ||= [p("x", -1)]]),
 										_: 1
 									}, 8, [
 										"input-component",
 										"modelValue",
 										"disabled"
-									]), n[40] ||= l("small", null, "超过此值的格子不可下注，不强制压低赔率；以当前格子报价为准", -1)]),
+									]), n[39] ||= d("small", null, "超过此值的格子不可下注，不强制压低赔率；以当前格子报价为准", -1)]),
 									_: 1
 								})
 							]),
 							_: 1
 						})]),
-						l("article", Gr, [l("header", Kr, [n[42] ||= l("h3", null, "下注限制", -1), l("p", qr, C(N.value.symbol) + " 每个格子生成一笔独立订单，限制作用于该币种全部网格订单", 1)]), f(T(I), {
+						d("article", Vr, [d("header", Hr, [n[41] ||= d("h3", null, "下注限制", -1), d("p", Ur, w(M.value.symbol) + " 每个格子生成一笔独立订单，限制作用于该币种全部网格订单", 1)]), m(E(ue), {
 							"label-position": "top",
 							class: "fields limit-fields",
 							onSubmit: n[14] ||= k(() => {}, ["prevent"])
 						}, {
-							default: D(() => [f(T(L), { label: "单笔最小额（USDT）" }, {
-								label: D(() => [n[43] ||= d("单笔最小额（USDT）", -1), f(On, { label: "单笔最小额" })]),
-								default: D(() => [f(Fn, {
-									"input-component": T(t),
-									modelValue: P.value.min_order_amount,
-									"onUpdate:modelValue": n[12] ||= (e) => P.value.min_order_amount = e,
-									disabled: !Be.value,
+							default: D(() => [m(E(F), { label: "单笔最小额（USDT）" }, {
+								label: D(() => [n[42] ||= p("单笔最小额（USDT）", -1), m(On, { label: "单笔最小额" })]),
+								default: D(() => [m(Fn, {
+									"input-component": E(e),
+									modelValue: N.value.min_order_amount,
+									"onUpdate:modelValue": n[12] ||= (e) => N.value.min_order_amount = e,
+									disabled: !He.value,
 									inputmode: "decimal",
 									"aria-label": "单笔最小额",
-									onInput: dt
+									onInput: pt
 								}, {
-									append: D(() => [...n[44] ||= [d("USDT", -1)]]),
+									append: D(() => [...n[43] ||= [p("USDT", -1)]]),
 									_: 1
 								}, 8, [
 									"input-component",
@@ -3596,18 +3599,18 @@ var Sr = {
 									"disabled"
 								])]),
 								_: 1
-							}), f(T(L), { label: "单笔最大额（USDT）" }, {
-								label: D(() => [n[45] ||= d("单笔最大额（USDT）", -1), f(On, { label: "单笔最大额" })]),
-								default: D(() => [f(Fn, {
-									"input-component": T(t),
-									modelValue: P.value.max_order_amount,
-									"onUpdate:modelValue": n[13] ||= (e) => P.value.max_order_amount = e,
-									disabled: !Be.value,
+							}), m(E(F), { label: "单笔最大额（USDT）" }, {
+								label: D(() => [n[44] ||= p("单笔最大额（USDT）", -1), m(On, { label: "单笔最大额" })]),
+								default: D(() => [m(Fn, {
+									"input-component": E(e),
+									modelValue: N.value.max_order_amount,
+									"onUpdate:modelValue": n[13] ||= (e) => N.value.max_order_amount = e,
+									disabled: !He.value,
 									inputmode: "decimal",
 									"aria-label": "单笔最大额",
-									onInput: dt
+									onInput: pt
 								}, {
-									append: D(() => [...n[46] ||= [d("USDT", -1)]]),
+									append: D(() => [...n[45] ||= [p("USDT", -1)]]),
 									_: 1
 								}, 8, [
 									"input-component",
@@ -3618,24 +3621,23 @@ var Sr = {
 							})]),
 							_: 1
 						})]),
-						x.value ? s("", !0) : (v(), o(T(A), {
+						S.value ? l("", !0) : (b(), c(E(a), {
 							key: 1,
 							title: "当前账号只有预测网格配置查看权限",
-							type: "info",
-							closable: !1
+							type: "info"
 						}))
-					])], 64)) : s("", !0)]),
+					])], 64)) : l("", !0)]),
 					_: 1
 				}, 8, ["loading", "hide-content"])])])]),
 				_: 1
 			}, 8, ["loading", "hide-content"]),
-			f(br, {
-				modelValue: z.value,
-				"onUpdate:modelValue": n[15] ||= (e) => z.value = e
+			m(br, {
+				modelValue: de.value,
+				"onUpdate:modelValue": n[15] ||= (e) => de.value = e
 			}, null, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-1acabdfd"]]), Yr = [
+}), [["__scopeId", "data-v-e75ca148"]]), Gr = [
 	[
 		"target_rtp",
 		"目标返奖率",
@@ -3661,31 +3663,31 @@ var Sr = {
 		"单笔最大额",
 		"USDT"
 	]
-], Xr = /^[A-Z0-9]{2,32}$/, Zr = (e) => !!e && typeof e == "object" && !Array.isArray(e);
-function Qr(e) {
+], Kr = /^[A-Z0-9]{2,32}$/, qr = (e) => !!e && typeof e == "object" && !Array.isArray(e);
+function Jr(e) {
 	if (!e) throw Error("模板参数或版本无效");
 }
-function $r(e, t) {
-	Qr(Zr(e) && Object.keys(e).length === t.length && t.every((t) => Object.hasOwn(e, t)));
+function Yr(e, t) {
+	Jr(qr(e) && Object.keys(e).length === t.length && t.every((t) => Object.hasOwn(e, t)));
 }
-function ei(e) {
+function Xr(e) {
 	return typeof e == "string" && /^(0|[1-9]\d*)$/.test(e) && e.length <= 19 && BigInt(e) <= 9223372036854775807n;
 }
-function ti(e) {
-	$r(e, Yr.map(([e]) => e));
+function Zr(e) {
+	Yr(e, Gr.map(([e]) => e));
 	let t = {};
-	for (let [n] of Yr) t[n] = Pt(e[n], n.includes("multiplier") ? 2 : n.includes("amount") ? 8 : void 0);
-	Qr(It(t.target_rtp, "0") > 0 && It(t.target_rtp, "1") < 0), Qr(It(t.min_multiplier, "1") >= 0 && It(t.max_multiplier, t.min_multiplier) >= 0), Qr(It(t.min_order_amount, "0") > 0 && It(t.max_order_amount, t.min_order_amount) >= 0);
+	for (let [n] of Gr) t[n] = It(e[n], n.includes("multiplier") ? 2 : n.includes("amount") ? 8 : void 0);
+	Jr(Rt(t.target_rtp, "0") > 0 && Rt(t.target_rtp, "1") < 0), Jr(Rt(t.min_multiplier, "1") >= 0 && Rt(t.max_multiplier, t.min_multiplier) >= 0), Jr(Rt(t.min_order_amount, "0") > 0 && Rt(t.max_order_amount, t.min_order_amount) >= 0);
 	let n = (e, t) => {
 		let [n, r = ""] = e.split(".");
 		return BigInt(n + r.padEnd(t, "0"));
 	};
-	return Qr(n(t.max_order_amount, 8) * n(t.max_multiplier, 2) <= 9223372036854775807n * 100n), t;
+	return Jr(n(t.max_order_amount, 8) * n(t.max_multiplier, 2) <= 9223372036854775807n * 100n), t;
 }
-function ni(e, t) {
-	Qr(Zr(e));
+function Qr(e, t) {
+	Jr(qr(e));
 	let n = "availability_version" in e || "enabled" in e;
-	$r(e, [
+	Yr(e, [
 		"scope",
 		"symbol",
 		"global_version",
@@ -3693,32 +3695,32 @@ function ni(e, t) {
 		"parameters",
 		"layout",
 		...n ? ["availability_version", "enabled"] : []
-	]), n && Qr(typeof e.enabled == "boolean" && ei(e.availability_version));
+	]), n && Jr(typeof e.enabled == "boolean" && Xr(e.availability_version));
 	let r = n ? {
 		enabled: e.enabled,
 		availability_version: e.availability_version
 	} : {};
-	Qr(e.scope === "GLOBAL" && e.symbol === t && Xr.test(t) && ei(e.global_version));
+	Jr(e.scope === "GLOBAL" && e.symbol === t && Kr.test(t) && Xr(e.global_version));
 	let i = null;
 	if (e.layout !== null) {
 		let t = e.layout;
-		$r(t, [
+		Yr(t, [
 			"version",
 			"row_count",
 			"column_count",
 			"column_duration_seconds",
 			"price_band_width",
 			"price_decimals"
-		]), Qr(ei(t.version) && t.version !== "0" && typeof t.row_count == "string" && typeof t.column_count == "string" && typeof t.column_duration_seconds == "string"), Qr(t.price_decimals === null || typeof t.price_decimals == "number" && Number.isInteger(t.price_decimals) && t.price_decimals >= 0 && t.price_decimals <= 18), i = {
+		]), Jr(Xr(t.version) && t.version !== "0" && typeof t.row_count == "string" && typeof t.column_count == "string" && typeof t.column_duration_seconds == "string"), Jr(t.price_decimals === null || typeof t.price_decimals == "number" && Number.isInteger(t.price_decimals) && t.price_decimals >= 0 && t.price_decimals <= 18), i = {
 			version: t.version,
 			row_count: t.row_count,
 			column_count: t.column_count,
 			column_duration_seconds: t.column_duration_seconds,
-			price_band_width: Pt(t.price_band_width),
+			price_band_width: It(t.price_band_width),
 			price_decimals: t.price_decimals
 		};
 	}
-	return e.global_version === "0" ? (Qr(e.parameters === null && e.effective_from_ms === null), {
+	return e.global_version === "0" ? (Jr(e.parameters === null && e.effective_from_ms === null), {
 		...r,
 		scope: "GLOBAL",
 		symbol: t,
@@ -3726,29 +3728,29 @@ function ni(e, t) {
 		effective_from_ms: null,
 		parameters: null,
 		layout: i
-	}) : (Qr(ei(e.effective_from_ms) && e.effective_from_ms !== "0" && i !== null), {
+	}) : (Jr(Xr(e.effective_from_ms) && e.effective_from_ms !== "0" && i !== null), {
 		...r,
 		scope: "GLOBAL",
 		symbol: t,
 		global_version: e.global_version,
 		effective_from_ms: e.effective_from_ms,
-		parameters: ti(e.parameters),
+		parameters: Zr(e.parameters),
 		layout: i
 	});
 }
-function ri(e) {
-	if (Qr(Zr(e) && typeof e.symbol == "string" && Xr.test(e.symbol)), Qr(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id)), Qr(typeof e.reason == "string" && e.reason.trim() && !e.reason.includes("\0") && new TextEncoder().encode(e.reason).length <= 500), e.action === "set_enabled") {
-		$r(e, [
+function $r(e) {
+	if (Jr(qr(e) && typeof e.symbol == "string" && Kr.test(e.symbol)), Jr(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id)), Jr(typeof e.reason == "string" && e.reason.trim() && !e.reason.includes("\0") && new TextEncoder().encode(e.reason).length <= 500), e.action === "set_enabled") {
+		Yr(e, [
 			"action",
 			"symbol",
 			"based_on_availability_version",
 			"client_request_id",
 			"reason",
 			"enabled"
-		]), Qr(typeof e.enabled == "boolean" && ei(e.based_on_availability_version));
+		]), Jr(typeof e.enabled == "boolean" && Xr(e.based_on_availability_version));
 		return;
 	}
-	Qr(e.action === void 0 || e.action === "save_parameters");
+	Jr(e.action === void 0 || e.action === "save_parameters");
 	let t = [
 		"symbol",
 		"based_on_global_version",
@@ -3757,19 +3759,19 @@ function ri(e) {
 		"changes",
 		..."action" in e ? ["action"] : []
 	];
-	if (Zr(e) && "layout" in e) {
-		t.push("layout", "based_on_layout_version"), Qr(ei(e.based_on_layout_version) && Zr(e.layout));
+	if (qr(e) && "layout" in e) {
+		t.push("layout", "based_on_layout_version"), Jr(Xr(e.based_on_layout_version) && qr(e.layout));
 		let n = Object.keys(e.layout);
-		Qr(n.length > 0 && n.every((e) => [
+		Jr(n.length > 0 && n.every((e) => [
 			"price_band_width",
 			"column_duration_seconds",
 			"price_decimals"
-		].includes(e))), e.based_on_layout_version === "0" && Qr(n.length === 3), "price_decimals" in e.layout && Qr(typeof e.layout.price_decimals == "number" && Number.isInteger(e.layout.price_decimals) && e.layout.price_decimals >= 0 && e.layout.price_decimals <= 8), "column_duration_seconds" in e.layout && Qr(typeof e.layout.column_duration_seconds == "string" && /^(?:[1-9]|10)$/.test(e.layout.column_duration_seconds)), "price_band_width" in e.layout && Qr(It(Pt(e.layout.price_band_width, 8), "0") > 0);
+		].includes(e))), e.based_on_layout_version === "0" && Jr(n.length === 3), "price_decimals" in e.layout && Jr(typeof e.layout.price_decimals == "number" && Number.isInteger(e.layout.price_decimals) && e.layout.price_decimals >= 0 && e.layout.price_decimals <= 8), "column_duration_seconds" in e.layout && Jr(typeof e.layout.column_duration_seconds == "string" && /^(?:[1-9]|10)$/.test(e.layout.column_duration_seconds)), "price_band_width" in e.layout && Jr(Rt(It(e.layout.price_band_width, 8), "0") > 0);
 	}
-	$r(e, t), Qr(ei(e.based_on_global_version)), ti(e.changes);
+	Yr(e, t), Jr(Xr(e.based_on_global_version)), Zr(e.changes);
 }
-function ii(e, t, n, r) {
-	let i = ni(e, e.symbol), a = ti(t), o = {
+function ei(e, t, n, r) {
+	let i = Qr(e, e.symbol), a = Zr(t), o = {
 		action: "save_parameters",
 		...r ? {
 			based_on_layout_version: i.layout?.version ?? "0",
@@ -3781,125 +3783,122 @@ function ii(e, t, n, r) {
 		reason: "更新新建站点的默认网格参数",
 		changes: a
 	};
-	return ri(o), o;
+	return $r(o), o;
 }
-function ai(e, t) {
-	if (!Zr(e) || e.scope !== "GLOBAL" || e.symbol !== t.command.symbol || e.operation_status !== "SUCCEEDED" || !ei(e.operation_id) || e.operation_id === "0" || typeof e.changed != "boolean" || !ei(e.global_version)) return !1;
-	if (t.command.action === "set_enabled") return e.enabled !== t.command.enabled || !ei(e.availability_version) || !(ei(e.effective_from_ms) || !e.changed && e.effective_from_ms === null) ? !1 : BigInt(e.availability_version) - BigInt(t.command.based_on_availability_version) === (e.changed ? 1n : 0n) && [
+function ti(e, t) {
+	if (!qr(e) || e.scope !== "GLOBAL" || e.symbol !== t.command.symbol || e.operation_status !== "SUCCEEDED" || !Xr(e.operation_id) || e.operation_id === "0" || typeof e.changed != "boolean" || !Xr(e.global_version)) return !1;
+	if (t.command.action === "set_enabled") return e.enabled !== t.command.enabled || !Xr(e.availability_version) || !(Xr(e.effective_from_ms) || !e.changed && e.effective_from_ms === null) ? !1 : BigInt(e.availability_version) - BigInt(t.command.based_on_availability_version) === (e.changed ? 1n : 0n) && [
 		"PENDING",
 		"DONE",
 		"NOT_REQUIRED"
 	].includes(String(e.cache_state));
-	if (!ei(e.effective_from_ms)) return !1;
+	if (!Xr(e.effective_from_ms)) return !1;
 	let n = BigInt(e.global_version) - BigInt(t.command.based_on_global_version);
 	if (n < 0n || n > 1n) return !1;
 	let r = 0n;
-	return t.command.layout && (!ei(e.layout_version) || (r = BigInt(e.layout_version) - BigInt(t.command.based_on_layout_version), r < 0n || r > 1n)) ? !1 : e.changed === n + r > 0n && (e.changed ? [
+	return t.command.layout && (!Xr(e.layout_version) || (r = BigInt(e.layout_version) - BigInt(t.command.based_on_layout_version), r < 0n || r > 1n)) ? !1 : e.changed === n + r > 0n && (e.changed ? [
 		"PENDING",
 		"DONE",
 		"NOT_REQUIRED"
 	].includes(String(e.cache_state)) : e.cache_state === "NOT_REQUIRED");
 }
-var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
+var ni = ht("grid.config.global.pending.v1", $r, ti), ri = {
 	class: "grid-config mm-ui",
 	"data-grid-config": "platform"
-}, ci = {
-	key: 2,
-	class: "pending-bar"
-}, li = { class: "grid-layout" }, ui = { class: "symbol-panel" }, di = { class: "panel-heading" }, fi = { class: "symbol-list" }, pi = ["disabled", "onClick"], mi = { class: "symbol-unconfigured" }, hi = { class: "config-panel" }, gi = {
+}, ii = { class: "pending-actions" }, ai = { class: "grid-layout" }, oi = { class: "symbol-panel" }, si = { class: "panel-heading" }, ci = { class: "symbol-list" }, li = ["disabled", "onClick"], ui = { class: "symbol-unconfigured" }, di = { class: "config-panel" }, fi = {
 	key: 0,
 	class: "config-heading"
-}, _i = { class: "config-heading__actions" }, vi = {
-	key: 2,
+}, pi = { class: "config-heading__actions" }, mi = {
+	key: 1,
 	class: "grid-config__parameters"
-}, yi = { class: "parameter-card" }, bi = { class: "parameter-card" }, xi = { class: "parameter-heading" }, Si = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, hi = { class: "parameter-card" }, gi = { class: "parameter-card" }, _i = { class: "parameter-heading" }, vi = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "GlobalGridConfig",
-	setup(e, { expose: n }) {
-		let r = be().grid, u = r.globalTemplate, p = q(), m = Ce(), h = [{
+	setup(t, { expose: n }) {
+		let i = Se().grid, h = i.globalTemplate, g = G(), _ = Te(), v = [{
 			title: "赔率配置",
-			fields: Yr.slice(0, 3)
+			fields: Gr.slice(0, 3)
 		}, {
 			title: "下注限制",
-			fields: Yr.slice(3)
-		}], g = (e) => p.context.permissions.includes("*") || p.context.permissions.includes(e), _ = a(() => p.context.operatorId), te = a(() => !!p.context.identityKey && /^[1-9]\d*$/.test(_.value) && g("grid_config:read")), re = a(() => te.value && g("grid_config:save")), y = b([]), x = b(""), S = b(""), w = a(() => y.value.filter((e) => e.symbol.includes(S.value.trim().toUpperCase()))), E = ae(null), O = {
+			fields: Gr.slice(3)
+		}], ee = (e) => g.context.permissions.includes("*") || g.context.permissions.includes(e), y = s(() => g.context.operatorId), re = s(() => !!g.context.identityKey && /^[1-9]\d*$/.test(y.value) && ee("grid_config:read")), ie = s(() => re.value && ee("grid_config:save")), S = x([]), C = x(""), T = x(""), se = s(() => S.value.filter((e) => e.symbol.includes(T.value.trim().toUpperCase()))), O = oe(null), le = {
 			target_rtp: "0.97",
 			min_multiplier: "1.02",
 			max_multiplier: "20",
 			min_order_amount: "1",
 			max_order_amount: "3000"
-		}, M = b({ ...O }), N = b({
+		}, M = x({ ...le }), N = x({
 			price_band_width: "",
 			column_duration_seconds: "",
 			price_decimals: "3"
-		}), P = b(!1), F = b(!1), R = b(!1), z = b(""), ue = b(!1), B = b(!1), de = ae(null), V = (e) => ({
+		}), P = x(!1), I = x(!1), de = x(!1), pe = x(""), L = x(!1), me = x(!1), R = oe(null), z = (e) => ({
 			price_band_width: e.layout?.price_band_width ?? "",
 			column_duration_seconds: e.layout?.column_duration_seconds ?? "",
 			price_decimals: String(e.layout?.price_decimals ?? 3)
-		}), H = a(() => !!E.value && (JSON.stringify(N.value) !== JSON.stringify(V(E.value)) || Yr.some(([e]) => M.value[e] !== (E.value?.parameters ?? O)[e]))), U = a(() => !re.value || F.value || !!de.value || B.value), W = 0, pe;
-		function me() {
+		}), B = s(() => !!O.value && (JSON.stringify(N.value) !== JSON.stringify(z(O.value)) || Gr.some(([e]) => M.value[e] !== (O.value?.parameters ?? le)[e]))), ge = s(() => !ie.value || I.value || !!R.value || me.value), V = 0, H;
+		function _e() {
 			try {
-				let e = oi.pendingForActor(sessionStorage, _.value);
-				de.value = e.pending ?? null, B.value = e.status === "foreign", B.value && (z.value = "请切回原账号核对尚未确认的模板操作。");
+				let e = ni.pendingForActor(sessionStorage, y.value);
+				R.value = e.pending ?? null, me.value = e.status === "foreign", me.value && (pe.value = "请切回原账号核对尚未确认的模板操作。");
 			} catch {
-				de.value = null, B.value = !0, z.value = "无法读取待确认操作，请先核对原请求。";
+				R.value = null, me.value = !0, pe.value = "无法读取待确认操作，请先核对原请求。";
 			}
 		}
-		function he() {
-			return W++, pe?.abort(), pe = new AbortController(), W;
+		function ve() {
+			return V++, H?.abort(), H = new AbortController(), V;
 		}
-		async function G(e) {
-			let t = he();
-			F.value = !0, R.value = !1, z.value = "", x.value = e, E.value = null;
+		async function ye(e) {
+			let t = ve();
+			I.value = !0, de.value = !1, pe.value = "", C.value = e, O.value = null;
 			try {
-				let n = ni(await u.detail(e, pe.signal), e);
-				if (t !== W) return;
-				E.value = n, M.value = { ...n.parameters ?? O }, N.value = V(n);
-				let r = y.value.find((t) => t.symbol === e);
+				let n = Qr(await h.detail(e, H.signal), e);
+				if (t !== V) return;
+				O.value = n, M.value = { ...n.parameters ?? le }, N.value = z(n);
+				let r = S.value.find((t) => t.symbol === e);
 				r && Object.assign(r, {
 					configured: n.parameters !== null,
 					enabled: n.enabled,
 					availability_version: n.availability_version
 				});
 			} catch {
-				t === W && (R.value = !0, z.value = "读取平台模板失败，请重试。");
+				t === V && (de.value = !0, pe.value = "读取平台模板失败，请重试。");
 			} finally {
-				t === W && (F.value = !1);
+				t === V && (I.value = !1);
 			}
 		}
-		async function ge() {
-			if (!te.value || H.value || F.value || (me(), de.value || B.value)) return;
-			let e = he();
-			F.value = !0, z.value = "", R.value = !1;
+		async function U() {
+			if (!re.value || B.value || I.value || (_e(), R.value || me.value)) return;
+			let e = ve();
+			I.value = !0, pe.value = "", de.value = !1;
 			try {
-				let [t, n] = await Promise.all([u.catalog(pe.signal), r.gridConfigSymbols(pe.signal)]);
-				if (e !== W) return;
-				let i = new Map(t.products.map((e) => [e.symbol, e]));
-				y.value = [.../* @__PURE__ */ new Set([...n, ...i.keys()])].filter((e) => /^[A-Z0-9]{2,32}$/.test(e)).map((e) => i.get(e) ?? {
+				let [t, n] = await Promise.all([h.catalog(H.signal), i.gridConfigSymbols(H.signal)]);
+				if (e !== V) return;
+				let r = new Map(t.products.map((e) => [e.symbol, e]));
+				S.value = [.../* @__PURE__ */ new Set([...n, ...r.keys()])].filter((e) => /^[A-Z0-9]{2,32}$/.test(e)).map((e) => r.get(e) ?? {
 					symbol: e,
 					configured: !1
 				});
-				let a = y.value.find((e) => e.symbol === x.value) ?? y.value[0];
-				a && await G(a.symbol);
+				let a = S.value.find((e) => e.symbol === C.value) ?? S.value[0];
+				a && await ye(a.symbol);
 			} catch {
-				e === W && (R.value = !0, z.value = "读取平台币种目录失败，请重试。");
+				e === V && (de.value = !0, pe.value = "读取平台币种目录失败，请重试。");
 			} finally {
-				e === W && (F.value = !1);
+				e === V && (I.value = !1);
 			}
 		}
-		async function _e() {
-			if (F.value || de.value) return !1;
-			if (!H.value) return !0;
+		async function be() {
+			if (I.value || R.value) return !1;
+			if (!B.value) return !0;
 			try {
-				return await le.confirm("放弃未保存的配置？", "离开配置"), !0;
+				return await fe.confirm("放弃未保存的配置？", "离开配置"), !0;
 			} catch {
 				return !1;
 			}
 		}
-		async function ve(e) {
-			e !== x.value && await _e() && await G(e);
+		async function xe(e) {
+			e !== C.value && await be() && await ye(e);
 		}
-		function ye() {
-			let e = E.value, t = V(e), n = {};
+		function W() {
+			let e = O.value, t = z(e), n = {};
 			for (let r of ["price_band_width", "column_duration_seconds"]) {
 				if (!N.value[r].trim()) throw Error(r === "price_band_width" ? "请填写纵向格子区间" : "请填写横向格子区间");
 				(!e.layout || t[r] !== N.value[r]) && (n[r] = N.value[r]);
@@ -3910,131 +3909,142 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 			}
 			return Object.keys(n).length ? n : void 0;
 		}
-		async function K() {
-			if (!(U.value || !E.value)) {
+		async function Ce() {
+			if (!(ge.value || !O.value)) {
 				try {
-					for (let [e, t] of Yr) if (!M.value[e].trim()) throw Error("请填写" + t);
-					xe(ii(E.value, M.value, Bt(), ye()));
+					for (let [e, t] of Gr) if (!M.value[e].trim()) throw Error("请填写" + t);
+					we(ei(O.value, M.value, Ht(), W()));
 				} catch (e) {
-					z.value = e instanceof Error ? e.message : "请核对模板参数";
+					pe.value = e instanceof Error ? e.message : "请核对模板参数";
 					return;
 				}
-				await Te("save");
+				await Oe("save");
 			}
 		}
-		function xe(e) {
-			let t = oi.captureSaveReview(_.value, e);
-			de.value = oi.persistReviewedCommand(sessionStorage, t, _.value, e);
+		function we(e) {
+			let t = ni.captureSaveReview(y.value, e);
+			R.value = ni.persistReviewedCommand(sessionStorage, t, y.value, e);
 		}
-		async function Se(e, t) {
-			if (!(U.value || typeof t != "boolean" || !e.availability_version || !e.configured && t)) {
+		async function De(e, t) {
+			if (!(ge.value || typeof t != "boolean" || !e.availability_version || !e.configured && t)) {
 				try {
-					xe({
+					we({
 						action: "set_enabled",
 						symbol: e.symbol,
 						based_on_availability_version: e.availability_version,
-						client_request_id: Bt(),
+						client_request_id: Ht(),
 						reason: "通过总后台设置网格币种开关",
 						enabled: t
 					});
 				} catch (e) {
-					z.value = e instanceof Error ? e.message : "无法保全开关操作";
+					pe.value = e instanceof Error ? e.message : "无法保全开关操作";
 					return;
 				}
-				await Te("save");
+				await Oe("save");
 			}
 		}
-		async function Te(e) {
-			if (me(), F.value || !de.value || B.value || !re.value) return;
-			let t = de.value, n = W;
-			F.value = !0, ue.value = !1;
+		async function Oe(e) {
+			if (_e(), I.value || !R.value || me.value || !ie.value) return;
+			let t = R.value, n = V;
+			I.value = !0, L.value = !1;
 			try {
-				let r = await oi.attemptPending(sessionStorage, t, e, (e, t) => e === "save" ? u.save(t) : u.receipt(t));
-				if (n !== W) return;
-				if (me(), t.command.action === "set_enabled" && r.status === "success" && y.value.length) {
-					let e = y.value.find((e) => e.symbol === t.command.symbol), n = {
-						enabled: r.value.enabled,
-						availability_version: r.value.availability_version
+				let i = await ni.attemptPending(sessionStorage, t, e, (e, t) => e === "save" ? h.save(t) : h.receipt(t));
+				if (n !== V) return;
+				if (_e(), t.command.action === "set_enabled" && i.status === "success" && S.value.length) {
+					let e = S.value.find((e) => e.symbol === t.command.symbol), n = {
+						enabled: i.value.enabled,
+						availability_version: i.value.availability_version
 					};
-					e && Object.assign(e, n), E.value?.symbol === t.command.symbol && (E.value = {
-						...E.value,
+					e && Object.assign(e, n), O.value?.symbol === t.command.symbol && (O.value = {
+						...O.value,
 						...n
-					}), z.value = "";
-				} else r.status === "rejected" && r.journalCleared && y.value.length && t.command.action === "set_enabled" ? z.value = r.error instanceof Error ? r.error.message : "开关未生效，请重新读取币种配置。" : r.status === "success" || r.status === "rejected" && r.journalCleared ? (r.status === "success" && ce.success("保存成功"), F.value = !1, E.value = null, x.value = t.command.symbol, await ge(), r.status === "rejected" && (z.value = "保存未生效，请核对最新配置后再提交。")) : (ue.value = e === "receipt" && rn(r.error), z.value = r.error instanceof Error ? "保存结果待确认：" + r.error.message + "。请先查询原操作回执。" : "保存结果待确认，请先查询原操作回执。");
+					}), pe.value = "";
+				} else i.status === "rejected" && i.journalCleared && S.value.length && t.command.action === "set_enabled" ? pe.value = i.error instanceof Error ? i.error.message : "开关未生效，请重新读取币种配置。" : i.status === "success" || i.status === "rejected" && i.journalCleared ? (i.status === "success" && r.success("保存成功"), I.value = !1, O.value = null, C.value = t.command.symbol, await U(), i.status === "rejected" && (pe.value = "保存未生效，请核对最新配置后再提交。")) : (L.value = e === "receipt" && on(i.error), pe.value = i.error instanceof Error ? "保存结果待确认：" + i.error.message + "。请先查询原操作回执。" : "保存结果待确认，请先查询原操作回执。");
 			} catch {
-				n === W && (z.value = "保存结果待确认，请先查询原操作回执。");
+				n === V && (pe.value = "保存结果待确认，请先查询原操作回执。");
 			} finally {
-				n === W && (F.value = !1);
+				n === V && (I.value = !1);
 			}
 		}
-		return oe(() => [
-			_.value,
-			p.context.identityKey,
-			te.value,
-			re.value
+		return ce(() => [
+			y.value,
+			g.context.identityKey,
+			re.value,
+			ie.value
 		], () => {
-			he(), F.value = !1, E.value = null, y.value = [], x.value = "", z.value = "", de.value = null, B.value = !1, te.value && ge();
+			ve(), I.value = !1, O.value = null, S.value = [], C.value = "", pe.value = "", R.value = null, me.value = !1, re.value && U();
 		}, {
 			immediate: !0,
 			flush: "sync"
-		}), ne(he), we(_e), n({
-			confirmLeave: _e,
-			refresh: ge
-		}), (e, n) => (v(), c("section", si, [
-			z.value ? (v(), o(T(A), {
+		}), ne(ve), Ee(be), n({
+			confirmLeave: be,
+			refresh: U
+		}), (t, n) => (b(), u("section", ri, [
+			pe.value ? (b(), c(E(a), {
 				key: 0,
-				title: z.value,
-				type: "warning",
-				closable: !1
-			}, null, 8, ["title"])) : s("", !0),
-			te.value ? s("", !0) : (v(), o(T(A), {
+				title: pe.value,
+				type: de.value ? "error" : "warning"
+			}, f({ _: 2 }, [de.value ? {
+				name: "action",
+				fn: D(() => [m(E(j), {
+					disabled: I.value,
+					onClick: U
+				}, {
+					default: D(() => [...n[11] ||= [p("重新加载", -1)]]),
+					_: 1
+				}, 8, ["disabled"])]),
+				key: "0"
+			} : void 0]), 1032, ["title", "type"])) : l("", !0),
+			re.value ? l("", !0) : (b(), c(E(a), {
 				key: 1,
 				title: "当前账号没有预测网格配置查询权限",
-				type: "warning",
-				closable: !1
+				type: "warning"
 			})),
-			de.value ? (v(), c("div", ci, [
-				l("strong", null, C(de.value.command.symbol) + " 配置结果待确认", 1),
-				f(T(j), {
-					disabled: F.value || !re.value,
-					onClick: n[0] ||= (e) => Te("receipt")
+			R.value ? (b(), c(E(a), {
+				key: 2,
+				type: "warning",
+				title: R.value.command.symbol + " 配置结果待确认"
+			}, {
+				action: D(() => [d("div", ii, [m(E(j), {
+					disabled: I.value || !ie.value,
+					onClick: n[0] ||= (e) => Oe("receipt")
 				}, {
-					default: D(() => [...n[11] ||= [d("查询原操作回执", -1)]]),
+					default: D(() => [...n[12] ||= [p("查询原操作回执", -1)]]),
 					_: 1
-				}, 8, ["disabled"]),
-				ue.value ? (v(), o(T(j), {
+				}, 8, ["disabled"]), L.value ? (b(), c(E(j), {
 					key: 0,
-					disabled: F.value || !re.value,
-					onClick: n[1] ||= (e) => Te("recover")
+					disabled: I.value || !ie.value,
+					onClick: n[1] ||= (e) => Oe("recover")
 				}, {
-					default: D(() => [...n[12] ||= [d("恢复原请求", -1)]]),
+					default: D(() => [...n[13] ||= [p("恢复原请求", -1)]]),
 					_: 1
-				}, 8, ["disabled"])) : s("", !0)
-			])) : s("", !0),
-			l("div", li, [l("aside", ui, [
-				l("div", di, [n[13] ||= l("strong", null, "币种配置", -1), l("span", null, C(w.value.length) + " 条", 1)]),
-				f(T(t), {
-					modelValue: S.value,
-					"onUpdate:modelValue": n[2] ||= (e) => S.value = e,
+				}, 8, ["disabled"])) : l("", !0)])]),
+				_: 1
+			}, 8, ["title"])) : l("", !0),
+			d("div", ai, [d("aside", oi, [
+				d("div", si, [n[14] ||= d("strong", null, "币种配置", -1), d("span", null, w(se.value.length) + " 条", 1)]),
+				m(E(e), {
+					modelValue: T.value,
+					"onUpdate:modelValue": n[2] ||= (e) => T.value = e,
 					clearable: "",
 					placeholder: "搜索交易对",
 					"aria-label": "搜索交易对"
 				}, null, 8, ["modelValue"]),
-				l("div", fi, [(v(!0), c(i, null, ie(w.value, (e) => (v(), c("div", {
+				d("div", ci, [(b(!0), u(o, null, ae(se.value, (e) => (b(), u("div", {
 					key: e.symbol,
-					class: ee(["symbol-row", { active: e.symbol === x.value }])
-				}, [l("button", {
+					class: te(["symbol-row", { active: e.symbol === C.value }])
+				}, [d("button", {
 					type: "button",
 					class: "symbol-button",
-					disabled: F.value || !!de.value,
-					onClick: (t) => ve(e.symbol)
-				}, [f(T(m), { symbol: e.symbol }, null, 8, ["symbol"]), l("span", mi, C(e.configured ? "已配置" : "待配置"), 1)], 8, pi), f(T(fe), {
+					disabled: I.value || !!R.value,
+					onClick: (t) => xe(e.symbol)
+				}, [m(E(_), { symbol: e.symbol }, null, 8, ["symbol"]), d("span", ui, w(e.configured ? "已配置" : "待配置"), 1)], 8, li), m(E(he), {
 					"model-value": e.enabled,
-					disabled: U.value || e.availability_version === void 0 || !e.enabled && !e.configured,
+					disabled: ge.value || e.availability_version === void 0 || !e.enabled && !e.configured,
 					"data-config-enabled": e.symbol,
 					"aria-label": e.symbol + " 网格币种开关",
 					title: !e.configured && !e.enabled ? "请先保存模板参数" : "立即设置币种开放状态",
-					onChange: (t) => Se(e, t)
+					onChange: (t) => De(e, t)
 				}, null, 8, [
 					"model-value",
 					"disabled",
@@ -4043,62 +4053,56 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 					"title",
 					"onChange"
 				])], 2))), 128))])
-			]), l("main", hi, [x.value ? (v(), c("header", gi, [l("div", null, [l("h2", null, C(x.value) + " · 预测网格", 1), n[14] ||= l("p", null, "平台模板", -1)]), l("div", _i, [f(T(j), { onClick: n[3] ||= (e) => P.value = !0 }, {
-				default: D(() => [...n[15] ||= [d("玩法说明", -1)]]),
+			]), d("main", di, [C.value ? (b(), u("header", fi, [d("div", null, [d("h2", null, w(C.value) + " · 预测网格", 1), n[15] ||= d("p", null, "平台模板", -1)]), d("div", pi, [m(E(j), { onClick: n[3] ||= (e) => P.value = !0 }, {
+				default: D(() => [...n[16] ||= [p("玩法说明", -1)]]),
 				_: 1
-			}), re.value ? (v(), o(T(j), {
+			}), ie.value ? (b(), c(E(j), {
 				key: 0,
 				type: "primary",
-				disabled: U.value || !E.value,
-				loading: F.value,
-				onClick: K
+				disabled: ge.value || !O.value,
+				loading: I.value,
+				onClick: Ce
 			}, {
-				default: D(() => [...n[16] ||= [d("保存配置", -1)]]),
+				default: D(() => [...n[17] ||= [p("保存配置", -1)]]),
 				_: 1
-			}, 8, ["disabled", "loading"])) : s("", !0)])])) : s("", !0), f(Tn, {
-				loading: F.value && !E.value,
-				"hide-content": F.value && !E.value,
+			}, 8, ["disabled", "loading"])) : l("", !0)])])) : l("", !0), m(Tn, {
+				loading: I.value && !O.value,
+				"hide-content": I.value && !O.value,
 				"min-height": "0px",
 				class: "grid-config__detail"
 			}, {
-				default: D(() => [R.value ? (v(), o(T(j), {
+				default: D(() => [!de.value && !O.value && !I.value ? (b(), c(E(A), {
 					key: 0,
-					disabled: F.value,
-					onClick: ge
-				}, {
-					default: D(() => [...n[17] ||= [d("重新加载", -1)]]),
-					_: 1
-				}, 8, ["disabled"])) : !E.value && !F.value ? (v(), o(T(se), {
-					key: 1,
-					description: "请选择交易对查看配置"
-				})) : s("", !0), E.value ? (v(), c("div", vi, [
-					l("article", yi, [n[18] ||= l("header", { class: "parameter-heading" }, [l("h3", null, "网格区间配置"), l("p", { class: "parameter-description" }, "该币种的网格区间由平台统一设置。")], -1), f(T(I), {
+					kind: "empty",
+					title: "请选择交易对查看配置"
+				})) : l("", !0), O.value ? (b(), u("div", mi, [
+					d("article", hi, [n[18] ||= d("header", { class: "parameter-heading" }, [d("h3", null, "网格区间配置"), d("p", { class: "parameter-description" }, "该币种的网格区间由平台统一设置。")], -1), m(E(ue), {
 						class: "fields limit-fields",
 						"label-position": "top",
 						onSubmit: n[6] ||= k(() => {}, ["prevent"])
 					}, {
-						default: D(() => [f(T(L), { label: "纵向格子区间" }, {
-							default: D(() => [f(Fn, {
+						default: D(() => [m(E(F), { label: "纵向格子区间" }, {
+							default: D(() => [m(Fn, {
 								modelValue: N.value.price_band_width,
 								"onUpdate:modelValue": n[4] ||= (e) => N.value.price_band_width = e,
-								"input-component": T(t),
+								"input-component": E(e),
 								unit: "USDT",
-								disabled: U.value
+								disabled: ge.value
 							}, null, 8, [
 								"modelValue",
 								"input-component",
 								"disabled"
 							])]),
 							_: 1
-						}), f(T(L), { label: "横向格子区间" }, {
-							default: D(() => [f(Fn, {
+						}), m(E(F), { label: "横向格子区间" }, {
+							default: D(() => [m(Fn, {
 								modelValue: N.value.column_duration_seconds,
 								"onUpdate:modelValue": n[5] ||= (e) => N.value.column_duration_seconds = e,
-								"input-component": T(t),
+								"input-component": E(e),
 								unit: "秒",
 								min: "1",
 								max: "10",
-								disabled: U.value
+								disabled: ge.value
 							}, null, 8, [
 								"modelValue",
 								"input-component",
@@ -4108,20 +4112,20 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 						})]),
 						_: 1
 					})]),
-					l("article", bi, [n[19] ||= l("header", { class: "parameter-heading" }, [l("h3", null, "价格精度")], -1), f(T(I), {
+					d("article", gi, [n[19] ||= d("header", { class: "parameter-heading" }, [d("h3", null, "价格精度")], -1), m(E(ue), {
 						class: "fields limit-fields",
 						"label-position": "top",
 						onSubmit: n[8] ||= k(() => {}, ["prevent"])
 					}, {
-						default: D(() => [f(T(L), { label: "价格小数位" }, {
-							default: D(() => [f(Fn, {
+						default: D(() => [m(E(F), { label: "价格小数位" }, {
+							default: D(() => [m(Fn, {
 								modelValue: N.value.price_decimals,
 								"onUpdate:modelValue": n[7] ||= (e) => N.value.price_decimals = e,
-								"input-component": T(t),
+								"input-component": E(e),
 								unit: "位",
 								min: "0",
 								max: "8",
-								disabled: U.value
+								disabled: ge.value
 							}, null, 8, [
 								"modelValue",
 								"input-component",
@@ -4131,26 +4135,26 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 						})]),
 						_: 1
 					})]),
-					(v(), c(i, null, ie(h, (e, r) => l("article", {
-						key: e.title,
+					(b(), u(o, null, ae(v, (t, r) => d("article", {
+						key: t.title,
 						class: "parameter-card"
-					}, [l("header", xi, [l("h3", null, C(e.title), 1)]), f(T(I), {
-						class: ee(["fields", r === 0 ? "odds-fields" : "limit-fields"]),
+					}, [d("header", _i, [d("h3", null, w(t.title), 1)]), m(E(ue), {
+						class: te(["fields", r === 0 ? "odds-fields" : "limit-fields"]),
 						"label-position": "top",
 						onSubmit: n[9] ||= k(() => {}, ["prevent"])
 					}, {
-						default: D(() => [(v(!0), c(i, null, ie(e.fields, ([e, n, r]) => (v(), o(T(L), {
-							key: e,
+						default: D(() => [(b(!0), u(o, null, ae(t.fields, ([t, n, r]) => (b(), c(E(F), {
+							key: t,
 							label: n
 						}, {
-							default: D(() => [f(Fn, {
-								modelValue: M.value[e],
-								"onUpdate:modelValue": (t) => M.value[e] = t,
-								"input-component": T(t),
+							default: D(() => [m(Fn, {
+								modelValue: M.value[t],
+								"onUpdate:modelValue": (e) => M.value[t] = e,
+								"input-component": E(e),
 								unit: r,
-								percentage: e === "target_rtp",
+								percentage: t === "target_rtp",
 								step: r === "x" ? "0.01" : "1",
-								disabled: U.value
+								disabled: ge.value
 							}, null, 8, [
 								"modelValue",
 								"onUpdate:modelValue",
@@ -4164,20 +4168,20 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 						}, 1032, ["label"]))), 128))]),
 						_: 2
 					}, 1032, ["class"])])), 64))
-				])) : s("", !0)]),
+				])) : l("", !0)]),
 				_: 1
 			}, 8, ["loading", "hide-content"])])]),
-			f(br, {
+			m(br, {
 				modelValue: P.value,
 				"onUpdate:modelValue": n[10] ||= (e) => P.value = e
 			}, null, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-af22efac"]]), Ci = { class: "prediction-page prediction-table-page mm-ui" }, wi = { class: "prediction-page__header" }, Ti = {
+}), [["__scopeId", "data-v-169c4c14"]]), yi = { class: "prediction-page prediction-table-page mm-ui" }, bi = { class: "prediction-page__header" }, xi = {
 	class: "game-tabs",
 	role: "group",
 	"aria-label": "选择预测玩法"
-}, Ei = {
+}, Si = {
 	class: "game-choice-icon",
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -4186,27 +4190,24 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 	"stroke-linecap": "round",
 	"stroke-linejoin": "round",
 	"aria-hidden": "true"
-}, Di = { class: "game-choice-content" }, Oi = { key: 1 }, ki = {
-	key: 2,
-	class: "catalog-error"
-}, Ai = { class: "prediction-page__workspace" }, ji = { class: "symbol-panel__heading" }, Mi = { class: "symbol-panel__list" }, Ni = [
+}, Ci = { class: "game-choice-content" }, wi = { class: "prediction-page__workspace" }, Ti = { class: "symbol-panel__heading" }, Ei = { class: "symbol-panel__list" }, Di = [
 	"aria-pressed",
 	"data-config-symbol",
 	"disabled",
 	"onClick"
-], Pi = { class: "symbol-choice__top" }, Fi = ["title"], Ii = {
+], Oi = { class: "symbol-choice__top" }, ki = ["title"], Ai = {
 	key: 1,
 	class: "symbol-row__draft"
-}, Li = { class: "config-content" }, Ri = {
+}, ji = { class: "config-content" }, Mi = {
 	key: 0,
 	class: "config-content__heading"
-}, zi = { class: "config-game-label" }, Bi = { "data-config-updated-at": "" }, Vi = {
+}, Ni = { class: "config-game-label" }, Pi = { "data-config-updated-at": "" }, Fi = {
 	key: 0,
 	class: "config-heading-actions"
-}, Hi = ["title", "aria-label"], Ui = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Ii = ["title", "aria-label"], Li = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "index",
-	setup(e) {
-		let { predictionConfigurationList: n, predictionConfigurationSave: r } = be().api, { symbols: u } = be().api, p = Ce(), m = Se(), h = b(""), g = b(!1), te = b([]), y = b("UP_DOWN"), x = b("UP_DOWN"), w = be().grid.globalTemplate ? Si : Jr, E = ae(), O = [
+	setup(t) {
+		let { predictionConfigurationList: n, predictionConfigurationSave: i } = Se().api, { symbols: f } = Se().api, h = Te(), g = we(), _ = x(""), v = x(!1), y = x([]), ie = x("UP_DOWN"), S = x("UP_DOWN"), T = Se().grid.globalTemplate ? vi : Wr, se = oe(), O = [
 			{
 				value: "UP_DOWN",
 				label: "涨跌预测",
@@ -4222,12 +4223,12 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 				label: "预测网格",
 				description: "纵轴为价格区间、横轴为时间区间，一格生成一笔订单"
 			}
-		], k = b(""), M = a(() => ot(m.perms, "prediction_config:lists")), N = b(""), P = ae(), F = a(() => P.value?.editingState), I = a(() => {
-			let e = F.value;
-			return !e || e.target !== k.value || e.actor !== String(m.userInfo.id || "") || !M.value || !ot(m.perms, "prediction_config:edit") || e.saving ? null : z.value ? {
+		], k = x(""), le = s(() => ct(g.perms, "prediction_config:lists")), M = x(""), N = oe(), P = s(() => N.value?.editingState), ue = s(() => {
+			let e = P.value;
+			return !e || e.target !== k.value || e.actor !== String(g.userInfo.id || "") || !le.value || !ct(g.perms, "prediction_config:edit") || e.saving ? null : de.value ? {
 				text: "开关待核验",
 				tone: "warning",
-				detail: R.value?.error || "请使用原请求核验开关结果"
+				detail: I.value?.error || "请使用原请求核验开关结果"
 			} : e.pending ? {
 				text: "结果待确认",
 				tone: "warning",
@@ -4241,74 +4242,74 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 				tone: "warning",
 				detail: ""
 			} : null;
-		}), L = 0, R = ae(), z = b(!1), le = b(!1), ue;
-		function B() {
-			if (!ue) throw Error("请选择要调整的币种");
-			return ue;
+		}), F = 0, I = oe(), de = x(!1), fe = x(!1), pe;
+		function L() {
+			if (!pe) throw Error("请选择要调整的币种");
+			return pe;
 		}
-		function de(e) {
-			return !M.value || !ot(m.perms, "prediction_config:edit") || !e.configured || g.value || z.value || le.value || !!(F.value?.saving || F.value?.pending);
+		function me(e) {
+			return !le.value || !ct(g.perms, "prediction_config:edit") || !e.configured || v.value || de.value || fe.value || !!(P.value?.saving || P.value?.pending);
 		}
-		function H(e) {
-			return z.value ? "请先核验原操作" : de(e) ? "当前不可操作" : "立即设置该币种所有周期的开放状态";
+		function z(e) {
+			return de.value ? "请先核验原操作" : me(e) ? "当前不可操作" : "立即设置该币种所有周期的开放状态";
 		}
-		function U(e, t) {
-			typeof t != "boolean" || !e.game_type || de(e) || (ue = {
+		function B(e, t) {
+			typeof t != "boolean" || !e.game_type || me(e) || (pe = {
 				action: "set_enabled",
 				game_type: e.game_type,
 				symbol: e.symbol,
 				based_on_template_version: e.template_version,
 				enabled: t
-			}, R.value?.submit());
+			}, I.value?.submit());
 		}
-		async function W(e) {
-			let t = await r(e), n = t.configuration;
+		async function ge(e) {
+			let t = await i(e), n = t.configuration;
 			if (!n?.rules?.length || n.rules.some((t) => t.game_type !== "GAME_TYPE_" + e.game_type || t.symbol !== e.symbol) || n.symbol_enabled !== e.enabled || !/^[1-9]\d*$/.test(n.template_version)) throw Error("开关回执与当前操作不符，请核验原操作");
 			return {
 				...t,
 				priorVersion: e.based_on_template_version
 			};
 		}
-		function pe(e) {
+		function V(e) {
 			let { configuration: t, priorVersion: n } = e;
-			me(t, n), P.value?.appliedSwitch(n, t);
+			H(t, n), N.value?.appliedSwitch(n, t);
 		}
-		function me(e, t) {
-			let n = e.rules[0], r = !1, i = te.value.map((i) => i.rules[0]?.symbol === n.symbol && i.rules[0].game_type === n.game_type ? (r = !0, BigInt(i.template_version) > BigInt(e.template_version) ? i : e) : i.template_version === t ? {
+		function H(e, t) {
+			let n = e.rules[0], r = !1, i = y.value.map((i) => i.rules[0]?.symbol === n.symbol && i.rules[0].game_type === n.game_type ? (r = !0, BigInt(i.template_version) > BigInt(e.template_version) ? i : e) : i.template_version === t ? {
 				...i,
 				template_version: e.template_version
 			} : i);
-			!r && n.game_type === "GAME_TYPE_" + y.value && i.push(e), te.value = i;
+			!r && n.game_type === "GAME_TYPE_" + ie.value && i.push(e), y.value = i;
 		}
-		let he = (e) => e === "GAME_TYPE_UP_DOWN" ? "UP_DOWN" : e === "GAME_TYPE_HIGH_LOW" ? "HIGH_LOW" : null, G = (e) => e === "UP_DOWN" ? "涨跌预测" : e === "HIGH_LOW" ? "自选预测" : "--", ge = Oe, _e = a(() => te.value.map((e, t) => {
-			let n = e.rules[0], r = he(n?.game_type) || y.value || null, i = n?.symbol || "";
+		let _e = (e) => e === "GAME_TYPE_UP_DOWN" ? "UP_DOWN" : e === "GAME_TYPE_HIGH_LOW" ? "HIGH_LOW" : null, ve = (e) => e === "UP_DOWN" ? "涨跌预测" : e === "HIGH_LOW" ? "自选预测" : "--", ye = Ae, U = s(() => y.value.map((e, t) => {
+			let n = e.rules[0], r = _e(n?.game_type) || ie.value || null, i = n?.symbol || "";
 			return {
 				row_key: r && i ? `${r}:${i}` : `empty:${t}`,
 				configuration: e,
 				game_type: r,
 				symbol: i,
-				enabled: nt(e),
+				enabled: it(e),
 				configured: e.rules.length > 0,
 				editable: !!(r && i && e.rules.length > 0),
 				rule_count: e.rules.length,
 				template_version: e.template_version,
 				effective_version: e.effective_version,
-				updated_at: ge(e.updated_at_ms)
+				updated_at: ye(e.updated_at_ms)
 			};
 		}).sort((e, t) => e.game_type === t.game_type ? e.symbol.localeCompare(t.symbol) : (e.game_type || "").localeCompare(t.game_type || "")));
-		function ve(e) {
-			let t = e.row_key === F.value?.target && F.value?.ready ? F.value.roomDurations : e.configuration ? rt(e.configuration) : void 0;
-			return t ? t.map((t) => ke(t, e.game_type || void 0)).join(" · ") || "暂无房间" : e.directory_label;
+		function be(e) {
+			let t = e.row_key === P.value?.target && P.value?.ready ? P.value.roomDurations : e.configuration ? at(e.configuration) : void 0;
+			return t ? t.map((t) => je(t, e.game_type || void 0)).join(" · ") || "暂无房间" : e.directory_label;
 		}
-		let ye = b([]), K = b(!1), q = b(""), xe = (e) => e.trim().toUpperCase(), we = 0, Te;
-		async function Ee() {
-			if (!M.value) return;
-			Te?.abort(), Te = new AbortController();
-			let e = ++we;
-			K.value = !0, q.value = "";
+		let xe = x([]), W = x(!1), G = x(""), Ce = (e) => e.trim().toUpperCase(), Ee = 0, De;
+		async function Oe() {
+			if (!le.value) return;
+			De?.abort(), De = new AbortController();
+			let e = ++Ee;
+			W.value = !0, G.value = "";
 			try {
-				let t = await u(Te.signal);
-				if (e !== we) return;
+				let t = await f(De.signal);
+				if (e !== Ee) return;
 				if (!Array.isArray(t)) throw Error("币种目录返回格式不正确");
 				let n = /* @__PURE__ */ new Map();
 				for (let e of t) {
@@ -4319,117 +4320,117 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 						quote_asset: ""
 					};
 					if (typeof t.symbol != "string" || !t.symbol.trim()) continue;
-					let r = xe(t.symbol);
+					let r = Ce(t.symbol);
 					n.has(r) || n.set(r, {
 						symbol: r,
 						base_asset: typeof t.base_asset == "string" ? t.base_asset : "",
 						quote_asset: typeof t.quote_asset == "string" ? t.quote_asset : ""
 					});
 				}
-				ye.value = [...n.values()];
+				xe.value = [...n.values()];
 			} catch (t) {
-				e === we && (q.value = Ae(t));
+				e === Ee && (G.value = Me(t));
 			} finally {
-				e === we && (K.value = !1);
+				e === Ee && (W.value = !1);
 			}
 		}
-		let De = a(() => {
-			let e = [..._e.value], t = new Set(e.filter((e) => e.game_type === y.value).map((e) => xe(e.symbol)));
-			for (let n of ye.value) t.has(n.symbol) || e.push({
-				row_key: `${y.value}:${n.symbol}`,
+		let ke = s(() => {
+			let e = [...U.value], t = new Set(e.filter((e) => e.game_type === ie.value).map((e) => Ce(e.symbol)));
+			for (let n of xe.value) t.has(n.symbol) || e.push({
+				row_key: `${ie.value}:${n.symbol}`,
 				configuration: null,
-				game_type: y.value,
+				game_type: ie.value,
 				symbol: n.symbol,
 				enabled: !1,
 				configured: !1,
-				editable: ot(m.perms, "prediction_config:edit") && !q.value,
+				editable: ct(g.perms, "prediction_config:edit") && !G.value,
 				rule_count: 0,
 				template_version: "未配置",
 				effective_version: "未配置",
 				updated_at: "未提供",
 				directory_label: [n.base_asset, n.quote_asset].filter(Boolean).join(" / ") || "点击填写配置"
 			});
-			return at(e, ye.value.map((e) => e.symbol));
-		}), je = a(() => {
-			let e = N.value.trim().toUpperCase();
-			return De.value.filter((t) => (!y.value || t.game_type === y.value) && (!e || t.symbol.includes(e)));
-		}), Me = a(() => De.value.find((e) => e.row_key === k.value)), Ne = a(() => (g.value || K.value) && !Me.value), Pe = 0, Fe, Ie = async () => {
-			if (!ot(m.perms, "prediction_config:lists")) {
-				h.value = "没有玩法配置查询权限";
+			return st(e, xe.value.map((e) => e.symbol));
+		}), Ne = s(() => {
+			let e = M.value.trim().toUpperCase();
+			return ke.value.filter((t) => (!ie.value || t.game_type === ie.value) && (!e || t.symbol.includes(e)));
+		}), Pe = s(() => ke.value.find((e) => e.row_key === k.value)), Fe = s(() => (v.value || W.value) && !Pe.value), Ie = 0, Le, Re = async () => {
+			if (!ct(g.perms, "prediction_config:lists")) {
+				_.value = "没有玩法配置查询权限";
 				return;
 			}
-			h.value = "", Fe?.abort(), Fe = new AbortController();
-			let e = ++Pe, t = String(m.userInfo.id || "");
-			g.value = !0;
+			_.value = "", Le?.abort(), Le = new AbortController();
+			let e = ++Ie, t = String(g.userInfo.id || "");
+			v.value = !0;
 			try {
-				let r = await n({ game_type: y.value || void 0 }, Fe.signal);
-				if (e !== Pe || t !== String(m.userInfo.id || "") || !M.value) return;
+				let r = await n({ game_type: ie.value || void 0 }, Le.signal);
+				if (e !== Ie || t !== String(g.userInfo.id || "") || !le.value) return;
 				if (!Array.isArray(r.configurations)) throw Error("配置列表格式异常，请重新加载");
-				if (te.value = r.configurations, !De.value.some((e) => e.row_key === k.value && e.editable)) {
-					let e = De.value.find((e) => e.configured && e.editable && e.game_type === y.value);
-					e ? await J(e, !0) : k.value = "";
+				if (y.value = r.configurations, !ke.value.some((e) => e.row_key === k.value && e.editable)) {
+					let e = ke.value.find((e) => e.configured && e.editable && e.game_type === ie.value);
+					e ? await Be(e, !0) : k.value = "";
 				}
 			} catch (t) {
-				e === Pe && (h.value = Ae(t), te.value = []);
+				e === Ie && (_.value = Me(t), y.value = []);
 			} finally {
-				e === Pe && (g.value = !1);
+				e === Ie && (v.value = !1);
 			}
-		}, Le = async (e) => {
-			if (!(x.value === e || le.value || z.value) && !(x.value === "GRID" && E.value && !await E.value.confirmLeave())) {
-				if (x.value !== "GRID" && (F.value?.dirty || F.value?.pending)) {
-					ce.warning("请先处理当前未保存修改或待确认操作");
+		}, ze = async (e) => {
+			if (!(S.value === e || fe.value || de.value) && !(S.value === "GRID" && se.value && !await se.value.confirmLeave())) {
+				if (S.value !== "GRID" && (P.value?.dirty || P.value?.pending)) {
+					r.warning("请先处理当前未保存修改或待确认操作");
 					return;
 				}
-				if (L++, x.value = e, e === "GRID") {
+				if (F++, S.value = e, e === "GRID") {
 					k.value = "";
 					return;
 				}
-				y.value = e, k.value = "", N.value = "", te.value = [], Ie(), ye.value.length || Ee();
+				ie.value = e, k.value = "", M.value = "", y.value = [], Re(), xe.value.length || Oe();
 			}
-		}, J = async (e, t = !1) => {
-			if (!t && (F.value?.saving || F.value?.pending || F.value?.dirty || le.value || z.value)) {
-				ce.warning("请先处理当前未保存修改或待确认操作");
+		}, Be = async (e, t = !1) => {
+			if (!t && (P.value?.saving || P.value?.pending || P.value?.dirty || fe.value || de.value)) {
+				r.warning("请先处理当前未保存修改或待确认操作");
 				return;
 			}
-			let n = String(m.userInfo.id || ""), r = ++L;
-			if (!(!M.value || !e.editable || g.value && !t || h.value || !e.game_type || !e.symbol || k.value === e.row_key) && (k.value = e.row_key, await _(), !(r !== L || k.value !== e.row_key || n !== String(m.userInfo.id || "") || !M.value))) return {
-				selection: r,
-				detail: await P.value?.open(e.game_type, e.symbol, t ? e.configuration ?? void 0 : void 0, !e.configured)
+			let n = String(g.userInfo.id || ""), i = ++F;
+			if (!(!le.value || !e.editable || v.value && !t || _.value || !e.game_type || !e.symbol || k.value === e.row_key) && (k.value = e.row_key, await ee(), !(i !== F || k.value !== e.row_key || n !== String(g.userInfo.id || "") || !le.value))) return {
+				selection: i,
+				detail: await N.value?.open(e.game_type, e.symbol, t ? e.configuration ?? void 0 : void 0, !e.configured)
 			};
-		}, Re = () => {
-			if (x.value === "GRID") {
-				E.value?.refresh();
+		}, Ve = () => {
+			if (S.value === "GRID") {
+				se.value?.refresh();
 				return;
 			}
-			L++, Ie(), Ee();
+			F++, Re(), Oe();
 		};
-		return oe(() => [
-			m.userInfo.id,
-			M.value,
-			ot(m.perms, "prediction_config:edit")
+		return ce(() => [
+			g.userInfo.id,
+			le.value,
+			ct(g.perms, "prediction_config:edit")
 		], () => {
-			L++, Pe++, Fe?.abort(), g.value = !1;
-		}, { flush: "sync" }), re(Re), ne(() => {
-			L++, Pe++, Fe?.abort(), we++, Te?.abort();
-		}), (e, n) => (v(), c("section", Ci, [
-			l("header", wi, [l("div", Ti, [(v(), c(i, null, ie(O, (e) => f(T(j), {
+			F++, Ie++, Le?.abort(), v.value = !1;
+		}, { flush: "sync" }), re(Ve), ne(() => {
+			F++, Ie++, Le?.abort(), Ee++, De?.abort();
+		}), (t, n) => (b(), u("section", yi, [
+			d("header", bi, [d("div", xi, [(b(), u(o, null, ae(O, (e) => m(E(j), {
 				key: e.value,
-				type: x.value === e.value ? "primary" : void 0,
-				"aria-pressed": x.value === e.value,
+				type: S.value === e.value ? "primary" : void 0,
+				"aria-pressed": S.value === e.value,
 				"aria-label": e.label,
-				onClick: (t) => Le(e.value)
+				onClick: (t) => ze(e.value)
 			}, {
-				default: D(() => [(v(), c("svg", Ei, [e.value === "UP_DOWN" ? (v(), c(i, { key: 0 }, [n[4] ||= l("circle", {
+				default: D(() => [(b(), u("svg", Si, [e.value === "UP_DOWN" ? (b(), u(o, { key: 0 }, [n[4] ||= d("circle", {
 					cx: "12",
 					cy: "12",
 					r: "10"
-				}, null, -1), n[5] ||= l("path", { d: "m16 12-4-4-4 4M12 16V8" }, null, -1)], 64)) : e.value === "HIGH_LOW" ? (v(), c(i, { key: 1 }, [n[6] ||= l("path", { d: "m9 9 5 12 1.8-5.2L21 14Z" }, null, -1), n[7] ||= l("path", { d: "M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2" }, null, -1)], 64)) : (v(), c(i, { key: 2 }, [n[8] ||= l("rect", {
+				}, null, -1), n[5] ||= d("path", { d: "m16 12-4-4-4 4M12 16V8" }, null, -1)], 64)) : e.value === "HIGH_LOW" ? (b(), u(o, { key: 1 }, [n[6] ||= d("path", { d: "m9 9 5 12 1.8-5.2L21 14Z" }, null, -1), n[7] ||= d("path", { d: "M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2" }, null, -1)], 64)) : (b(), u(o, { key: 2 }, [n[8] ||= d("rect", {
 					x: "3",
 					y: "3",
 					width: "18",
 					height: "18",
 					rx: "2"
-				}, null, -1), n[9] ||= l("path", { d: "M9 3v18M15 3v18M3 9h18M3 15h18" }, null, -1)], 64))])), l("span", Di, [l("strong", null, C(e.label), 1), l("small", null, C(e.description), 1)])]),
+				}, null, -1), n[9] ||= d("path", { d: "M9 3v18M15 3v18M3 9h18M3 15h18" }, null, -1)], 64))])), d("span", Ci, [d("strong", null, w(e.label), 1), d("small", null, w(e.description), 1)])]),
 				_: 2
 			}, 1032, [
 				"type",
@@ -4437,99 +4438,107 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 				"aria-label",
 				"onClick"
 			])), 64))])]),
-			M.value ? (v(), o(bn, {
+			le.value ? (b(), c(bn, {
 				key: 0,
 				ref_key: "switchPanel",
-				ref: R,
+				ref: I,
 				action: "config.availability",
 				target: "platform",
 				permission: "prediction_config:edit",
 				"automatic-reason": "通过总后台设置币种全周期开关",
-				payload: B,
-				send: W,
-				"hide-button": !!Me.value || !z.value,
+				payload: L,
+				send: ge,
+				"hide-button": !!Pe.value || !de.value,
 				"hide-success": "",
 				"hide-pending-details": "",
-				onPending: n[0] ||= (e) => z.value = e,
-				onBusy: n[1] ||= (e) => le.value = e,
-				onSuccess: pe
-			}, null, 8, ["hide-button"])) : s("", !0),
-			x.value !== "GRID" && h.value ? (v(), c("div", Oi, [f(T(A), {
-				title: h.value,
-				type: "error",
-				closable: !1
-			}, null, 8, ["title"]), f(T(j), {
-				loading: g.value,
-				onClick: Re
+				onPending: n[0] ||= (e) => de.value = e,
+				onBusy: n[1] ||= (e) => fe.value = e,
+				onSuccess: V
+			}, null, 8, ["hide-button"])) : l("", !0),
+			S.value !== "GRID" && _.value ? (b(), c(E(a), {
+				key: 1,
+				class: "config-alert",
+				title: _.value,
+				type: le.value ? "error" : "warning"
 			}, {
-				default: D(() => [...n[10] ||= [d("重试", -1)]]),
+				action: D(() => [m(E(j), {
+					loading: v.value,
+					onClick: Ve
+				}, {
+					default: D(() => [...n[10] ||= [p("重试", -1)]]),
+					_: 1
+				}, 8, ["loading"])]),
 				_: 1
-			}, 8, ["loading"])])) : s("", !0),
-			x.value !== "GRID" && q.value ? (v(), c("div", ki, [f(T(A), {
-				title: `币种目录加载失败：${q.value}`,
-				type: "warning",
-				closable: !1
-			}, null, 8, ["title"]), f(T(j), {
-				"aria-label": "重试币种目录",
-				loading: K.value,
-				onClick: Ee
+			}, 8, ["title", "type"])) : l("", !0),
+			S.value !== "GRID" && G.value ? (b(), c(E(a), {
+				key: 2,
+				class: "config-alert",
+				title: `币种目录加载失败：${G.value}`,
+				type: "error"
 			}, {
-				default: D(() => [...n[11] ||= [d("重试币种目录", -1)]]),
+				action: D(() => [m(E(j), {
+					"aria-label": "重试币种目录",
+					loading: W.value,
+					onClick: Oe
+				}, {
+					default: D(() => [...n[11] ||= [p("重试币种目录", -1)]]),
+					_: 1
+				}, 8, ["loading"])]),
 				_: 1
-			}, 8, ["loading"])])) : s("", !0),
-			x.value !== "GRID" && M.value ? (v(), o(Tn, {
+			}, 8, ["title"])) : l("", !0),
+			S.value !== "GRID" && le.value ? (b(), c(Tn, {
 				key: 3,
 				class: "prediction-page__loading-workspace",
-				loading: Ne.value,
-				"hide-content": Ne.value,
+				loading: Fe.value,
+				"hide-content": Fe.value,
 				"min-height": "0px"
 			}, {
-				default: D(() => [l("div", Ai, [f(Tn, {
+				default: D(() => [d("div", wi, [m(Tn, {
 					as: "aside",
-					loading: (g.value || K.value) && !Ne.value,
+					loading: (v.value || W.value) && !Fe.value,
 					"min-height": "0px",
 					class: "symbol-panel",
 					"aria-label": "交易对配置列表"
 				}, {
 					default: D(() => [
-						l("div", ji, [n[12] ||= l("strong", null, "币种配置", -1), l("span", null, C(je.value.length) + " 条", 1)]),
-						f(T(t), {
-							modelValue: N.value,
-							"onUpdate:modelValue": n[2] ||= (e) => N.value = e,
+						d("div", Ti, [n[12] ||= d("strong", null, "币种配置", -1), d("span", null, w(Ne.value.length) + " 条", 1)]),
+						m(E(e), {
+							modelValue: M.value,
+							"onUpdate:modelValue": n[2] ||= (e) => M.value = e,
 							clearable: "",
 							placeholder: "搜索交易对",
 							"aria-label": "搜索交易对"
 						}, null, 8, ["modelValue"]),
-						l("div", Mi, [(v(!0), c(i, null, ie(je.value, (e) => (v(), c("div", {
+						d("div", Ei, [(b(!0), u(o, null, ae(Ne.value, (e) => (b(), u("div", {
 							key: e.row_key,
-							class: ee(["symbol-row", { "is-active": k.value === e.row_key }])
+							class: te(["symbol-row", { "is-active": k.value === e.row_key }])
 						}, [
-							l("button", {
+							d("button", {
 								type: "button",
 								class: "symbol-choice",
 								"aria-pressed": k.value === e.row_key,
 								"data-config-symbol": e.symbol,
-								disabled: !e.editable || g.value || !!h.value,
-								onClick: (t) => J(e)
-							}, [l("span", Pi, [f(T(p), { symbol: e.symbol }, null, 8, ["symbol"]), e.configured ? s("", !0) : (v(), o(T(V), {
+								disabled: !e.editable || v.value || !!_.value,
+								onClick: (t) => Be(e)
+							}, [d("span", Oi, [m(E(h), { symbol: e.symbol }, null, 8, ["symbol"]), e.configured ? l("", !0) : (b(), c(E(R), {
 								key: 0,
 								size: "small",
 								type: "info"
 							}, {
-								default: D(() => [...n[13] ||= [d("待首次配置", -1)]]),
+								default: D(() => [...n[13] ||= [p("待首次配置", -1)]]),
 								_: 1
-							}))]), l("span", {
+							}))]), d("span", {
 								class: "symbol-choice__periods",
-								title: ve(e)
-							}, C(ve(e)), 9, Fi)], 8, Ni),
-							e.configured ? (v(), o(T(fe), {
+								title: be(e)
+							}, w(be(e)), 9, ki)], 8, Di),
+							e.configured ? (b(), c(E(he), {
 								key: 0,
 								"data-config-enabled": e.symbol,
 								"aria-label": `${e.symbol} 开放配置`,
 								"model-value": e.enabled,
-								disabled: de(e),
-								title: H(e),
-								onChange: (t) => U(e, t)
+								disabled: me(e),
+								title: z(e),
+								onChange: (t) => B(e, t)
 							}, null, 8, [
 								"data-config-enabled",
 								"aria-label",
@@ -4537,144 +4546,145 @@ var oi = pt("grid.config.global.pending.v1", ri, ai), si = {
 								"disabled",
 								"title",
 								"onChange"
-							])) : s("", !0),
-							k.value === e.row_key && F.value?.dirty ? (v(), c("span", Ii, "未保存")) : s("", !0)
-						], 2))), 128)), !g.value && !K.value && !h.value && !q.value && !je.value.length ? (v(), o(T(se), {
+							])) : l("", !0),
+							k.value === e.row_key && P.value?.dirty ? (b(), u("span", Ai, "未保存")) : l("", !0)
+						], 2))), 128)), !v.value && !W.value && !_.value && !G.value && !Ne.value.length ? (b(), c(E(A), {
 							key: 0,
-							description: "暂无符合条件的交易对",
-							"image-size": 56
-						})) : s("", !0)])
+							kind: "empty",
+							title: "暂无符合条件的交易对"
+						})) : l("", !0)])
 					]),
 					_: 1
-				}, 8, ["loading"]), l("main", Li, [Me.value ? (v(), c("div", Ri, [l("div", null, [l("h2", null, [d(C(Me.value.symbol) + " ", 1), l("span", zi, " · " + C(G(Me.value.game_type)), 1)]), l("p", Bi, "更新时间 " + C(Me.value.updated_at), 1)]), T(ot)(T(m).perms, "prediction_config:edit") ? (v(), c("div", Vi, [I.value ? (v(), c("span", {
+				}, 8, ["loading"]), d("main", ji, [Pe.value ? (b(), u("div", Mi, [d("div", null, [d("h2", null, [p(w(Pe.value.symbol) + " ", 1), d("span", Ni, " · " + w(ve(Pe.value.game_type)), 1)]), d("p", Pi, "更新时间 " + w(Pe.value.updated_at), 1)]), E(ct)(E(g).perms, "prediction_config:edit") ? (b(), u("div", Fi, [ue.value ? (b(), u("span", {
 					key: 0,
 					"data-config-save-feedback": "",
-					class: ee(["config-save-feedback", `config-save-feedback--${I.value.tone}`]),
+					class: te(["config-save-feedback", `config-save-feedback--${ue.value.tone}`]),
 					role: "status",
-					title: I.value.detail || void 0,
-					"aria-label": I.value.detail ? `${I.value.text}：${I.value.detail}` : void 0
-				}, C(I.value.text), 11, Hi)) : s("", !0), f(T(j), {
+					title: ue.value.detail || void 0,
+					"aria-label": ue.value.detail ? `${ue.value.text}：${ue.value.detail}` : void 0
+				}, w(ue.value.text), 11, Ii)) : l("", !0), m(E(j), {
 					type: "primary",
-					loading: F.value?.saving || le.value,
-					disabled: le.value || !z.value && (!F.value || F.value.saving || !F.value.pending && !F.value.ready),
-					onClick: n[3] ||= (e) => z.value ? R.value?.submit() : P.value?.saveConfig()
+					loading: P.value?.saving || fe.value,
+					disabled: fe.value || !de.value && (!P.value || P.value.saving || !P.value.pending && !P.value.ready),
+					onClick: n[3] ||= (e) => de.value ? I.value?.submit() : N.value?.saveConfig()
 				}, {
-					default: D(() => [d(C(z.value || F.value?.pending ? "核验原操作" : "保存配置"), 1)]),
+					default: D(() => [p(w(de.value || P.value?.pending ? "核验原操作" : "保存配置"), 1)]),
 					_: 1
-				}, 8, ["loading", "disabled"])])) : s("", !0)])) : s("", !0), k.value ? (v(), o(or, {
+				}, 8, ["loading", "disabled"])])) : l("", !0)])) : l("", !0), k.value ? (b(), c(or, {
 					key: 1,
 					ref_key: "editRef",
-					ref: P,
+					ref: N,
 					inline: "",
 					"external-save": "",
-					onSuccess: me
-				}, null, 512)) : !g.value && !K.value && !h.value ? (v(), o(T(se), {
+					onSuccess: H
+				}, null, 512)) : !v.value && !W.value && !_.value ? (b(), c(E(A), {
 					key: 2,
-					description: "请选择交易对查看配置"
-				})) : s("", !0)])])]),
+					kind: "empty",
+					title: "请选择交易对查看配置"
+				})) : l("", !0)])])]),
 				_: 1
-			}, 8, ["loading", "hide-content"])) : x.value === "GRID" ? (v(), o(S(T(w)), {
+			}, 8, ["loading", "hide-content"])) : S.value === "GRID" ? (b(), c(C(E(T)), {
 				key: 4,
 				ref_key: "gridRef",
-				ref: E,
+				ref: se,
 				class: "grid-mode"
-			}, null, 512)) : s("", !0)
+			}, null, 512)) : l("", !0)
 		]));
 	}
-}), [["__scopeId", "data-v-4ace4fe8"]]), Wi = 9223372036854775807n;
-function Gi(e) {
+}), [["__scopeId", "data-v-473d5799"]]), Ri = 9223372036854775807n;
+function zi(e) {
 	return e == null ? "—" : typeof e == "object" ? JSON.stringify(e) : String(e);
 }
-function X(e, t = !1) {
-	return typeof e == "string" && /^(0|[1-9][0-9]*)$/.test(e) && e.length <= 19 && BigInt(e) <= Wi && (!t || e !== "0");
+function J(e, t = !1) {
+	return typeof e == "string" && /^(0|[1-9][0-9]*)$/.test(e) && e.length <= 19 && BigInt(e) <= Ri && (!t || e !== "0");
 }
-function Ki(e) {
-	return typeof e == "number" ? Number.isSafeInteger(e) && e > 0 ? String(e) : null : X(e, !0) ? e : null;
+function Bi(e) {
+	return typeof e == "number" ? Number.isSafeInteger(e) && e > 0 ? String(e) : null : J(e, !0) ? e : null;
 }
-function qi(e) {
+function Vi(e) {
 	return typeof e == "string" && e.length <= 256 && /^(0|[1-9][0-9]*)(\.[0-9]+)?$/.test(e);
 }
-function Ji(e, t) {
-	if (!qi(e) || !qi(t)) throw Error("INVALID_DECIMAL");
+function Y(e, t) {
+	if (!Vi(e) || !Vi(t)) throw Error("INVALID_DECIMAL");
 	let [n, r = ""] = e.split("."), [i, a = ""] = t.split("."), o = Math.max(r.length, a.length), s = BigInt(n + r.padEnd(o, "0")), c = BigInt(i + a.padEnd(o, "0"));
 	return s === c ? 0 : s > c ? 1 : -1;
 }
-function Yi(e, t) {
-	if (!X(e) || BigInt(e) > 8640000000000000n) return e == null ? "—" : Gi(e);
+function Hi(e, t) {
+	if (!J(e) || BigInt(e) > 8640000000000000n) return e == null ? "—" : zi(e);
 	let n = new Date(Number(e));
-	return Number.isNaN(n.getTime()) ? Gi(e) : n.toLocaleString(t);
+	return Number.isNaN(n.getTime()) ? zi(e) : n.toLocaleString(t);
 }
-function Z(e, t = 64, n = !1) {
+function X(e, t = 64, n = !1) {
 	return typeof e == "string" && e.length > 0 && [...e].length <= t && e.trim() === e && !/[\u0000-\u001f\u007f]/.test(e) && (!n || /^[A-Z0-9][A-Z0-9._-]*$/.test(e));
 }
 //#endregion
 //#region src/prediction-config/agent/utils/decimal.ts
-var Xi = /^([+-]?)(\d*)(?:\.(\d*))?$/, Zi = /^([+-]?)(\d*\.?\d+)[eE]([+-]?\d+)$/, Qi = 1e3;
-function $i(e) {
+var Ui = /^([+-]?)(\d*)(?:\.(\d*))?$/, Wi = /^([+-]?)(\d*\.?\d+)[eE]([+-]?\d+)$/, Gi = 1e3;
+function Ki(e) {
 	if (!/[eE]/.test(e)) return e;
-	let t = e.match(Zi);
+	let t = e.match(Wi);
 	if (!t) return null;
 	let [, n, r, i] = t, a = Number(i);
-	if (!Number.isSafeInteger(a) || Math.abs(a) > Qi) return null;
+	if (!Number.isSafeInteger(a) || Math.abs(a) > Gi) return null;
 	let [o = "", s = ""] = r.split("."), c = `${o}${s}`, l = o.length + a;
 	return l <= 0 ? `${n}0.${"0".repeat(Math.abs(l))}${c}` : l >= c.length ? `${n}${c}${"0".repeat(l - c.length)}` : `${n}${c.slice(0, l)}.${c.slice(l)}`;
 }
-function ea(e) {
+function qi(e) {
 	if (e == null || e === "") return null;
-	let t = $i(String(e).trim().replace(/,/g, ""));
+	let t = Ki(String(e).trim().replace(/,/g, ""));
 	if (t == null) return null;
-	let n = t.match(Xi);
+	let n = t.match(Ui);
 	if (!n || !n[2] && !n[3]) return null;
 	let [, r, i = "", a = ""] = n, o = i.replace(/^0+(?=\d)/, "") || "0", s = a.replace(/0+$/, ""), c = s ? `${o}.${s}` : o;
 	return /^0(?:\.0*)?$/.test(c) ? "0" : r === "-" ? `-${c}` : c;
 }
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/site-model.ts
-var ta = (e) => e.stored.game_type === "GAME_TYPE_HIGH_LOW" ? "HIGH_LOW" : "UP_DOWN", na = [
+var Ji = (e) => e.stored.game_type === "GAME_TYPE_HIGH_LOW" ? "HIGH_LOW" : "UP_DOWN", Yi = [
 	"35",
 	"40",
 	"45",
 	"60",
 	"90"
-], ra = (e) => !!e && typeof e == "object" && !Array.isArray(e);
+], Z = (e) => !!e && typeof e == "object" && !Array.isArray(e);
 function Q(e, t = "INVALID_SITE_CONFIGURATION") {
 	if (!e) throw Error(t);
 }
-function ia(e) {
+function Xi(e) {
 	if (e && typeof e == "object") {
 		Object.freeze(e);
-		for (let t of Object.values(e)) ia(t);
+		for (let t of Object.values(e)) Xi(t);
 	}
 	return e;
 }
-function aa(e = globalThis.crypto) {
+function Zi(e = globalThis.crypto) {
 	Q(e && typeof e.getRandomValues == "function", "SECURE_RANDOM_UNAVAILABLE");
 	let t = e.getRandomValues(/* @__PURE__ */ new Uint8Array(16));
 	Q(t instanceof Uint8Array && t.length === 16, "SECURE_RANDOM_UNAVAILABLE"), t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
 	let n = [...t].map((e) => e.toString(16).padStart(2, "0")).join("");
 	return `${n.slice(0, 8)}-${n.slice(8, 12)}-${n.slice(12, 16)}-${n.slice(16, 20)}-${n.slice(20)}`;
 }
-function oa(e) {
-	Q(ra(e) && Ki(e.operator_id) === e.operator_id && Ki(e.agent_id) === e.agent_id, "IDENTITY_UNCONFIRMED");
+function Qi(e) {
+	Q(Z(e) && Bi(e.operator_id) === e.operator_id && Bi(e.agent_id) === e.agent_id, "IDENTITY_UNCONFIRMED");
 }
-function sa(e) {
-	Q(ra(e)), oa(e.actor), Q(Array.isArray(e.sites) && e.sites.length <= 100);
+function $i(e) {
+	Q(Z(e)), Qi(e.actor), Q(Array.isArray(e.sites) && e.sites.length <= 100);
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.sites) {
-		Q(ra(n) && Z(n.site_id, 128) && !t.has(n.site_id) && Array.isArray(n.games)), t.add(n.site_id), Q(n.games.length > 0 && n.games.length <= 2);
+		Q(Z(n) && X(n.site_id, 128) && !t.has(n.site_id) && Array.isArray(n.games)), t.add(n.site_id), Q(n.games.length > 0 && n.games.length <= 2);
 		let e = /* @__PURE__ */ new Set();
-		for (let t of n.games) Q(ra(t) && ["UP_DOWN", "HIGH_LOW"].includes(String(t.game_type)) && !e.has(t.game_type) && Array.isArray(t.symbols) && t.symbols.length <= 100 && t.symbols.every((e) => Z(e, 64, !0)) && new Set(t.symbols).size === t.symbols.length), e.add(t.game_type);
+		for (let t of n.games) Q(Z(t) && ["UP_DOWN", "HIGH_LOW"].includes(String(t.game_type)) && !e.has(t.game_type) && Array.isArray(t.symbols) && t.symbols.length <= 100 && t.symbols.every((e) => X(e, 64, !0)) && new Set(t.symbols).size === t.symbols.length), e.add(t.game_type);
 	}
 }
-function ca(e, t) {
+function ea(e, t) {
 	Q(Object.keys(e).every((e) => t.includes(e)));
 }
-function la(e) {
-	Q(ra(e) && Z(e.site_id, 128) && ["GAME_TYPE_UP_DOWN", "GAME_TYPE_HIGH_LOW"].includes(String(e.game_type)) && Z(e.symbol, 64, !0)), Q(X(e.version, !0) && X(e.based_on_public_version, !0) && typeof e.enabled == "boolean" && Array.isArray(e.overrides));
+function ta(e) {
+	Q(Z(e) && X(e.site_id, 128) && ["GAME_TYPE_UP_DOWN", "GAME_TYPE_HIGH_LOW"].includes(String(e.game_type)) && X(e.symbol, 64, !0)), Q(J(e.version, !0) && J(e.based_on_public_version, !0) && typeof e.enabled == "boolean" && Array.isArray(e.overrides));
 	let t = e.game_type === "GAME_TYPE_UP_DOWN";
 	Q(e.overrides.length <= (t ? 5 : 100) && new Set(e.overrides.map((e) => e.duration_seconds)).size === e.overrides.length);
 	for (let n of e.overrides) {
-		Q(ra(n)), ca(n, [
+		Q(Z(n)), ea(n, [
 			"game_type",
 			"symbol",
 			"duration_seconds",
@@ -4685,44 +4695,44 @@ function la(e) {
 				"minimum_stake",
 				"maximum_stake"
 			]
-		]), Q(n.game_type === e.game_type && n.symbol === e.symbol && (t ? na.includes(String(n.duration_seconds)) : X(n.duration_seconds, !0))), Q(!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean"), Q(Array.isArray(n.stake_tiers) && n.stake_tiers.length <= +!!t), t || da(n);
-		for (let e of n.stake_tiers) Q(ra(e)), ca(e, [
+		]), Q(n.game_type === e.game_type && n.symbol === e.symbol && (t ? Yi.includes(String(n.duration_seconds)) : J(n.duration_seconds, !0))), Q(!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean"), Q(Array.isArray(n.stake_tiers) && n.stake_tiers.length <= +!!t), t || ra(n);
+		for (let e of n.stake_tiers) Q(Z(e)), ea(e, [
 			"stake_tier_id",
 			"enabled",
 			"maximum_stake"
-		]), Q(Z(e.stake_tier_id) && (!Object.hasOwn(e, "enabled") || typeof e.enabled == "boolean") && (!Object.hasOwn(e, "maximum_stake") || qi(e.maximum_stake)));
+		]), Q(X(e.stake_tier_id) && (!Object.hasOwn(e, "enabled") || typeof e.enabled == "boolean") && (!Object.hasOwn(e, "maximum_stake") || Vi(e.maximum_stake)));
 	}
 }
-function ua(e, t, n, r) {
-	Q(ra(e)), la(e.stored);
+function na(e, t, n, r) {
+	Q(Z(e)), ta(e.stored);
 	let i = e.stored, a = e.effective;
-	Q(i.site_id === t && i.symbol === n && ra(a) && (!r || i.game_type === "GAME_TYPE_" + r));
+	Q(i.site_id === t && i.symbol === n && Z(a) && (!r || i.game_type === "GAME_TYPE_" + r));
 	let o = i.game_type === "GAME_TYPE_UP_DOWN";
-	Q(a.site_id === t && a.symbol === n && a.game_type === i.game_type), Q(X(a.public_version, !0) && a.site_version === i.version && a.based_on_public_version === i.based_on_public_version && typeof a.enabled == "boolean"), Q(Array.isArray(a.rules) && (o ? a.rules.length === 5 : a.rules.length > 0 && a.rules.length <= 100) && new Set(a.rules.map((e) => e.duration_seconds)).size === a.rules.length);
+	Q(a.site_id === t && a.symbol === n && a.game_type === i.game_type), Q(J(a.public_version, !0) && a.site_version === i.version && a.based_on_public_version === i.based_on_public_version && typeof a.enabled == "boolean"), Q(Array.isArray(a.rules) && (o ? a.rules.length === 5 : a.rules.length > 0 && a.rules.length <= 100) && new Set(a.rules.map((e) => e.duration_seconds)).size === a.rules.length);
 	let s = a.rules;
 	for (let e of s) {
-		if (Q(ra(e) && e.game_type === i.game_type && e.symbol === n && (o ? na.includes(String(e.duration_seconds)) : X(e.duration_seconds, !0)) && typeof e.enabled == "boolean"), Q(Array.isArray(e.stake_tiers)), !o) {
-			Q(e.stake_tiers.length === 0), da(e, !0);
+		if (Q(Z(e) && e.game_type === i.game_type && e.symbol === n && (o ? Yi.includes(String(e.duration_seconds)) : J(e.duration_seconds, !0)) && typeof e.enabled == "boolean"), Q(Array.isArray(e.stake_tiers)), !o) {
+			Q(e.stake_tiers.length === 0), ra(e, !0);
 			continue;
 		}
-		Q(e.bet_open_seconds === "30"), Q(e.stake_tiers.every((e) => ra(e) && Z(e.stake_tier_id) && typeof e.enabled == "boolean" && typeof e.retired == "boolean"));
+		Q(e.bet_open_seconds === "30"), Q(e.stake_tiers.every((e) => Z(e) && X(e.stake_tier_id) && typeof e.enabled == "boolean" && typeof e.retired == "boolean"));
 		let t = e.stake_tiers.filter((e) => !e.retired);
-		Q(t.length === 1 && t[0].minimum_stake === "1" && qi(t[0].maximum_stake));
+		Q(t.length === 1 && t[0].minimum_stake === "1" && Vi(t[0].maximum_stake));
 		let r = i.overrides.find((t) => t.duration_seconds === e.duration_seconds);
 		Q(!r?.stake_tiers.length || r.stake_tiers[0].stake_tier_id === t[0].stake_tier_id);
 	}
 	a.public_version === i.based_on_public_version && Q(i.overrides.every((e) => s.some((t) => t.duration_seconds === e.duration_seconds))), Q(Array.isArray(e.adjustments));
 }
-function da(e, t = !1) {
+function ra(e, t = !1) {
 	for (let n of [
 		"fixed_odds",
 		"minimum_stake",
 		"maximum_stake"
-	]) (t || Object.hasOwn(e, n)) && Q(qi(e[n]) && Ji(e[n], n === "fixed_odds" ? "1" : "0") > 0);
-	e.minimum_stake !== void 0 && e.maximum_stake !== void 0 && Q(Ji(e.minimum_stake, e.maximum_stake) <= 0);
+	]) (t || Object.hasOwn(e, n)) && Q(Vi(e[n]) && Y(e[n], n === "fixed_odds" ? "1" : "0") > 0);
+	e.minimum_stake !== void 0 && e.maximum_stake !== void 0 && Q(Y(e.minimum_stake, e.maximum_stake) <= 0);
 }
-function fa(e) {
-	return ua(e, e.stored.site_id, e.stored.symbol), ta(e) === "HIGH_LOW" ? [...e.effective.rules].sort((e, t) => BigInt(e.duration_seconds) < BigInt(t.duration_seconds) ? -1 : 1).map((t) => {
+function ia(e) {
+	return na(e, e.stored.site_id, e.stored.symbol), Ji(e) === "HIGH_LOW" ? [...e.effective.rules].sort((e, t) => BigInt(e.duration_seconds) < BigInt(t.duration_seconds) ? -1 : 1).map((t) => {
 		let n = e.stored.overrides.find((e) => e.duration_seconds === t.duration_seconds);
 		return {
 			duration_seconds: t.duration_seconds,
@@ -4739,7 +4749,7 @@ function fa(e) {
 			inherited_enabled: n?.enabled === void 0,
 			editable: !0
 		};
-	}) : na.map((t) => {
+	}) : Yi.map((t) => {
 		let n = e.effective.rules.find((e) => e.duration_seconds === t), r = n.stake_tiers.find((e) => !e.retired), i = e.stored.overrides.find((e) => e.duration_seconds === t), a = i?.stake_tiers[0];
 		return {
 			duration_seconds: t,
@@ -4754,15 +4764,15 @@ function fa(e) {
 		};
 	});
 }
-function pa(e, t, n, r, i) {
-	let a = fa(e);
-	Q(typeof n == "boolean" && Z(r, 500) && Z(i, 128), "INVALID_REASON"), Q(t.length === a.length && new Set(t.map((e) => e.duration_seconds)).size === a.length);
-	let o = ta(e), s = a.map((n) => {
+function aa(e, t, n, r, i) {
+	let a = ia(e);
+	Q(typeof n == "boolean" && X(r, 500) && X(i, 128), "INVALID_REASON"), Q(t.length === a.length && new Set(t.map((e) => e.duration_seconds)).size === a.length);
+	let o = Ji(e), s = a.map((n) => {
 		let r = t.find((e) => e.duration_seconds === n.duration_seconds);
 		Q(r && r.stake_tier_id === n.stake_tier_id && typeof r.enabled == "boolean");
 		let i = e.stored.overrides.find((e) => e.duration_seconds === n.duration_seconds);
 		if (o === "HIGH_LOW") {
-			da(r, !0), Q(Ji(r.fixed_odds, "2") < 0, "INVALID_ODDS");
+			ra(r, !0), Q(Y(r.fixed_odds, "2") < 0, "INVALID_ODDS");
 			let e = { duration_seconds: n.duration_seconds };
 			i ? i.enabled !== void 0 && (e.enabled = i.enabled) : e.enabled = r.enabled, r.enabled !== n.enabled && (e.enabled = r.enabled);
 			for (let t of [
@@ -4772,7 +4782,7 @@ function pa(e, t, n, r, i) {
 			]) i?.[t] !== void 0 && (e[t] = i[t]), r[t] !== n[t] && (e[t] = r[t]);
 			return e;
 		}
-		Q(qi(r.maximum_stake) && Ji(r.maximum_stake, "1") >= 0, "INVALID_MAXIMUM");
+		Q(Vi(r.maximum_stake) && Y(r.maximum_stake, "1") >= 0, "INVALID_MAXIMUM");
 		let a = { ...i?.stake_tiers[0] ?? { stake_tier_id: n.stake_tier_id } }, s = {
 			duration_seconds: n.duration_seconds,
 			...i?.enabled === void 0 ? {} : { enabled: i.enabled },
@@ -4780,7 +4790,7 @@ function pa(e, t, n, r, i) {
 		};
 		return r.enabled !== n.enabled && (s.enabled = r.enabled, a.enabled = r.enabled), r.maximum_stake !== n.maximum_stake && (a.maximum_stake = r.maximum_stake), s;
 	});
-	return ia({
+	return Xi({
 		site_id: e.stored.site_id,
 		game_type: o,
 		symbol: e.stored.symbol,
@@ -4792,7 +4802,7 @@ function pa(e, t, n, r, i) {
 		overrides: s
 	});
 }
-var ma = class {
+var oa = class {
 	generation = 0;
 	next(e) {
 		let t = ++this.generation, n = JSON.stringify(e);
@@ -4804,51 +4814,51 @@ var ma = class {
 };
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/owner-model.ts
-function ha(e) {
+function sa(e) {
 	return e.stake_tiers.find((e) => !e.retired);
 }
-function ga(e) {
+function ca(e) {
 	return e?.kind !== void 0 || e?.config_site_id !== void 0;
 }
-function _a(e) {
-	return X(e?.operator_id, !0) ? ga(e) ? X(e.config_site_id) ? e.kind === "SITE" ? e.agent_id === "0" && X(e.config_site_id, !0) : e.kind === "MERCHANT" && X(e.agent_id, !0) && e.operator_id === e.agent_id : !1 : e.operator_id === e.agent_id : !1;
+function la(e) {
+	return J(e?.operator_id, !0) ? ca(e) ? J(e.config_site_id) ? e.kind === "SITE" ? e.agent_id === "0" && J(e.config_site_id, !0) : e.kind === "MERCHANT" && J(e.agent_id, !0) && e.operator_id === e.agent_id : !1 : e.operator_id === e.agent_id : !1;
 }
-var va = (e) => typeof e == "string" && /^(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?$/.test(e) && Ji(e, "0") > 0;
-function ya(e, t, n, r) {
+var ua = (e) => typeof e == "string" && /^(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?$/.test(e) && Y(e, "0") > 0;
+function da(e, t, n, r) {
 	return [
 		e,
 		t,
 		n,
 		r
-	].every(va) && Ji(e, n) <= 0 && Ji(n, r) <= 0 && Ji(r, t) <= 0;
+	].every(ua) && Y(e, n) <= 0 && Y(n, r) <= 0 && Y(r, t) <= 0;
 }
-function ba(e, t) {
-	Q(_a(t), "IDENTITY_UNCONFIRMED"), Q(ra(e) && e.owner_agent_id === t.agent_id && ["GAME_TYPE_UP_DOWN", "GAME_TYPE_HIGH_LOW"].includes(String(e.game_type)) && Z(e.symbol, 64, !0), "INVALID_OWNER_CONFIGURATION"), Q(X(e.public_version, !0) && X(e.owner_revision) && Array.isArray(e.rules) && e.rules.length > 0 && e.rules.length <= 100);
-	let n = ga(t);
-	Q(e.config_model === "SCOPED_OWNER_V1" === n, "CONFIGURATION_MODEL_MISMATCH"), n && (Q(e.config_site_id === t.config_site_id && X(e.revision, !0) && X(e.site_revision), "IDENTITY_UNCONFIRMED"), Q(e.revision === (t.kind === "SITE" ? e.site_revision : e.owner_revision)), Q(t.kind !== "SITE" || e.owner_revision === "0"), Q(t.config_site_id !== "0" || e.site_revision === "0"), Q(typeof e.effective_enabled == "boolean" && typeof e.can_enable == "boolean" && ["", "PARENT_CONSTRAINT_CHANGED"].includes(String(e.blocked_reason))), Q(e.symbol_available === void 0 || typeof e.symbol_available == "boolean"), Q(!e.can_enable || e.blocked_reason === "" && e.symbol_available !== !1));
+function fa(e, t) {
+	Q(la(t), "IDENTITY_UNCONFIRMED"), Q(Z(e) && e.owner_agent_id === t.agent_id && ["GAME_TYPE_UP_DOWN", "GAME_TYPE_HIGH_LOW"].includes(String(e.game_type)) && X(e.symbol, 64, !0), "INVALID_OWNER_CONFIGURATION"), Q(J(e.public_version, !0) && J(e.owner_revision) && Array.isArray(e.rules) && e.rules.length > 0 && e.rules.length <= 100);
+	let n = ca(t);
+	Q(e.config_model === "SCOPED_OWNER_V1" === n, "CONFIGURATION_MODEL_MISMATCH"), n && (Q(e.config_site_id === t.config_site_id && J(e.revision, !0) && J(e.site_revision), "IDENTITY_UNCONFIRMED"), Q(e.revision === (t.kind === "SITE" ? e.site_revision : e.owner_revision)), Q(t.kind !== "SITE" || e.owner_revision === "0"), Q(t.config_site_id !== "0" || e.site_revision === "0"), Q(typeof e.effective_enabled == "boolean" && typeof e.can_enable == "boolean" && ["", "PARENT_CONSTRAINT_CHANGED"].includes(String(e.blocked_reason))), Q(e.symbol_available === void 0 || typeof e.symbol_available == "boolean"), Q(!e.can_enable || e.blocked_reason === "" && e.symbol_available !== !1));
 	let r = n && e.blocked_reason === "PARENT_CONSTRAINT_CHANGED";
 	Q(typeof e.enabled == "boolean" && typeof e.platform_enabled == "boolean");
 	let i = e.game_type === "GAME_TYPE_UP_DOWN", a = /* @__PURE__ */ new Set();
 	i && Q(e.rules.length === 5);
 	for (let t of e.rules) {
-		Q(ra(t) && ra(t.rule) && X(t.rule_epoch, !0) && typeof t.custom == "boolean");
+		Q(Z(t) && Z(t.rule) && J(t.rule_epoch, !0) && typeof t.custom == "boolean");
 		let n = t.rule;
-		Q(typeof t.platform_enabled == "boolean" && typeof t.owner_enabled == "boolean" && n.enabled === (!r && e.enabled && t.platform_enabled && t.owner_enabled)), Q(i ? va(t.platform_target_payout_rate) && va(t.platform_maximum_odds) && t.platform_fixed_odds === "" && va(n.target_payout_rate) && va(n.maximum_odds) && (r || Ji(n.target_payout_rate, t.platform_target_payout_rate) <= 0) && Ji(n.target_payout_rate, "1") <= 0 && (r || Ji(n.maximum_odds, t.platform_maximum_odds) <= 0) && Ji(n.maximum_odds, "1") >= 0 : va(t.platform_fixed_odds) && t.platform_target_payout_rate === "" && t.platform_maximum_odds === "" && va(n.fixed_odds) && Ji(n.fixed_odds, "1") > 0 && (r || Ji(n.fixed_odds, t.platform_fixed_odds) <= 0)), Q(n.game_type === e.game_type && n.symbol === e.symbol && X(n.duration_seconds, !0) && !a.has(n.duration_seconds) && typeof n.enabled == "boolean" && Array.isArray(n.stake_tiers)), a.add(n.duration_seconds);
+		Q(typeof t.platform_enabled == "boolean" && typeof t.owner_enabled == "boolean" && n.enabled === (!r && e.enabled && t.platform_enabled && t.owner_enabled)), Q(i ? ua(t.platform_target_payout_rate) && ua(t.platform_maximum_odds) && t.platform_fixed_odds === "" && ua(n.target_payout_rate) && ua(n.maximum_odds) && (r || Y(n.target_payout_rate, t.platform_target_payout_rate) <= 0) && Y(n.target_payout_rate, "1") <= 0 && (r || Y(n.maximum_odds, t.platform_maximum_odds) <= 0) && Y(n.maximum_odds, "1") >= 0 : ua(t.platform_fixed_odds) && t.platform_target_payout_rate === "" && t.platform_maximum_odds === "" && ua(n.fixed_odds) && Y(n.fixed_odds, "1") > 0 && (r || Y(n.fixed_odds, t.platform_fixed_odds) <= 0)), Q(n.game_type === e.game_type && n.symbol === e.symbol && J(n.duration_seconds, !0) && !a.has(n.duration_seconds) && typeof n.enabled == "boolean" && Array.isArray(n.stake_tiers)), a.add(n.duration_seconds);
 		let o = n;
 		if (i) {
-			Q(na.includes(n.duration_seconds) && n.bet_open_seconds === "30");
-			let e = /* @__PURE__ */ new Set(), t = n.stake_tiers.filter((t) => (Q(ra(t) && Z(t.stake_tier_id) && !e.has(t.stake_tier_id) && typeof t.retired == "boolean" && typeof t.enabled == "boolean"), e.add(t.stake_tier_id), !t.retired));
-			Q(t.length === 1), o = t[0], Q(ra(o) && Z(o.stake_tier_id) && typeof o.enabled == "boolean" && o.retired === !1), Q(qi(n.target_payout_rate) && qi(n.minimum_odds) && qi(n.maximum_odds));
-		} else Q(n.stake_tiers.length === 0 && qi(n.fixed_odds));
-		Q(va(t.platform_minimum_stake) && va(t.platform_maximum_stake) && va(o.minimum_stake) && va(o.maximum_stake) && Ji(o.minimum_stake, o.maximum_stake) <= 0), Q(r || ya(t.platform_minimum_stake, t.platform_maximum_stake, o.minimum_stake, o.maximum_stake));
+			Q(Yi.includes(n.duration_seconds) && n.bet_open_seconds === "30");
+			let e = /* @__PURE__ */ new Set(), t = n.stake_tiers.filter((t) => (Q(Z(t) && X(t.stake_tier_id) && !e.has(t.stake_tier_id) && typeof t.retired == "boolean" && typeof t.enabled == "boolean"), e.add(t.stake_tier_id), !t.retired));
+			Q(t.length === 1), o = t[0], Q(Z(o) && X(o.stake_tier_id) && typeof o.enabled == "boolean" && o.retired === !1), Q(Vi(n.target_payout_rate) && Vi(n.minimum_odds) && Vi(n.maximum_odds));
+		} else Q(n.stake_tiers.length === 0 && Vi(n.fixed_odds));
+		Q(ua(t.platform_minimum_stake) && ua(t.platform_maximum_stake) && ua(o.minimum_stake) && ua(o.maximum_stake) && Y(o.minimum_stake, o.maximum_stake) <= 0), Q(r || da(t.platform_minimum_stake, t.platform_maximum_stake, o.minimum_stake, o.maximum_stake));
 	}
 	n && Q(e.effective_enabled === e.rules.some((e) => e.rule.enabled));
 }
-function xa(e, t) {
-	ba(e, t);
+function pa(e, t) {
+	fa(e, t);
 	let n = e.game_type === "GAME_TYPE_UP_DOWN";
 	return e.rules.map((e) => {
-		let t = e.rule, r = n ? ha(t) : t;
+		let t = e.rule, r = n ? sa(t) : t;
 		return {
 			owner_enabled: e.owner_enabled,
 			platform_enabled: e.platform_enabled,
@@ -4861,22 +4871,22 @@ function xa(e, t) {
 			platform_fixed_odds: e.platform_fixed_odds,
 			duration_seconds: t.duration_seconds,
 			observation_seconds: n ? String(BigInt(t.duration_seconds) - 30n) : t.duration_seconds,
-			stake_tier_id: n ? ha(t).stake_tier_id : "",
+			stake_tier_id: n ? sa(t).stake_tier_id : "",
 			based_rule_epoch: e.rule_epoch,
 			minimum_stake: r.minimum_stake,
 			maximum_stake: r.maximum_stake,
 			platform_minimum: e.platform_minimum_stake,
 			platform_maximum: e.platform_maximum_stake,
-			enabled: t.enabled && (!n || ha(t).enabled),
+			enabled: t.enabled && (!n || sa(t).enabled),
 			odds: n ? `${t.minimum_odds} ~ ${t.maximum_odds}` : t.fixed_odds,
 			custom: e.custom
 		};
 	});
 }
-function Sa(e, t, n, r, i, a = e.enabled) {
-	let o = xa(e, t);
+function ma(e, t, n, r, i, a = e.enabled) {
+	let o = pa(e, t);
 	Q(n.length === o.length && new Set(n.map((e) => e.duration_seconds)).size === o.length);
-	let s = ga(t) && e.enabled && a === !1 && o.every((e) => {
+	let s = ca(t) && e.enabled && a === !1 && o.every((e) => {
 		let t = n.find((t) => t.duration_seconds === e.duration_seconds);
 		return t && [
 			"stake_tier_id",
@@ -4889,39 +4899,39 @@ function Sa(e, t, n, r, i, a = e.enabled) {
 			"fixed_odds"
 		].every((n) => t[n] === e[n]);
 	});
-	Q(Z(r, 500) && Z(i, 128), "INVALID_REASON");
+	Q(X(r, 500) && X(i, 128), "INVALID_REASON");
 	let c = [];
 	for (let t of o) {
 		let r = n.find((e) => e.duration_seconds === t.duration_seconds);
-		Q(r && r.stake_tier_id === t.stake_tier_id && r.based_rule_epoch === t.based_rule_epoch && (s || ya(t.platform_minimum, t.platform_maximum, r.minimum_stake, r.maximum_stake)), "INVALID_LIMITS"), Q(typeof r.owner_enabled == "boolean" && (r.owner_enabled === t.owner_enabled || !r.owner_enabled || t.platform_enabled), "PLATFORM_DISABLED");
+		Q(r && r.stake_tier_id === t.stake_tier_id && r.based_rule_epoch === t.based_rule_epoch && (s || da(t.platform_minimum, t.platform_maximum, r.minimum_stake, r.maximum_stake)), "INVALID_LIMITS"), Q(typeof r.owner_enabled == "boolean" && (r.owner_enabled === t.owner_enabled || !r.owner_enabled || t.platform_enabled), "PLATFORM_DISABLED");
 		let i = e.game_type === "GAME_TYPE_UP_DOWN", a = i ? ["target_payout_rate", "maximum_odds"] : ["fixed_odds"];
-		for (let e of a) Q(va(r[e]) && (s || Ji(r[e], t[`platform_${e}`]) <= 0), "INVALID_ODDS");
-		Q(i ? Ji(r.target_payout_rate, "1") < 0 && Ji(r.maximum_odds, "1") >= 0 : Ji(r.fixed_odds, "1") > 0 && Ji(r.fixed_odds, "2") < 0, "INVALID_ODDS");
-		let o = Ji(r.minimum_stake, t.minimum_stake) !== 0 || Ji(r.maximum_stake, t.maximum_stake) !== 0, l = a.some((e) => Ji(r[e], t[e]) !== 0), u = r.owner_enabled !== t.owner_enabled;
+		for (let e of a) Q(ua(r[e]) && (s || Y(r[e], t[`platform_${e}`]) <= 0), "INVALID_ODDS");
+		Q(i ? Y(r.target_payout_rate, "1") < 0 && Y(r.maximum_odds, "1") >= 0 : Y(r.fixed_odds, "1") > 0 && Y(r.fixed_odds, "2") < 0, "INVALID_ODDS");
+		let o = Y(r.minimum_stake, t.minimum_stake) !== 0 || Y(r.maximum_stake, t.maximum_stake) !== 0, l = a.some((e) => Y(r[e], t[e]) !== 0), u = r.owner_enabled !== t.owner_enabled;
 		if (o || l || u) {
 			let e = {
 				duration_seconds: t.duration_seconds,
 				stake_tier_id: t.stake_tier_id,
 				based_rule_epoch: t.based_rule_epoch,
-				minimum_stake: ea(r.minimum_stake),
-				maximum_stake: ea(r.maximum_stake)
+				minimum_stake: qi(r.minimum_stake),
+				maximum_stake: qi(r.maximum_stake)
 			};
-			if (u && (e.enabled = r.owner_enabled), l) for (let t of a) e[t] = ea(r[t]);
+			if (u && (e.enabled = r.owner_enabled), l) for (let t of a) e[t] = qi(r[t]);
 			c.push(e);
 		}
 	}
-	return Q(typeof a == "boolean" && (a === e.enabled || !a || (ga(t) ? e.can_enable : e.platform_enabled)), "PLATFORM_DISABLED"), Q(c.length > 0 || a !== e.enabled, "NO_CHANGES"), t.kind === "SITE" && a && !e.enabled && Q(c.length === 0, "SEPARATE_ENABLE"), {
+	return Q(typeof a == "boolean" && (a === e.enabled || !a || (ca(t) ? e.can_enable : e.platform_enabled)), "PLATFORM_DISABLED"), Q(c.length > 0 || a !== e.enabled, "NO_CHANGES"), t.kind === "SITE" && a && !e.enabled && Q(c.length === 0, "SEPARATE_ENABLE"), {
 		...t.kind === "SITE" && a && !e.enabled ? { based_on_public_version: e.public_version } : {},
 		...a === e.enabled ? {} : { enabled: a },
 		game_type: e.game_type === "GAME_TYPE_UP_DOWN" ? "UP_DOWN" : "HIGH_LOW",
 		symbol: e.symbol,
-		based_owner_revision: ga(t) ? e.revision : e.owner_revision,
+		based_owner_revision: ca(t) ? e.revision : e.owner_revision,
 		changes: c,
 		client_request_id: i,
 		reason: r
 	};
 }
-var Ca = class {
+var ha = class {
 	generation = 0;
 	begin(e, t, n) {
 		return {
@@ -4940,30 +4950,30 @@ var Ca = class {
 	current(e, t, n, r) {
 		return e.generation === this.generation && e.operator === t.operator_id && e.owner === t.agent_id && e.site === t.config_site_id && e.kind === t.kind && e.game === n && e.symbol === r;
 	}
-}, wa = [
+}, ga = [
 	"35",
 	"40",
 	"45",
 	"60",
 	"90"
-], Ta = "prediction.agent.pending.v1", Ea = (e) => !!e && typeof e == "object" && !Array.isArray(e);
-function Da(e, t = "INVALID_CONFIGURATION") {
+], _a = "prediction.agent.pending.v1", va = (e) => !!e && typeof e == "object" && !Array.isArray(e);
+function ya(e, t = "INVALID_CONFIGURATION") {
 	if (!e) throw Error(t);
 }
-function Oa(e) {
-	Da(Ea(e)), Da(e.scope === "CONFIG_SCOPE_AGENT" && Ki(e.agent_id) === e.agent_id), Da(X(e.template_version) && X(e.agent_version) && Z(e.effective_version, 256) && X(e.updated_at_ms)), Da(Array.isArray(e.rules) && e.rules.length === 5);
+function ba(e) {
+	ya(va(e)), ya(e.scope === "CONFIG_SCOPE_AGENT" && Bi(e.agent_id) === e.agent_id), ya(J(e.template_version) && J(e.agent_version) && X(e.effective_version, 256) && J(e.updated_at_ms)), ya(Array.isArray(e.rules) && e.rules.length === 5);
 	let t = e.rules, n = t[0]?.symbol;
-	Da(Z(n, 64, !0)), Da(new Set(t.map((e) => e.duration_seconds)).size === 5);
-	for (let e of t) Da(Ea(e) && e.game_type === "GAME_TYPE_UP_DOWN" && e.symbol === n && wa.includes(e.duration_seconds) && typeof e.enabled == "boolean"), Da(Array.isArray(e.stake_tiers) && e.stake_tiers.every((e) => Ea(e) && Z(e.stake_tier_id) && typeof e.enabled == "boolean" && typeof e.retired == "boolean"));
+	ya(X(n, 64, !0)), ya(new Set(t.map((e) => e.duration_seconds)).size === 5);
+	for (let e of t) ya(va(e) && e.game_type === "GAME_TYPE_UP_DOWN" && e.symbol === n && ga.includes(e.duration_seconds) && typeof e.enabled == "boolean"), ya(Array.isArray(e.stake_tiers) && e.stake_tiers.every((e) => va(e) && X(e.stake_tier_id) && typeof e.enabled == "boolean" && typeof e.retired == "boolean"));
 }
-function ka(e) {
-	return Oa(e), e.rules[0].symbol;
+function xa(e) {
+	return ba(e), e.rules[0].symbol;
 }
-function Aa(e, t) {
-	Da(Object.keys(e).length === t.length && Object.keys(e).every((e) => t.includes(e)), "PENDING_CORRUPT");
+function Sa(e, t) {
+	ya(Object.keys(e).length === t.length && Object.keys(e).every((e) => t.includes(e)), "PENDING_CORRUPT");
 }
-function ja(e) {
-	Da(Ea(e), "PENDING_CORRUPT"), Aa(e, [
+function Ca(e) {
+	ya(va(e), "PENDING_CORRUPT"), Sa(e, [
 		"client_request_id",
 		"reason",
 		"based_on_template_version",
@@ -4971,61 +4981,61 @@ function ja(e) {
 		"game_type",
 		"symbol",
 		"agent_override"
-	]), Da(Z(e.client_request_id, 128) && Z(e.reason, 500) && X(e.based_on_template_version) && X(e.based_on_agent_version) && e.game_type === "UP_DOWN" && Z(e.symbol, 64, !0), "PENDING_CORRUPT");
+	]), ya(X(e.client_request_id, 128) && X(e.reason, 500) && J(e.based_on_template_version) && J(e.based_on_agent_version) && e.game_type === "UP_DOWN" && X(e.symbol, 64, !0), "PENDING_CORRUPT");
 	let t = e.agent_override;
-	Da(Ea(t), "PENDING_CORRUPT"), Aa(t, ["enabled", "overrides"]), Da(typeof t.enabled == "boolean" && Array.isArray(t.overrides) && t.overrides.length === 5, "PENDING_CORRUPT");
+	ya(va(t), "PENDING_CORRUPT"), Sa(t, ["enabled", "overrides"]), ya(typeof t.enabled == "boolean" && Array.isArray(t.overrides) && t.overrides.length === 5, "PENDING_CORRUPT");
 	let n = t.overrides;
-	Da(new Set(n.map((e) => e.duration_seconds)).size === 5, "PENDING_CORRUPT");
+	ya(new Set(n.map((e) => e.duration_seconds)).size === 5, "PENDING_CORRUPT");
 	for (let e of n) {
-		Da(Ea(e), "PENDING_CORRUPT"), Aa(e, [
+		ya(va(e), "PENDING_CORRUPT"), Sa(e, [
 			"duration_seconds",
 			"enabled",
 			"stake_tiers"
-		]), Da(wa.includes(e.duration_seconds) && typeof e.enabled == "boolean" && Array.isArray(e.stake_tiers) && e.stake_tiers.length === 1, "PENDING_CORRUPT");
+		]), ya(ga.includes(e.duration_seconds) && typeof e.enabled == "boolean" && Array.isArray(e.stake_tiers) && e.stake_tiers.length === 1, "PENDING_CORRUPT");
 		let t = e.stake_tiers[0];
-		Da(Ea(t), "PENDING_CORRUPT"), Aa(t, [
+		ya(va(t), "PENDING_CORRUPT"), Sa(t, [
 			"stake_tier_id",
 			"enabled",
 			"maximum_stake"
-		]), Da(Z(t.stake_tier_id) && t.enabled === e.enabled && qi(t.maximum_stake) && Ji(t.maximum_stake, "1") >= 0, "PENDING_CORRUPT");
+		]), ya(X(t.stake_tier_id) && t.enabled === e.enabled && Vi(t.maximum_stake) && Y(t.maximum_stake, "1") >= 0, "PENDING_CORRUPT");
 	}
-	Da(t.enabled === n.some((e) => e.enabled), "PENDING_CORRUPT");
+	ya(t.enabled === n.some((e) => e.enabled), "PENDING_CORRUPT");
 }
-function Ma(e) {
+function wa(e) {
 	if (e && typeof e == "object") {
 		Object.freeze(e);
-		for (let t of Object.values(e)) Ma(t);
+		for (let t of Object.values(e)) wa(t);
 	}
 	return e;
 }
-function Na(e) {
-	let t = e.getItem(Ta);
+function Ta(e) {
+	let t = e.getItem(_a);
 	if (t === null) return null;
-	Da(t.length <= 32768, "PENDING_CORRUPT");
+	ya(t.length <= 32768, "PENDING_CORRUPT");
 	let n;
 	try {
 		n = JSON.parse(t);
 	} catch {
 		throw Error("PENDING_CORRUPT");
 	}
-	return Da(Ea(n), "PENDING_CORRUPT"), Aa(n, [
+	return ya(va(n), "PENDING_CORRUPT"), Sa(n, [
 		"schema",
 		"operator_id",
 		"agent_id",
 		"body",
 		"attempted",
 		"attempt"
-	]), Da(n.schema === 1 && Ki(n.operator_id) === n.operator_id && Ki(n.agent_id) === n.agent_id && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), ja(n.body), Ma(n);
+	]), ya(n.schema === 1 && Bi(n.operator_id) === n.operator_id && Bi(n.agent_id) === n.agent_id && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), Ca(n.body), wa(n);
 }
-var Pa = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && JSON.stringify(e.body) === JSON.stringify(t.body);
-function Fa(e, t) {
-	Pa(Na(e), t) && e.removeItem(Ta);
+var Ea = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && JSON.stringify(e.body) === JSON.stringify(t.body);
+function Da(e, t) {
+	Ea(Ta(e), t) && e.removeItem(_a);
 }
-function Ia(e, t, n, r) {
+function Oa(e, t, n, r) {
 	try {
-		Da(Ea(e) && Ea(e.receipt)), Oa(e.configuration), Da(e.configuration.agent_id === r && e.configuration.rules[0].symbol === t.symbol);
+		ya(va(e) && va(e.receipt)), ba(e.configuration), ya(e.configuration.agent_id === r && e.configuration.rules[0].symbol === t.symbol);
 		let i = e.receipt;
-		return Da([
+		return ya([
 			"operation_id",
 			"operator_id",
 			"client_request_id",
@@ -5042,42 +5052,42 @@ function Ia(e, t, n, r) {
 			"completed_at_ms",
 			"source_service",
 			"trace_id"
-		].every((e) => typeof i[e] == "string")), Da(Z(i.operation_id, 256) && Z(i.trace_id, 256) && X(i.created_at_ms) && X(i.completed_at_ms)), Da(i.client_request_id === t.client_request_id && i.operator_id === n && i.source_service === "agent_admin" && i.result === "OPERATION_RESULT_SUCCEEDED" && i.reason === t.reason), !0;
+		].every((e) => typeof i[e] == "string")), ya(X(i.operation_id, 256) && X(i.trace_id, 256) && J(i.created_at_ms) && J(i.completed_at_ms)), ya(i.client_request_id === t.client_request_id && i.operator_id === n && i.source_service === "agent_admin" && i.result === "OPERATION_RESULT_SUCCEEDED" && i.reason === t.reason), !0;
 	} catch {
 		return !1;
 	}
 }
-function La(e) {
-	return Ea(e) ? [
+function ka(e) {
+	return va(e) ? [
 		"INVALID_ARGUMENT",
 		"UNAUTHENTICATED",
 		"PERMISSION_DENIED",
 		"NOT_FOUND",
 		"CONFLICT"
-	].includes(String(e.error_code)) ? !0 : Ea(e.response) && [
+	].includes(String(e.error_code)) ? !0 : va(e.response) && [
 		401,
 		403,
 		422
 	].includes(Number(e.response.status)) : !1;
 }
-var Ra = /* @__PURE__ */ new WeakMap();
-function za(e, t, n) {
-	let r = Ra.get(e);
-	if (r) return Da(Pa(r.pending, t), "PENDING_EXISTS"), r.promise;
-	let i = Na(e);
-	Da(Pa(i, t), "PENDING_CHANGED");
+var Aa = /* @__PURE__ */ new WeakMap();
+function ja(e, t, n) {
+	let r = Aa.get(e);
+	if (r) return ya(Ea(r.pending, t), "PENDING_EXISTS"), r.promise;
+	let i = Ta(e);
+	ya(Ea(i, t), "PENDING_CHANGED");
 	let a = i.attempted, o = i.attempt + 1;
-	Da(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(Ta, JSON.stringify({
+	ya(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(_a, JSON.stringify({
 		...i,
 		attempted: !0,
 		attempt: o
 	}));
-	let s = Na(e);
-	Da(s?.attempt === o && Pa(s, t), "PERSISTENCE_UNAVAILABLE");
+	let s = Ta(e);
+	ya(s?.attempt === o && Ea(s, t), "PERSISTENCE_UNAVAILABLE");
 	let c = Promise.resolve().then(async () => {
 		try {
 			let r = await n(t.body);
-			return Pa(Na(e), t) ? Ia(r, t.body, t.operator_id, t.agent_id) ? (Fa(e, t), {
+			return Ea(Ta(e), t) ? Oa(r, t.body, t.operator_id, t.agent_id) ? (Da(e, t), {
 				status: "success",
 				value: r
 			}) : {
@@ -5088,13 +5098,13 @@ function za(e, t, n) {
 				error: null
 			};
 		} catch (n) {
-			let r = Na(e);
-			if (!Pa(r, t)) return {
+			let r = Ta(e);
+			if (!Ea(r, t)) return {
 				status: "superseded",
 				error: n
 			};
-			let i = Ea(n) && n.client_request_id !== void 0 && n.client_request_id !== t.body.client_request_id;
-			return !a && r.attempt === o && !i && La(n) ? (Fa(e, t), {
+			let i = va(n) && n.client_request_id !== void 0 && n.client_request_id !== t.body.client_request_id;
+			return !a && r.attempt === o && !i && ka(n) ? (Da(e, t), {
 				status: "rejected",
 				error: n
 			}) : {
@@ -5103,32 +5113,32 @@ function za(e, t, n) {
 			};
 		}
 	}).finally(() => {
-		Ra.get(e)?.promise === c && Ra.delete(e);
+		Aa.get(e)?.promise === c && Aa.delete(e);
 	});
-	return Ra.set(e, {
+	return Aa.set(e, {
 		pending: t,
 		promise: c
 	}), c;
 }
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/owner-mutation.ts
-function Ba(e) {
-	Q(_a(e), "IDENTITY_UNCONFIRMED");
+function Ma(e) {
+	Q(la(e), "IDENTITY_UNCONFIRMED");
 }
-var Va = "prediction.owner.pending.v1";
-function Ha(e, t, n = []) {
+var Na = "prediction.owner.pending.v1";
+function Pa(e, t, n = []) {
 	Q(t.every((t) => Object.hasOwn(e, t)) && Object.keys(e).every((e) => t.includes(e) || n.includes(e)), "PENDING_CORRUPT");
 }
-function Ua(e) {
-	Q(ra(e), "PENDING_CORRUPT"), Ha(e, [
+function Fa(e) {
+	Q(Z(e), "PENDING_CORRUPT"), Pa(e, [
 		"game_type",
 		"symbol",
 		"based_owner_revision",
 		"changes",
 		"client_request_id",
 		"reason"
-	], ["enabled", "based_on_public_version"]), Q(e.based_on_public_version === void 0 || e.enabled === !0 && X(e.based_on_public_version, !0), "PENDING_CORRUPT"), Q(e.enabled === void 0 || typeof e.enabled == "boolean", "PENDING_CORRUPT"), Q(["UP_DOWN", "HIGH_LOW"].includes(String(e.game_type)) && Z(e.symbol, 64, !0) && Z(e.client_request_id, 128) && Z(e.reason, 500) && X(e.based_owner_revision), "PENDING_CORRUPT"), Q(Array.isArray(e.changes) && (e.changes.length > 0 || e.enabled !== void 0) && e.changes.length <= 100 && new Set(e.changes.map((e) => e.duration_seconds)).size === e.changes.length, "PENDING_CORRUPT");
-	for (let t of e.changes) Q(ra(t)), Ha(t, [
+	], ["enabled", "based_on_public_version"]), Q(e.based_on_public_version === void 0 || e.enabled === !0 && J(e.based_on_public_version, !0), "PENDING_CORRUPT"), Q(e.enabled === void 0 || typeof e.enabled == "boolean", "PENDING_CORRUPT"), Q(["UP_DOWN", "HIGH_LOW"].includes(String(e.game_type)) && X(e.symbol, 64, !0) && X(e.client_request_id, 128) && X(e.reason, 500) && J(e.based_owner_revision), "PENDING_CORRUPT"), Q(Array.isArray(e.changes) && (e.changes.length > 0 || e.enabled !== void 0) && e.changes.length <= 100 && new Set(e.changes.map((e) => e.duration_seconds)).size === e.changes.length, "PENDING_CORRUPT");
+	for (let t of e.changes) Q(Z(t)), Pa(t, [
 		"duration_seconds",
 		"stake_tier_id",
 		"based_rule_epoch",
@@ -5139,10 +5149,10 @@ function Ua(e) {
 		"target_payout_rate",
 		"maximum_odds",
 		"fixed_odds"
-	]), Q(t.enabled === void 0 || typeof t.enabled == "boolean", "PENDING_CORRUPT"), e.game_type === "UP_DOWN" ? (Q(t.fixed_odds === void 0, "PENDING_CORRUPT"), (t.target_payout_rate !== void 0 || t.maximum_odds !== void 0) && Q(va(t.target_payout_rate) && Ji(t.target_payout_rate, "1") <= 0 && va(t.maximum_odds) && Ji(t.maximum_odds, "1") >= 0, "PENDING_CORRUPT")) : (Q(t.target_payout_rate === void 0 && t.maximum_odds === void 0, "PENDING_CORRUPT"), t.fixed_odds !== void 0 && Q(va(t.fixed_odds) && Ji(t.fixed_odds, "1") > 0, "PENDING_CORRUPT")), Q(X(t.duration_seconds, !0) && X(t.based_rule_epoch, !0) && (e.game_type === "UP_DOWN" ? na.includes(t.duration_seconds) && Z(t.stake_tier_id) : t.stake_tier_id === ""), "PENDING_CORRUPT"), Q(va(t.minimum_stake) && va(t.maximum_stake) && Ji(t.minimum_stake, t.maximum_stake) <= 0, "PENDING_CORRUPT");
+	]), Q(t.enabled === void 0 || typeof t.enabled == "boolean", "PENDING_CORRUPT"), e.game_type === "UP_DOWN" ? (Q(t.fixed_odds === void 0, "PENDING_CORRUPT"), (t.target_payout_rate !== void 0 || t.maximum_odds !== void 0) && Q(ua(t.target_payout_rate) && Y(t.target_payout_rate, "1") <= 0 && ua(t.maximum_odds) && Y(t.maximum_odds, "1") >= 0, "PENDING_CORRUPT")) : (Q(t.target_payout_rate === void 0 && t.maximum_odds === void 0, "PENDING_CORRUPT"), t.fixed_odds !== void 0 && Q(ua(t.fixed_odds) && Y(t.fixed_odds, "1") > 0, "PENDING_CORRUPT")), Q(J(t.duration_seconds, !0) && J(t.based_rule_epoch, !0) && (e.game_type === "UP_DOWN" ? Yi.includes(t.duration_seconds) && X(t.stake_tier_id) : t.stake_tier_id === ""), "PENDING_CORRUPT"), Q(ua(t.minimum_stake) && ua(t.maximum_stake) && Y(t.minimum_stake, t.maximum_stake) <= 0, "PENDING_CORRUPT");
 }
-function Wa(e) {
-	let t = e.getItem(Va);
+function Ia(e) {
+	let t = e.getItem(Na);
 	if (t === null) return null;
 	Q(t.length <= 32768, "PENDING_CORRUPT");
 	let n;
@@ -5151,23 +5161,23 @@ function Wa(e) {
 	} catch {
 		throw Error("PENDING_CORRUPT");
 	}
-	return Q(ra(n)), Ha(n, [
+	return Q(Z(n)), Pa(n, [
 		"schema",
 		"operator_id",
 		"agent_id",
 		"body",
 		"attempted",
 		"attempt"
-	], ["config_site_id", "kind"]), Ba(n), Q(n.schema === (ga(n) ? "scoped-owner-v1" : "owner-v1") && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), Ua(n.body), ia(n);
+	], ["config_site_id", "kind"]), Ma(n), Q(n.schema === (ca(n) ? "scoped-owner-v1" : "owner-v1") && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), Fa(n.body), Xi(n);
 }
-var Ga = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && e.config_site_id === t.config_site_id && e.kind === t.kind && e.schema === t.schema && JSON.stringify(e.body) === JSON.stringify(t.body);
-function Ka(e, t, n) {
-	Ba(t), Ua(n), Q(Wa(e) === null, "PENDING_EXISTS");
+var La = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && e.config_site_id === t.config_site_id && e.kind === t.kind && e.schema === t.schema && JSON.stringify(e.body) === JSON.stringify(t.body);
+function Ra(e, t, n) {
+	Ma(t), Fa(n), Q(Ia(e) === null, "PENDING_EXISTS");
 	let r = {
-		schema: ga(t) ? "scoped-owner-v1" : "owner-v1",
+		schema: ca(t) ? "scoped-owner-v1" : "owner-v1",
 		operator_id: t.operator_id,
 		agent_id: t.agent_id,
-		...ga(t) ? {
+		...ca(t) ? {
 			config_site_id: t.config_site_id,
 			kind: t.kind
 		} : {},
@@ -5175,15 +5185,15 @@ function Ka(e, t, n) {
 		attempted: !1,
 		attempt: 0
 	};
-	return e.setItem(Va, JSON.stringify(r)), Q(Ga(Wa(e), r), "PERSISTENCE_UNAVAILABLE"), ia(r);
+	return e.setItem(Na, JSON.stringify(r)), Q(La(Ia(e), r), "PERSISTENCE_UNAVAILABLE"), Xi(r);
 }
-function qa(e, t) {
-	Ga(Wa(e), t) && e.removeItem(Va);
+function za(e, t) {
+	La(Ia(e), t) && e.removeItem(Na);
 }
-function Ja(e, t) {
+function Ba(e, t) {
 	try {
-		if (ga(t)) return Ya(e, t);
-		Q(ra(e) && ra(e.receipt)), ba(e.configuration, t);
+		if (ca(t)) return Va(e, t);
+		Q(Z(e) && Z(e.receipt)), fa(e.configuration, t);
 		let n = t.body, r = e.configuration, i = e.receipt;
 		Q(r.symbol === n.symbol && r.game_type === "GAME_TYPE_" + n.game_type && BigInt(r.owner_revision) === BigInt(n.based_owner_revision) + 1n), n.enabled !== void 0 && Q(r.enabled === n.enabled);
 		for (let e of n.changes) {
@@ -5193,9 +5203,9 @@ function Ja(e, t) {
 				"target_payout_rate",
 				"maximum_odds",
 				"fixed_odds"
-			]) e[n] !== void 0 && Q(Ji(t.rule[n], e[n]) === 0);
-			let i = n.game_type === "UP_DOWN" ? ha(t.rule) : t.rule;
-			Q(("stake_tier_id" in i ? i.stake_tier_id : "") === e.stake_tier_id && Ji(i.minimum_stake, e.minimum_stake) === 0 && Ji(i.maximum_stake, e.maximum_stake) === 0);
+			]) e[n] !== void 0 && Q(Y(t.rule[n], e[n]) === 0);
+			let i = n.game_type === "UP_DOWN" ? sa(t.rule) : t.rule;
+			Q(("stake_tier_id" in i ? i.stake_tier_id : "") === e.stake_tier_id && Y(i.minimum_stake, e.minimum_stake) === 0 && Y(i.maximum_stake, e.maximum_stake) === 0);
 		}
 		return Q([
 			"operation_id",
@@ -5214,29 +5224,29 @@ function Ja(e, t) {
 			"completed_at_ms",
 			"source_service",
 			"trace_id"
-		].every((e) => typeof i[e] == "string")), Q(Z(i.operation_id, 256) && Z(i.trace_id, 256) && Z(i.target_id, 256) && X(i.created_at_ms) && X(i.completed_at_ms)), Q(i.operator_id === t.operator_id && i.client_request_id === n.client_request_id && i.reason === n.reason && i.source_service === "agent_admin"), Q(i.result === "OPERATION_RESULT_SUCCEEDED" && i.error_code === "" && i.action === "ADMIN_ACTION_OWNER_CONFIG_PUBLISH" && i.capability === "prediction.owner.config.publish" && i.target_type === "owner_config"), !0;
+		].every((e) => typeof i[e] == "string")), Q(X(i.operation_id, 256) && X(i.trace_id, 256) && X(i.target_id, 256) && J(i.created_at_ms) && J(i.completed_at_ms)), Q(i.operator_id === t.operator_id && i.client_request_id === n.client_request_id && i.reason === n.reason && i.source_service === "agent_admin"), Q(i.result === "OPERATION_RESULT_SUCCEEDED" && i.error_code === "" && i.action === "ADMIN_ACTION_OWNER_CONFIG_PUBLISH" && i.capability === "prediction.owner.config.publish" && i.target_type === "owner_config"), !0;
 	} catch {
 		return !1;
 	}
 }
-function Ya(e, t) {
-	Q(ra(e) && ra(e.stored) && ra(e.receipt));
+function Va(e, t) {
+	Q(Z(e) && Z(e.stored) && Z(e.receipt));
 	let n = e.stored, r = e.receipt, i = t.body;
-	Q(ra(n.key) && n.key.configSiteId === t.config_site_id && n.key.ownerAgentId === t.agent_id && n.key.gameType === i.game_type && n.key.symbol === i.symbol), Q(X(n.revision, !0) && BigInt(n.revision) === BigInt(i.based_owner_revision) + 1n && X(n.basedPublicVersion, !0) && X(n.basedSiteRevision)), i.based_on_public_version !== void 0 && Q(n.basedPublicVersion === i.based_on_public_version), Q(n.basedSiteRevision === "0" == (t.kind === "SITE" || t.config_site_id === "0")), Q(typeof n.disabled == "boolean" && (i.enabled === void 0 || n.disabled === !i.enabled)), Q(Array.isArray(n.overrides) && n.overrides.length > 0 && n.overrides.length <= 100);
+	Q(Z(n.key) && n.key.configSiteId === t.config_site_id && n.key.ownerAgentId === t.agent_id && n.key.gameType === i.game_type && n.key.symbol === i.symbol), Q(J(n.revision, !0) && BigInt(n.revision) === BigInt(i.based_owner_revision) + 1n && J(n.basedPublicVersion, !0) && J(n.basedSiteRevision)), i.based_on_public_version !== void 0 && Q(n.basedPublicVersion === i.based_on_public_version), Q(n.basedSiteRevision === "0" == (t.kind === "SITE" || t.config_site_id === "0")), Q(typeof n.disabled == "boolean" && (i.enabled === void 0 || n.disabled === !i.enabled)), Q(Array.isArray(n.overrides) && n.overrides.length > 0 && n.overrides.length <= 100);
 	let a = /* @__PURE__ */ new Map();
 	for (let e of n.overrides) {
-		Q(ra(e) && ra(e.key) && e.key.gameType === i.game_type && e.key.symbol === i.symbol && Number.isSafeInteger(e.key.durationSeconds) && Number(e.key.durationSeconds) > 0);
+		Q(Z(e) && Z(e.key) && e.key.gameType === i.game_type && e.key.symbol === i.symbol && Number.isSafeInteger(e.key.durationSeconds) && Number(e.key.durationSeconds) > 0);
 		let t = String(e.key.durationSeconds);
-		Q(!a.has(t) && typeof e.enabled == "boolean" && X(e.basedRuleEpoch, !0) && ra(e.bounds) && ra(e.odds)), Q(va(e.bounds.minimum) && va(e.bounds.maximum) && Ji(e.bounds.minimum, e.bounds.maximum) <= 0), i.game_type === "UP_DOWN" ? Q(na.includes(t) && Z(e.stakeTierId) && va(e.odds.targetPayoutRate) && Ji(e.odds.targetPayoutRate, "1") <= 0 && va(e.odds.maximumOdds) && Ji(e.odds.maximumOdds, "1") >= 0 && e.odds.fixedOdds === void 0) : Q(e.stakeTierId === "" && va(e.odds.fixedOdds) && Ji(e.odds.fixedOdds, "1") > 0 && e.odds.targetPayoutRate === void 0 && e.odds.maximumOdds === void 0), a.set(t, e);
+		Q(!a.has(t) && typeof e.enabled == "boolean" && J(e.basedRuleEpoch, !0) && Z(e.bounds) && Z(e.odds)), Q(ua(e.bounds.minimum) && ua(e.bounds.maximum) && Y(e.bounds.minimum, e.bounds.maximum) <= 0), i.game_type === "UP_DOWN" ? Q(Yi.includes(t) && X(e.stakeTierId) && ua(e.odds.targetPayoutRate) && Y(e.odds.targetPayoutRate, "1") <= 0 && ua(e.odds.maximumOdds) && Y(e.odds.maximumOdds, "1") >= 0 && e.odds.fixedOdds === void 0) : Q(e.stakeTierId === "" && ua(e.odds.fixedOdds) && Y(e.odds.fixedOdds, "1") > 0 && e.odds.targetPayoutRate === void 0 && e.odds.maximumOdds === void 0), a.set(t, e);
 	}
 	for (let e of i.changes) {
 		let t = a.get(e.duration_seconds);
-		Q(t && ra(t.bounds) && ra(t.odds) && t.stakeTierId === e.stake_tier_id && t.basedRuleEpoch === e.based_rule_epoch && (e.enabled === void 0 || t.enabled === e.enabled)), Q(Ji(String(t.bounds.minimum), e.minimum_stake) === 0 && Ji(String(t.bounds.maximum), e.maximum_stake) === 0);
+		Q(t && Z(t.bounds) && Z(t.odds) && t.stakeTierId === e.stake_tier_id && t.basedRuleEpoch === e.based_rule_epoch && (e.enabled === void 0 || t.enabled === e.enabled)), Q(Y(String(t.bounds.minimum), e.minimum_stake) === 0 && Y(String(t.bounds.maximum), e.maximum_stake) === 0);
 		for (let [n, r] of [
 			["target_payout_rate", "targetPayoutRate"],
 			["maximum_odds", "maximumOdds"],
 			["fixed_odds", "fixedOdds"]
-		]) e[n] !== void 0 && Q(Ji(String(t.odds[r]), e[n]) === 0);
+		]) e[n] !== void 0 && Q(Y(String(t.odds[r]), e[n]) === 0);
 	}
 	Q([
 		"operation_id",
@@ -5255,28 +5265,28 @@ function Ya(e, t) {
 		"completed_at_ms",
 		"source_service",
 		"trace_id"
-	].every((e) => typeof r[e] == "string")), Q(Z(r.operation_id, 256) && Z(r.trace_id, 256) && typeof r.target_id == "string" && /^[a-f0-9]{64}$/.test(r.target_id) && X(r.created_at_ms) && X(r.completed_at_ms)), Q(r.operator_id === t.operator_id && r.client_request_id === i.client_request_id && r.reason === i.reason && r.source_service === "agent_admin"), Q(r.result === "OPERATION_RESULT_SUCCEEDED" && r.error_code === "" && r.action === "ADMIN_ACTION_SCOPED_CONFIG_PUBLISH" && r.target_type === "scoped_owner_config" && r.capability === "prediction." + (t.kind === "SITE" ? "site" : "owner") + ".config.publish");
-	let o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.after_json), (e) => e.charCodeAt(0)))), s = (e) => Array.isArray(e) ? e.map(s) : ra(e) ? Object.fromEntries(Object.keys(e).sort().map((t) => [t, s(e[t])])) : e;
+	].every((e) => typeof r[e] == "string")), Q(X(r.operation_id, 256) && X(r.trace_id, 256) && typeof r.target_id == "string" && /^[a-f0-9]{64}$/.test(r.target_id) && J(r.created_at_ms) && J(r.completed_at_ms)), Q(r.operator_id === t.operator_id && r.client_request_id === i.client_request_id && r.reason === i.reason && r.source_service === "agent_admin"), Q(r.result === "OPERATION_RESULT_SUCCEEDED" && r.error_code === "" && r.action === "ADMIN_ACTION_SCOPED_CONFIG_PUBLISH" && r.target_type === "scoped_owner_config" && r.capability === "prediction." + (t.kind === "SITE" ? "site" : "owner") + ".config.publish");
+	let o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.after_json), (e) => e.charCodeAt(0)))), s = (e) => Array.isArray(e) ? e.map(s) : Z(e) ? Object.fromEntries(Object.keys(e).sort().map((t) => [t, s(e[t])])) : e;
 	return Q(JSON.stringify(s(o)) === JSON.stringify(s(n))), !0;
 }
-var Xa = /* @__PURE__ */ new WeakMap();
-function Za(e, t, n) {
-	let r = Xa.get(e);
-	if (r) return Q(Ga(r.pending, t), "PENDING_EXISTS"), r.promise;
-	let i = Wa(e);
-	Q(Ga(i, t), "PENDING_CHANGED");
+var Ha = /* @__PURE__ */ new WeakMap();
+function Ua(e, t, n) {
+	let r = Ha.get(e);
+	if (r) return Q(La(r.pending, t), "PENDING_EXISTS"), r.promise;
+	let i = Ia(e);
+	Q(La(i, t), "PENDING_CHANGED");
 	let a = i.attempted, o = i.attempt + 1;
-	Q(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(Va, JSON.stringify({
+	Q(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(Na, JSON.stringify({
 		...i,
 		attempted: !0,
 		attempt: o
 	}));
-	let s = Wa(e);
-	Q(s?.attempt === o && Ga(s, t), "PERSISTENCE_UNAVAILABLE");
+	let s = Ia(e);
+	Q(s?.attempt === o && La(s, t), "PERSISTENCE_UNAVAILABLE");
 	let c = Promise.resolve().then(async () => {
 		try {
 			let r = await n(t.body);
-			return Ga(Wa(e), t) ? Ja(r, t) ? (qa(e, t), {
+			return La(Ia(e), t) ? Ba(r, t) ? (za(e, t), {
 				status: "success",
 				value: r
 			}) : {
@@ -5287,13 +5297,13 @@ function Za(e, t, n) {
 				error: null
 			};
 		} catch (n) {
-			let r = Wa(e);
-			if (!Ga(r, t)) return {
+			let r = Ia(e);
+			if (!La(r, t)) return {
 				status: "superseded",
 				error: n
 			};
-			let i = ct(n, t.body.client_request_id), s = !a && i !== "unverified" && La(n);
-			return r.attempt === o && (i === "rejected" || s) ? (qa(e, t), {
+			let i = ut(n, t.body.client_request_id), s = !a && i !== "unverified" && ka(n);
+			return r.attempt === o && (i === "rejected" || s) ? (za(e, t), {
 				status: "rejected",
 				error: n
 			}) : {
@@ -5302,15 +5312,15 @@ function Za(e, t, n) {
 			};
 		}
 	}).finally(() => {
-		Xa.get(e)?.promise === c && Xa.delete(e);
+		Ha.get(e)?.promise === c && Ha.delete(e);
 	});
-	return Xa.set(e, {
+	return Ha.set(e, {
 		pending: t,
 		promise: c
 	}), c;
 }
-async function Qa(e, t, n, r) {
-	let i = await Za(e, t, n);
+async function Wa(e, t, n, r) {
+	let i = await Ua(e, t, n);
 	if (i.status !== "success") return i;
 	try {
 		return {
@@ -5328,7 +5338,7 @@ async function Qa(e, t, n, r) {
 }
 //#endregion
 //#region src/prediction-config/agent/views/grid/config/model.ts
-var $a = "grid.config.pending.v1", eo = /^(0|[1-9]\d*)(?:\.(\d+))?$/, to = /^[1-9]\d*$/, no = /^[A-Z0-9]{2,32}$/, ro = [
+var Ga = "grid.config.pending.v1", Ka = /^(0|[1-9]\d*)(?:\.(\d+))?$/, qa = /^[1-9]\d*$/, Ja = /^[A-Z0-9]{2,32}$/, Ya = [
 	"site_id",
 	"symbol",
 	"based_on_layout_version",
@@ -5336,7 +5346,7 @@ var $a = "grid.config.pending.v1", eo = /^(0|[1-9]\d*)(?:\.(\d+))?$/, to = /^[1-
 	"client_request_id",
 	"reason",
 	"changes"
-], io = [
+], Xa = [
 	"config_id",
 	"requested_agent_id",
 	"agent_id",
@@ -5349,15 +5359,15 @@ var $a = "grid.config.pending.v1", eo = /^(0|[1-9]\d*)(?:\.(\d+))?$/, to = /^[1-
 	"default_target_rtp",
 	"default_min_order_amount",
 	"default_max_order_amount"
-], ao = [
+], Za = [
 	"based_on_config_id",
 	"based_on_default_version",
 	"based_on_default_resolution_epoch"
-], oo = [
+], Qa = [
 	"price_band_width",
 	"column_duration_seconds",
 	"price_decimals"
-], so = [
+], $a = [
 	"enabled",
 	"target_rtp",
 	"min_multiplier",
@@ -5365,76 +5375,76 @@ var $a = "grid.config.pending.v1", eo = /^(0|[1-9]\d*)(?:\.(\d+))?$/, to = /^[1-
 	"min_order_amount",
 	"max_order_amount"
 ];
-function co(e) {
+function eo(e) {
 	return !!e && typeof e == "object" && !Array.isArray(e);
 }
 function $(e, t = "INVALID_GRID_CONFIGURATION") {
 	if (!e) throw Error(t);
 }
-function lo(e, t) {
+function to(e, t) {
 	$(Object.keys(e).length === t.length && Object.keys(e).every((e) => t.includes(e)), "PENDING_CORRUPT");
 }
-function uo(e, t) {
-	$(typeof e == "string" && e.length <= 128 && eo.test(e), "INVALID_DECIMAL");
+function no(e, t) {
+	$(typeof e == "string" && e.length <= 128 && Ka.test(e), "INVALID_DECIMAL");
 	let [n, r = ""] = e.split("."), i = n.replace(/^0+(?=\d)/, ""), a = r.replace(/0+$/, "");
 	return $(t === void 0 || a.length <= t, "INVALID_DECIMAL"), a ? i + "." + a : i;
 }
-function fo(e) {
-	let [t, n = ""] = uo(e).split(".");
+function ro(e) {
+	let [t, n = ""] = no(e).split(".");
 	return {
 		whole: t,
 		fraction: n
 	};
 }
-function po(e, t) {
-	let n = fo(e), r = fo(t);
+function io(e, t) {
+	let n = ro(e), r = ro(t);
 	if (n.whole.length !== r.whole.length) return n.whole.length > r.whole.length ? 1 : -1;
 	if (n.whole !== r.whole) return n.whole > r.whole ? 1 : -1;
 	let i = Math.max(n.fraction.length, r.fraction.length), a = n.fraction.padEnd(i, "0"), o = r.fraction.padEnd(i, "0");
 	return a === o ? 0 : a > o ? 1 : -1;
 }
-function mo(e, t) {
-	let { whole: n, fraction: r } = fo(e), i = n + r, a = n.length + t, o;
+function ao(e, t) {
+	let { whole: n, fraction: r } = ro(e), i = n + r, a = n.length + t, o;
 	o = a <= 0 ? "0." + "0".repeat(-a) + i : a >= i.length ? i + "0".repeat(a - i.length) : i.slice(0, a) + "." + i.slice(a);
 	let [s, c = ""] = o.split("."), l = s.replace(/^0+(?=\d)/, "") || "0", u = c.replace(/0+$/, "");
 	return u ? l + "." + u : l;
 }
-function ho(e) {
-	let t = uo(e);
-	return $(po(t, "0") > 0 && po(t, "1") <= 0, "INVALID_RTP"), mo(t, 2);
+function oo(e) {
+	let t = no(e);
+	return $(io(t, "0") > 0 && io(t, "1") <= 0, "INVALID_RTP"), ao(t, 2);
 }
-function go(e) {
-	let t = uo(e);
-	return $(po(t, "0") > 0 && po(t, "100") < 0, "INVALID_RTP"), mo(t, -2);
+function so(e) {
+	let t = no(e);
+	return $(io(t, "0") > 0 && io(t, "100") < 0, "INVALID_RTP"), ao(t, -2);
 }
-function _o(e = globalThis.crypto) {
+function co(e = globalThis.crypto) {
 	$(e && typeof e.getRandomValues == "function", "SECURE_RANDOM_UNAVAILABLE");
 	let t = e.getRandomValues(/* @__PURE__ */ new Uint8Array(16));
 	$(t instanceof Uint8Array && t.length === 16, "SECURE_RANDOM_UNAVAILABLE"), t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
 	let n = [...t].map((e) => e.toString(16).padStart(2, "0")).join("");
 	return `${n.slice(0, 8)}-${n.slice(8, 12)}-${n.slice(12, 16)}-${n.slice(16, 20)}-${n.slice(20)}`;
 }
-function vo(e) {
-	return $(typeof e == "string" && to.test(e) && po(e, "25") <= 0, "INVALID_LAYOUT_DURATION"), e;
+function lo(e) {
+	return $(typeof e == "string" && qa.test(e) && io(e, "25") <= 0, "INVALID_LAYOUT_DURATION"), e;
 }
-function yo(e, t) {
-	let n = uo(e, t);
-	return $(po(n, "0") > 0, "INVALID_LAYOUT_WIDTH"), n;
+function uo(e, t) {
+	let n = no(e, t);
+	return $(io(n, "0") > 0, "INVALID_LAYOUT_WIDTH"), n;
 }
-function bo(e) {
+function fo(e) {
 	return $(e === null || typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 18, "INVALID_LAYOUT_PRECISION"), e;
 }
-function xo(e) {
+function po(e) {
 	return $(typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 8, "INVALID_LAYOUT_PRECISION"), e;
 }
-function So(e, t) {
-	t != null && $((uo(e).split(".")[1] ?? "").length <= t, "INVALID_LAYOUT_PRECISION");
+function mo(e, t) {
+	t != null && $((no(e).split(".")[1] ?? "").length <= t, "INVALID_LAYOUT_PRECISION");
 }
-function Co(e, t) {
+function ho(e, t) {
 	$(5 + (Number(e) + 1) * Number(t) <= 30, "INVALID_LAYOUT_HORIZON");
 }
-function wo(e) {
-	return $(co(e), "INVALID_GRID_LAYOUT"), lo(e, [
+function go(e) {
+	return $(eo(e), "INVALID_GRID_LAYOUT"), to(e, [
 		"row_count",
 		"column_count",
 		"column_duration_seconds",
@@ -5447,19 +5457,19 @@ function wo(e) {
 		e.row_count,
 		e.column_count,
 		e.column_duration_seconds
-	].every((e) => typeof e == "string" && e.length <= 128 && to.test(e)), "INVALID_GRID_LAYOUT"), $(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_LAYOUT"), $(typeof e.editable == "boolean", "INVALID_GRID_LAYOUT"), $(Array.isArray(e.affected_site_ids) && e.affected_site_ids.every((e) => typeof e == "string" && e.length > 0 && e.length <= 64 && e.trim() === e), "INVALID_GRID_LAYOUT"), $(new Set(e.affected_site_ids).size === e.affected_site_ids.length && (!e.editable || e.affected_site_ids.length > 0), "INVALID_GRID_LAYOUT"), {
+	].every((e) => typeof e == "string" && e.length <= 128 && qa.test(e)), "INVALID_GRID_LAYOUT"), $(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_LAYOUT"), $(typeof e.editable == "boolean", "INVALID_GRID_LAYOUT"), $(Array.isArray(e.affected_site_ids) && e.affected_site_ids.every((e) => typeof e == "string" && e.length > 0 && e.length <= 64 && e.trim() === e), "INVALID_GRID_LAYOUT"), $(new Set(e.affected_site_ids).size === e.affected_site_ids.length && (!e.editable || e.affected_site_ids.length > 0), "INVALID_GRID_LAYOUT"), {
 		row_count: e.row_count,
 		column_count: e.column_count,
 		column_duration_seconds: e.column_duration_seconds,
-		price_band_width: yo(e.price_band_width),
-		..."price_decimals" in e ? { price_decimals: bo(e.price_decimals) } : {},
+		price_band_width: uo(e.price_band_width),
+		..."price_decimals" in e ? { price_decimals: fo(e.price_decimals) } : {},
 		effective_from_ms: e.effective_from_ms,
 		editable: e.editable,
 		affected_site_ids: [...e.affected_site_ids]
 	};
 }
-function To(e) {
-	$(co(e), "INVALID_GRID_CONFIGURATION"), lo(e, [
+function _o(e) {
+	$(eo(e), "INVALID_GRID_CONFIGURATION"), to(e, [
 		"site_id",
 		"symbol",
 		"layout_version",
@@ -5472,10 +5482,10 @@ function To(e) {
 		"min_order_amount",
 		"max_order_amount",
 		..."layout" in e ? ["layout"] : [],
-		..."config_id" in e ? io : [],
-		...mt.filter((t) => t in e),
+		..."config_id" in e ? Xa : [],
+		...gt.filter((t) => t in e),
 		..."availability_version" in e ? ["availability_version"] : []
-	]), $(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "INVALID_GRID_CONFIGURATION"), $(typeof e.symbol == "string" && no.test(e.symbol), "INVALID_GRID_CONFIGURATION"), $([e.layout_version, e.site_version].every((e) => typeof e == "string" && to.test(e)), "INVALID_GRID_CONFIGURATION"), $(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_CONFIGURATION"), $(typeof e.enabled == "boolean", "INVALID_GRID_CONFIGURATION");
+	]), $(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "INVALID_GRID_CONFIGURATION"), $(typeof e.symbol == "string" && Ja.test(e.symbol), "INVALID_GRID_CONFIGURATION"), $([e.layout_version, e.site_version].every((e) => typeof e == "string" && qa.test(e)), "INVALID_GRID_CONFIGURATION"), $(typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms), "INVALID_GRID_CONFIGURATION"), $(typeof e.enabled == "boolean", "INVALID_GRID_CONFIGURATION");
 	let t = {
 		site_id: e.site_id,
 		symbol: e.symbol,
@@ -5483,20 +5493,20 @@ function To(e) {
 		site_version: e.site_version,
 		effective_from_ms: e.effective_from_ms,
 		enabled: e.enabled,
-		target_rtp: uo(e.target_rtp),
-		min_multiplier: uo(e.min_multiplier, 2),
-		max_multiplier: uo(e.max_multiplier, 2),
-		min_order_amount: uo(e.min_order_amount, 8),
-		max_order_amount: uo(e.max_order_amount, 8)
+		target_rtp: no(e.target_rtp),
+		min_multiplier: no(e.min_multiplier, 2),
+		max_multiplier: no(e.max_multiplier, 2),
+		min_order_amount: no(e.min_order_amount, 8),
+		max_order_amount: no(e.max_order_amount, 8)
 	};
-	if ($(po(t.target_rtp, "0") > 0 && po(t.target_rtp, "1") <= 0, "INVALID_GRID_CONFIGURATION"), $(po(t.min_multiplier, "1") >= 0 && po(t.max_multiplier, t.min_multiplier) >= 0, "INVALID_GRID_CONFIGURATION"), $(po(t.min_order_amount, "0") > 0 && po(t.max_order_amount, t.min_order_amount) >= 0, "INVALID_GRID_CONFIGURATION"), "config_id" in e) {
+	if ($(io(t.target_rtp, "0") > 0 && io(t.target_rtp, "1") <= 0, "INVALID_GRID_CONFIGURATION"), $(io(t.min_multiplier, "1") >= 0 && io(t.max_multiplier, t.min_multiplier) >= 0, "INVALID_GRID_CONFIGURATION"), $(io(t.min_order_amount, "0") > 0 && io(t.max_order_amount, t.min_order_amount) >= 0, "INVALID_GRID_CONFIGURATION"), "config_id" in e) {
 		for (let n of [
 			"config_id",
 			"default_config_id",
 			"default_version",
 			"default_resolution_epoch"
-		]) $(typeof e[n] == "string" && to.test(e[n]) && po(e[n], "9223372036854775807") <= 0), t[n] = e[n];
-		$(typeof e.requested_agent_id == "string" && /^(0|[1-9][0-9]*)$/.test(e.requested_agent_id) && po(e.requested_agent_id, "9223372036854775807") <= 0), $(e.agent_id === null || e.agent_id === e.requested_agent_id && e.agent_id !== "0"), t.requested_agent_id = e.requested_agent_id, t.agent_id = e.agent_id;
+		]) $(typeof e[n] == "string" && qa.test(e[n]) && io(e[n], "9223372036854775807") <= 0), t[n] = e[n];
+		$(typeof e.requested_agent_id == "string" && /^(0|[1-9][0-9]*)$/.test(e.requested_agent_id) && io(e.requested_agent_id, "9223372036854775807") <= 0), $(e.agent_id === null || e.agent_id === e.requested_agent_id && e.agent_id !== "0"), t.requested_agent_id = e.requested_agent_id, t.agent_id = e.agent_id;
 		for (let n of [
 			"inherited",
 			"default_enabled",
@@ -5506,25 +5516,25 @@ function To(e) {
 			"default_target_rtp",
 			"default_min_order_amount",
 			"default_max_order_amount"
-		]) t[n] = uo(e[n]);
+		]) t[n] = no(e[n]);
 	}
-	return "availability_version" in e && ($(typeof e.availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.availability_version) && po(e.availability_version, "9223372036854775807") <= 0), t.availability_version = e.availability_version), Object.assign(t, bt(e, uo)), "layout" in e && (t.layout = wo(e.layout)), t;
+	return "availability_version" in e && ($(typeof e.availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.availability_version) && io(e.availability_version, "9223372036854775807") <= 0), t.availability_version = e.availability_version), Object.assign(t, St(e, no)), "layout" in e && (t.layout = go(e.layout)), t;
 }
-function Eo(e, t, n) {
-	let r = To(e);
+function vo(e, t, n) {
+	let r = _o(e);
 	return $(r.site_id === t && r.symbol === n, "INVALID_GRID_TARGET"), r;
 }
-function Do(e, t, n, r, i, a = !1) {
-	let o = To(e), s = To(t);
-	$(o.site_id === s.site_id && o.symbol === s.symbol, "INVALID_GRID_TARGET"), $(typeof n == "string" && n.length <= 500 && n.trim().length > 0 && !n.includes("\0"), "INVALID_REASON"), $(typeof r == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(r), "INVALID_REQUEST_ID"), $(o.config_id && o.default_version && o.default_resolution_epoch, "CONFIG_IDENTITY_REQUIRED"), $(io.every((e) => o[e] === s[e]), "INVALID_GRID_TARGET"), $(JSON.stringify(bt(o, uo)) === JSON.stringify(bt(s, uo)), "INVALID_GRID_TARGET");
+function yo(e, t, n, r, i, a = !1) {
+	let o = _o(e), s = _o(t);
+	$(o.site_id === s.site_id && o.symbol === s.symbol, "INVALID_GRID_TARGET"), $(typeof n == "string" && n.length <= 500 && n.trim().length > 0 && !n.includes("\0"), "INVALID_REASON"), $(typeof r == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(r), "INVALID_REQUEST_ID"), $(o.config_id && o.default_version && o.default_resolution_epoch, "CONFIG_IDENTITY_REQUIRED"), $(Xa.every((e) => o[e] === s[e]), "INVALID_GRID_TARGET"), $(JSON.stringify(St(o, no)) === JSON.stringify(St(s, no)), "INVALID_GRID_TARGET");
 	let c = {};
-	for (let e of so) o[e] !== s[e] && (c[e] = s[e]);
-	for (let e of oo) o.layout?.[e] !== s.layout?.[e] && ($(a && o.layout?.editable && s.layout, "FIELD_FORBIDDEN"), c[e] = s.layout[e]);
-	if (o.requested_agent_id !== "0" && !(c.enabled === !1 && Object.keys(c).length === 1) && ($(!s.enabled || o.default_enabled, "PLATFORM_LIMIT"), $(po(s.target_rtp, o.default_target_rtp) <= 0 && po(s.min_order_amount, o.default_min_order_amount) >= 0 && po(s.max_order_amount, o.default_max_order_amount) <= 0, "PLATFORM_LIMIT")), oo.some((e) => e in c)) {
+	for (let e of $a) o[e] !== s[e] && (c[e] = s[e]);
+	for (let e of Qa) o.layout?.[e] !== s.layout?.[e] && ($(a && o.layout?.editable && s.layout, "FIELD_FORBIDDEN"), c[e] = s.layout[e]);
+	if (o.requested_agent_id !== "0" && !(c.enabled === !1 && Object.keys(c).length === 1) && ($(!s.enabled || o.default_enabled, "PLATFORM_LIMIT"), $(io(s.target_rtp, o.default_target_rtp) <= 0 && io(s.min_order_amount, o.default_min_order_amount) >= 0 && io(s.max_order_amount, o.default_max_order_amount) <= 0, "PLATFORM_LIMIT")), Qa.some((e) => e in c)) {
 		let e = o.layout;
-		"price_decimals" in c && xo(c.price_decimals), So(s.layout.price_band_width, s.layout.price_decimals), yo(c.price_band_width ?? e.price_band_width, 18);
-		let t = vo(c.column_duration_seconds ?? e.column_duration_seconds);
-		$(po(e.row_count, "10000") <= 0 && po(e.column_count, "10000") <= 0 && Number(e.row_count) * Number(e.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), Co(e.column_count, t);
+		"price_decimals" in c && po(c.price_decimals), mo(s.layout.price_band_width, s.layout.price_decimals), uo(c.price_band_width ?? e.price_band_width, 18);
+		let t = lo(c.column_duration_seconds ?? e.column_duration_seconds);
+		$(io(e.row_count, "10000") <= 0 && io(e.column_count, "10000") <= 0 && Number(e.row_count) * Number(e.column_count) <= 1e4, "INVALID_GRID_LAYOUT"), ho(e.column_count, t);
 	}
 	if (!i && ("min_multiplier" in c || "max_multiplier" in c)) throw Error("FIELD_FORBIDDEN");
 	return $(Object.keys(c).length > 0, "EMPTY_CHANGES"), {
@@ -5534,7 +5544,7 @@ function Do(e, t, n, r, i, a = !1) {
 		based_on_site_version: o.site_version,
 		based_on_config_id: o.config_id,
 		...o.requested_agent_id === "0" && c.enabled === !0 && o.availability_version !== void 0 ? { based_on_availability_version: o.availability_version } : {},
-		...xt(o) ? { based_on_global_version: xt(o) } : {},
+		...Ct(o) ? { based_on_global_version: Ct(o) } : {},
 		based_on_default_version: o.default_version,
 		based_on_default_resolution_epoch: o.default_resolution_epoch,
 		client_request_id: r,
@@ -5542,28 +5552,28 @@ function Do(e, t, n, r, i, a = !1) {
 		changes: c
 	};
 }
-function Oo(e) {
-	if ($(co(e), "PENDING_CORRUPT"), lo(e, [
-		...ro,
-		..."based_on_config_id" in e ? ao : [],
+function bo(e) {
+	if ($(eo(e), "PENDING_CORRUPT"), to(e, [
+		...Ya,
+		..."based_on_config_id" in e ? Za : [],
 		..."based_on_global_version" in e ? ["based_on_global_version"] : [],
 		..."based_on_availability_version" in e ? ["based_on_availability_version"] : []
-	]), "based_on_availability_version" in e && $(typeof e.based_on_availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_availability_version) && po(e.based_on_availability_version, "9223372036854775807") <= 0 && co(e.changes) && e.changes.enabled === !0, "PENDING_CORRUPT"), "based_on_global_version" in e && $(typeof e.based_on_global_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_global_version) && po(e.based_on_global_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), "based_on_config_id" in e) for (let t of ao) $(typeof e[t] == "string" && to.test(e[t]) && po(e[t], "9223372036854775807") <= 0, "PENDING_CORRUPT");
-	$(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "PENDING_CORRUPT"), $(typeof e.symbol == "string" && no.test(e.symbol), "PENDING_CORRUPT"), $(typeof e.based_on_layout_version == "string" && to.test(e.based_on_layout_version), "PENDING_CORRUPT"), $(typeof e.based_on_site_version == "string" && to.test(e.based_on_site_version), "PENDING_CORRUPT"), $(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id), "PENDING_CORRUPT"), $(typeof e.reason == "string" && e.reason.length <= 500 && e.reason.trim().length > 0 && !e.reason.includes("\0"), "PENDING_CORRUPT"), $(co(e.changes) && Object.keys(e.changes).length > 0 && Object.keys(e.changes).every((e) => [...so, ...oo].includes(e)), "PENDING_CORRUPT");
-	for (let [t, n] of Object.entries(e.changes)) t === "enabled" ? $(typeof n == "boolean", "PENDING_CORRUPT") : t === "price_decimals" ? xo(n) : t === "price_band_width" ? yo(n, 18) : t === "column_duration_seconds" ? vo(n) : uo(n, t.includes("order_amount") ? 8 : t.includes("multiplier") ? 2 : void 0);
+	]), "based_on_availability_version" in e && $(typeof e.based_on_availability_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_availability_version) && io(e.based_on_availability_version, "9223372036854775807") <= 0 && eo(e.changes) && e.changes.enabled === !0, "PENDING_CORRUPT"), "based_on_global_version" in e && $(typeof e.based_on_global_version == "string" && /^(0|[1-9][0-9]*)$/.test(e.based_on_global_version) && io(e.based_on_global_version, "9223372036854775807") <= 0, "PENDING_CORRUPT"), "based_on_config_id" in e) for (let t of Za) $(typeof e[t] == "string" && qa.test(e[t]) && io(e[t], "9223372036854775807") <= 0, "PENDING_CORRUPT");
+	$(typeof e.site_id == "string" && e.site_id.length > 0 && e.site_id.length <= 64 && e.site_id.trim() === e.site_id, "PENDING_CORRUPT"), $(typeof e.symbol == "string" && Ja.test(e.symbol), "PENDING_CORRUPT"), $(typeof e.based_on_layout_version == "string" && qa.test(e.based_on_layout_version), "PENDING_CORRUPT"), $(typeof e.based_on_site_version == "string" && qa.test(e.based_on_site_version), "PENDING_CORRUPT"), $(typeof e.client_request_id == "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.client_request_id), "PENDING_CORRUPT"), $(typeof e.reason == "string" && e.reason.length <= 500 && e.reason.trim().length > 0 && !e.reason.includes("\0"), "PENDING_CORRUPT"), $(eo(e.changes) && Object.keys(e.changes).length > 0 && Object.keys(e.changes).every((e) => [...$a, ...Qa].includes(e)), "PENDING_CORRUPT");
+	for (let [t, n] of Object.entries(e.changes)) t === "enabled" ? $(typeof n == "boolean", "PENDING_CORRUPT") : t === "price_decimals" ? po(n) : t === "price_band_width" ? uo(n, 18) : t === "column_duration_seconds" ? lo(n) : no(n, t.includes("order_amount") ? 8 : t.includes("multiplier") ? 2 : void 0);
 }
-function ko(e) {
+function xo(e) {
 	if (e && typeof e == "object") {
 		Object.freeze(e);
-		for (let t of Object.values(e)) ko(t);
+		for (let t of Object.values(e)) xo(t);
 	}
 	return e;
 }
-function Ao(e, t) {
+function So(e, t) {
 	return !!e && JSON.stringify(e) === JSON.stringify(t);
 }
-function jo(e) {
-	let t = e.getItem($a);
+function Co(e) {
+	let t = e.getItem(Ga);
 	if (t === null) return null;
 	$(t.length <= 32768, "PENDING_CORRUPT");
 	let n;
@@ -5572,34 +5582,34 @@ function jo(e) {
 	} catch {
 		throw Error("PENDING_CORRUPT");
 	}
-	return $(co(n), "PENDING_CORRUPT"), lo(n, [
+	return $(eo(n), "PENDING_CORRUPT"), to(n, [
 		"schema",
 		"operator_id",
 		"command"
-	]), $(n.schema === 1 && typeof n.operator_id == "string" && to.test(n.operator_id), "PENDING_CORRUPT"), Oo(n.command), ko(n);
+	]), $(n.schema === 1 && typeof n.operator_id == "string" && qa.test(n.operator_id), "PENDING_CORRUPT"), bo(n.command), xo(n);
 }
-function Mo(e, t, n) {
-	$(to.test(t), "IDENTITY_UNCONFIRMED"), $(jo(e) === null, "PENDING_EXISTS"), Oo(n);
+function wo(e, t, n) {
+	$(qa.test(t), "IDENTITY_UNCONFIRMED"), $(Co(e) === null, "PENDING_EXISTS"), bo(n);
 	let r = {
 		schema: 1,
 		operator_id: t,
 		command: JSON.parse(JSON.stringify(n))
 	};
-	e.setItem($a, JSON.stringify(r));
-	let i = jo(e);
-	return $(Ao(i, r), "PERSISTENCE_UNAVAILABLE"), i;
+	e.setItem(Ga, JSON.stringify(r));
+	let i = Co(e);
+	return $(So(i, r), "PERSISTENCE_UNAVAILABLE"), i;
 }
-function No(e, t) {
-	return $(to.test(e), "IDENTITY_UNCONFIRMED"), Oo(t), ko({
+function To(e, t) {
+	return $(qa.test(e), "IDENTITY_UNCONFIRMED"), bo(t), xo({
 		operator_id: e,
 		command: structuredClone(t)
 	});
 }
-function Po(e, t, n, r) {
-	return Oo(t.command), Oo(r), $(t.operator_id === n && JSON.stringify(t.command) === JSON.stringify(r), "STALE_CONFIRMATION"), Mo(e, t.operator_id, t.command);
+function Eo(e, t, n, r) {
+	return bo(t.command), bo(r), $(t.operator_id === n && JSON.stringify(t.command) === JSON.stringify(r), "STALE_CONFIRMATION"), wo(e, t.operator_id, t.command);
 }
-function Fo(e, t) {
-	let n = jo(e);
+function Do(e, t) {
+	let n = Co(e);
 	return n ? n.operator_id === t ? {
 		status: "bound",
 		pending: n
@@ -5608,21 +5618,21 @@ function Fo(e, t) {
 		pending: n
 	} : { status: "none" };
 }
-function Io(e, t) {
-	return co(e) ? e.operation_status === "SUCCEEDED" && typeof e.operation_id == "string" && to.test(e.operation_id) && e.site_id === t.command.site_id && e.symbol === t.command.symbol && typeof e.layout_version == "string" && to.test(e.layout_version) && typeof e.site_version == "string" && to.test(e.site_version) && typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms) && typeof e.changed == "boolean" && [
+function Oo(e, t) {
+	return eo(e) ? e.operation_status === "SUCCEEDED" && typeof e.operation_id == "string" && qa.test(e.operation_id) && e.site_id === t.command.site_id && e.symbol === t.command.symbol && typeof e.layout_version == "string" && qa.test(e.layout_version) && typeof e.site_version == "string" && qa.test(e.site_version) && typeof e.effective_from_ms == "string" && /^\d+$/.test(e.effective_from_ms) && typeof e.changed == "boolean" && [
 		"PENDING",
 		"DONE",
 		"NOT_REQUIRED"
 	].includes(String(e.cache_state)) : !1;
 }
-function Lo(e) {
-	return co(e) && e.error_code === "RECEIPT_UNCONFIRMED" && e.operation_status === "UNKNOWN";
+function ko(e) {
+	return eo(e) && e.error_code === "RECEIPT_UNCONFIRMED" && e.operation_status === "UNKNOWN";
 }
-async function Ro(e, t, n, r) {
-	$(Ao(jo(e), t), "PENDING_CHANGED");
+async function Ao(e, t, n, r) {
+	$(So(Co(e), t), "PENDING_CHANGED");
 	try {
 		let i = await r(n === "recover" ? "save" : n, structuredClone(t.command));
-		return Io(i, t) ? (Ao(jo(e), t) && e.removeItem($a), {
+		return Oo(i, t) ? (So(Co(e), t) && e.removeItem(Ga), {
 			status: "success",
 			value: i
 		}) : {
@@ -5630,9 +5640,9 @@ async function Ro(e, t, n, r) {
 			error: /* @__PURE__ */ Error("INVALID_RECEIPT")
 		};
 	} catch (r) {
-		if ((co(r) ? r.operation_status : void 0) === "FAILED" && (n === "save" || n === "recover" && co(r) && r.error_code === "VERSION_CONFLICT")) {
-			let n = Ao(jo(e), t);
-			return n && e.removeItem($a), {
+		if ((eo(r) ? r.operation_status : void 0) === "FAILED" && (n === "save" || n === "recover" && eo(r) && r.error_code === "VERSION_CONFLICT")) {
+			let n = So(Co(e), t);
+			return n && e.removeItem(Ga), {
 				status: "rejected",
 				error: r,
 				journalCleared: n
@@ -5644,7 +5654,7 @@ async function Ro(e, t, n, r) {
 		};
 	}
 }
-var zo = class {
+var jo = class {
 	generation = 0;
 	controller;
 	next(e) {
@@ -5661,7 +5671,7 @@ var zo = class {
 };
 //#endregion
 //#region src/prediction-config/agent/views/grid/config/pending-scope.ts
-function Bo(e, t) {
+function Mo(e, t) {
 	if (t?.kind !== "SITE") return e;
 	if (t.agent_id !== "0" || !/^[1-9][0-9]*$/.test(t.operator_id) || !/^[1-9][0-9]*$/.test(t.tenant_id ?? "")) throw Error("INVALID_GRID_ACTOR");
 	let n = `white-label:${t.tenant_id}:${t.operator_id}:`;
@@ -5673,13 +5683,13 @@ function Bo(e, t) {
 }
 //#endregion
 //#region src/prediction-config/agent/views/grid/config/directory.ts
-function Vo(e, t, n = !1) {
-	return Ho(e.filter((e) => n || e.default_enabled).map((e) => ({
+function No(e, t, n = !1) {
+	return Po(e.filter((e) => n || e.default_enabled).map((e) => ({
 		...e,
 		configured: !0
 	})), t);
 }
-function Ho(e, t, n = (e) => !!e.enabled) {
+function Po(e, t, n = (e) => !!e.enabled) {
 	let r = /* @__PURE__ */ new Map();
 	for (let e of t) {
 		let t = e.trim().toUpperCase();
@@ -5689,61 +5699,54 @@ function Ho(e, t, n = (e) => !!e.enabled) {
 }
 //#endregion
 //#region src/prediction-config/agent/views/grid/config/index.vue?vue&type=script&setup=true&lang.ts
-var Uo = {
+var Fo = {
 	class: "grid-config",
 	"data-grid-config": "agent"
-}, Wo = { key: 3 }, Go = {
-	key: 5,
-	class: "pending-bar"
-}, Ko = { class: "pending-actions" }, qo = { class: "grid-layout" }, Jo = { class: "symbol-panel" }, Yo = { class: "panel-heading" }, Xo = {
-	key: 1,
-	class: "directory-error",
-	role: "alert"
-}, Zo = { class: "symbol-list" }, Qo = ["disabled", "onClick"], $o = {
+}, Io = { class: "pending-actions" }, Lo = { class: "grid-layout" }, Ro = { class: "symbol-panel" }, zo = { class: "panel-heading" }, Bo = { class: "symbol-list" }, Vo = ["disabled", "onClick"], Ho = {
 	key: 0,
 	class: "symbol-unconfigured"
-}, es = { key: 2 }, ts = { class: "config-panel" }, ns = { class: "config-heading" }, rs = { "data-config-updated-at": "" }, is = { key: 0 }, as = { class: "config-heading__actions" }, os = {
+}, Uo = { key: 2 }, Wo = { class: "config-panel" }, Go = { class: "config-heading" }, Ko = { "data-config-updated-at": "" }, qo = { key: 0 }, Jo = { class: "config-heading__actions" }, Yo = {
 	key: 0,
 	class: "parameter-description"
-}, ss = {
+}, Xo = {
 	key: 0,
 	class: "parameter-card",
 	"data-price-precision": ""
-}, cs = { class: "parameter-heading" }, ls = { class: "parameter-description" }, us = { class: "fields" }, ds = { class: "parameter-card" }, fs = { class: "parameter-heading" }, ps = { class: "parameter-description" }, ms = { class: "fields odds-fields" }, hs = { key: 0 }, gs = { key: 1 }, _s = { class: "parameter-card" }, vs = { class: "parameter-heading" }, ys = { class: "parameter-description" }, bs = { class: "fields limit-fields" }, xs = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Zo = { class: "parameter-heading" }, Qo = { class: "parameter-description" }, $o = { class: "fields" }, es = { class: "parameter-card" }, ts = { class: "parameter-heading" }, ns = { class: "parameter-description" }, rs = { class: "fields odds-fields" }, is = { key: 0 }, as = { key: 1 }, os = { class: "parameter-card" }, ss = { class: "parameter-heading" }, cs = { class: "parameter-description" }, ls = { class: "fields limit-fields" }, us = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "index",
 	props: { actor: {} },
-	setup(e, { expose: n }) {
-		let { t: r, te: u, locale: p } = Te(), m = (e, t) => r(`predictionPages.gridConfig.${e}`, t), { initializeGridSite: h, initializeGridMerchant: g, gridConfigSymbols: _, gridConfigCatalog: te, gridConfigReceipt: re, gridConfigSite: y, saveGridConfig: x } = xe().grid, S = Ce(), ae = e, w = a(() => ae.actor?.kind === "SITE"), E = () => Bo(sessionStorage, ae.actor), O = Se(), k = (e) => O.perms.includes("*") || O.perms.includes(e), M = a(() => k("prediction_config:lists") && (!w.value || O.userInfo.can_manage_prediction_config === !0 && ae.actor?.operator_id === String(O.userInfo.id))), N = M, P = a(() => {
+	setup(t, { expose: n }) {
+		let { t: i, te: f, locale: h } = De(), g = (e, t) => i(`predictionPages.gridConfig.${e}`, t), { initializeGridSite: _, initializeGridMerchant: v, gridConfigSymbols: ee, gridConfigCatalog: y, gridConfigReceipt: re, gridConfigSite: ie, saveGridConfig: S } = Ce().grid, C = Te(), oe = t, T = s(() => oe.actor?.kind === "SITE"), se = () => Mo(sessionStorage, oe.actor), O = we(), k = (e) => O.perms.includes("*") || O.perms.includes(e), le = s(() => k("prediction_config:lists") && (!T.value || O.userInfo.can_manage_prediction_config === !0 && oe.actor?.operator_id === String(O.userInfo.id))), M = le, N = s(() => {
 			let e = String(O.userInfo.id || "");
 			return /^[1-9]\d*$/.test(e) ? e : "";
-		}), F = a(() => `${P.value}:${O.token ?? ""}:${ae.actor?.kind ?? ""}:${ae.actor?.tenant_id ?? ""}:${ae.actor?.config_site_id ?? ""}`), I = b([]), L = b(""), R = b(""), z = b(""), B = b(null), V = b(null), H = b(""), U = b("通过预测网格配置页面保存配置"), W = b(!1), pe = b(!1), me = b(!1), he = b(!1), G = b(!1), ge = b(), _e = a(() => ge.value?.() ?? ""), ve = b(), ye = a(() => ve.value?.() ?? ""), K = b("info"), q = b(null), be = b(!1), Ee = b(""), De = b(!1), Oe = new zo(), ke = new zo(), Ae = new zo(), je, Me = 0, Ne = a(() => M.value ? P.value ? "" : m("operatorUnknown") : m("readDenied")), Pe = a(() => I.value.find((e) => e.site_id === L.value)), Fe = a(() => w.value && Pe.value?.can_edit_limits === !0), Ie = b([]), Le = b(!1), J = a(() => Vo(Pe.value?.products ?? [], Ie.value, w.value)), Re = a(() => {
-			let e = z.value.trim().toUpperCase();
-			return J.value.filter((t) => !e || t.symbol.includes(e));
-		}), ze = a(() => {
-			if (!B.value || !V.value) return !1;
+		}), P = s(() => `${N.value}:${O.token ?? ""}:${oe.actor?.kind ?? ""}:${oe.actor?.tenant_id ?? ""}:${oe.actor?.config_site_id ?? ""}`), ue = x([]), F = x(""), I = x(""), de = x(""), L = x(null), R = x(null), z = x(""), B = x("通过预测网格配置页面保存配置"), ge = x(!1), V = x(!1), H = x(!1), _e = x(!1), ve = x(!1), ye = x(), U = s(() => ye.value?.() ?? ""), be = x(), xe = s(() => be.value?.() ?? ""), W = x("info"), G = x(null), Se = x(!1), Oe = x(""), ke = x(!1), Ae = new jo(), je = new jo(), Me = new jo(), Ne, Pe = 0, Fe = s(() => le.value ? N.value ? "" : g("operatorUnknown") : g("readDenied")), Ie = s(() => ue.value.find((e) => e.site_id === F.value)), Le = s(() => T.value && Ie.value?.can_edit_limits === !0), Re = x([]), ze = x(!1), Be = s(() => No(Ie.value?.products ?? [], Re.value, T.value)), Ve = s(() => {
+			let e = de.value.trim().toUpperCase();
+			return Be.value.filter((t) => !e || t.symbol.includes(e));
+		}), K = s(() => {
+			if (!L.value || !R.value) return !1;
 			try {
-				return ho(B.value.target_rtp) !== H.value || [
+				return oo(L.value.target_rtp) !== z.value || [
 					"enabled",
 					"min_multiplier",
 					"max_multiplier",
 					"min_order_amount",
 					"max_order_amount"
-				].some((e) => B.value[e] !== V.value[e]);
+				].some((e) => L.value[e] !== R.value[e]);
 			} catch {
 				return !0;
 			}
-		}), Be = a(() => q.value ? q.value.operator_id === P.value ? "bound" : "foreign" : "none"), Ve = a(() => Be.value === "bound" ? q.value : null), He = a(() => Be.value === "foreign"), Ue = a(() => ze.value || !!q.value || G.value), We = a(() => M.value && N.value && !!Pe.value?.can_edit && !!P.value && !!B.value && !q.value && !be.value && !he.value && !G.value), Ge = a(() => !!Ve.value && M.value && N.value && I.value.some((e) => e.site_id === Ve.value.command.site_id && e.can_edit)), Ke = a(() => Ge.value && pe.value && !me.value && !he.value && !G.value && !be.value && !De.value && Ee.value === JSON.stringify(Ve.value));
-		function qe(e) {
-			let t = e, n = t?.error_code || t?.message, i = `predictionPages.gridConfig.errors.${n}`;
-			if (n && /^[A-Z0-9_]+$/.test(n) && u(i)) return r(i);
-			let a = t?.message;
-			return [a && !(p.value === "en-US" && /\p{Script=Han}/u.test(a)) ? a : m("requestFailed"), t?.error_code].filter(Boolean).join(" · ");
-		}
-		let Je = a(() => {
-			let e = [B.value?.effective_from_ms, B.value?.layout?.effective_from_ms].filter((e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e)).reduce((e, t) => BigInt(e) > BigInt(t) ? e : t, "0");
-			return e === "0" ? m("notProvided") : Yi(e, p.value);
-		});
+		}), He = s(() => G.value ? G.value.operator_id === N.value ? "bound" : "foreign" : "none"), Ue = s(() => He.value === "bound" ? G.value : null), We = s(() => He.value === "foreign"), Ge = s(() => K.value || !!G.value || ve.value), Ke = s(() => le.value && M.value && !!Ie.value?.can_edit && !!N.value && !!L.value && !G.value && !Se.value && !_e.value && !ve.value), qe = s(() => !!Ue.value && le.value && M.value && ue.value.some((e) => e.site_id === Ue.value.command.site_id && e.can_edit)), Je = s(() => qe.value && V.value && !H.value && !_e.value && !ve.value && !Se.value && !ke.value && Oe.value === JSON.stringify(Ue.value));
 		function Ye(e) {
+			let t = e, n = t?.error_code || t?.message, r = `predictionPages.gridConfig.errors.${n}`;
+			if (n && /^[A-Z0-9_]+$/.test(n) && f(r)) return i(r);
+			let a = t?.message;
+			return [a && !(h.value === "en-US" && /\p{Script=Han}/u.test(a)) ? a : g("requestFailed"), t?.error_code].filter(Boolean).join(" · ");
+		}
+		let Xe = s(() => {
+			let e = [L.value?.effective_from_ms, L.value?.layout?.effective_from_ms].filter((e) => typeof e == "string" && /^[1-9][0-9]*$/.test(e)).reduce((e, t) => BigInt(e) > BigInt(t) ? e : t, "0");
+			return e === "0" ? g("notProvided") : Hi(e, h.value);
+		});
+		function Ze(e) {
 			if (!e || !Array.isArray(e.sites)) throw Error("INVALID_SYMBOL_DIRECTORY");
 			let t = /* @__PURE__ */ new Set();
 			for (let n of e.sites) {
@@ -5755,315 +5758,322 @@ var Uo = {
 					e.add(t.symbol);
 				}
 			}
-			return e.sites.filter((e) => !w.value || e.site_id === ae.actor?.config_site_id).map((e) => ({
+			return e.sites.filter((e) => !T.value || e.site_id === oe.actor?.config_site_id).map((e) => ({
 				...e,
-				products: e.products.filter((e) => w.value || e.default_enabled)
+				products: e.products.filter((e) => T.value || e.default_enabled)
 			}));
 		}
-		function Xe() {
-			try {
-				let e = Fo(E(), P.value);
-				q.value = e.pending ?? null, be.value = !1;
-			} catch {
-				be.value = !0, q.value = null;
-			}
-		}
-		function Ze() {
-			return `${F.value}:${L.value}:${R.value}`;
-		}
 		function Qe() {
-			ke.close(), B.value = null, V.value = null, H.value = "", U.value = "通过预测网格配置页面保存配置", he.value = !1;
-		}
-		async function $e(e) {
-			if (pe.value = !1, Oe.close(), Ae.close(), Ee.value = "", Qe(), I.value = [], Ie.value = [], Le.value = !1, L.value = "", R.value = "", z.value = "", ge.value = void 0, ve.value = void 0, Xe(), Ne.value || be.value) return;
-			let t = Oe.next(F.value);
-			me.value = !0;
 			try {
-				if (w.value) {
-					if (!h || !ae.actor?.config_site_id) throw Error("SITE_UNAVAILABLE");
-					Ve.value || await h(ae.actor.config_site_id, t.signal);
-				} else await g(t.signal);
-				if (!t.current(F.value)) return;
-				let [n, r] = await Promise.allSettled([te(t.signal), _(t.signal)]);
-				if (!t.current(F.value)) return;
-				if (r.status === "fulfilled" && Array.isArray(r.value) && r.value.every((e) => typeof e == "string") ? Ie.value = r.value : Le.value = !0, n.status === "rejected") throw n.reason;
-				I.value = Ye(n.value), pe.value = !0;
-				let i = Ve.value ?? (e ? { command: e } : null), a = i && I.value.some((e) => e.site_id === i.command.site_id) ? i.command.site_id : I.value[0]?.site_id || "";
-				L.value = a;
-				let o = I.value.find((e) => e.site_id === a), s = i && i.command.site_id === a && o?.products.some((e) => e.symbol === i.command.symbol) ? i.command.symbol : J.value.find((e) => e.configured)?.symbol || "";
-				R.value = s, s && (je = nt());
-			} catch (e) {
-				t.current(F.value) && (ge.value = () => qe(e));
-			} finally {
-				t.current(F.value) && (me.value = !1);
+				let e = Do(se(), N.value);
+				G.value = e.pending ?? null, Se.value = !1;
+			} catch {
+				Se.value = !0, G.value = null;
 			}
 		}
-		function et(e) {
-			Ue.value || (Qe(), L.value = e, R.value = J.value.find((e) => e.configured)?.symbol || "", R.value && (je = nt()));
+		function $e() {
+			return `${P.value}:${F.value}:${I.value}`;
 		}
-		function tt(e) {
-			e === R.value || Ue.value || !Pe.value?.products.some((t) => t.symbol === e) || (Qe(), R.value = e, je = nt());
+		function et() {
+			je.close(), L.value = null, R.value = null, z.value = "", B.value = "通过预测网格配置页面保存配置", _e.value = !1;
 		}
-		async function nt() {
-			if (Qe(), !M.value || !L.value || !R.value) return;
-			let e = L.value, t = R.value, n = Ze(), r = ke.next(n);
-			he.value = !0;
+		async function tt(e) {
+			if (V.value = !1, Ae.close(), Me.close(), Oe.value = "", et(), ue.value = [], Re.value = [], ze.value = !1, F.value = "", I.value = "", de.value = "", ye.value = void 0, be.value = void 0, Qe(), Fe.value || Se.value) return;
+			let t = Ae.next(P.value);
+			H.value = !0;
 			try {
-				let n = await y(e, t, r.signal);
-				if (!r.current(Ze())) return;
-				let i = Eo(n, e, t);
-				if (w.value && i.requested_agent_id !== "0") throw Error("CONFIG_IDENTITY_REQUIRED");
-				B.value = i, V.value = structuredClone(i), H.value = ho(i.target_rtp);
+				if (T.value) {
+					if (!_ || !oe.actor?.config_site_id) throw Error("SITE_UNAVAILABLE");
+					Ue.value || await _(oe.actor.config_site_id, t.signal);
+				} else await v(t.signal);
+				if (!t.current(P.value)) return;
+				let [n, r] = await Promise.allSettled([y(t.signal), ee(t.signal)]);
+				if (!t.current(P.value)) return;
+				if (r.status === "fulfilled" && Array.isArray(r.value) && r.value.every((e) => typeof e == "string") ? Re.value = r.value : ze.value = !0, n.status === "rejected") throw n.reason;
+				ue.value = Ze(n.value), V.value = !0;
+				let i = Ue.value ?? (e ? { command: e } : null), a = i && ue.value.some((e) => e.site_id === i.command.site_id) ? i.command.site_id : ue.value[0]?.site_id || "";
+				F.value = a;
+				let o = ue.value.find((e) => e.site_id === a), s = i && i.command.site_id === a && o?.products.some((e) => e.symbol === i.command.symbol) ? i.command.symbol : Be.value.find((e) => e.configured)?.symbol || "";
+				I.value = s, s && (Ne = it());
 			} catch (e) {
-				r.current(Ze()) && (ge.value = () => qe(e));
+				t.current(P.value) && (ye.value = () => Ye(e));
 			} finally {
-				r.current(Ze()) && (he.value = !1);
+				t.current(P.value) && (H.value = !1);
 			}
+		}
+		function nt(e) {
+			Ge.value || (et(), F.value = e, I.value = Be.value.find((e) => e.configured)?.symbol || "", I.value && (Ne = it()));
 		}
 		function rt(e) {
-			return e.symbol === R.value && V.value ? V.value.enabled && (w.value || V.value.default_enabled !== !1) : e.enabled;
+			e === I.value || Ge.value || !Ie.value?.products.some((t) => t.symbol === e) || (et(), I.value = e, Ne = it());
 		}
-		function it(e) {
-			return !w.value && e.symbol === R.value && B.value?.default_enabled === !1 || !Pe.value?.products.some((t) => t.symbol === e.symbol) || !N.value || !Pe.value?.can_edit || he.value || G.value || !!q.value || be.value || ze.value && e.symbol !== R.value;
+		async function it() {
+			if (et(), !le.value || !F.value || !I.value) return;
+			let e = F.value, t = I.value, n = $e(), r = je.next(n);
+			_e.value = !0;
+			try {
+				let n = await ie(e, t, r.signal);
+				if (!r.current($e())) return;
+				let i = vo(n, e, t);
+				if (T.value && i.requested_agent_id !== "0") throw Error("CONFIG_IDENTITY_REQUIRED");
+				L.value = i, R.value = structuredClone(i), z.value = oo(i.target_rtp);
+			} catch (e) {
+				r.current($e()) && (ye.value = () => Ye(e));
+			} finally {
+				r.current($e()) && (_e.value = !1);
+			}
 		}
-		async function at(e, t) {
-			typeof t != "boolean" || it(e) || (e.symbol !== R.value && (tt(e.symbol), await je), V.value && V.value.symbol === e.symbol && !it(e) && (V.value.enabled = t, ot()));
+		function at(e) {
+			return e.symbol === I.value && R.value ? R.value.enabled && (T.value || R.value.default_enabled !== !1) : e.enabled;
 		}
-		function ot() {
-			ve.value = void 0;
+		function ot(e) {
+			return !T.value && e.symbol === I.value && L.value?.default_enabled === !1 || !Ie.value?.products.some((t) => t.symbol === e.symbol) || !M.value || !Ie.value?.can_edit || _e.value || ve.value || !!G.value || Se.value || K.value && e.symbol !== I.value;
 		}
-		async function st() {
-			if (!We.value || !B.value || !V.value || !P.value) return;
+		async function st(e, t) {
+			typeof t != "boolean" || ot(e) || (e.symbol !== I.value && (rt(e.symbol), await Ne), R.value && R.value.symbol === e.symbol && !ot(e) && (R.value.enabled = t, ct()));
+		}
+		function ct() {
+			be.value = void 0;
+		}
+		async function lt() {
+			if (!Ke.value || !L.value || !R.value || !N.value) return;
 			let e;
 			try {
-				e = Do(B.value, {
-					...V.value,
-					target_rtp: go(H.value)
-				}, U.value, _o(), Fe.value, !1);
+				e = yo(L.value, {
+					...R.value,
+					target_rtp: so(z.value)
+				}, B.value, co(), Le.value, !1);
 			} catch (e) {
 				if (e instanceof Error && e.message === "EMPTY_CHANGES") {
-					ve.value = void 0, ce.success(m("saved"));
+					be.value = void 0, r.success(g("saved"));
 					return;
 				}
-				K.value = "warning", ve.value = () => qe(e);
+				W.value = "warning", be.value = () => Ye(e);
 				return;
 			}
-			let t = No(P.value, e);
+			let t = To(N.value, e);
 			try {
-				await le.confirm(m("confirmChanges", {
+				await fe.confirm(g("confirmChanges", {
 					site: e.site_id,
 					symbol: e.symbol,
 					count: Object.keys(e.changes).length
-				}), m("confirmTitle"), {
+				}), g("confirmTitle"), {
 					type: "warning",
-					confirmButtonText: m("confirmSave"),
-					cancelButtonText: r("predictionPages.cancel")
+					confirmButtonText: g("confirmSave"),
+					cancelButtonText: i("predictionPages.cancel")
 				});
 			} catch {
 				return;
 			}
-			if (Xe(), !We.value || !B.value || !V.value) {
-				K.value = "warning", ve.value = () => m("saveCancelled");
+			if (Qe(), !Ke.value || !L.value || !R.value) {
+				W.value = "warning", be.value = () => g("saveCancelled");
 				return;
 			}
 			let n;
 			try {
-				n = Do(B.value, {
-					...V.value,
-					target_rtp: go(H.value)
-				}, U.value, t.command.client_request_id, Fe.value, !1);
+				n = yo(L.value, {
+					...R.value,
+					target_rtp: so(z.value)
+				}, B.value, t.command.client_request_id, Le.value, !1);
 			} catch {
-				K.value = "warning", ve.value = () => m("saveCancelled");
+				W.value = "warning", be.value = () => g("saveCancelled");
 				return;
 			}
-			let i;
+			let a;
 			try {
-				i = Po(E(), t, P.value, n), Xe();
+				a = Eo(se(), t, N.value, n), Qe();
 			} catch (e) {
 				if (e?.message === "STALE_CONFIRMATION") {
-					K.value = "warning", ve.value = () => m("saveCancelled");
+					W.value = "warning", be.value = () => g("saveCancelled");
 					return;
 				}
-				be.value = !0;
+				Se.value = !0;
 				return;
 			}
-			ut(i, "save");
+			ft(a, "save");
 		}
-		async function ct() {
-			Xe(), !(!Ve.value || !Ge.value || G.value || De.value) && ut(Ve.value, "receipt");
+		async function ut() {
+			Qe(), !(!Ue.value || !qe.value || ve.value || ke.value) && ft(Ue.value, "receipt");
 		}
-		async function lt() {
-			if (Xe(), !Ke.value || !Ve.value) return;
-			let e = Ve.value;
-			De.value = !0;
+		async function dt() {
+			if (Qe(), !Je.value || !Ue.value) return;
+			let e = Ue.value;
+			ke.value = !0;
 			try {
-				await le.confirm(m("recoverPrompt", {
+				await fe.confirm(g("recoverPrompt", {
 					site: e.command.site_id,
 					symbol: e.command.symbol,
 					id: e.command.client_request_id
-				}), m("recoveryTitle"), {
+				}), g("recoveryTitle"), {
 					type: "warning",
-					confirmButtonText: m("confirmRecovery"),
-					cancelButtonText: r("predictionPages.cancel")
+					confirmButtonText: g("confirmRecovery"),
+					cancelButtonText: i("predictionPages.cancel")
 				});
 			} catch {
 				return;
 			} finally {
-				De.value = !1;
+				ke.value = !1;
 			}
-			if (Xe(), !Ke.value || JSON.stringify(e) !== JSON.stringify(Ve.value)) {
-				K.value = "warning", ve.value = () => m("recoveryCancelled");
+			if (Qe(), !Je.value || JSON.stringify(e) !== JSON.stringify(Ue.value)) {
+				W.value = "warning", be.value = () => g("recoveryCancelled");
 				return;
 			}
-			await ut(e, "recover");
+			await ft(e, "recover");
 		}
-		async function ut(e, t) {
-			let n = ++Me, r = Ze(), i = Ae.next(r);
-			G.value = !0, Ee.value = "", ve.value = void 0;
+		async function ft(e, t) {
+			let n = ++Pe, i = $e(), a = Me.next(i);
+			ve.value = !0, Oe.value = "", be.value = void 0;
 			try {
-				let n = await Ro(E(), e, t, (e, t) => e === "save" ? x(t) : re(t));
-				if (!i.current(Ze())) return;
-				if (Xe(), n.status === "success") {
-					let e = P.value;
-					U.value = "通过预测网格配置页面保存配置", G.value = !1, await $e(), e === P.value && (K.value = "warning", ve.value = _e.value ? () => m("savedRefreshFailed") : void 0, _e.value || ce.success(m("saved")));
-				} else if (t === "recover" && n.status === "rejected" && n.error?.error_code === "VERSION_CONFLICT") if (!n.journalCleared || q.value || be.value) K.value = "warning", ve.value = () => m("localRecordChanged");
+				let n = await Ao(se(), e, t, (e, t) => e === "save" ? S(t) : re(t));
+				if (!a.current($e())) return;
+				if (Qe(), n.status === "success") {
+					let e = N.value;
+					B.value = "通过预测网格配置页面保存配置", ve.value = !1, await tt(), e === N.value && (W.value = "warning", be.value = U.value ? () => g("savedRefreshFailed") : void 0, U.value || r.success(g("saved")));
+				} else if (t === "recover" && n.status === "rejected" && n.error?.error_code === "VERSION_CONFLICT") if (!n.journalCleared || G.value || Se.value) W.value = "warning", be.value = () => g("localRecordChanged");
 				else {
-					let t = P.value;
-					if (await $e(e.command), L.value && R.value && je && await je, t === P.value) {
-						K.value = "warning";
-						let t = L.value === e.command.site_id && R.value === e.command.symbol && I.value.some((t) => t.site_id === e.command.site_id && t.products.some((t) => t.symbol === e.command.symbol)), n = !!_e.value || !B.value;
-						ve.value = () => m("superseded", { details: t ? m(n ? "refreshFailed" : "useLatest") : m("targetHidden", {
+					let t = N.value;
+					if (await tt(e.command), F.value && I.value && Ne && await Ne, t === N.value) {
+						W.value = "warning";
+						let t = F.value === e.command.site_id && I.value === e.command.symbol && ue.value.some((t) => t.site_id === e.command.site_id && t.products.some((t) => t.symbol === e.command.symbol)), n = !!U.value || !L.value;
+						be.value = () => g("superseded", { details: t ? g(n ? "refreshFailed" : "useLatest") : g("targetHidden", {
 							site: e.command.site_id,
 							symbol: e.command.symbol
 						}) });
 					}
 				}
-				else K.value = n.status === "unknown" ? "warning" : "info", t === "receipt" && Lo(n.error) && JSON.stringify(Ve.value) === JSON.stringify(e) ? (Ee.value = JSON.stringify(e), ve.value = () => m("receiptMissing")) : t === "recover" ? ve.value = () => m("recoveryPending", { error: qe(n.error) }) : ve.value = () => n.status === "unknown" ? m("requestUnconfirmed") : m("saveRejected", { error: qe(n.error) });
+				else W.value = n.status === "unknown" ? "warning" : "error", t === "receipt" && ko(n.error) && JSON.stringify(Ue.value) === JSON.stringify(e) ? (Oe.value = JSON.stringify(e), be.value = () => g("receiptMissing")) : t === "recover" ? be.value = () => g("recoveryPending", { error: Ye(n.error) }) : be.value = () => n.status === "unknown" ? g("requestUnconfirmed") : g("saveRejected", { error: Ye(n.error) });
 			} catch (e) {
-				i.current(Ze()) && (Xe(), K.value = "warning", ve.value = () => m("pendingError", { error: qe(e) }));
+				a.current($e()) && (Qe(), W.value = "warning", be.value = () => g("pendingError", { error: Ye(e) }));
 			} finally {
-				n === Me && (G.value = !1, Xe());
+				n === Pe && (ve.value = !1, Qe());
 			}
 		}
-		async function dt() {
-			if (!Ue.value) return !0;
+		async function pt() {
+			if (!Ge.value) return !0;
 			try {
-				return await le.confirm(m("leavePrompt"), m("leaveTitle"), { type: "warning" }), !0;
+				return await fe.confirm(g("leavePrompt"), g("leaveTitle"), { type: "warning" }), !0;
 			} catch {
 				return !1;
 			}
 		}
-		function ft() {
+		function mt() {
 			return JSON.stringify({
-				operator: P.value,
-				site: L.value,
-				symbol: R.value,
-				snapshot: B.value,
-				draft: V.value,
-				rtp: H.value,
-				reason: U.value
+				operator: N.value,
+				site: F.value,
+				symbol: I.value,
+				snapshot: L.value,
+				draft: R.value,
+				rtp: z.value,
+				reason: B.value
 			});
 		}
-		async function pt() {
-			if (!G.value) {
-				if (ze.value) {
-					let e = ft();
+		async function ht() {
+			if (!ve.value) {
+				if (K.value) {
+					let e = mt();
 					try {
-						await le.confirm(m("refreshPrompt"), m("refreshTitle"), { type: "warning" });
+						await fe.confirm(g("refreshPrompt"), g("refreshTitle"), { type: "warning" });
 					} catch {
 						return;
 					}
-					if (G.value || e !== ft()) {
-						K.value = "warning", ve.value = () => m("refreshCancelled");
+					if (ve.value || e !== mt()) {
+						W.value = "warning", be.value = () => g("refreshCancelled");
 						return;
 					}
 				}
-				await $e();
+				await tt();
 			}
 		}
-		function mt(e) {
-			Ue.value && (e.preventDefault(), e.returnValue = "");
+		function gt(e) {
+			Ge.value && (e.preventDefault(), e.returnValue = "");
 		}
-		return oe(() => [
-			F.value,
-			M.value,
-			N.value
-		], () => $e(), { immediate: !0 }), we(dt), window.addEventListener("beforeunload", mt), ne(() => {
-			Ee.value = "", pe.value = !1, Oe.close(), ke.close(), Ae.close(), window.removeEventListener("beforeunload", mt);
+		return ce(() => [
+			P.value,
+			le.value,
+			M.value
+		], () => tt(), { immediate: !0 }), Ee(pt), window.addEventListener("beforeunload", gt), ne(() => {
+			Oe.value = "", V.value = !1, Ae.close(), je.close(), Me.close(), window.removeEventListener("beforeunload", gt);
 		}), n({
-			hasBlockingWork: Ue,
-			confirmLeave: dt,
-			refresh: pt,
-			loading: me
-		}), (e, n) => (v(), c("section", Uo, [
-			Ne.value ? (v(), o(T(A), {
+			hasBlockingWork: Ge,
+			confirmLeave: pt,
+			refresh: ht,
+			loading: H
+		}), (t, n) => (b(), u("section", Fo, [
+			Fe.value ? (b(), c(E(a), {
 				key: 0,
-				title: Ne.value,
-				type: "warning",
-				closable: !1
-			}, null, 8, ["title"])) : be.value ? (v(), o(T(A), {
+				title: Fe.value,
+				type: "warning"
+			}, null, 8, ["title"])) : Se.value ? (b(), c(E(a), {
 				key: 1,
-				title: m("storageCorrupt"),
-				type: "error",
-				closable: !1
-			}, null, 8, ["title"])) : He.value ? (v(), o(T(A), {
+				title: g("storageCorrupt"),
+				type: "error"
+			}, null, 8, ["title"])) : We.value ? (b(), c(E(a), {
 				key: 2,
-				title: m("foreignPending"),
-				type: "error",
-				closable: !1
-			}, null, 8, ["title"])) : s("", !0),
-			_e.value ? (v(), c("div", Wo, [f(T(A), {
-				title: _e.value,
-				type: "error",
-				closable: !1
-			}, null, 8, ["title"]), f(T(j), {
-				loading: me.value || he.value,
-				disabled: G.value || !!q.value,
-				onClick: pt
+				title: g("foreignPending"),
+				type: "error"
+			}, null, 8, ["title"])) : l("", !0),
+			U.value ? (b(), c(E(A), {
+				key: 3,
+				kind: "failed",
+				title: U.value
 			}, {
-				default: D(() => [d(C(T(r)("predictionPages.retry")), 1)]),
+				action: D(() => [m(E(j), {
+					loading: H.value || _e.value,
+					disabled: ve.value || !!G.value,
+					onClick: ht
+				}, {
+					default: D(() => [p(w(E(i)("predictionPages.retry")), 1)]),
+					_: 1
+				}, 8, ["loading", "disabled"])]),
 				_: 1
-			}, 8, ["loading", "disabled"])])) : s("", !0),
-			ye.value ? (v(), o(T(A), {
+			}, 8, ["title"])) : l("", !0),
+			xe.value ? (b(), c(E(a), {
 				key: 4,
-				title: ye.value,
-				type: K.value,
-				closable: !1
-			}, null, 8, ["title", "type"])) : s("", !0),
-			Ve.value ? (v(), c("div", Go, [l("div", null, [l("strong", null, C(m("pendingTitle")), 1), l("small", null, C(Ve.value.command.site_id) + " · " + C(Ve.value.command.symbol) + " · " + C(Ve.value.command.client_request_id), 1)]), l("div", Ko, [f(T(j), {
+				title: xe.value,
+				type: W.value
+			}, null, 8, ["title", "type"])) : l("", !0),
+			Ue.value ? (b(), c(E(a), {
+				key: 5,
 				type: "warning",
-				loading: G.value,
-				disabled: !Ge.value || De.value,
-				onClick: ct
+				title: g("pendingTitle")
 			}, {
-				default: D(() => [d(C(m("queryReceipt")), 1)]),
+				action: D(() => [d("div", Io, [m(E(j), {
+					type: "warning",
+					loading: ve.value,
+					disabled: !qe.value || ke.value,
+					onClick: ut
+				}, {
+					default: D(() => [p(w(g("queryReceipt")), 1)]),
+					_: 1
+				}, 8, ["loading", "disabled"]), Je.value || ke.value ? (b(), c(E(j), {
+					key: 0,
+					type: "warning",
+					disabled: !Je.value,
+					onClick: dt
+				}, {
+					default: D(() => [p(w(g("recoverOriginal")), 1)]),
+					_: 1
+				}, 8, ["disabled"])) : l("", !0)])]),
+				default: D(() => [p(w(Ue.value.command.site_id) + " · " + w(Ue.value.command.symbol) + " · " + w(Ue.value.command.client_request_id) + " ", 1)]),
 				_: 1
-			}, 8, ["loading", "disabled"]), Ke.value || De.value ? (v(), o(T(j), {
-				key: 0,
-				type: "warning",
-				disabled: !Ke.value,
-				onClick: lt
-			}, {
-				default: D(() => [d(C(m("recoverOriginal")), 1)]),
-				_: 1
-			}, 8, ["disabled"])) : s("", !0)])])) : s("", !0),
-			f(Tn, {
-				loading: me.value,
-				"hide-content": me.value,
+			}, 8, ["title"])) : l("", !0),
+			m(Tn, {
+				loading: H.value,
+				"hide-content": H.value,
 				"min-height": "0px",
 				class: "grid-loading-region"
 			}, {
-				default: D(() => [l("div", qo, [l("aside", Jo, [
-					l("div", Yo, [l("strong", null, C(m("tradingPairs")), 1), l("span", null, C(m("pairCount", { count: Re.value.length })), 1)]),
-					I.value.length > 1 ? (v(), o(T(de), {
+				default: D(() => [d("div", Lo, [d("aside", Ro, [
+					d("div", zo, [d("strong", null, w(g("tradingPairs")), 1), d("span", null, w(g("pairCount", { count: Ve.value.length })), 1)]),
+					ue.value.length > 1 ? (b(), c(E(me), {
 						key: 0,
-						modelValue: L.value,
-						"onUpdate:modelValue": n[0] ||= (e) => L.value = e,
-						"aria-label": m("selectSite"),
-						disabled: Ue.value,
-						onChange: et
+						modelValue: F.value,
+						"onUpdate:modelValue": n[0] ||= (e) => F.value = e,
+						"aria-label": g("selectSite"),
+						disabled: Ge.value,
+						onChange: nt
 					}, {
-						default: D(() => [(v(!0), c(i, null, ie(I.value, (e) => (v(), o(T(ue), {
+						default: D(() => [(b(!0), u(o, null, ae(ue.value, (e) => (b(), c(E(pe), {
 							key: e.site_id,
 							label: e.site_id,
 							value: e.site_id
@@ -6073,223 +6083,230 @@ var Uo = {
 						"modelValue",
 						"aria-label",
 						"disabled"
-					])) : s("", !0),
-					Le.value ? (v(), c("p", Xo, [d(C(m("directoryUnavailable")), 1), f(T(j), {
-						link: "",
-						type: "primary",
-						disabled: Ue.value,
-						onClick: pt
+					])) : l("", !0),
+					ze.value ? (b(), c(E(a), {
+						key: 1,
+						type: "error",
+						title: g("directoryUnavailable")
 					}, {
-						default: D(() => [d(C(T(r)("predictionPages.retry")), 1)]),
+						action: D(() => [m(E(j), {
+							link: "",
+							type: "primary",
+							disabled: Ge.value,
+							onClick: ht
+						}, {
+							default: D(() => [p(w(E(i)("predictionPages.retry")), 1)]),
+							_: 1
+						}, 8, ["disabled"])]),
 						_: 1
-					}, 8, ["disabled"])])) : s("", !0),
-					f(T(t), {
-						modelValue: z.value,
-						"onUpdate:modelValue": n[1] ||= (e) => z.value = e,
+					}, 8, ["title"])) : l("", !0),
+					m(E(e), {
+						modelValue: de.value,
+						"onUpdate:modelValue": n[1] ||= (e) => de.value = e,
 						clearable: "",
-						placeholder: m("searchPairs"),
-						"aria-label": m("searchPairs")
+						placeholder: g("searchPairs"),
+						"aria-label": g("searchPairs")
 					}, null, 8, [
 						"modelValue",
 						"placeholder",
 						"aria-label"
 					]),
-					l("div", Zo, [(v(!0), c(i, null, ie(Re.value, (e) => (v(), c("div", {
+					d("div", Bo, [(b(!0), u(o, null, ae(Ve.value, (e) => (b(), u("div", {
 						key: e.symbol,
-						class: ee(["symbol-row", { active: e.symbol === R.value }])
+						class: te(["symbol-row", { active: e.symbol === I.value }])
 					}, [
-						l("button", {
+						d("button", {
 							type: "button",
 							class: "symbol-button",
-							disabled: !e.configured || Ue.value && e.symbol !== R.value,
-							onClick: (t) => tt(e.symbol)
-						}, [f(T(S), { symbol: e.symbol }, null, 8, ["symbol"])], 8, Qo),
-						e.configured ? (v(), o(T(fe), {
+							disabled: !e.configured || Ge.value && e.symbol !== I.value,
+							onClick: (t) => rt(e.symbol)
+						}, [m(E(C), { symbol: e.symbol }, null, 8, ["symbol"])], 8, Vo),
+						e.configured ? (b(), c(E(he), {
 							key: 1,
-							"model-value": rt(e),
-							disabled: it(e),
-							"aria-label": m("enablePair", { symbol: e.symbol }),
-							onChange: (t) => at(e, t)
+							"model-value": at(e),
+							disabled: ot(e),
+							"aria-label": g("enablePair", { symbol: e.symbol }),
+							onChange: (t) => st(e, t)
 						}, null, 8, [
 							"model-value",
 							"disabled",
 							"aria-label",
 							"onChange"
-						])) : (v(), c("span", $o, C(m("unconfigured")), 1)),
-						e.symbol === R.value && ze.value ? (v(), c("small", es, C(m("unsaved")), 1)) : s("", !0)
-					], 2))), 128)), !me.value && Pe.value && !Re.value.length ? (v(), o(T(se), {
+						])) : (b(), u("span", Ho, w(g("unconfigured")), 1)),
+						e.symbol === I.value && K.value ? (b(), u("small", Uo, w(g("unsaved")), 1)) : l("", !0)
+					], 2))), 128)), !H.value && Ie.value && !Ve.value.length ? (b(), c(E(A), {
 						key: 0,
-						description: m("noProducts"),
-						"image-size": 56
-					}, null, 8, ["description"])) : s("", !0)])
-				]), l("main", ts, [!me.value && !I.value.length && !_e.value ? (v(), o(T(se), {
+						kind: "empty",
+						title: g("noProducts")
+					}, null, 8, ["title"])) : l("", !0)])
+				]), d("main", Wo, [!H.value && !ue.value.length && !U.value ? (b(), c(E(A), {
 					key: 0,
-					description: m("noSites")
-				}, null, 8, ["description"])) : Pe.value && !R.value ? (v(), o(T(se), {
+					kind: "empty",
+					title: g("noSites")
+				}, null, 8, ["title"])) : Ie.value && !I.value ? (b(), c(E(A), {
 					key: 1,
-					description: m("selectPair")
-				}, null, 8, ["description"])) : B.value && V.value ? (v(), c(i, { key: 2 }, [
-					l("header", ns, [l("div", null, [
-						l("h2", null, C(m("heading", { symbol: B.value.symbol })), 1),
-						l("p", rs, C(m("updated", { time: Je.value })), 1),
-						I.value.length > 1 ? (v(), c("p", is, C(m("currentSite", { site: B.value.site_id })), 1)) : s("", !0)
-					]), l("div", as, [f(T(j), { onClick: n[2] ||= (e) => W.value = !0 }, {
-						default: D(() => [d(C(m("guideButton")), 1)]),
+					kind: "empty",
+					title: g("selectPair")
+				}, null, 8, ["title"])) : L.value && R.value ? (b(), u(o, { key: 2 }, [
+					d("header", Go, [d("div", null, [
+						d("h2", null, w(g("heading", { symbol: L.value.symbol })), 1),
+						d("p", Ko, w(g("updated", { time: Xe.value })), 1),
+						ue.value.length > 1 ? (b(), u("p", qo, w(g("currentSite", { site: L.value.site_id })), 1)) : l("", !0)
+					]), d("div", Jo, [m(E(j), { onClick: n[2] ||= (e) => ge.value = !0 }, {
+						default: D(() => [p(w(g("guideButton")), 1)]),
 						_: 1
-					}), T(N) ? (v(), o(T(j), {
+					}), E(M) ? (b(), c(E(j), {
 						key: 0,
 						type: "primary",
-						loading: G.value,
-						disabled: !We.value,
-						onClick: st
+						loading: ve.value,
+						disabled: !Ke.value,
+						onClick: lt
 					}, {
-						default: D(() => [d(C(m("saveButton")), 1)]),
+						default: D(() => [p(w(g("saveButton")), 1)]),
 						_: 1
-					}, 8, ["loading", "disabled"])) : s("", !0)])]),
-					B.value.requested_agent_id === "0" ? s("", !0) : (v(), c("p", os, C(m("sourceLimits", {
-						source: B.value.inherited ? m("inherited") : m("merchant"),
-						rate: B.value.default_target_rtp ? `${T(ho)(B.value.default_target_rtp)}%` : "—",
-						minimum: B.value.default_min_order_amount ?? "—",
-						maximum: B.value.default_max_order_amount ?? "—"
+					}, 8, ["loading", "disabled"])) : l("", !0)])]),
+					L.value.requested_agent_id === "0" ? l("", !0) : (b(), u("p", Yo, w(g("sourceLimits", {
+						source: L.value.inherited ? g("inherited") : g("merchant"),
+						rate: L.value.default_target_rtp ? `${E(oo)(L.value.default_target_rtp)}%` : "—",
+						minimum: L.value.default_min_order_amount ?? "—",
+						maximum: L.value.default_max_order_amount ?? "—"
 					})), 1)),
-					!w.value && B.value.default_enabled === !1 ? (v(), o(T(A), {
+					!T.value && L.value.default_enabled === !1 ? (b(), c(E(a), {
 						key: 1,
-						title: m("platformDisabled"),
-						type: "info",
-						closable: !1
-					}, null, 8, ["title"])) : s("", !0)
-				], 64)) : s("", !0), f(Tn, {
+						title: g("platformDisabled"),
+						type: "info"
+					}, null, 8, ["title"])) : l("", !0)
+				], 64)) : l("", !0), m(Tn, {
 					class: "grid-config__detail",
-					loading: he.value && !me.value,
-					"hide-content": he.value && !B.value
+					loading: _e.value && !H.value,
+					"hide-content": _e.value && !L.value
 				}, {
-					default: D(() => [B.value && V.value ? (v(), c(i, { key: 0 }, [
-						B.value.layout ? (v(), c("article", ss, [l("header", cs, [l("h3", null, C(m("pricePrecision")), 1), l("p", ls, C(m("platformReadOnly")), 1)]), l("div", us, [l("label", null, [l("span", null, C(m("decimals", { value: B.value.layout.price_decimals == null ? m("decimalsUnset") : m("decimalPlaces", { count: B.value.layout.price_decimals }) })), 1)])])])) : s("", !0),
-						l("article", ds, [l("header", fs, [l("h3", null, C(m("odds")), 1), l("p", ps, C(m("oddsHint")), 1)]), l("div", ms, [
-							l("label", null, [
-								l("span", null, [d(C(m("targetRtp")), 1), f(On, {
-									label: m("targetRtp"),
-									"help-label": m("helpLabel", { label: m("targetRtp") }),
-									content: m("rtpExample")
+					default: D(() => [L.value && R.value ? (b(), u(o, { key: 0 }, [
+						L.value.layout ? (b(), u("article", Xo, [d("header", Zo, [d("h3", null, w(g("pricePrecision")), 1), d("p", Qo, w(g("platformReadOnly")), 1)]), d("div", $o, [d("label", null, [d("span", null, w(g("decimals", { value: L.value.layout.price_decimals == null ? g("decimalsUnset") : g("decimalPlaces", { count: L.value.layout.price_decimals }) })), 1)])])])) : l("", !0),
+						d("article", es, [d("header", ts, [d("h3", null, w(g("odds")), 1), d("p", ns, w(g("oddsHint")), 1)]), d("div", rs, [
+							d("label", null, [
+								d("span", null, [p(w(g("targetRtp")), 1), m(On, {
+									label: g("targetRtp"),
+									"help-label": g("helpLabel", { label: g("targetRtp") }),
+									content: g("rtpExample")
 								}, null, 8, [
 									"label",
 									"help-label",
 									"content"
 								])]),
-								f(Fn, {
-									"input-component": T(t),
-									modelValue: H.value,
-									"onUpdate:modelValue": n[3] ||= (e) => H.value = e,
-									disabled: !We.value,
+								m(Fn, {
+									"input-component": E(e),
+									modelValue: z.value,
+									"onUpdate:modelValue": n[3] ||= (e) => z.value = e,
+									disabled: !Ke.value,
 									inputmode: "decimal",
-									onInput: ot
+									onInput: ct
 								}, {
-									append: D(() => [...n[9] ||= [d("%", -1)]]),
+									append: D(() => [...n[9] ||= [p("%", -1)]]),
 									_: 1
 								}, 8, [
 									"input-component",
 									"modelValue",
 									"disabled"
 								]),
-								l("small", null, C(m("rtpExample")), 1)
+								d("small", null, w(g("rtpExample")), 1)
 							]),
-							Fe.value ? (v(), c("label", hs, [l("span", null, C(m("minOdds")), 1), f(Fn, {
-								"input-component": T(t),
-								modelValue: V.value.min_multiplier,
-								"onUpdate:modelValue": n[4] ||= (e) => V.value.min_multiplier = e,
-								disabled: !We.value,
+							Le.value ? (b(), u("label", is, [d("span", null, w(g("minOdds")), 1), m(Fn, {
+								"input-component": E(e),
+								modelValue: R.value.min_multiplier,
+								"onUpdate:modelValue": n[4] ||= (e) => R.value.min_multiplier = e,
+								disabled: !Ke.value,
 								inputmode: "decimal",
-								onInput: ot
+								onInput: ct
 							}, {
-								append: D(() => [...n[10] ||= [d("x", -1)]]),
+								append: D(() => [...n[10] ||= [p("x", -1)]]),
 								_: 1
 							}, 8, [
 								"input-component",
 								"modelValue",
 								"disabled"
-							])])) : s("", !0),
-							Fe.value ? (v(), c("label", gs, [l("span", null, C(m("maxOdds")), 1), f(Fn, {
-								"input-component": T(t),
-								modelValue: V.value.max_multiplier,
-								"onUpdate:modelValue": n[5] ||= (e) => V.value.max_multiplier = e,
-								disabled: !We.value,
+							])])) : l("", !0),
+							Le.value ? (b(), u("label", as, [d("span", null, w(g("maxOdds")), 1), m(Fn, {
+								"input-component": E(e),
+								modelValue: R.value.max_multiplier,
+								"onUpdate:modelValue": n[5] ||= (e) => R.value.max_multiplier = e,
+								disabled: !Ke.value,
 								inputmode: "decimal",
-								onInput: ot
+								onInput: ct
 							}, {
-								append: D(() => [...n[11] ||= [d("x", -1)]]),
+								append: D(() => [...n[11] ||= [p("x", -1)]]),
 								_: 1
 							}, 8, [
 								"input-component",
 								"modelValue",
 								"disabled"
-							])])) : s("", !0)
+							])])) : l("", !0)
 						])]),
-						l("article", _s, [l("header", vs, [l("h3", null, C(m("limits")), 1), l("p", ys, C(m("ordersPerCell", { symbol: B.value.symbol })), 1)]), l("div", bs, [l("label", null, [l("span", null, [d(C(m("minStake")), 1), f(On, {
-							label: m("minStake"),
-							"help-label": m("helpLabel", { label: m("minStake") }),
-							content: m("minStakeHelp")
+						d("article", os, [d("header", ss, [d("h3", null, w(g("limits")), 1), d("p", cs, w(g("ordersPerCell", { symbol: L.value.symbol })), 1)]), d("div", ls, [d("label", null, [d("span", null, [p(w(g("minStake")), 1), m(On, {
+							label: g("minStake"),
+							"help-label": g("helpLabel", { label: g("minStake") }),
+							content: g("minStakeHelp")
 						}, null, 8, [
 							"label",
 							"help-label",
 							"content"
-						])]), f(Fn, {
-							"input-component": T(t),
-							modelValue: V.value.min_order_amount,
-							"onUpdate:modelValue": n[6] ||= (e) => V.value.min_order_amount = e,
-							disabled: !We.value,
+						])]), m(Fn, {
+							"input-component": E(e),
+							modelValue: R.value.min_order_amount,
+							"onUpdate:modelValue": n[6] ||= (e) => R.value.min_order_amount = e,
+							disabled: !Ke.value,
 							inputmode: "decimal",
-							onInput: ot
+							onInput: ct
 						}, {
-							append: D(() => [...n[12] ||= [d("USDT", -1)]]),
+							append: D(() => [...n[12] ||= [p("USDT", -1)]]),
 							_: 1
 						}, 8, [
 							"input-component",
 							"modelValue",
 							"disabled"
-						])]), l("label", null, [l("span", null, [d(C(m("maxStake")), 1), f(On, {
-							label: m("maxStake"),
-							"help-label": m("helpLabel", { label: m("maxStake") }),
-							content: m("maxStakeHelp")
+						])]), d("label", null, [d("span", null, [p(w(g("maxStake")), 1), m(On, {
+							label: g("maxStake"),
+							"help-label": g("helpLabel", { label: g("maxStake") }),
+							content: g("maxStakeHelp")
 						}, null, 8, [
 							"label",
 							"help-label",
 							"content"
-						])]), f(Fn, {
-							"input-component": T(t),
-							modelValue: V.value.max_order_amount,
-							"onUpdate:modelValue": n[7] ||= (e) => V.value.max_order_amount = e,
-							disabled: !We.value,
+						])]), m(Fn, {
+							"input-component": E(e),
+							modelValue: R.value.max_order_amount,
+							"onUpdate:modelValue": n[7] ||= (e) => R.value.max_order_amount = e,
+							disabled: !Ke.value,
 							inputmode: "decimal",
-							onInput: ot
+							onInput: ct
 						}, {
-							append: D(() => [...n[13] ||= [d("USDT", -1)]]),
+							append: D(() => [...n[13] ||= [p("USDT", -1)]]),
 							_: 1
 						}, 8, [
 							"input-component",
 							"modelValue",
 							"disabled"
 						])])])]),
-						T(N) ? s("", !0) : (v(), o(T(A), {
+						E(M) ? l("", !0) : (b(), c(E(a), {
 							key: 1,
-							title: m("readOnly"),
-							type: "info",
-							closable: !1
+							title: g("readOnly"),
+							type: "info"
 						}, null, 8, ["title"]))
-					], 64)) : s("", !0)]),
+					], 64)) : l("", !0)]),
 					_: 1
 				}, 8, ["loading", "hide-content"])])])]),
 				_: 1
 			}, 8, ["loading", "hide-content"]),
-			f(br, {
-				modelValue: W.value,
-				"onUpdate:modelValue": n[8] ||= (e) => W.value = e
+			m(br, {
+				modelValue: ge.value,
+				"onUpdate:modelValue": n[8] ||= (e) => ge.value = e
 			}, null, 8, ["modelValue"])
 		]));
 	}
-}), [["__scopeId", "data-v-1d8acb6f"]]), Ss = {
+}), [["__scopeId", "data-v-cd469639"]]), ds = {
 	class: "prediction-config prediction-table-page",
 	"data-prediction-page": "OWNER_CONFIG"
-}, Cs = ["aria-label"], ws = {
+}, fs = ["aria-label"], ps = {
 	class: "game-choice-icon",
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -6298,69 +6315,40 @@ var Uo = {
 	"stroke-linecap": "round",
 	"stroke-linejoin": "round",
 	"aria-hidden": "true"
-}, Ts = { class: "game-choice-content" }, Es = {
-	key: 0,
-	role: "alert"
-}, Ds = {
-	key: 1,
-	role: "alert"
-}, Os = {
+}, ms = { class: "game-choice-content" }, hs = {
 	key: 4,
 	class: "config-layout"
-}, ks = ["aria-label"], As = {
-	key: 0,
-	class: "catalog-error",
-	role: "alert"
-}, js = { class: "symbol-list" }, Ms = [
+}, gs = ["aria-label"], _s = { class: "symbol-list" }, vs = [
 	"aria-pressed",
 	"disabled",
 	"onClick"
-], Ns = ["title"], Ps = { class: "symbol-all-control" }, Fs = { key: 1 }, Is = { class: "config-content" }, Ls = { class: "config-title" }, Rs = { class: "config-title-actions" }, zs = {
+], ys = ["title"], bs = { class: "symbol-all-control" }, xs = { key: 1 }, Ss = { class: "config-content" }, Cs = { class: "config-title" }, ws = { class: "config-title-actions" }, Ts = {
 	key: 0,
 	class: "draft-label"
-}, Bs = {
-	key: 0,
-	role: "alert"
-}, Vs = { key: 0 }, Hs = {
-	key: 1,
-	role: "status"
-}, Us = {
+}, Es = {
 	key: 0,
 	class: "config-note"
-}, Ws = {
-	key: 1,
-	class: "config-note",
-	role: "alert"
-}, Gs = {
-	key: 2,
-	class: "config-note"
-}, Ks = {
+}, Ds = {
 	key: 3,
 	class: "config-note"
-}, qs = {
-	key: 4,
-	class: "config-note"
-}, Js = { class: "parameter-card room-config" }, Ys = { class: "parameter-heading" }, Xs = { class: "field-description" }, Zs = { class: "room-config-body" }, Qs = { class: "field-label" }, $s = { class: "config-note" }, ec = { class: "parameter-cards" }, tc = {
+}, Os = { class: "parameter-card room-config" }, ks = { class: "parameter-heading" }, As = { class: "field-description" }, js = { class: "room-config-body" }, Ms = { class: "field-label" }, Ns = { class: "config-note" }, Ps = { class: "parameter-cards" }, Fs = {
 	class: "parameter-card",
 	"data-price-precision": !0
-}, nc = { class: "parameter-heading" }, rc = { class: "field-description" }, ic = { class: "room-config-body" }, ac = { class: "field-label" }, oc = { class: "config-note" }, sc = {
-	key: 0,
-	class: "config-note"
-}, cc = { class: "parameter-card" }, lc = { class: "parameter-heading" }, uc = { class: "field-description" }, dc = {
+}, Is = { class: "parameter-heading" }, Ls = { class: "field-description" }, Rs = { class: "room-config-body" }, zs = { class: "field-label" }, Bs = { class: "config-note" }, Vs = { class: "parameter-card" }, Hs = { class: "parameter-heading" }, Us = { class: "field-description" }, Ws = {
 	key: 0,
 	class: "limit-fields odds-fields"
-}, fc = {
+}, Gs = {
 	key: 1,
 	class: "limit-fields"
-}, pc = { class: "parameter-card" }, mc = { class: "parameter-heading" }, hc = { class: "field-description" }, gc = { class: "limit-fields" }, _c = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Ks = { class: "parameter-card" }, qs = { class: "parameter-heading" }, Js = { class: "field-description" }, Ys = { class: "limit-fields" }, Xs = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "OwnerConfig",
 	props: { actor: {} },
-	setup(e, { expose: n }) {
-		let r = xe().api, { t: u } = Te(), { siteDirectorySymbols: p } = r, m = Ce(), h = e, g = Se(), _ = a(() => ga(h.actor)), te = a(() => !P.value || P.value.operator_id === h.actor.operator_id && P.value.agent_id === h.actor.agent_id && P.value.config_site_id === h.actor.config_site_id && P.value.kind === h.actor.kind);
+	setup(t, { expose: n }) {
+		let i = Ce().api, { t: f } = De(), { siteDirectorySymbols: h } = i, g = Te(), _ = t, v = we(), ee = s(() => ca(_.actor)), y = s(() => !N.value || N.value.operator_id === _.actor.operator_id && N.value.agent_id === _.actor.agent_id && N.value.config_site_id === _.actor.config_site_id && N.value.kind === _.actor.kind);
 		function re(e) {
-			return e.symbol_available ?? (e.platform_enabled || h.actor.kind !== "SITE" && _.value && (e.enabled || !!e.blocked_reason));
+			return e.symbol_available ?? (e.platform_enabled || _.actor.kind !== "SITE" && ee.value && (e.enabled || !!e.blocked_reason));
 		}
-		let y = [
+		let ie = [
 			{
 				key: "UP_DOWN",
 				label: "predictionPages.games.UP_DOWN",
@@ -6376,244 +6364,280 @@ var Uo = {
 				label: "predictionPages.ownerConfig.grid",
 				description: "predictionPages.ownerConfig.gridDescription"
 			}
-		], x = b("UP_DOWN"), S = ae([]), w = b(""), E = b(""), O = b([]), k = b(!1), A = b(!1), M = b(""), N = b(""), P = ae(null), F = b(!1), se = b(!1), I = a(() => u(x.value === "UP_DOWN" ? "predictionPages.games.UP_DOWN" : "predictionPages.games.HIGH_LOW")), R = a(() => u(h.actor.kind === "SITE" ? "predictionPages.ownerConfig.siteScope" : "predictionPages.ownerConfig.merchantScope")), z = new Ca(), le = !0, ue = () => le && _a(h.actor) && Ki(g.userInfo.id) === h.actor.operator_id && g.userInfo.can_manage_prediction_config === !0 && (g.perms.includes("*") || g.perms.includes("prediction_config:lists")), B = a(() => ue() && !F.value && !se.value), de = a(() => S.value.find((e) => e.symbol === w.value && re(e))), V = b("35"), H = b(0), U = a(() => O.value.filter((e) => e.owner_enabled && (_.value || e.platform_enabled))), W = a(() => U.value.find((e) => e.duration_seconds === V.value)), pe = a(() => O.value.map((e) => ({
+		], S = x("UP_DOWN"), C = oe([]), T = x(""), se = x(""), O = x([]), k = x(!1), A = x(!1), le = x(""), M = x(""), N = oe(null), P = x(!1), ue = x(!1), I = s(() => M.value === "predictionPages.ownerConfig.saveRejected" || M.value === "predictionPages.ownerConfig.cannotSave" ? "error" : "warning"), de = s(() => f(S.value === "UP_DOWN" ? "predictionPages.games.UP_DOWN" : "predictionPages.games.HIGH_LOW")), fe = s(() => f(_.actor.kind === "SITE" ? "predictionPages.ownerConfig.siteScope" : "predictionPages.ownerConfig.merchantScope")), pe = new ha(), L = !0, me = () => L && la(_.actor) && Bi(v.userInfo.id) === _.actor.operator_id && v.userInfo.can_manage_prediction_config === !0 && (v.perms.includes("*") || v.perms.includes("prediction_config:lists")), R = s(() => me() && !P.value && !ue.value), z = s(() => C.value.find((e) => e.symbol === T.value && re(e))), B = x("35"), ge = x(0), V = s(() => O.value.filter((e) => e.owner_enabled && (ee.value || e.platform_enabled))), H = s(() => V.value.find((e) => e.duration_seconds === B.value)), _e = s(() => O.value.map((e) => ({
 			key: e.duration_seconds,
-			label: u("predictionPages.ownerConfig.secondsShort", { seconds: e.observation_seconds }),
-			present: e.owner_enabled && (_.value || e.platform_enabled),
+			label: f("predictionPages.ownerConfig.secondsShort", { seconds: e.observation_seconds }),
+			present: e.owner_enabled && (ee.value || e.platform_enabled),
 			allowed: e.platform_enabled
 		})));
-		function me(e, t) {
-			if (!B.value || A.value || P.value || k.value) return;
+		function ve(e, t) {
+			if (!R.value || A.value || N.value || k.value) return;
 			let n = O.value.find((t) => t.duration_seconds === e);
-			!n || n.owner_enabled === t || t && !n.platform_enabled || (n.owner_enabled = t, V.value = t ? e : U.value[0]?.duration_seconds ?? "");
+			!n || n.owner_enabled === t || t && !n.platform_enabled || (n.owner_enabled = t, B.value = t ? e : V.value[0]?.duration_seconds ?? "");
 		}
-		function he(e) {
-			let t = e.symbol === w.value ? U.value.map((e) => e.observation_seconds) : e.rules.filter((e) => e.owner_enabled && (_.value || e.platform_enabled)).map((e) => x.value === "UP_DOWN" ? String(BigInt(e.rule.duration_seconds) - 30n) : e.rule.duration_seconds);
-			return t.length ? t.map((e) => u("predictionPages.ownerConfig.secondsShort", { seconds: e })).join(" · ") : u("predictionPages.ownerConfig.noRooms");
+		function ye(e) {
+			let t = e.symbol === T.value ? V.value.map((e) => e.observation_seconds) : e.rules.filter((e) => e.owner_enabled && (ee.value || e.platform_enabled)).map((e) => S.value === "UP_DOWN" ? String(BigInt(e.rule.duration_seconds) - 30n) : e.rule.duration_seconds);
+			return t.length ? t.map((e) => f("predictionPages.ownerConfig.secondsShort", { seconds: e })).join(" · ") : f("predictionPages.ownerConfig.noRooms");
 		}
-		let G = b(!0), ge = () => JSON.stringify([G.value, O.value.map((e) => [
+		let U = x(!0), be = () => JSON.stringify([U.value, O.value.map((e) => [
 			e.minimum_stake,
 			e.maximum_stake,
 			e.owner_enabled,
 			e.target_payout_rate,
 			e.maximum_odds,
 			e.fixed_odds
-		])]), _e = b(""), ve = a(() => ge() !== _e.value), ye = ae(), K = a(() => A.value || ve.value || !!P.value || x.value === "GRID" && !!ye.value?.hasBlockingWork);
-		n({ hasBlockingWork: K });
-		let q = b([]), be = a(() => Ho(S.value.filter(re), q.value, (e) => e.platform_enabled && e.enabled).filter((e) => e.symbol.includes(E.value.trim().toUpperCase())));
-		function we() {
+		])]), xe = x(""), W = s(() => be() !== xe.value), G = oe(), Se = s(() => A.value || W.value || !!N.value || S.value === "GRID" && !!G.value?.hasBlockingWork);
+		n({ hasBlockingWork: Se });
+		let Ee = x([]), Oe = s(() => Po(C.value.filter(re), Ee.value, (e) => e.platform_enabled && e.enabled).filter((e) => e.symbol.includes(se.value.trim().toUpperCase())));
+		function ke() {
 			try {
-				P.value = Wa(localStorage), F.value = ["prediction.agent.pending.v1", "prediction.site.pending.v1"].some((e) => localStorage.getItem(e) !== null), se.value = !1;
+				N.value = Ia(localStorage), P.value = ["prediction.agent.pending.v1", "prediction.site.pending.v1"].some((e) => localStorage.getItem(e) !== null), ue.value = !1;
 			} catch {
-				se.value = !0;
+				ue.value = !0;
 			}
 		}
-		function Ee() {
-			H.value++, O.value = de.value ? xa(de.value, h.actor) : [], G.value = de.value?.enabled ?? !0, U.value.some((e) => e.duration_seconds === V.value) || (V.value = U.value[0]?.duration_seconds ?? ""), _e.value = ge();
-		}
-		function De(e) {
-			K.value || (w.value = e, N.value = "", Ee());
-		}
-		function Oe(e) {
-			K.value || (x.value = e, Me());
-		}
-		function ke(e) {
-			if (h.actor.kind !== "SITE") return r.ownerConfigurations(e);
-			if (!r.scopedSiteConfigurations) throw Error("SITE_UNAVAILABLE");
-			return r.scopedSiteConfigurations(h.actor.config_site_id, e);
-		}
-		function Ae(e, t) {
-			if (h.actor.kind !== "SITE") return r.ownerConfiguration(e, t);
-			if (!r.scopedSiteConfiguration) throw Error("SITE_UNAVAILABLE");
-			return r.scopedSiteConfiguration(h.actor.config_site_id, e, t);
+		function Ae() {
+			ge.value++, O.value = z.value ? pa(z.value, _.actor) : [], U.value = z.value?.enabled ?? !0, V.value.some((e) => e.duration_seconds === B.value) || (B.value = V.value[0]?.duration_seconds ?? ""), xe.value = be();
 		}
 		function je(e) {
-			if (h.actor.kind !== "SITE") return r.saveOwnerConfiguration(e);
-			if (!r.saveScopedSiteConfiguration) throw Error("SITE_UNAVAILABLE");
-			return r.saveScopedSiteConfiguration(h.actor.config_site_id, e);
+			Se.value || (T.value = e, M.value = "", Ae());
 		}
-		async function Me() {
-			let e = x.value, t = z.begin(h.actor, e, "");
-			if (S.value = [], w.value = "", Ee(), M.value = "", k.value = !1, !(!ue() || e === "GRID")) {
+		function Me(e) {
+			Se.value || (S.value = e, Ie());
+		}
+		function Ne(e) {
+			if (_.actor.kind !== "SITE") return i.ownerConfigurations(e);
+			if (!i.scopedSiteConfigurations) throw Error("SITE_UNAVAILABLE");
+			return i.scopedSiteConfigurations(_.actor.config_site_id, e);
+		}
+		function Pe(e, t) {
+			if (_.actor.kind !== "SITE") return i.ownerConfiguration(e, t);
+			if (!i.scopedSiteConfiguration) throw Error("SITE_UNAVAILABLE");
+			return i.scopedSiteConfiguration(_.actor.config_site_id, e, t);
+		}
+		function Fe(e) {
+			if (_.actor.kind !== "SITE") return i.saveOwnerConfiguration(e);
+			if (!i.saveScopedSiteConfiguration) throw Error("SITE_UNAVAILABLE");
+			return i.saveScopedSiteConfiguration(_.actor.config_site_id, e);
+		}
+		async function Ie() {
+			let e = S.value, t = pe.begin(_.actor, e, "");
+			if (C.value = [], T.value = "", Ae(), le.value = "", k.value = !1, !(!me() || e === "GRID")) {
 				k.value = !0;
 				try {
-					let [n, r] = await Promise.all([ke(e), p()]);
-					if (!z.current(t, h.actor, x.value, "") || !ue()) return;
+					let [n, r] = await Promise.all([Ne(e), h()]);
+					if (!pe.current(t, _.actor, S.value, "") || !me()) return;
 					if (!Array.isArray(n.items) || new Set(n.items.map((e) => e.symbol)).size !== n.items.length) throw Error("INVALID_CATALOG");
-					for (let t of n.items) if (ba(t, h.actor), t.game_type !== "GAME_TYPE_" + e) throw Error("WRONG_GAME");
+					for (let t of n.items) if (fa(t, _.actor), t.game_type !== "GAME_TYPE_" + e) throw Error("WRONG_GAME");
 					if (!Array.isArray(r) || !r.every((e) => typeof e == "string")) throw Error("INVALID_SYMBOL_DIRECTORY");
-					q.value = r, S.value = n.items, w.value = be.value[0]?.symbol ?? "", Ee();
+					Ee.value = r, C.value = n.items, T.value = Oe.value[0]?.symbol ?? "", Ae();
 				} catch {
-					z.current(t, h.actor, x.value, "") && ue() && (M.value = "predictionPages.ownerConfig.loadFailed");
+					pe.current(t, _.actor, S.value, "") && me() && (le.value = "predictionPages.ownerConfig.loadFailed");
 				} finally {
-					z.current(t, h.actor, x.value, "") && (k.value = !1);
+					pe.current(t, _.actor, S.value, "") && (k.value = !1);
 				}
 			}
 		}
-		async function Ne() {
-			if (we(), !B.value || A.value) return;
-			let e = x.value, t = w.value;
+		async function Le() {
+			if (ke(), !R.value || A.value) return;
+			let e = S.value, t = T.value;
 			try {
-				if (!P.value) {
-					if (!de.value) return;
-					P.value = Ka(localStorage, h.actor, Sa(de.value, h.actor, O.value, "通过玩法配置页面保存配置", aa(), G.value));
+				if (!N.value) {
+					if (!z.value) return;
+					N.value = Ra(localStorage, _.actor, ma(z.value, _.actor, O.value, "通过玩法配置页面保存配置", Zi(), U.value));
 				}
-				let n = P.value;
-				if (!te.value) return;
-				A.value = !0, N.value = "";
-				let r = await Qa(localStorage, n, (e) => {
-					if (!ue() || !te.value) throw Error("IDENTITY_CHANGED");
-					return je(e);
+				let n = N.value;
+				if (!y.value) return;
+				A.value = !0, M.value = "";
+				let i = await Wa(localStorage, n, (e) => {
+					if (!me() || !y.value) throw Error("IDENTITY_CHANGED");
+					return Fe(e);
 				}, async (e) => {
-					if (!ue()) throw Error("IDENTITY_CHANGED");
-					let t = await Ae(e.game_type, e.symbol);
-					if (ba(t.configuration, h.actor), t.configuration.symbol !== e.symbol || t.configuration.game_type !== "GAME_TYPE_" + e.game_type) throw Error("WRONG_CONFIGURATION");
+					if (!me()) throw Error("IDENTITY_CHANGED");
+					let t = await Pe(e.game_type, e.symbol);
+					if (fa(t.configuration, _.actor), t.configuration.symbol !== e.symbol || t.configuration.game_type !== "GAME_TYPE_" + e.game_type) throw Error("WRONG_CONFIGURATION");
 					return t.configuration;
 				});
-				if (!ue() || x.value !== e || w.value !== t) return;
-				we(), r.status === "success" ? (N.value = r.refreshFailed ? "predictionPages.ownerConfig.savedRefreshFailed" : "", r.refreshFailed || ce.success(u("predictionPages.ownerConfig.saved")), r.latest && r.latest.symbol === w.value && r.latest.game_type === "GAME_TYPE_" + x.value ? (S.value = S.value.map((e) => e.symbol === w.value ? r.latest : e), Ee()) : (S.value = [], w.value = "", Ee(), M.value = "predictionPages.ownerConfig.reloadAfterSave")) : (N.value = r.status === "rejected" ? "predictionPages.ownerConfig.saveRejected" : "predictionPages.ownerConfig.saveUnknown", r.status === "rejected" && (M.value = "predictionPages.ownerConfig.reloadAfterRejection"));
+				if (!me() || S.value !== e || T.value !== t) return;
+				ke(), i.status === "success" ? (M.value = i.refreshFailed ? "predictionPages.ownerConfig.savedRefreshFailed" : "", i.refreshFailed || r.success(f("predictionPages.ownerConfig.saved")), i.latest && i.latest.symbol === T.value && i.latest.game_type === "GAME_TYPE_" + S.value ? (C.value = C.value.map((e) => e.symbol === T.value ? i.latest : e), Ae()) : (C.value = [], T.value = "", Ae(), le.value = "predictionPages.ownerConfig.reloadAfterSave")) : (M.value = i.status === "rejected" ? "predictionPages.ownerConfig.saveRejected" : "predictionPages.ownerConfig.saveUnknown", i.status === "rejected" && (le.value = "predictionPages.ownerConfig.reloadAfterRejection"));
 			} catch (e) {
-				e instanceof Error && e.message === "NO_CHANGES" ? (N.value = "", ce.success(u("predictionPages.ownerConfig.saved"))) : N.value = e instanceof Error && e.message === "SEPARATE_ENABLE" ? "predictionPages.ownerConfig.separateEnable" : "predictionPages.ownerConfig.cannotSave";
+				e instanceof Error && e.message === "NO_CHANGES" ? (M.value = "", r.success(f("predictionPages.ownerConfig.saved"))) : M.value = e instanceof Error && e.message === "SEPARATE_ENABLE" ? "predictionPages.ownerConfig.separateEnable" : "predictionPages.ownerConfig.cannotSave";
 			} finally {
 				A.value = !1;
 			}
 		}
-		we();
+		ke();
 		try {
-			h.actor.kind === "SITE" && jo(Bo(sessionStorage, h.actor)) && (x.value = "GRID");
+			_.actor.kind === "SITE" && Co(Mo(sessionStorage, _.actor)) && (S.value = "GRID");
 		} catch {
-			se.value = !0;
+			ue.value = !0;
 		}
-		return Me(), oe(() => [
-			g.userInfo.id,
-			g.token,
-			g.userInfo.can_manage_prediction_config,
-			g.perms.join("|"),
-			h.actor.operator_id,
-			h.actor.agent_id,
-			h.actor.config_site_id,
-			h.actor.kind
+		return Ie(), ce(() => [
+			v.userInfo.id,
+			v.token,
+			v.userInfo.can_manage_prediction_config,
+			v.perms.join("|"),
+			_.actor.operator_id,
+			_.actor.agent_id,
+			_.actor.config_site_id,
+			_.actor.kind
 		], () => {
-			z.close(), S.value = [], O.value = [], _e.value = "[]", w.value = "", N.value = "", we();
+			pe.close(), C.value = [], O.value = [], xe.value = "[]", T.value = "", M.value = "", ke();
 		}, { flush: "sync" }), ne(() => {
-			le = !1, z.close();
-		}), (n, r) => (v(), c("section", Ss, [
-			l("nav", {
+			L = !1, pe.close();
+		}), (n, r) => (b(), u("section", ds, [
+			d("nav", {
 				class: "game-tabs",
-				"aria-label": T(u)("predictionPages.ownerConfig.chooseGame")
-			}, [(v(), c(i, null, ie(y, (e) => f(T(j), {
+				"aria-label": E(f)("predictionPages.ownerConfig.chooseGame")
+			}, [(b(), u(o, null, ae(ie, (e) => m(E(j), {
 				key: e.key,
-				type: x.value === e.key ? "primary" : void 0,
-				"aria-pressed": x.value === e.key,
-				disabled: K.value,
-				onClick: (t) => Oe(e.key)
+				type: S.value === e.key ? "primary" : void 0,
+				"aria-pressed": S.value === e.key,
+				disabled: Se.value,
+				onClick: (t) => Me(e.key)
 			}, {
-				default: D(() => [(v(), c("svg", ws, [e.key === "UP_DOWN" ? (v(), c(i, { key: 0 }, [r[8] ||= l("circle", {
+				default: D(() => [(b(), u("svg", ps, [e.key === "UP_DOWN" ? (b(), u(o, { key: 0 }, [r[8] ||= d("circle", {
 					cx: "12",
 					cy: "12",
 					r: "10"
-				}, null, -1), r[9] ||= l("path", { d: "m16 12-4-4-4 4M12 16V8" }, null, -1)], 64)) : e.key === "HIGH_LOW" ? (v(), c(i, { key: 1 }, [r[10] ||= l("path", { d: "m9 9 5 12 1.8-5.2L21 14Z" }, null, -1), r[11] ||= l("path", { d: "M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2" }, null, -1)], 64)) : (v(), c(i, { key: 2 }, [r[12] ||= l("rect", {
+				}, null, -1), r[9] ||= d("path", { d: "m16 12-4-4-4 4M12 16V8" }, null, -1)], 64)) : e.key === "HIGH_LOW" ? (b(), u(o, { key: 1 }, [r[10] ||= d("path", { d: "m9 9 5 12 1.8-5.2L21 14Z" }, null, -1), r[11] ||= d("path", { d: "M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2" }, null, -1)], 64)) : (b(), u(o, { key: 2 }, [r[12] ||= d("rect", {
 					x: "3",
 					y: "3",
 					width: "18",
 					height: "18",
 					rx: "2"
-				}, null, -1), r[13] ||= l("path", { d: "M9 3v18M15 3v18M3 9h18M3 15h18" }, null, -1)], 64))])), l("span", Ts, [l("strong", null, C(T(u)(e.label)), 1), l("small", null, C(T(u)(e.description)), 1)])]),
+				}, null, -1), r[13] ||= d("path", { d: "M9 3v18M15 3v18M3 9h18M3 15h18" }, null, -1)], 64))])), d("span", ms, [d("strong", null, w(E(f)(e.label)), 1), d("small", null, w(E(f)(e.description)), 1)])]),
 				_: 2
 			}, 1032, [
 				"type",
 				"aria-pressed",
 				"disabled",
 				"onClick"
-			])), 64))], 8, Cs),
-			F.value ? (v(), c("p", Es, C(T(u)("predictionPages.ownerConfig.legacyBlocked")), 1)) : s("", !0),
-			se.value ? (v(), c("p", Ds, C(T(u)("predictionPages.storageError")), 1)) : s("", !0),
-			x.value === "GRID" ? (v(), o(xs, {
+			])), 64))], 8, fs),
+			P.value ? (b(), c(E(a), {
+				key: 0,
+				type: "warning",
+				title: E(f)("predictionPages.ownerConfig.legacyBlocked")
+			}, null, 8, ["title"])) : l("", !0),
+			ue.value ? (b(), c(E(a), {
+				key: 1,
+				type: "error",
+				title: E(f)("predictionPages.storageError")
+			}, null, 8, ["title"])) : l("", !0),
+			S.value === "GRID" ? (b(), c(us, {
 				key: 2,
 				ref_key: "gridRef",
-				ref: ye,
-				actor: e.actor,
+				ref: G,
+				actor: t.actor,
 				class: "grid-mode"
-			}, null, 8, ["actor"])) : k.value ? (v(), o(Tn, {
+			}, null, 8, ["actor"])) : k.value ? (b(), c(Tn, {
 				key: 3,
 				class: "config-loading",
 				loading: k.value
-			}, null, 8, ["loading"])) : (v(), c("div", Os, [l("aside", {
+			}, null, 8, ["loading"])) : (b(), u("div", hs, [d("aside", {
 				class: "symbol-directory",
-				"aria-label": T(u)("predictionPages.ownerConfig.pairs")
+				"aria-label": E(f)("predictionPages.ownerConfig.pairs")
 			}, [
-				l("h3", null, [d(C(T(u)("predictionPages.ownerConfig.pairs")) + " ", 1), l("small", null, C(T(u)("predictionPages.ownerConfig.pairCount", { count: S.value.filter(re).length })), 1)]),
-				f(T(t), {
-					modelValue: E.value,
-					"onUpdate:modelValue": r[0] ||= (e) => E.value = e,
-					placeholder: T(u)("predictionPages.searchSymbol"),
-					"aria-label": T(u)("predictionPages.searchSymbol"),
+				d("h3", null, [p(w(E(f)("predictionPages.ownerConfig.pairs")) + " ", 1), d("small", null, w(E(f)("predictionPages.ownerConfig.pairCount", { count: C.value.filter(re).length })), 1)]),
+				m(E(e), {
+					modelValue: se.value,
+					"onUpdate:modelValue": r[0] ||= (e) => se.value = e,
+					placeholder: E(f)("predictionPages.searchSymbol"),
+					"aria-label": E(f)("predictionPages.searchSymbol"),
 					clearable: ""
 				}, null, 8, [
 					"modelValue",
 					"placeholder",
 					"aria-label"
 				]),
-				M.value ? (v(), c("div", As, [d(C(T(u)(M.value)) + " ", 1), f(T(j), {
-					size: "small",
-					disabled: A.value || !!P.value || k.value,
-					onClick: Me
+				le.value ? (b(), c(E(a), {
+					key: 0,
+					type: "error",
+					title: E(f)(le.value)
 				}, {
-					default: D(() => [d(C(T(u)("predictionPages.ownerConfig.reload")), 1)]),
+					action: D(() => [m(E(j), {
+						size: "small",
+						disabled: A.value || !!N.value || k.value,
+						onClick: Ie
+					}, {
+						default: D(() => [p(w(E(f)("predictionPages.ownerConfig.reload")), 1)]),
+						_: 1
+					}, 8, ["disabled"])]),
 					_: 1
-				}, 8, ["disabled"])])) : s("", !0),
-				l("div", js, [(v(!0), c(i, null, ie(be.value, (e) => (v(), c("div", {
+				}, 8, ["title"])) : l("", !0),
+				d("div", _s, [(b(!0), u(o, null, ae(Oe.value, (e) => (b(), u("div", {
 					key: e.symbol,
-					class: ee(["symbol-entry", { selected: e.symbol === w.value }])
-				}, [l("button", {
+					class: te(["symbol-entry", { selected: e.symbol === T.value }])
+				}, [d("button", {
 					class: "symbol-option",
-					"aria-pressed": e.symbol === w.value,
-					disabled: K.value,
-					onClick: (t) => De(e.symbol)
-				}, [f(T(m), { symbol: e.symbol }, null, 8, ["symbol"]), l("span", {
+					"aria-pressed": e.symbol === T.value,
+					disabled: Se.value,
+					onClick: (t) => je(e.symbol)
+				}, [m(E(g), { symbol: e.symbol }, null, 8, ["symbol"]), d("span", {
 					class: "symbol-status",
-					title: he(e)
-				}, C(he(e)), 9, Ns)], 8, Ms), l("div", Ps, [f(T(fe), {
-					"aria-label": e.symbol === w.value ? T(u)("predictionPages.ownerConfig.switchLabel") : T(u)("predictionPages.ownerConfig.namedSwitch", { symbol: e.symbol }),
-					modelValue: e.symbol === w.value ? G.value : e.enabled,
-					disabled: e.symbol !== w.value || !B.value || A.value || !!P.value || (_.value ? !G.value && !e.can_enable : !e.platform_enabled),
-					"onUpdate:modelValue": r[1] ||= (e) => G.value = !!e
+					title: ye(e)
+				}, w(ye(e)), 9, ys)], 8, vs), d("div", bs, [m(E(he), {
+					"aria-label": e.symbol === T.value ? E(f)("predictionPages.ownerConfig.switchLabel") : E(f)("predictionPages.ownerConfig.namedSwitch", { symbol: e.symbol }),
+					modelValue: e.symbol === T.value ? U.value : e.enabled,
+					disabled: e.symbol !== T.value || !R.value || A.value || !!N.value || (ee.value ? !U.value && !e.can_enable : !e.platform_enabled),
+					"onUpdate:modelValue": r[1] ||= (e) => U.value = !!e
 				}, null, 8, [
 					"aria-label",
 					"modelValue",
 					"disabled"
 				])])], 2))), 128))]),
-				!k.value && !M.value && !be.value.length ? (v(), c("p", Fs, C(T(u)("predictionPages.ownerConfig.empty")), 1)) : s("", !0)
-			], 8, ks), l("main", Is, [
-				l("header", Ls, [l("div", null, [l("h3", null, C(w.value || T(u)("predictionPages.selectSymbol")) + " · " + C(I.value), 1), l("p", null, C(R.value), 1)]), l("div", Rs, [ve.value ? (v(), c("span", zs, C(T(u)("predictionPages.unsaved")), 1)) : s("", !0), de.value || P.value ? (v(), o(T(j), {
+				!k.value && !le.value && !Oe.value.length ? (b(), u("p", xs, w(E(f)("predictionPages.ownerConfig.empty")), 1)) : l("", !0)
+			], 8, gs), d("main", Ss, [
+				d("header", Cs, [d("div", null, [d("h3", null, w(T.value || E(f)("predictionPages.selectSymbol")) + " · " + w(de.value), 1), d("p", null, w(fe.value), 1)]), d("div", ws, [W.value ? (b(), u("span", Ts, w(E(f)("predictionPages.unsaved")), 1)) : l("", !0), z.value || N.value ? (b(), c(E(j), {
 					key: 1,
 					type: "primary",
 					loading: A.value,
-					disabled: !B.value || A.value || k.value || !!P.value && !te.value,
-					onClick: Ne
+					disabled: !R.value || A.value || k.value || !!N.value && !y.value,
+					onClick: Le
 				}, {
-					default: D(() => [d(C(P.value ? T(u)("predictionPages.confirmOriginal") : T(u)("predictionPages.ownerConfig.save")), 1)]),
+					default: D(() => [p(w(N.value ? E(f)("predictionPages.confirmOriginal") : E(f)("predictionPages.ownerConfig.save")), 1)]),
 					_: 1
-				}, 8, ["loading", "disabled"])) : s("", !0)])]),
-				P.value ? (v(), c("p", Bs, [d(C(T(u)("predictionPages.ownerConfig.pending", { symbol: P.value.body.symbol })), 1), te.value ? s("", !0) : (v(), c("span", Vs, C(T(u)("predictionPages.ownerConfig.otherActor")), 1))])) : s("", !0),
-				N.value ? (v(), c("p", Hs, C(T(u)(N.value)), 1)) : s("", !0),
-				de.value ? (v(), c(i, { key: 2 }, [
-					_.value ? (v(), c("p", Us, C(T(u)("predictionPages.ownerConfig.inheritance")), 1)) : s("", !0),
-					de.value.blocked_reason ? (v(), c("p", Ws, C(T(u)("predictionPages.ownerConfig.restrictionsChanged")), 1)) : s("", !0),
-					_.value && !de.value.platform_enabled ? (v(), c("p", Gs, C(T(u)("predictionPages.ownerConfig.parentDisabled")), 1)) : s("", !0),
-					_.value ? s("", !0) : (v(), c("p", Ks, C(T(u)(x.value === "UP_DOWN" ? "predictionPages.ownerConfig.platformPayoutLimits" : "predictionPages.ownerConfig.platformOddsLimits")), 1)),
-					G.value ? s("", !0) : (v(), c("p", qs, C(T(u)("predictionPages.ownerConfig.symbolDisabled")), 1)),
-					l("article", Js, [l("header", Ys, [l("h4", null, C(T(u)("predictionPages.ownerConfig.roomSettings")), 1), l("p", Xs, C(w.value) + " · " + C(R.value), 1)]), l("div", Zs, [
-						l("span", Qs, C(T(u)("predictionPages.ownerConfig.supportedPeriods")), 1),
-						f(Yn, {
-							translate: T(u),
-							description: `${w.value} · ${I.value}`,
-							rooms: pe.value,
-							selected: V.value,
-							disabled: !B.value || A.value || !!P.value || k.value,
-							context: `${e.actor.operator_id}:${e.actor.agent_id}:${e.actor.config_site_id}:${x.value}:${w.value}:${H.value}`,
-							onSelect: r[2] ||= (e) => V.value = e,
-							onChange: me
+				}, 8, ["loading", "disabled"])) : l("", !0)])]),
+				N.value ? (b(), c(E(a), {
+					key: 0,
+					type: "warning",
+					title: E(f)("predictionPages.ownerConfig.pending", { symbol: N.value.body.symbol }),
+					description: y.value ? void 0 : E(f)("predictionPages.ownerConfig.otherActor")
+				}, null, 8, ["title", "description"])) : l("", !0),
+				M.value ? (b(), c(E(a), {
+					key: 1,
+					type: I.value,
+					title: E(f)(M.value)
+				}, null, 8, ["type", "title"])) : l("", !0),
+				z.value ? (b(), u(o, { key: 2 }, [
+					ee.value ? (b(), u("p", Es, w(E(f)("predictionPages.ownerConfig.inheritance")), 1)) : l("", !0),
+					z.value.blocked_reason ? (b(), c(E(a), {
+						key: 1,
+						type: "warning",
+						title: E(f)("predictionPages.ownerConfig.restrictionsChanged")
+					}, null, 8, ["title"])) : l("", !0),
+					ee.value && !z.value.platform_enabled ? (b(), c(E(a), {
+						key: 2,
+						type: "info",
+						title: E(f)("predictionPages.ownerConfig.parentDisabled")
+					}, null, 8, ["title"])) : l("", !0),
+					ee.value ? l("", !0) : (b(), u("p", Ds, w(E(f)(S.value === "UP_DOWN" ? "predictionPages.ownerConfig.platformPayoutLimits" : "predictionPages.ownerConfig.platformOddsLimits")), 1)),
+					U.value ? l("", !0) : (b(), c(E(a), {
+						key: 4,
+						type: "info",
+						title: E(f)("predictionPages.ownerConfig.symbolDisabled")
+					}, null, 8, ["title"])),
+					d("article", Os, [d("header", ks, [d("h4", null, w(E(f)("predictionPages.ownerConfig.roomSettings")), 1), d("p", As, w(T.value) + " · " + w(fe.value), 1)]), d("div", js, [
+						d("span", Ms, w(E(f)("predictionPages.ownerConfig.supportedPeriods")), 1),
+						m(Yn, {
+							translate: E(f),
+							description: `${T.value} · ${de.value}`,
+							rooms: _e.value,
+							selected: B.value,
+							disabled: !R.value || A.value || !!N.value || k.value,
+							context: `${t.actor.operator_id}:${t.actor.agent_id}:${t.actor.config_site_id}:${S.value}:${T.value}:${ge.value}`,
+							onSelect: r[2] ||= (e) => B.value = e,
+							onChange: ve
 						}, null, 8, [
 							"translate",
 							"description",
@@ -6622,20 +6646,24 @@ var Uo = {
 							"disabled",
 							"context"
 						]),
-						l("p", $s, C(T(u)("predictionPages.ownerConfig.newOrdersOnly")), 1)
+						d("p", Ns, w(E(f)("predictionPages.ownerConfig.newOrdersOnly")), 1)
 					])]),
-					l("div", ec, [l("article", tc, [l("header", nc, [l("h4", null, C(T(u)("predictionPages.ownerConfig.pricePrecision")), 1), l("p", rc, C(T(u)("predictionPages.ownerConfig.precisionReadOnly")), 1)]), l("div", ic, [l("p", ac, C(de.value.rules[0]?.rule.price_rule?.price_decimals === void 0 ? T(u)("predictionPages.ownerConfig.precisionUnset") : T(u)("predictionPages.ownerConfig.precisionValue", { digits: de.value.rules[0].rule.price_rule.price_decimals })), 1), l("p", oc, C(T(u)("predictionPages.ownerConfig.precisionRule")), 1)])]), W.value ? (v(), c(i, { key: 0 }, [
-						W.value.platform_enabled ? s("", !0) : (v(), c("p", sc, C(T(u)("predictionPages.ownerConfig.roomDisabled")), 1)),
-						l("article", cc, [l("header", lc, [l("h4", null, C(T(u)("predictionPages.ownerConfig.oddsHeading", { seconds: W.value.observation_seconds })), 1), l("p", uc, C(T(u)(x.value === "UP_DOWN" ? "predictionPages.ownerConfig.poolOdds" : "predictionPages.ownerConfig.lockedOdds")), 1)]), x.value === "UP_DOWN" ? (v(), c("div", dc, [f(T(L), { label: T(u)("predictionPages.ownerConfig.payoutLabel", { max: T(jn)(W.value.platform_target_payout_rate, 2) }) }, {
-							default: D(() => [f(Fn, {
-								"input-component": T(t),
-								modelValue: W.value.target_payout_rate,
-								"onUpdate:modelValue": r[3] ||= (e) => W.value.target_payout_rate = e,
+					d("div", Ps, [d("article", Fs, [d("header", Is, [d("h4", null, w(E(f)("predictionPages.ownerConfig.pricePrecision")), 1), d("p", Ls, w(E(f)("predictionPages.ownerConfig.precisionReadOnly")), 1)]), d("div", Rs, [d("p", zs, w(z.value.rules[0]?.rule.price_rule?.price_decimals === void 0 ? E(f)("predictionPages.ownerConfig.precisionUnset") : E(f)("predictionPages.ownerConfig.precisionValue", { digits: z.value.rules[0].rule.price_rule.price_decimals })), 1), d("p", Bs, w(E(f)("predictionPages.ownerConfig.precisionRule")), 1)])]), H.value ? (b(), u(o, { key: 0 }, [
+						H.value.platform_enabled ? l("", !0) : (b(), c(E(a), {
+							key: 0,
+							type: "info",
+							title: E(f)("predictionPages.ownerConfig.roomDisabled")
+						}, null, 8, ["title"])),
+						d("article", Vs, [d("header", Hs, [d("h4", null, w(E(f)("predictionPages.ownerConfig.oddsHeading", { seconds: H.value.observation_seconds })), 1), d("p", Us, w(E(f)(S.value === "UP_DOWN" ? "predictionPages.ownerConfig.poolOdds" : "predictionPages.ownerConfig.lockedOdds")), 1)]), S.value === "UP_DOWN" ? (b(), u("div", Ws, [m(E(F), { label: E(f)("predictionPages.ownerConfig.payoutLabel", { max: E(jn)(H.value.platform_target_payout_rate, 2) }) }, {
+							default: D(() => [m(Fn, {
+								"input-component": E(e),
+								modelValue: H.value.target_payout_rate,
+								"onUpdate:modelValue": r[3] ||= (e) => H.value.target_payout_rate = e,
 								percentage: "",
 								unit: "%",
-								max: T(jn)(W.value.platform_target_payout_rate, 2),
-								disabled: !B.value || A.value || !!P.value,
-								"aria-label": T(u)("predictionPages.ownerConfig.payoutAria", { seconds: W.value.observation_seconds })
+								max: E(jn)(H.value.platform_target_payout_rate, 2),
+								disabled: !R.value || A.value || !!N.value,
+								"aria-label": E(f)("predictionPages.ownerConfig.payoutAria", { seconds: H.value.observation_seconds })
 							}, null, 8, [
 								"input-component",
 								"modelValue",
@@ -6644,17 +6672,17 @@ var Uo = {
 								"aria-label"
 							])]),
 							_: 1
-						}, 8, ["label"]), s("", !0)])) : (v(), c("div", fc, [f(T(L), { label: T(u)("predictionPages.ownerConfig.fixedOddsLabel", { max: W.value.platform_fixed_odds }) }, {
-							default: D(() => [f(Fn, {
-								"input-component": T(t),
-								modelValue: W.value.fixed_odds,
-								"onUpdate:modelValue": r[5] ||= (e) => W.value.fixed_odds = e,
+						}, 8, ["label"]), l("", !0)])) : (b(), u("div", Gs, [m(E(F), { label: E(f)("predictionPages.ownerConfig.fixedOddsLabel", { max: H.value.platform_fixed_odds }) }, {
+							default: D(() => [m(Fn, {
+								"input-component": E(e),
+								modelValue: H.value.fixed_odds,
+								"onUpdate:modelValue": r[5] ||= (e) => H.value.fixed_odds = e,
 								step: "0.01",
 								min: "1.01",
-								max: W.value.platform_fixed_odds,
+								max: H.value.platform_fixed_odds,
 								unit: "x",
-								disabled: !B.value || A.value || !!P.value,
-								"aria-label": T(u)("predictionPages.ownerConfig.fixedOddsAria", { seconds: W.value.observation_seconds })
+								disabled: !R.value || A.value || !!N.value,
+								"aria-label": E(f)("predictionPages.ownerConfig.fixedOddsAria", { seconds: H.value.observation_seconds })
 							}, null, 8, [
 								"input-component",
 								"modelValue",
@@ -6664,20 +6692,20 @@ var Uo = {
 							])]),
 							_: 1
 						}, 8, ["label"])]))]),
-						l("article", pc, [l("header", mc, [l("h4", null, C(T(u)("predictionPages.ownerConfig.stakeHeading", { seconds: W.value.observation_seconds })), 1), l("p", hc, C(T(u)("predictionPages.ownerConfig.stakeRange", {
-							min: W.value.platform_minimum,
-							max: W.value.platform_maximum
-						})), 1)]), l("div", gc, [f(T(L), { label: T(u)("predictionPages.ownerConfig.minStake") }, {
-							default: D(() => [f(Fn, {
-								"input-component": T(t),
-								modelValue: W.value.minimum_stake,
-								"onUpdate:modelValue": r[6] ||= (e) => W.value.minimum_stake = e,
-								min: W.value.platform_minimum,
-								max: W.value.maximum_stake,
-								disabled: !B.value || A.value || !!P.value,
-								"aria-label": T(u)("predictionPages.ownerConfig.minStakeAria", { seconds: W.value.observation_seconds })
+						d("article", Ks, [d("header", qs, [d("h4", null, w(E(f)("predictionPages.ownerConfig.stakeHeading", { seconds: H.value.observation_seconds })), 1), d("p", Js, w(E(f)("predictionPages.ownerConfig.stakeRange", {
+							min: H.value.platform_minimum,
+							max: H.value.platform_maximum
+						})), 1)]), d("div", Ys, [m(E(F), { label: E(f)("predictionPages.ownerConfig.minStake") }, {
+							default: D(() => [m(Fn, {
+								"input-component": E(e),
+								modelValue: H.value.minimum_stake,
+								"onUpdate:modelValue": r[6] ||= (e) => H.value.minimum_stake = e,
+								min: H.value.platform_minimum,
+								max: H.value.maximum_stake,
+								disabled: !R.value || A.value || !!N.value,
+								"aria-label": E(f)("predictionPages.ownerConfig.minStakeAria", { seconds: H.value.observation_seconds })
 							}, {
-								append: D(() => [...r[14] ||= [d("USDT", -1)]]),
+								append: D(() => [...r[14] ||= [p("USDT", -1)]]),
 								_: 1
 							}, 8, [
 								"input-component",
@@ -6688,17 +6716,17 @@ var Uo = {
 								"aria-label"
 							])]),
 							_: 1
-						}, 8, ["label"]), f(T(L), { label: T(u)("predictionPages.ownerConfig.maxStake") }, {
-							default: D(() => [f(Fn, {
-								"input-component": T(t),
-								modelValue: W.value.maximum_stake,
-								"onUpdate:modelValue": r[7] ||= (e) => W.value.maximum_stake = e,
-								min: W.value.minimum_stake,
-								max: W.value.platform_maximum,
-								disabled: !B.value || A.value || !!P.value,
-								"aria-label": T(u)("predictionPages.ownerConfig.maxStakeAria", { seconds: W.value.observation_seconds })
+						}, 8, ["label"]), m(E(F), { label: E(f)("predictionPages.ownerConfig.maxStake") }, {
+							default: D(() => [m(Fn, {
+								"input-component": E(e),
+								modelValue: H.value.maximum_stake,
+								"onUpdate:modelValue": r[7] ||= (e) => H.value.maximum_stake = e,
+								min: H.value.minimum_stake,
+								max: H.value.platform_maximum,
+								disabled: !R.value || A.value || !!N.value,
+								"aria-label": E(f)("predictionPages.ownerConfig.maxStakeAria", { seconds: H.value.observation_seconds })
 							}, {
-								append: D(() => [...r[15] ||= [d("USDT", -1)]]),
+								append: D(() => [...r[15] ||= [p("USDT", -1)]]),
 								_: 1
 							}, 8, [
 								"input-component",
@@ -6710,12 +6738,12 @@ var Uo = {
 							])]),
 							_: 1
 						}, 8, ["label"])])])
-					], 64)) : s("", !0)])
-				], 64)) : s("", !0)
+					], 64)) : l("", !0)])
+				], 64)) : l("", !0)
 			])]))
 		]));
 	}
-}), [["__scopeId", "data-v-2f21f0ef"]]), vc = class {
+}), [["__scopeId", "data-v-db9578a4"]]), Zs = class {
 	generation = 0;
 	controller;
 	next() {
@@ -6733,27 +6761,27 @@ var Uo = {
 "order_no order_id debit_ledger_id settlement_ledger_id agent_id user_id home_site_id order_source game_type symbol market_id direction settlement_asset stake estimated_net_profit estimated_return final_net_profit final_return business_status fund_status unknown_from result config_version created_at_ms accepted_at_ms expire_at_ms result_at_ms settled_at_ms round_id duration_seconds open_price result_price funds_transaction_id agent_profit client_request_id order_version".split(" "), "agent_id round_id generation_id market_id symbol duration_seconds room_code status result cancel_reason config_version settlement_asset pool_share up_pool down_pool locked_up_pool locked_down_pool up_odds down_odds start_price end_price bet_open_at_ms bet_close_at_ms observe_end_at_ms display_end_at_ms draw_at_ms result_at_ms settled_at_ms participant_count order_count total_stake total_return platform_revenue truncation_tail agent_profit player_stake market_maker_stake player_order_count market_maker_order_count".split(" ");
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/site-directory.ts
-function yc(e) {
+function Qs(e) {
 	if (typeof e != "string" || !/^[A-Z0-9][A-Z0-9._-]{0,63}$/.test(e)) throw Error("INVALID_SYMBOL_DIRECTORY");
 	return e;
 }
-function bc(e, t) {
+function $s(e, t) {
 	let n = e?.configurations;
 	if (!Array.isArray(n)) throw Error("INVALID_SYMBOL_DIRECTORY");
 	return [...new Set(n.flatMap((e) => {
 		if (!Array.isArray(e?.rules) || !e.rules.length) throw Error("INVALID_SYMBOL_DIRECTORY");
 		return e.rules.flatMap((e) => {
 			if (e.game_type !== `GAME_TYPE_${t}` || typeof e.enabled_by_default != "boolean") throw Error("INVALID_SYMBOL_DIRECTORY");
-			let n = yc(e.symbol);
+			let n = Qs(e.symbol);
 			return e.enabled_by_default ? [n] : [];
 		});
 	}))];
 }
-function xc(e, t, n, r = []) {
-	let i = new Set(e.map(yc)), a = new Set(t.map(yc));
-	n.forEach(yc);
-	let o = [...i].filter((e) => a.has(e)), s = new Set(r.map(yc));
-	return Ho([...o].map((e) => ({
+function ec(e, t, n, r = []) {
+	let i = new Set(e.map(Qs)), a = new Set(t.map(Qs));
+	n.forEach(Qs);
+	let o = [...i].filter((e) => a.has(e)), s = new Set(r.map(Qs));
+	return Po([...o].map((e) => ({
 		symbol: e,
 		allowed: i.has(e),
 		publicConfigured: a.has(e)
@@ -6761,12 +6789,12 @@ function xc(e, t, n, r = []) {
 }
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/site-mutation.ts
-var Sc = "prediction.site.pending.v1";
-function Cc(e, t, n = []) {
+var tc = "prediction.site.pending.v1";
+function nc(e, t, n = []) {
 	Q(t.every((t) => Object.hasOwn(e, t)) && Object.keys(e).every((e) => t.includes(e) || n.includes(e)), "PENDING_CORRUPT");
 }
-function wc(e) {
-	Q(ra(e), "PENDING_CORRUPT"), Cc(e, [
+function rc(e) {
+	Q(Z(e), "PENDING_CORRUPT"), nc(e, [
 		"site_id",
 		"game_type",
 		"symbol",
@@ -6776,26 +6804,26 @@ function wc(e) {
 		"based_on_site_version",
 		"enabled",
 		"overrides"
-	]), Q(Z(e.site_id, 128) && ["UP_DOWN", "HIGH_LOW"].includes(String(e.game_type)) && Z(e.symbol, 64, !0) && Z(e.client_request_id, 128) && Z(e.reason, 500), "PENDING_CORRUPT"), Q(X(e.based_on_public_version, !0) && X(e.based_on_site_version, !0) && typeof e.enabled == "boolean" && Array.isArray(e.overrides), "PENDING_CORRUPT");
+	]), Q(X(e.site_id, 128) && ["UP_DOWN", "HIGH_LOW"].includes(String(e.game_type)) && X(e.symbol, 64, !0) && X(e.client_request_id, 128) && X(e.reason, 500), "PENDING_CORRUPT"), Q(J(e.based_on_public_version, !0) && J(e.based_on_site_version, !0) && typeof e.enabled == "boolean" && Array.isArray(e.overrides), "PENDING_CORRUPT");
 	let t = e.game_type === "UP_DOWN";
 	Q((t ? e.overrides.length === 5 : e.overrides.length > 0 && e.overrides.length <= 100) && new Set(e.overrides.map((e) => e.duration_seconds)).size === e.overrides.length, "PENDING_CORRUPT");
 	for (let n of e.overrides) {
-		if (Q(ra(n)), !t) {
-			Cc(n, ["duration_seconds"], [
+		if (Q(Z(n)), !t) {
+			nc(n, ["duration_seconds"], [
 				"enabled",
 				"fixed_odds",
 				"minimum_stake",
 				"maximum_stake"
-			]), Q(X(n.duration_seconds, !0) && (!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean"), "PENDING_CORRUPT"), da(n);
+			]), Q(J(n.duration_seconds, !0) && (!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean"), "PENDING_CORRUPT"), ra(n);
 			continue;
 		}
-		Cc(n, ["duration_seconds", "stake_tiers"], ["enabled"]), Q(na.includes(String(n.duration_seconds)) && (!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean") && Array.isArray(n.stake_tiers) && n.stake_tiers.length === 1, "PENDING_CORRUPT");
+		nc(n, ["duration_seconds", "stake_tiers"], ["enabled"]), Q(Yi.includes(String(n.duration_seconds)) && (!Object.hasOwn(n, "enabled") || typeof n.enabled == "boolean") && Array.isArray(n.stake_tiers) && n.stake_tiers.length === 1, "PENDING_CORRUPT");
 		let e = n.stake_tiers[0];
-		Q(ra(e)), Cc(e, ["stake_tier_id"], ["enabled", "maximum_stake"]), Q(Z(e.stake_tier_id) && (!Object.hasOwn(e, "enabled") || typeof e.enabled == "boolean"), "PENDING_CORRUPT"), Q(!Object.hasOwn(e, "maximum_stake") || qi(e.maximum_stake) && Ji(e.maximum_stake, "1") >= 0, "PENDING_CORRUPT");
+		Q(Z(e)), nc(e, ["stake_tier_id"], ["enabled", "maximum_stake"]), Q(X(e.stake_tier_id) && (!Object.hasOwn(e, "enabled") || typeof e.enabled == "boolean"), "PENDING_CORRUPT"), Q(!Object.hasOwn(e, "maximum_stake") || Vi(e.maximum_stake) && Y(e.maximum_stake, "1") >= 0, "PENDING_CORRUPT");
 	}
 }
-function Tc(e) {
-	let t = e.getItem(Sc);
+function ic(e) {
+	let t = e.getItem(tc);
 	if (t === null) return null;
 	Q(t.length <= 32768, "PENDING_CORRUPT");
 	let n;
@@ -6804,18 +6832,18 @@ function Tc(e) {
 	} catch {
 		throw Error("PENDING_CORRUPT");
 	}
-	return Q(ra(n)), Cc(n, [
+	return Q(Z(n)), nc(n, [
 		"schema",
 		"operator_id",
 		"agent_id",
 		"body",
 		"attempted",
 		"attempt"
-	]), oa(n), Q(n.schema === "site-v1" && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), wc(n.body), ia(n);
+	]), Qi(n), Q(n.schema === "site-v1" && typeof n.attempted == "boolean" && Number.isSafeInteger(n.attempt) && Number(n.attempt) >= 0 && n.attempted === Number(n.attempt) > 0, "PENDING_CORRUPT"), rc(n.body), Xi(n);
 }
-var Ec = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && JSON.stringify(e.body) === JSON.stringify(t.body);
-function Dc(e, t, n) {
-	oa(t), wc(n), Q(Tc(e) === null, "PENDING_EXISTS");
+var ac = (e, t) => !!e && e.operator_id === t.operator_id && e.agent_id === t.agent_id && JSON.stringify(e.body) === JSON.stringify(t.body);
+function oc(e, t, n) {
+	Qi(t), rc(n), Q(ic(e) === null, "PENDING_EXISTS");
 	let r = {
 		schema: "site-v1",
 		...t,
@@ -6823,14 +6851,14 @@ function Dc(e, t, n) {
 		attempted: !1,
 		attempt: 0
 	};
-	return e.setItem(Sc, JSON.stringify(r)), Q(Ec(Tc(e), r), "PERSISTENCE_UNAVAILABLE"), ia(r);
+	return e.setItem(tc, JSON.stringify(r)), Q(ac(ic(e), r), "PERSISTENCE_UNAVAILABLE"), Xi(r);
 }
-function Oc(e, t) {
-	Ec(Tc(e), t) && e.removeItem(Sc);
+function sc(e, t) {
+	ac(ic(e), t) && e.removeItem(tc);
 }
-function kc(e, t) {
+function cc(e, t) {
 	try {
-		Q(ra(e) && ra(e.receipt)), la(e.stored);
+		Q(Z(e) && Z(e.receipt)), ta(e.stored);
 		let n = t.body, r = e.stored, i = e.receipt;
 		return Q(r.site_id === n.site_id && r.symbol === n.symbol && r.game_type === "GAME_TYPE_" + n.game_type && r.based_on_public_version === n.based_on_public_version && r.enabled === n.enabled), Q(BigInt(r.version) === BigInt(n.based_on_site_version) + 1n), Q([
 			"operation_id",
@@ -6849,29 +6877,29 @@ function kc(e, t) {
 			"completed_at_ms",
 			"source_service",
 			"trace_id"
-		].every((e) => typeof i[e] == "string")), Q(Z(i.operation_id, 256) && Z(i.trace_id, 256) && Z(i.target_id, 256) && X(i.created_at_ms) && X(i.completed_at_ms)), Q(i.operator_id === t.operator_id && i.client_request_id === n.client_request_id && i.reason === n.reason && i.source_service === "agent_admin"), Q(i.result === "OPERATION_RESULT_SUCCEEDED" && i.error_code === "" && i.action === "ADMIN_ACTION_SITE_CONFIG_PUBLISH" && i.capability === "prediction.site.config.publish" && i.target_type === "site_config"), !0;
+		].every((e) => typeof i[e] == "string")), Q(X(i.operation_id, 256) && X(i.trace_id, 256) && X(i.target_id, 256) && J(i.created_at_ms) && J(i.completed_at_ms)), Q(i.operator_id === t.operator_id && i.client_request_id === n.client_request_id && i.reason === n.reason && i.source_service === "agent_admin"), Q(i.result === "OPERATION_RESULT_SUCCEEDED" && i.error_code === "" && i.action === "ADMIN_ACTION_SITE_CONFIG_PUBLISH" && i.capability === "prediction.site.config.publish" && i.target_type === "site_config"), !0;
 	} catch {
 		return !1;
 	}
 }
-var Ac = /* @__PURE__ */ new WeakMap();
-function jc(e, t, n) {
-	let r = Ac.get(e);
-	if (r) return Q(Ec(r.pending, t), "PENDING_EXISTS"), r.promise;
-	let i = Tc(e);
-	Q(Ec(i, t), "PENDING_CHANGED");
+var lc = /* @__PURE__ */ new WeakMap();
+function uc(e, t, n) {
+	let r = lc.get(e);
+	if (r) return Q(ac(r.pending, t), "PENDING_EXISTS"), r.promise;
+	let i = ic(e);
+	Q(ac(i, t), "PENDING_CHANGED");
 	let a = i.attempted, o = i.attempt + 1;
-	Q(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(Sc, JSON.stringify({
+	Q(Number.isSafeInteger(o), "ATTEMPT_LIMIT"), e.setItem(tc, JSON.stringify({
 		...i,
 		attempted: !0,
 		attempt: o
 	}));
-	let s = Tc(e);
-	Q(s?.attempt === o && Ec(s, t), "PERSISTENCE_UNAVAILABLE");
+	let s = ic(e);
+	Q(s?.attempt === o && ac(s, t), "PERSISTENCE_UNAVAILABLE");
 	let c = Promise.resolve().then(async () => {
 		try {
 			let r = await n(t.body);
-			return Ec(Tc(e), t) ? kc(r, t) ? (Oc(e, t), {
+			return ac(ic(e), t) ? cc(r, t) ? (sc(e, t), {
 				status: "success",
 				value: r
 			}) : {
@@ -6882,13 +6910,13 @@ function jc(e, t, n) {
 				error: null
 			};
 		} catch (n) {
-			let r = Tc(e);
-			if (!Ec(r, t)) return {
+			let r = ic(e);
+			if (!ac(r, t)) return {
 				status: "superseded",
 				error: n
 			};
-			let i = ra(n) && n.client_request_id !== void 0 && n.client_request_id !== t.body.client_request_id;
-			return !a && r.attempt === o && !i && La(n) ? (Oc(e, t), {
+			let i = Z(n) && n.client_request_id !== void 0 && n.client_request_id !== t.body.client_request_id;
+			return !a && r.attempt === o && !i && ka(n) ? (sc(e, t), {
 				status: "rejected",
 				error: n
 			}) : {
@@ -6897,15 +6925,15 @@ function jc(e, t, n) {
 			};
 		}
 	}).finally(() => {
-		Ac.get(e)?.promise === c && Ac.delete(e);
+		lc.get(e)?.promise === c && lc.delete(e);
 	});
-	return Ac.set(e, {
+	return lc.set(e, {
 		pending: t,
 		promise: c
 	}), c;
 }
-async function Mc(e, t, n, r) {
-	let i = await jc(e, t, n);
+async function dc(e, t, n, r) {
+	let i = await uc(e, t, n);
 	if (i.status !== "success") return i;
 	try {
 		return {
@@ -6923,412 +6951,399 @@ async function Mc(e, t, n, r) {
 }
 //#endregion
 //#region src/prediction-config/agent/views/prediction/game-config/SiteConfig.vue?vue&type=script&setup=true&lang.ts
-var Nc = {
+var fc = {
 	class: "prediction-config prediction-table-page",
 	"data-prediction-page": "GAME_CONFIG"
-}, Pc = ["aria-label"], Fc = {
-	key: 1,
-	role: "alert"
-}, Ic = {
+}, pc = ["aria-label"], mc = {
 	key: 3,
 	class: "config-layout"
-}, Lc = ["aria-label"], Rc = {
-	key: 0,
-	class: "catalog-error",
-	role: "alert"
-}, zc = {
-	key: 1,
-	class: "catalog-error",
-	role: "alert"
-}, Bc = {
+}, hc = ["aria-label"], gc = {
 	key: 2,
 	role: "status"
-}, Vc = { class: "symbol-list" }, Hc = [
+}, _c = { class: "symbol-list" }, vc = [
 	"data-symbol",
 	"aria-pressed",
 	"disabled",
 	"onClick"
-], Uc = {
+], yc = {
 	key: 0,
 	class: "symbol-status"
-}, Wc = {
+}, bc = {
 	key: 1,
 	class: "symbol-status"
-}, Gc = {
+}, xc = {
 	key: 2,
 	class: "symbol-status"
-}, Kc = {
+}, Sc = {
 	key: 3,
 	class: "symbol-status"
-}, qc = {
+}, Cc = {
 	key: 4,
 	class: "symbol-status"
-}, Jc = {
+}, wc = {
 	key: 5,
 	class: "draft-label"
-}, Yc = {
+}, Tc = {
 	key: 0,
 	class: "symbol-all-control"
-}, Xc = { class: "config-content" }, Zc = { class: "config-title" }, Qc = { class: "config-title-actions" }, $c = {
+}, Ec = { class: "config-content" }, Dc = { class: "config-title" }, Oc = { class: "config-title-actions" }, kc = {
 	key: 0,
 	class: "draft-label",
 	"data-dirty": "true"
-}, el = {
-	key: 0,
-	role: "alert"
-}, tl = {
-	key: 1,
-	role: "alert"
-}, nl = { key: 2 }, rl = { key: 1 }, il = { key: 0 }, al = { key: 1 }, ol = { key: 1 }, sl = {
-	key: 6,
-	role: "status"
-}, cl = { key: 0 }, ll = { key: 1 }, ul = { key: 2 }, dl = ["aria-label"], fl = [
+}, Ac = { key: 0 }, jc = { key: 0 }, Mc = { key: 1 }, Nc = { key: 1 }, Pc = ["aria-label"], Fc = [
 	"data-room",
 	"aria-pressed",
 	"onClick"
-], pl = { class: "room-heading" }, ml = { class: "room-switch" }, hl = { key: 0 }, gl = { class: "parameter-cards" }, _l = {
+], Ic = { class: "room-heading" }, Lc = { class: "room-switch" }, Rc = { key: 0 }, zc = { class: "parameter-cards" }, Bc = {
 	key: 0,
 	class: "parameter-card"
-}, vl = { class: "field-description" }, yl = { class: "parameter-facts" }, bl = { class: "read-only-label" }, xl = {
+}, Vc = { class: "field-description" }, Hc = { class: "parameter-facts" }, Uc = { class: "read-only-label" }, Wc = {
 	key: 1,
 	class: "parameter-card"
-}, Sl = { class: "field-description" }, Cl = { class: "parameter-facts" }, wl = { "data-field": "fixed_odds" }, Tl = { class: "read-only-label" }, El = { class: "parameter-card" }, Dl = { class: "field-description" }, Ol = { class: "limit-fields" }, kl = { key: 0 }, Al = { key: 1 }, jl = /*#__PURE__*/ n(/* @__PURE__ */ p({
+}, Gc = { class: "field-description" }, Kc = { class: "parameter-facts" }, qc = { "data-field": "fixed_odds" }, Jc = { class: "read-only-label" }, Yc = { class: "parameter-card" }, Xc = { class: "field-description" }, Zc = { class: "limit-fields" }, Qc = { key: 0 }, $c = { key: 1 }, el = /*#__PURE__*/ n(/* @__PURE__ */ h({
 	__name: "SiteConfig",
 	setup(e) {
-		let { siteDirectorySymbols: t, configurations: n, siteConfigurationTargets: r, siteConfiguration: u, saveSiteConfiguration: p, saveConfiguration: m, configuration: h } = xe().api, g = Ce(), { t: _, te, locale: re } = Te(), y = Se(), x = new vc(), S = new vc(), w = new vc(), E = new vc(), O = new ma(), k = b("UP_DOWN"), M = ae(), P = a(() => k.value === "HIGH_LOW" ? "HIGH_LOW" : "UP_DOWN"), F = a(() => re.value === "en-US" ? W : pe), se = (e) => y.perms.includes("*") || y.perms.includes(e), I = a(() => se("prediction_config:lists")), L = I, R = a(() => Ki(y.userInfo.id)), le = b(null), B = b([]), V = b(""), H = b(""), U = b(""), me = a(() => B.value.find((e) => e.site_id === V.value)?.games.find((e) => e.game_type === P.value)?.symbols ?? []), he = b([]), G = b([]), ge = b(""), _e = a(() => xc(me.value, G.value, he.value, Object.keys(ye.value).filter((e) => ut(e) && (lt(e) ?? 0) > 0))), ve = a(() => _e.value.map((e) => e.symbol).filter((e) => e.toLowerCase().includes(U.value.toLowerCase()))), ye = b({}), K = b({}), q = b(null), be = b([]), we = b(!1), Ee = b("35"), De = b("通过商户玩法配置页面保存配置"), Oe = b(""), ke = b(!1), Ae = b(!1), je = b(""), Me = b(!1), Ne = b(!1), Pe = b(""), Fe = b(!1), Ie = b(!1), Le = b(null), J = ae(null), Re = ae(null), ze = ae(null), Be, Ve, He = 0, Ue = a(() => _("predictionPages.siteConfig.enablePair")), We = a(() => J.value && le.value && J.value.operator_id === le.value.operator_id && J.value.agent_id === le.value.agent_id && J.value.body.site_id === V.value && J.value.body.game_type === P.value && J.value.body.symbol === H.value ? J.value : null), Ge = b(null), Ke = a(() => Re.value && Ge.value && Re.value.operator_id === R.value && Re.value.operator_id === Ge.value.operator_id && Re.value.agent_id === Ge.value.agent_id), qe = a(() => ke.value || Ae.value && !_e.value.length && !H.value && !ge.value), Je = a(() => I.value && L.value && le.value?.operator_id === R.value && !!q.value && (P.value === "UP_DOWN" ? be.value.length === 5 : be.value.length > 0) && !Pe.value && !J.value && !Re.value && !Ie.value && !Ne.value && !Me.value), Ye = a(() => be.value.find((e) => e.duration_seconds === Ee.value)), Xe = a(() => q.value?.effective.rules.find((e) => e.duration_seconds === Ee.value)), Ze = () => JSON.stringify({
-			enabled: we.value,
-			rows: be.value.map((e) => ({
+		let { siteDirectorySymbols: t, configurations: n, siteConfigurationTargets: i, siteConfiguration: h, saveSiteConfiguration: g, saveConfiguration: _, configuration: v } = Ce().api, ee = Te(), { t: y, te: re, locale: ie } = De(), S = we(), C = new Zs(), T = new Zs(), se = new Zs(), O = new Zs(), k = new oa(), A = x("UP_DOWN"), le = oe(), N = s(() => A.value === "HIGH_LOW" ? "HIGH_LOW" : "UP_DOWN"), P = s(() => ie.value === "en-US" ? ge : V), ue = (e) => S.perms.includes("*") || S.perms.includes(e), F = s(() => ue("prediction_config:lists")), I = F, fe = s(() => Bi(S.userInfo.id)), L = x(null), R = x([]), z = x(""), B = x(""), H = x(""), _e = s(() => R.value.find((e) => e.site_id === z.value)?.games.find((e) => e.game_type === N.value)?.symbols ?? []), ve = x([]), ye = x([]), U = x(""), be = s(() => ec(_e.value, ye.value, ve.value, Object.keys(W.value).filter((e) => mt(e) && (pt(e) ?? 0) > 0))), xe = s(() => be.value.map((e) => e.symbol).filter((e) => e.toLowerCase().includes(H.value.toLowerCase()))), W = x({}), G = x({}), Se = x(null), Ee = x([]), Oe = x(!1), ke = x("35"), Ae = x("通过商户玩法配置页面保存配置"), je = x(""), Me = x(!1), Ne = x(!1), Pe = x(""), Fe = x(!1), Ie = x(!1), Le = x(""), Re = x(!1), ze = x(!1), Be = x(null), Ve = s(() => {
+			switch (Be.value?.key) {
+				case "predictionPages.siteConfig.legacyConfirmed": return "success";
+				case "predictionPages.pending":
+				case "predictionPages.siteConfig.refreshFailed": return "warning";
+				default: return "error";
+			}
+		}), K = oe(null), He = oe(null), Ue = oe(null), We, Ge, Ke = 0, qe = s(() => y("predictionPages.siteConfig.enablePair")), Je = s(() => K.value && L.value && K.value.operator_id === L.value.operator_id && K.value.agent_id === L.value.agent_id && K.value.body.site_id === z.value && K.value.body.game_type === N.value && K.value.body.symbol === B.value ? K.value : null), Ye = x(null), Xe = s(() => He.value && Ye.value && He.value.operator_id === fe.value && He.value.operator_id === Ye.value.operator_id && He.value.agent_id === Ye.value.agent_id), Ze = s(() => Me.value || Ne.value && !be.value.length && !B.value && !U.value), Qe = s(() => F.value && I.value && L.value?.operator_id === fe.value && !!Se.value && (N.value === "UP_DOWN" ? Ee.value.length === 5 : Ee.value.length > 0) && !Le.value && !K.value && !He.value && !ze.value && !Ie.value && !Fe.value), $e = s(() => Ee.value.find((e) => e.duration_seconds === ke.value)), et = s(() => Se.value?.effective.rules.find((e) => e.duration_seconds === ke.value)), tt = () => JSON.stringify({
+			enabled: Oe.value,
+			rows: Ee.value.map((e) => ({
 				duration: e.duration_seconds,
 				enabled: e.enabled,
 				maximum: e.maximum_stake,
 				minimum: e.minimum_stake,
 				odds: e.fixed_odds
 			})),
-			reason: De.value
-		}), Qe = a(() => !!q.value && !!Oe.value && Ze() !== Oe.value);
-		function $e() {
-			return le.value ? {
-				...le.value,
-				site_id: V.value,
-				game_type: P.value,
-				symbol: H.value,
-				public_version: q.value?.effective.public_version ?? "",
-				site_version: q.value?.stored.version ?? ""
+			reason: Ae.value
+		}), nt = s(() => !!Se.value && !!je.value && tt() !== je.value);
+		function rt() {
+			return L.value ? {
+				...L.value,
+				site_id: z.value,
+				game_type: N.value,
+				symbol: B.value,
+				public_version: Se.value?.effective.public_version ?? "",
+				site_version: Se.value?.stored.version ?? ""
 			} : null;
 		}
-		function et() {
-			Ie.value = !1;
+		function it() {
+			ze.value = !1;
 			try {
-				J.value = Tc(sessionStorage);
+				K.value = ic(sessionStorage);
 			} catch {
-				Ie.value = !0;
+				ze.value = !0;
 			}
 			try {
-				Re.value = Na(sessionStorage);
+				He.value = Ta(sessionStorage);
 			} catch {
-				Ie.value = !0;
+				ze.value = !0;
 			}
 		}
-		function tt() {
-			O.close(), Le.value = null, ze.value = null, Be?.abort(), Ne.value = !1;
+		function at() {
+			k.close(), Be.value = null, Ue.value = null, We?.abort(), Ie.value = !1;
 		}
-		function nt() {
-			tt(), E.close(), q.value = null, be.value = [], Oe.value = "", De.value = "通过商户玩法配置页面保存配置", Pe.value = "", Fe.value = !1, Me.value = !1, et();
+		function ot() {
+			at(), O.close(), Se.value = null, Ee.value = [], je.value = "", Ae.value = "通过商户玩法配置页面保存配置", Le.value = "", Re.value = !1, Fe.value = !1, it();
 		}
-		function rt(e) {
-			ua(e, V.value, H.value, P.value), q.value = e, be.value = fa(e), we.value = e.stored.enabled, ye.value[H.value] = e, K.value[H.value] = "configured", De.value = "通过商户玩法配置页面保存配置", Oe.value = Ze(), et();
+		function st(e) {
+			na(e, z.value, B.value, N.value), Se.value = e, Ee.value = ia(e), Oe.value = e.stored.enabled, W.value[B.value] = e, G.value[B.value] = "configured", Ae.value = "通过商户玩法配置页面保存配置", je.value = tt(), it();
 		}
-		function it(e) {
+		function ct(e) {
 			let t = e?.error_code;
 			return t === "NOT_FOUND" ? "predictionPages.siteConfig.pairMissing" : t === "UNAVAILABLE" ? "predictionPages.siteConfig.siteUnavailable" : t === "PERMISSION_DENIED" ? "predictionPages.siteConfig.accessDenied" : "predictionPages.loadFailed";
 		}
-		async function at() {
-			nt(), w.close(), Ve = void 0, Ae.value = !1;
-			let e = S.next(), t = R.value, n = y.token;
-			if (le.value = null, Ge.value = null, x.close(), ot(), B.value = [], he.value = [], G.value = [], ge.value = "", V.value = "", H.value = "", ye.value = {}, K.value = {}, je.value = "", ke.value = !1, !(!I.value || !t)) {
-				ke.value = !0;
+		async function lt() {
+			ot(), se.close(), Ge = void 0, Ne.value = !1;
+			let e = T.next(), t = fe.value, n = S.token;
+			if (L.value = null, Ye.value = null, C.close(), ut(), R.value = [], ve.value = [], ye.value = [], U.value = "", z.value = "", B.value = "", W.value = {}, G.value = {}, Pe.value = "", Me.value = !1, !(!F.value || !t)) {
+				Me.value = !0;
 				try {
-					let i = await r(e.signal);
-					if (!e.current() || R.value !== t || y.token !== n) return;
-					if (sa(i), i.actor.operator_id !== t) throw Error("IDENTITY_UNCONFIRMED");
-					le.value = i.actor, B.value = i.sites, J.value?.operator_id === t && J.value.agent_id === i.actor.agent_id && (k.value = J.value.body.game_type);
-					let a = J.value?.operator_id === t ? i.sites.find((e) => e.site_id === J.value?.body.site_id)?.site_id : void 0;
-					(a || i.sites.length === 1) && (V.value = a ?? i.sites[0].site_id);
+					let r = await i(e.signal);
+					if (!e.current() || fe.value !== t || S.token !== n) return;
+					if ($i(r), r.actor.operator_id !== t) throw Error("IDENTITY_UNCONFIRMED");
+					L.value = r.actor, R.value = r.sites, K.value?.operator_id === t && K.value.agent_id === r.actor.agent_id && (A.value = K.value.body.game_type);
+					let a = K.value?.operator_id === t ? r.sites.find((e) => e.site_id === K.value?.body.site_id)?.site_id : void 0;
+					(a || r.sites.length === 1) && (z.value = a ?? r.sites[0].site_id);
 				} catch (t) {
-					e.current() && (je.value = it(t));
+					e.current() && (Pe.value = ct(t));
 				} finally {
-					e.current() && (ke.value = !1);
+					e.current() && (Me.value = !1);
 				}
 			}
 		}
-		async function ot() {
-			let e = x.next(), t = Re.value, n = R.value, r = y.token;
-			if (!(!t || t.operator_id !== n || !I.value)) try {
-				let i = await h(t.body.symbol, e.signal);
-				if (!e.current() || R.value !== n || y.token !== r) return;
-				ka(i.configuration) === t.body.symbol && i.configuration.agent_id === t.agent_id && (Ge.value = {
+		async function ut() {
+			let e = C.next(), t = He.value, n = fe.value, r = S.token;
+			if (!(!t || t.operator_id !== n || !F.value)) try {
+				let i = await v(t.body.symbol, e.signal);
+				if (!e.current() || fe.value !== n || S.token !== r) return;
+				xa(i.configuration) === t.body.symbol && i.configuration.agent_id === t.agent_id && (Ye.value = {
 					operator_id: t.operator_id,
 					agent_id: t.agent_id
 				});
 			} catch {}
 		}
-		async function st() {
-			nt();
-			let e = w.next(), r = V.value, i = JSON.stringify(le.value), a = y.token, o = P.value, s = [...me.value];
-			if (Ve = void 0, ye.value = {}, K.value = {}, he.value = [], G.value = [], ge.value = "", Ae.value = !1, k.value === "GRID" || !le.value || !r || !I.value) return;
-			let c = () => e.current() && k.value !== "GRID" && I.value && y.token === a && V.value === r && P.value === o && i === JSON.stringify(le.value), l = /* @__PURE__ */ new Map(), d = {
+		async function dt() {
+			ot();
+			let e = se.next(), r = z.value, i = JSON.stringify(L.value), a = S.token, o = N.value, s = [..._e.value];
+			if (Ge = void 0, W.value = {}, G.value = {}, ve.value = [], ye.value = [], U.value = "", Ne.value = !1, A.value === "GRID" || !L.value || !r || !F.value) return;
+			let c = () => e.current() && A.value !== "GRID" && F.value && S.token === a && z.value === r && N.value === o && i === JSON.stringify(L.value), l = /* @__PURE__ */ new Map(), u = {
 				current: c,
 				requests: l,
 				read(t) {
 					let n = l.get(t);
-					return n || (n = u({
+					return n || (n = h({
 						site_id: r,
 						game_type: o,
 						symbol: t
-					}, e.signal).then((e) => (ua(e, r, t, o), e)), l.set(t, n)), n;
+					}, e.signal).then((e) => (na(e, r, t, o), e)), l.set(t, n)), n;
 				}
 			};
-			Ve = d;
-			for (let e of s) K.value[e] = "loading";
-			let f = J.value?.body.game_type === o && J.value.body.site_id === r ? J.value.body.symbol : H.value, p = s.includes(f) ? f : s[0] ?? "", m = J.value?.body.game_type === o && J.value.body.site_id === r && s.includes(J.value.body.symbol);
-			H.value = m ? p : "", m && ct(!0), Ae.value = !0;
-			let h = Promise.allSettled([t(e.signal).then((e) => {
-				xc([], [], e), c() && (he.value = e);
+			Ge = u;
+			for (let e of s) G.value[e] = "loading";
+			let d = K.value?.body.game_type === o && K.value.body.site_id === r ? K.value.body.symbol : B.value, f = s.includes(d) ? d : s[0] ?? "", p = K.value?.body.game_type === o && K.value.body.site_id === r && s.includes(K.value.body.symbol);
+			B.value = p ? f : "", p && ft(!0), Ne.value = !0;
+			let m = Promise.allSettled([t(e.signal).then((e) => {
+				ec([], [], e), c() && (ve.value = e);
 			}), n(e.signal, o).then((e) => {
-				let t = bc(e, o);
-				if (c() && (G.value = t, !m)) {
-					let e = s.filter((e) => t.includes(e)), n = e.includes(p) ? p : e[0] ?? "";
-					H.value === n ? ct(!0) : H.value = n;
+				let t = $s(e, o);
+				if (c() && (ye.value = t, !p)) {
+					let e = s.filter((e) => t.includes(e)), n = e.includes(f) ? f : e[0] ?? "";
+					B.value === n ? ft(!0) : B.value = n;
 				}
 			})]).then((e) => {
-				c() && e.some((e) => e.status === "rejected") && (ge.value = "predictionPages.siteConfig.incompleteCatalog");
-			}), g = s.filter((e) => e !== p);
-			await Promise.all([h, ...Array.from({ length: Math.min(3, g.length) }, async () => {
+				c() && e.some((e) => e.status === "rejected") && (U.value = "predictionPages.siteConfig.incompleteCatalog");
+			}), g = s.filter((e) => e !== f);
+			await Promise.all([m, ...Array.from({ length: Math.min(3, g.length) }, async () => {
 				for (; c() && g.length;) {
 					let e = g.shift();
-					if (K.value[e] !== "loading") continue;
-					let t = d.read(e);
+					if (G.value[e] !== "loading") continue;
+					let t = u.read(e);
 					try {
 						let n = await t;
 						if (!c() || l.get(e) !== t) continue;
-						ye.value[e] = n, K.value[e] = "configured";
+						W.value[e] = n, G.value[e] = "configured";
 					} catch (n) {
 						if (!c() || l.get(e) !== t) continue;
-						K.value[e] = n?.error_code === "NOT_FOUND" ? "unconfigured" : "unavailable", l.delete(e);
+						G.value[e] = n?.error_code === "NOT_FOUND" ? "unconfigured" : "unavailable", l.delete(e);
 					}
 				}
-			})]), c() && (Ae.value = !1);
+			})]), c() && (Ne.value = !1);
 		}
-		async function ct(e = !1) {
-			nt();
-			let t = E.next(), n = {
-				site_id: V.value,
-				game_type: P.value,
-				symbol: H.value
-			}, r = JSON.stringify(le.value), i = Ve;
-			if (Ee.value = "35", k.value === "GRID" || !I.value || !le.value || !n.site_id || !me.value.includes(n.symbol)) return;
-			Me.value = !0, e || i?.requests.delete(n.symbol);
-			let a = e && i?.current() ? i.read(n.symbol) : u(n, t.signal);
+		async function ft(e = !1) {
+			ot();
+			let t = O.next(), n = {
+				site_id: z.value,
+				game_type: N.value,
+				symbol: B.value
+			}, r = JSON.stringify(L.value), i = Ge;
+			if (ke.value = "35", A.value === "GRID" || !F.value || !L.value || !n.site_id || !_e.value.includes(n.symbol)) return;
+			Fe.value = !0, e || i?.requests.delete(n.symbol);
+			let a = e && i?.current() ? i.read(n.symbol) : h(n, t.signal);
 			try {
 				let e = await a;
-				if (i?.current() && i.requests.get(n.symbol) === a && (ye.value[n.symbol] = e, K.value[n.symbol] = "configured"), !t.current() || r !== JSON.stringify(le.value) || n.site_id !== V.value || n.game_type !== P.value || n.symbol !== H.value) return;
-				rt(e), Ee.value = be.value[0]?.duration_seconds ?? "";
+				if (i?.current() && i.requests.get(n.symbol) === a && (W.value[n.symbol] = e, G.value[n.symbol] = "configured"), !t.current() || r !== JSON.stringify(L.value) || n.site_id !== z.value || n.game_type !== N.value || n.symbol !== B.value) return;
+				st(e), ke.value = Ee.value[0]?.duration_seconds ?? "";
 			} catch (e) {
-				if (i?.current() && i.requests.get(n.symbol) === a && (K.value[n.symbol] = e?.error_code === "NOT_FOUND" ? "unconfigured" : "unavailable", i.requests.delete(n.symbol)), !t.current()) return;
-				Fe.value = e?.error_code === "NOT_FOUND", K.value[n.symbol] = Fe.value ? "unconfigured" : "unavailable", Pe.value = it(e);
+				if (i?.current() && i.requests.get(n.symbol) === a && (G.value[n.symbol] = e?.error_code === "NOT_FOUND" ? "unconfigured" : "unavailable", i.requests.delete(n.symbol)), !t.current()) return;
+				Re.value = e?.error_code === "NOT_FOUND", G.value[n.symbol] = Re.value ? "unconfigured" : "unavailable", Le.value = ct(e);
 			} finally {
-				t.current() && i?.requests.get(n.symbol) === a && i.requests.delete(n.symbol), t.current() && (Me.value = !1);
+				t.current() && i?.requests.get(n.symbol) === a && i.requests.delete(n.symbol), t.current() && (Fe.value = !1);
 			}
 		}
-		function lt(e) {
-			let t = e === H.value ? q.value : ye.value[e];
-			return t ? e === H.value && (P.value === "UP_DOWN" ? be.value.length === 5 : be.value.length > 0) ? we.value ? be.value.filter((e) => e.enabled).length : 0 : t.effective.rules.filter((e) => e.enabled && (P.value === "HIGH_LOW" || e.stake_tiers.some((e) => !e.retired && e.enabled))).length : null;
+		function pt(e) {
+			let t = e === B.value ? Se.value : W.value[e];
+			return t ? e === B.value && (N.value === "UP_DOWN" ? Ee.value.length === 5 : Ee.value.length > 0) ? Oe.value ? Ee.value.filter((e) => e.enabled).length : 0 : t.effective.rules.filter((e) => e.enabled && (N.value === "HIGH_LOW" || e.stake_tiers.some((e) => !e.retired && e.enabled))).length : null;
 		}
-		function ut(e) {
-			return e === H.value && q.value ? we.value : ye.value[e]?.stored.enabled ?? !1;
+		function mt(e) {
+			return e === B.value && Se.value ? Oe.value : W.value[e]?.stored.enabled ?? !1;
 		}
-		function dt(e) {
-			return !Je.value || K.value[e] !== "configured" || e !== H.value && Qe.value;
+		function ht(e) {
+			return !Qe.value || G.value[e] !== "configured" || e !== B.value && nt.value;
 		}
-		function ft(e) {
-			if (me.value.includes(e)) {
-				if (e !== H.value && (Qe.value || Ne.value || J.value)) {
-					ce.warning(_("predictionPages.siteConfig.resolvePending"));
+		function gt(e) {
+			if (_e.value.includes(e)) {
+				if (e !== B.value && (nt.value || Ie.value || K.value)) {
+					r.warning(y("predictionPages.siteConfig.resolvePending"));
 					return;
 				}
-				H.value = e;
+				B.value = e;
 			}
 		}
-		async function pt(e, t) {
-			if (typeof t != "boolean" || dt(e)) return;
-			let n = JSON.stringify(le.value), r = V.value;
-			e !== H.value && (H.value = e);
-			let i = He;
-			if (Me.value) {
-				let t = Ve?.requests.get(e);
+		async function _t(e, t) {
+			if (typeof t != "boolean" || ht(e)) return;
+			let n = JSON.stringify(L.value), r = z.value;
+			e !== B.value && (B.value = e);
+			let i = Ke;
+			if (Fe.value) {
+				let t = Ge?.requests.get(e);
 				if (t) try {
 					await t;
 				} catch {
 					return;
 				}
 			}
-			i !== He || n !== JSON.stringify(le.value) || r !== V.value || H.value !== e || !Je.value || (tt(), we.value = t);
+			i !== Ke || n !== JSON.stringify(L.value) || r !== z.value || B.value !== e || !Qe.value || (at(), Oe.value = t);
 		}
-		function mt() {
-			le.value && V.value && H.value ? ct() : at();
+		function vt() {
+			L.value && z.value && B.value ? ft() : lt();
 		}
-		async function ht(e) {
-			if (k.value !== e && !(k.value === "GRID" && M.value && !await M.value.confirmLeave())) {
-				if (k.value !== "GRID" && (Qe.value || J.value || Re.value)) {
-					ce.warning(_("predictionPages.siteConfig.resolvePending"));
+		async function yt(e) {
+			if (A.value !== e && !(A.value === "GRID" && le.value && !await le.value.confirmLeave())) {
+				if (A.value !== "GRID" && (nt.value || K.value || He.value)) {
+					r.warning(y("predictionPages.siteConfig.resolvePending"));
 					return;
 				}
-				k.value = e, U.value = "", nt(), H.value = "", st();
+				A.value = e, H.value = "", ot(), B.value = "", dt();
 			}
 		}
-		async function gt() {
-			let e = $e();
-			if (!Je.value || !q.value || !le.value || !e) return;
+		async function bt() {
+			let e = rt();
+			if (!Qe.value || !Se.value || !L.value || !e) return;
 			let t;
 			try {
-				t = pa(q.value, be.value, we.value, De.value, aa());
+				t = aa(Se.value, Ee.value, Oe.value, Ae.value, Zi());
 			} catch {
-				Le.value = { key: "predictionPages.invalidSave" };
+				Be.value = { key: "predictionPages.invalidSave" };
 				return;
 			}
-			if (!O.next(e).current($e()) || !I.value || !L.value) return;
+			if (!k.next(e).current(rt()) || !F.value || !I.value) return;
 			let n;
 			try {
-				n = Dc(sessionStorage, le.value, t), et();
+				n = oc(sessionStorage, L.value, t), it();
 			} catch {
-				Ie.value = !0;
+				ze.value = !0;
 				return;
 			}
-			await vt(n);
+			await St(n);
 		}
-		function _t() {
-			et(), We.value && I.value && L.value && !Ne.value && !Ie.value && vt(We.value);
+		function xt() {
+			it(), Je.value && F.value && I.value && !Ie.value && !ze.value && St(Je.value);
 		}
-		async function vt(e) {
-			let t = $e();
+		async function St(e) {
+			let t = rt();
 			if (!t) return;
-			let n = O.next(t), r = new AbortController();
-			Be = r;
-			let i = () => n.current($e()) && I.value && L.value;
-			Ne.value = !0, Le.value = null, ze.value = null;
+			let n = k.next(t), i = new AbortController();
+			We = i;
+			let a = () => n.current(rt()) && F.value && I.value;
+			Ie.value = !0, Be.value = null, Ue.value = null;
 			try {
-				let t = await Mc(sessionStorage, e, (e) => p(e, r.signal), async (e) => {
-					let t = await u({
+				let t = await dc(sessionStorage, e, (e) => g(e, i.signal), async (e) => {
+					let t = await h({
 						site_id: e.site_id,
 						game_type: e.game_type,
 						symbol: e.symbol
-					}, r.signal);
-					return ua(t, e.site_id, e.symbol, e.game_type), t;
+					}, i.signal);
+					return na(t, e.site_id, e.symbol, e.game_type), t;
 				});
-				if (!i()) return;
-				et(), t.status === "success" ? (ze.value = t.value.receipt, t.latest ? (rt(t.latest), Pe.value = "", Le.value = null, ce.success(_("predictionPages.ownerConfig.saved"))) : (q.value = null, be.value = [], Oe.value = "", Pe.value = "predictionPages.siteConfig.refreshAfterSave", Le.value = { key: "predictionPages.siteConfig.refreshFailed" })) : t.status !== "superseded" && (Le.value = {
+				if (!a()) return;
+				it(), t.status === "success" ? (Ue.value = t.value.receipt, t.latest ? (st(t.latest), Le.value = "", Be.value = null, r.success(y("predictionPages.ownerConfig.saved"))) : (Se.value = null, Ee.value = [], je.value = "", Le.value = "predictionPages.siteConfig.refreshAfterSave", Be.value = { key: "predictionPages.siteConfig.refreshFailed" })) : t.status !== "superseded" && (Be.value = {
 					key: t.status === "unknown" ? "predictionPages.pending" : "predictionPages.rejected",
-					code: Gi(t.error?.error_code)
+					code: zi(t.error?.error_code)
 				});
 			} catch {
-				i() && (et(), Le.value = { key: "predictionPages.pending" });
+				a() && (it(), Be.value = { key: "predictionPages.pending" });
 			} finally {
-				Be === r && (Ne.value = !1);
+				We === i && (Ie.value = !1);
 			}
 		}
-		async function yt() {
-			if (et(), !Re.value || !Ke.value || !I.value || !L.value || Ne.value || Ie.value) return;
-			let e = Re.value, t = y.token, n = He, r = new AbortController(), i = () => n === He && t === y.token && Ke.value && I.value && L.value;
-			Be = r, Ne.value = !0;
+		async function Ct() {
+			if (it(), !He.value || !Xe.value || !F.value || !I.value || Ie.value || ze.value) return;
+			let e = He.value, t = S.token, n = Ke, r = new AbortController(), i = () => n === Ke && t === S.token && Xe.value && F.value && I.value;
+			We = r, Ie.value = !0;
 			try {
-				let t = await za(sessionStorage, e, (e) => m(e, r.signal));
+				let t = await ja(sessionStorage, e, (e) => _(e, r.signal));
 				if (!i()) return;
-				et(), Le.value = { key: t.status === "success" ? "predictionPages.siteConfig.legacyConfirmed" : "predictionPages.pending" };
+				it(), Be.value = { key: t.status === "success" ? "predictionPages.siteConfig.legacyConfirmed" : "predictionPages.pending" };
 			} catch {
-				i() && (et(), Le.value = { key: "predictionPages.pending" });
+				i() && (it(), Be.value = { key: "predictionPages.pending" });
 			} finally {
-				Be === r && (Ne.value = !1);
+				We === r && (Ie.value = !1);
 			}
 		}
-		function bt(e) {
-			let t = P.value === "UP_DOWN" ? BigInt(e.observation_seconds) : BigInt(e.duration_seconds);
-			return P.value === "HIGH_LOW" && t >= 60n && t % 60n == 0n ? _("predictionPages.siteConfig.minutesLabel", { count: String(t / 60n) }) : _("predictionPages.ownerConfig.secondsShort", { seconds: String(t) });
+		function wt(e) {
+			let t = N.value === "UP_DOWN" ? BigInt(e.observation_seconds) : BigInt(e.duration_seconds);
+			return N.value === "HIGH_LOW" && t >= 60n && t % 60n == 0n ? y("predictionPages.siteConfig.minutesLabel", { count: String(t / 60n) }) : y("predictionPages.ownerConfig.secondsShort", { seconds: String(t) });
 		}
-		function xt(e) {
-			let t = e === H.value ? q.value : ye.value[e];
-			return t ? fa(t).map(bt).join(" · ") : "";
+		function Tt(e) {
+			let t = e === B.value ? Se.value : W.value[e];
+			return t ? ia(t).map(wt).join(" · ") : "";
 		}
-		function St(e) {
-			return typeof e == "string" || typeof e == "boolean" ? Gi(e) : _("predictionPages.notProvided");
+		function Et(e) {
+			return typeof e == "string" || typeof e == "boolean" ? zi(e) : y("predictionPages.notProvided");
 		}
-		function Ct(e, t) {
-			let n = St(t);
+		function Dt(e, t) {
+			let n = Et(t);
 			if (!/^(0|[1-9]\d*)(\.\d+)?$/.test(n)) return n;
 			if (e !== "target_payout_rate") return n + "x";
 			let [r, i = ""] = n.split("."), a = r + i, o = r.length + 2;
 			return (o >= a.length ? a + "0".repeat(o - a.length) : a.slice(0, o) + "." + a.slice(o)).replace(/^0+(?=\d)/, "") + "%";
 		}
-		let wt = (e) => te("predictionPages.fields." + e) ? _("predictionPages.fields." + e) : e;
-		return oe(V, () => {
-			He++, H.value = "", st();
-		}, { flush: "sync" }), oe(H, () => {
-			He++, ct(!0);
-		}, { flush: "sync" }), oe(() => [
-			y.userInfo.id,
-			y.token,
-			I.value,
-			L.value
+		let Ot = (e) => re("predictionPages.fields." + e) ? y("predictionPages.fields." + e) : e;
+		return ce(z, () => {
+			Ke++, B.value = "", dt();
+		}, { flush: "sync" }), ce(B, () => {
+			Ke++, ft(!0);
+		}, { flush: "sync" }), ce(() => [
+			S.userInfo.id,
+			S.token,
+			F.value,
+			I.value
 		], () => {
-			He++, tt(), S.close(), w.close(), E.close(), x.close(), at();
+			Ke++, at(), T.close(), se.close(), O.close(), C.close(), lt();
 		}, {
 			immediate: !0,
 			flush: "sync"
 		}), ne(() => {
-			He++, tt(), S.close(), w.close(), E.close(), x.close();
-		}), (e, t) => (v(), o(T(N), { locale: F.value }, {
-			default: D(() => [l("section", Nc, [l("nav", {
+			Ke++, at(), T.close(), se.close(), O.close(), C.close();
+		}), (e, t) => (b(), c(E(M), { locale: P.value }, {
+			default: D(() => [d("section", fc, [d("nav", {
 				class: "game-tabs",
-				"aria-label": T(_)("predictionPages.ownerConfig.chooseGame")
+				"aria-label": E(y)("predictionPages.ownerConfig.chooseGame")
 			}, [
-				f(T(j), {
-					type: k.value === "UP_DOWN" ? "primary" : void 0,
-					"aria-pressed": k.value === "UP_DOWN",
-					onClick: t[0] ||= (e) => ht("UP_DOWN")
+				m(E(j), {
+					type: A.value === "UP_DOWN" ? "primary" : void 0,
+					"aria-pressed": A.value === "UP_DOWN",
+					onClick: t[0] ||= (e) => yt("UP_DOWN")
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.games.UP_DOWN")), 1), l("small", null, C(T(_)("predictionPages.ownerConfig.upDescription")), 1)]),
+					default: D(() => [p(w(E(y)("predictionPages.games.UP_DOWN")), 1), d("small", null, w(E(y)("predictionPages.ownerConfig.upDescription")), 1)]),
 					_: 1
 				}, 8, ["type", "aria-pressed"]),
-				f(T(j), {
-					type: k.value === "HIGH_LOW" ? "primary" : void 0,
-					"aria-pressed": k.value === "HIGH_LOW",
-					onClick: t[1] ||= (e) => ht("HIGH_LOW")
+				m(E(j), {
+					type: A.value === "HIGH_LOW" ? "primary" : void 0,
+					"aria-pressed": A.value === "HIGH_LOW",
+					onClick: t[1] ||= (e) => yt("HIGH_LOW")
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.games.HIGH_LOW")), 1), l("small", null, C(T(_)("predictionPages.ownerConfig.selfDescription")), 1)]),
+					default: D(() => [p(w(E(y)("predictionPages.games.HIGH_LOW")), 1), d("small", null, w(E(y)("predictionPages.ownerConfig.selfDescription")), 1)]),
 					_: 1
 				}, 8, ["type", "aria-pressed"]),
-				f(T(j), {
-					type: k.value === "GRID" ? "primary" : void 0,
-					"aria-pressed": k.value === "GRID",
-					onClick: t[2] ||= (e) => ht("GRID")
+				m(E(j), {
+					type: A.value === "GRID" ? "primary" : void 0,
+					"aria-pressed": A.value === "GRID",
+					onClick: t[2] ||= (e) => yt("GRID")
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.ownerConfig.grid")), 1), l("small", null, C(T(_)("predictionPages.ownerConfig.gridDescription")), 1)]),
+					default: D(() => [p(w(E(y)("predictionPages.ownerConfig.grid")), 1), d("small", null, w(E(y)("predictionPages.ownerConfig.gridDescription")), 1)]),
 					_: 1
 				}, 8, ["type", "aria-pressed"])
-			], 8, Pc), k.value === "GRID" ? (v(), o(xs, {
+			], 8, pc), A.value === "GRID" ? (b(), c(us, {
 				key: 1,
 				ref_key: "gridRef",
-				ref: M
-			}, null, 512)) : (v(), c(i, { key: 0 }, [B.value.length > 1 ? (v(), o(T(de), {
+				ref: le
+			}, null, 512)) : (b(), u(o, { key: 0 }, [R.value.length > 1 ? (b(), c(E(me), {
 				key: 0,
-				modelValue: V.value,
-				"onUpdate:modelValue": t[3] ||= (e) => V.value = e,
-				placeholder: T(_)("predictionPages.siteConfig.chooseSite"),
-				"aria-label": T(_)("predictionPages.siteConfig.site"),
-				disabled: Ne.value || Qe.value || !!J.value || !!Re.value
+				modelValue: z.value,
+				"onUpdate:modelValue": t[3] ||= (e) => z.value = e,
+				placeholder: E(y)("predictionPages.siteConfig.chooseSite"),
+				"aria-label": E(y)("predictionPages.siteConfig.site"),
+				disabled: Ie.value || nt.value || !!K.value || !!He.value
 			}, {
-				default: D(() => [(v(!0), c(i, null, ie(B.value, (e, t) => (v(), o(T(ue), {
+				default: D(() => [(b(!0), u(o, null, ae(R.value, (e, t) => (b(), c(E(pe), {
 					key: e.site_id,
-					label: T(_)("predictionPages.siteConfig.siteNumber", { n: t + 1 }),
+					label: E(y)("predictionPages.siteConfig.siteNumber", { n: t + 1 }),
 					value: e.site_id
 				}, null, 8, ["label", "value"]))), 128))]),
 				_: 1
@@ -7337,67 +7352,81 @@ var Nc = {
 				"placeholder",
 				"aria-label",
 				"disabled"
-			])) : s("", !0), I.value ? qe.value ? (v(), o(Tn, {
+			])) : l("", !0), F.value ? Ze.value ? (b(), c(Tn, {
 				key: 2,
-				loading: qe.value,
+				loading: Ze.value,
 				"min-height": "max(280px, calc(100dvh - 220px))"
-			}, null, 8, ["loading"])) : (v(), c("div", Ic, [l("aside", {
+			}, null, 8, ["loading"])) : (b(), u("div", mc, [d("aside", {
 				class: "symbol-directory",
-				"aria-label": T(_)("predictionPages.symbolDirectory")
+				"aria-label": E(y)("predictionPages.symbolDirectory")
 			}, [
-				l("h3", null, [d(C(T(_)("predictionPages.ownerConfig.pairs")) + " ", 1), l("small", null, C(T(_)("predictionPages.ownerConfig.pairCount", { count: _e.value.length })), 1)]),
-				f(T(z), {
-					modelValue: U.value,
-					"onUpdate:modelValue": t[4] ||= (e) => U.value = e,
+				d("h3", null, [p(w(E(y)("predictionPages.ownerConfig.pairs")) + " ", 1), d("small", null, w(E(y)("predictionPages.ownerConfig.pairCount", { count: be.value.length })), 1)]),
+				m(E(de), {
+					modelValue: H.value,
+					"onUpdate:modelValue": t[4] ||= (e) => H.value = e,
 					clearable: "",
-					"aria-label": T(_)("predictionPages.searchSymbol"),
-					placeholder: T(_)("predictionPages.searchSymbol")
+					"aria-label": E(y)("predictionPages.searchSymbol"),
+					placeholder: E(y)("predictionPages.searchSymbol")
 				}, null, 8, [
 					"modelValue",
 					"aria-label",
 					"placeholder"
 				]),
-				ge.value ? (v(), c("p", Rc, [d(C(T(_)(ge.value)), 1), f(T(j), {
-					size: "small",
-					disabled: Qe.value || Ne.value || !!J.value || Ae.value,
-					onClick: st
+				U.value ? (b(), c(E(a), {
+					key: 0,
+					type: "error",
+					title: E(y)(U.value)
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.siteConfig.retryDirectory")), 1)]),
+					action: D(() => [m(E(j), {
+						size: "small",
+						disabled: nt.value || Ie.value || !!K.value || Ne.value,
+						onClick: dt
+					}, {
+						default: D(() => [p(w(E(y)("predictionPages.siteConfig.retryDirectory")), 1)]),
+						_: 1
+					}, 8, ["disabled"])]),
 					_: 1
-				}, 8, ["disabled"])])) : s("", !0),
-				je.value ? (v(), c("div", zc, [l("p", null, C(T(_)(je.value)), 1), f(T(j), {
-					"data-action": "retry-catalog",
-					size: "small",
-					disabled: ke.value,
-					onClick: at
+				}, 8, ["title"])) : l("", !0),
+				Pe.value ? (b(), c(E(a), {
+					key: 1,
+					type: "error",
+					title: E(y)(Pe.value)
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.retry")), 1)]),
+					action: D(() => [m(E(j), {
+						"data-action": "retry-catalog",
+						size: "small",
+						disabled: Me.value,
+						onClick: lt
+					}, {
+						default: D(() => [p(w(E(y)("predictionPages.retry")), 1)]),
+						_: 1
+					}, 8, ["disabled"])]),
 					_: 1
-				}, 8, ["disabled"])])) : s("", !0),
-				!ke.value && !je.value && !ve.value.length ? (v(), c("p", Bc, C(B.value.length ? V.value ? me.value.length ? T(_)("predictionPages.siteConfig.noMatch") : T(_)("predictionPages.siteConfig.noPairs") : T(_)("predictionPages.siteConfig.chooseSiteHint") : T(_)("predictionPages.siteConfig.noSites")), 1)) : s("", !0),
-				l("div", Vc, [(v(!0), c(i, null, ie(ve.value, (e) => (v(), c("div", {
+				}, 8, ["title"])) : l("", !0),
+				!Me.value && !Pe.value && !xe.value.length ? (b(), u("p", gc, w(R.value.length ? z.value ? _e.value.length ? E(y)("predictionPages.siteConfig.noMatch") : E(y)("predictionPages.siteConfig.noPairs") : E(y)("predictionPages.siteConfig.chooseSiteHint") : E(y)("predictionPages.siteConfig.noSites")), 1)) : l("", !0),
+				d("div", _c, [(b(!0), u(o, null, ae(xe.value, (e) => (b(), u("div", {
 					key: e,
-					class: ee(["symbol-entry", { selected: e === H.value }])
-				}, [l("button", {
+					class: te(["symbol-entry", { selected: e === B.value }])
+				}, [d("button", {
 					type: "button",
 					class: "symbol-option",
 					"data-symbol": e,
-					"aria-pressed": e === H.value,
-					disabled: !me.value.includes(e),
-					onClick: (t) => ft(e)
+					"aria-pressed": e === B.value,
+					disabled: !_e.value.includes(e),
+					onClick: (t) => gt(e)
 				}, [
-					f(T(g), { symbol: e }, null, 8, ["symbol"]),
-					me.value.includes(e) ? K.value[e] === "loading" ? (v(), c("span", Wc, C(T(_)("predictionPages.loading")), 1)) : K.value[e] === "unconfigured" ? (v(), c("span", Gc, C(T(_)("predictionPages.unconfigured")), 1)) : lt(e) === null ? (v(), c("span", Kc, C(T(_)("predictionPages.unavailableConfig")), 1)) : (v(), c("span", qc, C(xt(e)), 1)) : (v(), c("span", Uc, C(G.value.includes(e) ? T(_)("predictionPages.siteConfig.notAvailable") : T(_)("predictionPages.unconfigured")), 1)),
-					e === H.value && Qe.value ? (v(), c("span", Jc, C(T(_)("predictionPages.unsaved")), 1)) : s("", !0)
-				], 8, Hc), K.value[e] === "configured" ? (v(), c("div", Yc, [f(T(fe), {
+					m(E(ee), { symbol: e }, null, 8, ["symbol"]),
+					_e.value.includes(e) ? G.value[e] === "loading" ? (b(), u("span", bc, w(E(y)("predictionPages.loading")), 1)) : G.value[e] === "unconfigured" ? (b(), u("span", xc, w(E(y)("predictionPages.unconfigured")), 1)) : pt(e) === null ? (b(), u("span", Sc, w(E(y)("predictionPages.unavailableConfig")), 1)) : (b(), u("span", Cc, w(Tt(e)), 1)) : (b(), u("span", yc, w(ye.value.includes(e) ? E(y)("predictionPages.siteConfig.notAvailable") : E(y)("predictionPages.unconfigured")), 1)),
+					e === B.value && nt.value ? (b(), u("span", wc, w(E(y)("predictionPages.unsaved")), 1)) : l("", !0)
+				], 8, vc), G.value[e] === "configured" ? (b(), u("div", Tc, [m(E(he), {
 					"inline-prompt": "",
-					"active-text": T(_)("predictionPages.siteConfig.open"),
-					"inactive-text": T(_)("predictionPages.off"),
+					"active-text": E(y)("predictionPages.siteConfig.open"),
+					"inactive-text": E(y)("predictionPages.off"),
 					"data-symbol-enabled": e,
-					"aria-label": `${e} ${Ue.value}`,
-					"model-value": ut(e),
-					disabled: dt(e),
-					onChange: (t) => pt(e, t)
+					"aria-label": `${e} ${qe.value}`,
+					"model-value": mt(e),
+					disabled: ht(e),
+					onChange: (t) => _t(e, t)
 				}, null, 8, [
 					"active-text",
 					"inactive-text",
@@ -7406,235 +7435,267 @@ var Nc = {
 					"model-value",
 					"disabled",
 					"onChange"
-				])])) : s("", !0)], 2))), 128))])
-			], 8, Lc), l("main", Xc, [
-				l("header", Zc, [l("div", null, [l("h3", null, C(H.value || T(_)("predictionPages.selectSymbol")) + " · " + C(T(_)("predictionPages.games." + P.value)), 1), l("p", null, C(T(_)("predictionPages.ownerConfig.merchantScope")), 1)]), l("div", Qc, [Qe.value ? (v(), c("span", $c, C(T(_)("predictionPages.unsaved")), 1)) : s("", !0), T(L) ? (v(), o(T(j), {
+				])])) : l("", !0)], 2))), 128))])
+			], 8, hc), d("main", Ec, [
+				d("header", Dc, [d("div", null, [d("h3", null, w(B.value || E(y)("predictionPages.selectSymbol")) + " · " + w(E(y)("predictionPages.games." + N.value)), 1), d("p", null, w(E(y)("predictionPages.ownerConfig.merchantScope")), 1)]), d("div", Oc, [nt.value ? (b(), u("span", kc, w(E(y)("predictionPages.unsaved")), 1)) : l("", !0), E(I) ? (b(), c(E(j), {
 					key: 1,
 					"data-action": "save",
 					type: "primary",
-					loading: Ne.value,
-					disabled: !Je.value,
-					onClick: gt
+					loading: Ie.value,
+					disabled: !Qe.value,
+					onClick: bt
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.ownerConfig.save")), 1)]),
+					default: D(() => [p(w(E(y)("predictionPages.ownerConfig.save")), 1)]),
 					_: 1
-				}, 8, ["loading", "disabled"])) : s("", !0)])]),
-				Pe.value ? (v(), c("p", el, [d(C(T(_)(Pe.value)), 1), I.value ? (v(), o(T(j), {
+				}, 8, ["loading", "disabled"])) : l("", !0)])]),
+				Le.value ? (b(), c(E(a), {
 					key: 0,
-					disabled: Me.value || ke.value || Ne.value || Qe.value || !!J.value || !!Re.value,
-					onClick: mt
+					type: "error",
+					title: E(y)(Le.value)
 				}, {
-					default: D(() => [d(C(T(_)("predictionPages.retry")), 1)]),
+					action: D(() => [F.value ? (b(), c(E(j), {
+						key: 0,
+						disabled: Fe.value || Me.value || Ie.value || nt.value || !!K.value || !!He.value,
+						onClick: vt
+					}, {
+						default: D(() => [p(w(E(y)("predictionPages.retry")), 1)]),
+						_: 1
+					}, 8, ["disabled"])) : l("", !0)]),
 					_: 1
-				}, 8, ["disabled"])) : s("", !0)])) : s("", !0),
-				R.value ? s("", !0) : (v(), c("p", tl, C(T(_)("predictionPages.identityError")), 1)),
-				Fe.value ? (v(), c("p", nl, C(T(_)("predictionPages.siteConfig.unconfiguredHint")), 1)) : s("", !0),
-				Re.value ? (v(), o(T(A), {
+				}, 8, ["title"])) : l("", !0),
+				fe.value ? l("", !0) : (b(), c(E(a), {
+					key: 1,
+					type: "error",
+					title: E(y)("predictionPages.identityError")
+				}, null, 8, ["title"])),
+				Re.value ? (b(), c(E(a), {
+					key: 2,
+					type: "info",
+					title: E(y)("predictionPages.siteConfig.unconfiguredHint")
+				}, null, 8, ["title"])) : l("", !0),
+				He.value ? (b(), c(E(a), {
 					key: 3,
 					type: "warning",
-					closable: !1,
-					title: T(_)("predictionPages.siteConfig.legacyTitle")
-				}, {
+					title: E(y)("predictionPages.siteConfig.legacyTitle")
+				}, f({
 					default: D(() => [
-						l("p", null, C(T(_)("predictionPages.siteConfig.legacyDescription")), 1),
-						l("p", null, C(Re.value.body.symbol) + " · " + C(Re.value.body.client_request_id), 1),
-						Ke.value ? (v(), o(T(j), {
-							key: 0,
-							disabled: Ne.value || !T(L) || Ie.value,
-							onClick: yt
-						}, {
-							default: D(() => [d(C(T(_)("predictionPages.siteConfig.confirmLegacy")), 1)]),
-							_: 1
-						}, 8, ["disabled"])) : (v(), c("p", rl, C(T(_)("predictionPages.siteConfig.originalAccount")), 1))
+						d("p", null, w(E(y)("predictionPages.siteConfig.legacyDescription")), 1),
+						d("p", null, w(He.value.body.symbol) + " · " + w(He.value.body.client_request_id), 1),
+						Xe.value ? l("", !0) : (b(), u("p", Ac, w(E(y)("predictionPages.siteConfig.originalAccount")), 1))
 					]),
-					_: 1
-				}, 8, ["title"])) : s("", !0),
-				Ie.value ? (v(), o(T(A), {
+					_: 2
+				}, [Xe.value ? {
+					name: "action",
+					fn: D(() => [m(E(j), {
+						disabled: Ie.value || !E(I) || ze.value,
+						onClick: Ct
+					}, {
+						default: D(() => [p(w(E(y)("predictionPages.siteConfig.confirmLegacy")), 1)]),
+						_: 1
+					}, 8, ["disabled"])]),
+					key: "0"
+				} : void 0]), 1032, ["title"])) : l("", !0),
+				ze.value ? (b(), c(E(a), {
 					key: 4,
 					type: "error",
-					closable: !1,
-					title: T(_)("predictionPages.storageError")
-				}, null, 8, ["title"])) : J.value ? (v(), o(T(A), {
+					title: E(y)("predictionPages.storageError")
+				}, null, 8, ["title"])) : K.value ? (b(), c(E(a), {
 					key: 5,
 					type: "warning",
-					closable: !1,
-					title: T(_)("predictionPages.pending")
-				}, {
-					default: D(() => [We.value ? (v(), c(i, { key: 0 }, [
-						l("p", null, [d(C(T(_)("predictionPages.fields.client_request_id")) + ": ", 1), l("code", null, C(We.value.body.client_request_id), 1)]),
-						l("p", null, C(We.value.body.symbol) + " · " + C(T(_)("predictionPages.siteConfig.pendingVersions", {
-							site: We.value.body.site_id,
-							base: We.value.body.based_on_public_version,
-							version: We.value.body.based_on_site_version
+					title: E(y)("predictionPages.pending")
+				}, f({
+					default: D(() => [Je.value ? (b(), u(o, { key: 0 }, [
+						d("p", null, [p(w(E(y)("predictionPages.fields.client_request_id")) + ": ", 1), d("code", null, w(Je.value.body.client_request_id), 1)]),
+						d("p", null, w(Je.value.body.symbol) + " · " + w(E(y)("predictionPages.siteConfig.pendingVersions", {
+							site: Je.value.body.site_id,
+							base: Je.value.body.based_on_public_version,
+							version: Je.value.body.based_on_site_version
 						})), 1),
-						l("ul", null, [(v(!0), c(i, null, ie(We.value.body.overrides, (e) => (v(), c("li", { key: e.duration_seconds }, [
-							d(C(e.duration_seconds) + "s · " + C(e.enabled === void 0 ? T(_)("predictionPages.siteConfig.inheritOriginal") : e.enabled ? T(_)("predictionPages.on") : T(_)("predictionPages.off")) + " · " + C(e.maximum_stake ?? e.stake_tiers?.[0]?.maximum_stake ?? T(_)("predictionPages.siteConfig.inheritPlatform")), 1),
-							e.fixed_odds === void 0 ? s("", !0) : (v(), c("span", il, " · " + C(T(_)("predictionPages.table.fixed_odds")) + " " + C(e.fixed_odds) + "x", 1)),
-							e.minimum_stake === void 0 ? s("", !0) : (v(), c("span", al, " · " + C(T(_)("predictionPages.fields.minimum_stake")) + " " + C(e.minimum_stake) + " USDT", 1))
-						]))), 128))]),
-						T(L) ? (v(), o(T(j), {
-							key: 0,
-							disabled: Ne.value,
-							"data-action": "replay",
-							onClick: _t
-						}, {
-							default: D(() => [d(C(T(_)("predictionPages.confirmOriginal")), 1)]),
-							_: 1
-						}, 8, ["disabled"])) : s("", !0)
-					], 64)) : (v(), c("p", ol, C(T(_)("predictionPages.otherPending")), 1))]),
+						d("ul", null, [(b(!0), u(o, null, ae(Je.value.body.overrides, (e) => (b(), u("li", { key: e.duration_seconds }, [
+							p(w(e.duration_seconds) + "s · " + w(e.enabled === void 0 ? E(y)("predictionPages.siteConfig.inheritOriginal") : e.enabled ? E(y)("predictionPages.on") : E(y)("predictionPages.off")) + " · " + w(e.maximum_stake ?? e.stake_tiers?.[0]?.maximum_stake ?? E(y)("predictionPages.siteConfig.inheritPlatform")), 1),
+							e.fixed_odds === void 0 ? l("", !0) : (b(), u("span", jc, " · " + w(E(y)("predictionPages.table.fixed_odds")) + " " + w(e.fixed_odds) + "x", 1)),
+							e.minimum_stake === void 0 ? l("", !0) : (b(), u("span", Mc, " · " + w(E(y)("predictionPages.fields.minimum_stake")) + " " + w(e.minimum_stake) + " USDT", 1))
+						]))), 128))])
+					], 64)) : (b(), u("p", Nc, w(E(y)("predictionPages.otherPending")), 1))]),
+					_: 2
+				}, [Je.value && E(I) ? {
+					name: "action",
+					fn: D(() => [m(E(j), {
+						disabled: Ie.value,
+						"data-action": "replay",
+						onClick: xt
+					}, {
+						default: D(() => [p(w(E(y)("predictionPages.confirmOriginal")), 1)]),
+						_: 1
+					}, 8, ["disabled"])]),
+					key: "0"
+				} : void 0]), 1032, ["title"])) : l("", !0),
+				Be.value ? (b(), c(E(a), {
+					key: 6,
+					type: Ve.value,
+					closable: Ve.value === "success",
+					onClose: t[5] ||= (e) => Be.value = null
+				}, {
+					default: D(() => [p(w(E(y)(Be.value.key)), 1), Be.value.code ? (b(), u(o, { key: 0 }, [p(" · " + w(Be.value.code), 1)], 64)) : l("", !0)]),
 					_: 1
-				}, 8, ["title"])) : s("", !0),
-				Le.value ? (v(), c("p", sl, [d(C(T(_)(Le.value.key)), 1), Le.value.code ? (v(), c(i, { key: 0 }, [d(" · " + C(Le.value.code), 1)], 64)) : s("", !0)])) : s("", !0),
-				Me.value ? (v(), o(Tn, {
+				}, 8, ["type", "closable"])) : l("", !0),
+				Fe.value ? (b(), c(Tn, {
 					key: 7,
 					class: "config-loading",
-					loading: Me.value
-				}, null, 8, ["loading"])) : s("", !0),
-				q.value ? (v(), c(i, { key: 8 }, [
-					we.value ? s("", !0) : (v(), c("p", cl, C(T(_)("predictionPages.ownerConfig.symbolDisabled")), 1)),
-					q.value.adjustments.length ? (v(), c("p", ll, C(T(_)("predictionPages.siteConfig.adjusted")), 1)) : s("", !0),
-					T(L) ? s("", !0) : (v(), c("p", ul, C(T(_)("predictionPages.readOnlyConfig")), 1)),
-					l("nav", {
+					loading: Fe.value
+				}, null, 8, ["loading"])) : l("", !0),
+				Se.value ? (b(), u(o, { key: 8 }, [
+					Oe.value ? l("", !0) : (b(), c(E(a), {
+						key: 0,
+						type: "info",
+						title: E(y)("predictionPages.ownerConfig.symbolDisabled")
+					}, null, 8, ["title"])),
+					Se.value.adjustments.length ? (b(), c(E(a), {
+						key: 1,
+						type: "info",
+						title: E(y)("predictionPages.siteConfig.adjusted")
+					}, null, 8, ["title"])) : l("", !0),
+					E(I) ? l("", !0) : (b(), c(E(a), {
+						key: 2,
+						type: "info",
+						title: E(y)("predictionPages.readOnlyConfig")
+					}, null, 8, ["title"])),
+					d("nav", {
 						class: "room-tabs",
-						"aria-label": P.value === "UP_DOWN" ? T(_)("predictionPages.observationRoom") : T(_)("predictionPages.ownerConfig.supportedPeriods")
-					}, [(v(!0), c(i, null, ie(be.value, (e) => (v(), c("button", {
+						"aria-label": N.value === "UP_DOWN" ? E(y)("predictionPages.observationRoom") : E(y)("predictionPages.ownerConfig.supportedPeriods")
+					}, [(b(!0), u(o, null, ae(Ee.value, (e) => (b(), u("button", {
 						key: e.duration_seconds,
 						type: "button",
 						"data-room": e.duration_seconds,
-						"aria-pressed": Ee.value === e.duration_seconds,
-						class: ee({ active: Ee.value === e.duration_seconds }),
-						onClick: (t) => Ee.value = e.duration_seconds
-					}, C(bt(e)), 11, fl))), 128))], 8, dl),
-					Ye.value && Xe.value ? (v(), c(i, { key: 3 }, [
-						l("div", pl, [l("div", null, [l("h3", null, C(bt(Ye.value)) + " · " + C(P.value === "UP_DOWN" ? T(_)("predictionPages.observationRoom") : T(_)("predictionPages.ownerConfig.supportedPeriods")), 1)]), l("label", ml, [d(C(T(_)("predictionPages.roomEnabled")), 1), f(T(fe), {
-							modelValue: Ye.value.enabled,
-							"onUpdate:modelValue": t[5] ||= (e) => Ye.value.enabled = e,
+						"aria-pressed": ke.value === e.duration_seconds,
+						class: te({ active: ke.value === e.duration_seconds }),
+						onClick: (t) => ke.value = e.duration_seconds
+					}, w(wt(e)), 11, Fc))), 128))], 8, Pc),
+					$e.value && et.value ? (b(), u(o, { key: 3 }, [
+						d("div", Ic, [d("div", null, [d("h3", null, w(wt($e.value)) + " · " + w(N.value === "UP_DOWN" ? E(y)("predictionPages.observationRoom") : E(y)("predictionPages.ownerConfig.supportedPeriods")), 1)]), d("label", Lc, [p(w(E(y)("predictionPages.roomEnabled")), 1), m(E(he), {
+							modelValue: $e.value.enabled,
+							"onUpdate:modelValue": t[6] ||= (e) => $e.value.enabled = e,
 							"data-field": "enabled",
-							"aria-label": T(_)("predictionPages.roomEnabled"),
-							disabled: !Je.value,
-							onChange: tt
+							"aria-label": E(y)("predictionPages.roomEnabled"),
+							disabled: !Qe.value,
+							onChange: at
 						}, null, 8, [
 							"modelValue",
 							"aria-label",
 							"disabled"
 						])])]),
-						Ye.value.inherited_enabled ? (v(), c("p", hl, C(T(_)("predictionPages.siteConfig.inheritedRoom")), 1)) : s("", !0),
-						l("div", gl, [
-							P.value === "UP_DOWN" ? (v(), c("article", _l, [
-								l("h4", null, C(T(_)("predictionPages.oddsSettings")), 1),
-								l("p", vl, C(T(_)("predictionPages.siteConfig.dynamicOdds")), 1),
-								l("dl", yl, [(v(), c(i, null, ie(["target_payout_rate", "maximum_odds"], (e) => l("div", { key: e }, [l("dt", null, [d(C(wt(e)), 1), f(On, {
-									label: wt(e),
-									content: T(_)("predictionPages.siteConfig." + e + "Help"),
-									"help-label": T(_)("predictionPages.siteConfig.helpLabel", { label: wt(e) })
+						$e.value.inherited_enabled ? (b(), u("p", Rc, w(E(y)("predictionPages.siteConfig.inheritedRoom")), 1)) : l("", !0),
+						d("div", zc, [
+							N.value === "UP_DOWN" ? (b(), u("article", Bc, [
+								d("h4", null, w(E(y)("predictionPages.oddsSettings")), 1),
+								d("p", Vc, w(E(y)("predictionPages.siteConfig.dynamicOdds")), 1),
+								d("dl", Hc, [(b(), u(o, null, ae(["target_payout_rate", "maximum_odds"], (e) => d("div", { key: e }, [d("dt", null, [p(w(Ot(e)), 1), m(On, {
+									label: Ot(e),
+									content: E(y)("predictionPages.siteConfig." + e + "Help"),
+									"help-label": E(y)("predictionPages.siteConfig.helpLabel", { label: Ot(e) })
 								}, null, 8, [
 									"label",
 									"content",
 									"help-label"
-								])]), l("dd", null, C(Ct(e, Xe.value[e])), 1)])), 64))]),
-								l("span", bl, C(T(_)("predictionPages.readOnly")), 1)
-							])) : s("", !0),
-							P.value === "HIGH_LOW" ? (v(), c("article", xl, [
-								l("h4", null, C(T(_)("predictionPages.oddsSettings")) + " · " + C(bt(Ye.value)), 1),
-								l("p", Sl, C(T(_)("predictionPages.siteConfig.fixedOddsHint")), 1),
-								l("dl", Cl, [l("div", null, [l("dt", null, [d(C(T(_)("predictionPages.siteConfig.effectiveOdds")), 1), f(On, {
-									label: T(_)("predictionPages.table.fixed_odds"),
-									content: T(_)("predictionPages.siteConfig.fixedOddsHelp"),
-									"help-label": T(_)("predictionPages.siteConfig.helpLabel", { label: T(_)("predictionPages.table.fixed_odds") })
+								])]), d("dd", null, w(Dt(e, et.value[e])), 1)])), 64))]),
+								d("span", Uc, w(E(y)("predictionPages.readOnly")), 1)
+							])) : l("", !0),
+							N.value === "HIGH_LOW" ? (b(), u("article", Wc, [
+								d("h4", null, w(E(y)("predictionPages.oddsSettings")) + " · " + w(wt($e.value)), 1),
+								d("p", Gc, w(E(y)("predictionPages.siteConfig.fixedOddsHint")), 1),
+								d("dl", Kc, [d("div", null, [d("dt", null, [p(w(E(y)("predictionPages.siteConfig.effectiveOdds")), 1), m(On, {
+									label: E(y)("predictionPages.table.fixed_odds"),
+									content: E(y)("predictionPages.siteConfig.fixedOddsHelp"),
+									"help-label": E(y)("predictionPages.siteConfig.helpLabel", { label: E(y)("predictionPages.table.fixed_odds") })
 								}, null, 8, [
 									"label",
 									"content",
 									"help-label"
-								])]), l("dd", wl, C(Ct("fixed_odds", Xe.value.fixed_odds)), 1)])]),
-								l("span", Tl, C(T(_)("predictionPages.readOnly")), 1)
-							])) : s("", !0),
-							l("article", El, [
-								l("h4", null, C(T(_)("predictionPages.stakeLimits")) + " · " + C(bt(Ye.value)), 1),
-								l("p", Dl, C(T(_)("predictionPages.siteConfig.stakeHint")), 1),
-								l("div", Ol, [P.value === "UP_DOWN" ? (v(), c("dl", kl, [l("dt", null, [d(C(T(_)("predictionPages.fields.minimum_stake")), 1), f(On, {
-									label: T(_)("predictionPages.fields.minimum_stake"),
-									content: T(_)("predictionPages.siteConfig.upDownMinimumHelp"),
-									"help-label": T(_)("predictionPages.siteConfig.helpLabel", { label: T(_)("predictionPages.fields.minimum_stake") })
+								])]), d("dd", qc, w(Dt("fixed_odds", et.value.fixed_odds)), 1)])]),
+								d("span", Jc, w(E(y)("predictionPages.readOnly")), 1)
+							])) : l("", !0),
+							d("article", Yc, [
+								d("h4", null, w(E(y)("predictionPages.stakeLimits")) + " · " + w(wt($e.value)), 1),
+								d("p", Xc, w(E(y)("predictionPages.siteConfig.stakeHint")), 1),
+								d("div", Zc, [N.value === "UP_DOWN" ? (b(), u("dl", Qc, [d("dt", null, [p(w(E(y)("predictionPages.fields.minimum_stake")), 1), m(On, {
+									label: E(y)("predictionPages.fields.minimum_stake"),
+									content: E(y)("predictionPages.siteConfig.upDownMinimumHelp"),
+									"help-label": E(y)("predictionPages.siteConfig.helpLabel", { label: E(y)("predictionPages.fields.minimum_stake") })
 								}, null, 8, [
 									"label",
 									"content",
 									"help-label"
-								])]), l("dd", null, C(St(Xe.value.stake_tiers?.find((e) => e.stake_tier_id === Ye.value?.stake_tier_id)?.minimum_stake)), 1)])) : (v(), c("div", Al, [l("label", null, [d(C(T(_)("predictionPages.fields.minimum_stake")), 1), f(On, {
-									label: T(_)("predictionPages.fields.minimum_stake"),
-									content: T(_)("predictionPages.siteConfig.minimumHelp"),
-									"help-label": T(_)("predictionPages.siteConfig.helpLabel", { label: T(_)("predictionPages.fields.minimum_stake") })
+								])]), d("dd", null, w(Et(et.value.stake_tiers?.find((e) => e.stake_tier_id === $e.value?.stake_tier_id)?.minimum_stake)), 1)])) : (b(), u("div", $c, [d("label", null, [p(w(E(y)("predictionPages.fields.minimum_stake")), 1), m(On, {
+									label: E(y)("predictionPages.fields.minimum_stake"),
+									content: E(y)("predictionPages.siteConfig.minimumHelp"),
+									"help-label": E(y)("predictionPages.siteConfig.helpLabel", { label: E(y)("predictionPages.fields.minimum_stake") })
 								}, null, 8, [
 									"label",
 									"content",
 									"help-label"
-								])]), f(T(z), {
-									modelValue: Ye.value.minimum_stake,
-									"onUpdate:modelValue": t[6] ||= (e) => Ye.value.minimum_stake = e,
+								])]), m(E(de), {
+									modelValue: $e.value.minimum_stake,
+									"onUpdate:modelValue": t[7] ||= (e) => $e.value.minimum_stake = e,
 									"data-field": "minimum_stake",
-									"aria-label": T(_)("predictionPages.fields.minimum_stake"),
-									disabled: !Je.value,
-									onInput: tt
+									"aria-label": E(y)("predictionPages.fields.minimum_stake"),
+									disabled: !Qe.value,
+									onInput: at
 								}, {
-									append: D(() => [...t[8] ||= [d("USDT", -1)]]),
+									append: D(() => [...t[9] ||= [p("USDT", -1)]]),
 									_: 1
 								}, 8, [
 									"modelValue",
 									"aria-label",
 									"disabled"
-								])])), l("div", null, [
-									l("label", null, [d(C(T(_)("predictionPages.fields.maximum_stake")), 1), f(On, {
-										label: T(_)("predictionPages.fields.maximum_stake"),
-										content: T(_)("predictionPages.siteConfig.maximumHelp"),
-										"help-label": T(_)("predictionPages.siteConfig.helpLabel", { label: T(_)("predictionPages.fields.maximum_stake") })
+								])])), d("div", null, [
+									d("label", null, [p(w(E(y)("predictionPages.fields.maximum_stake")), 1), m(On, {
+										label: E(y)("predictionPages.fields.maximum_stake"),
+										content: E(y)("predictionPages.siteConfig.maximumHelp"),
+										"help-label": E(y)("predictionPages.siteConfig.helpLabel", { label: E(y)("predictionPages.fields.maximum_stake") })
 									}, null, 8, [
 										"label",
 										"content",
 										"help-label"
 									])]),
-									f(T(z), {
-										modelValue: Ye.value.maximum_stake,
-										"onUpdate:modelValue": t[7] ||= (e) => Ye.value.maximum_stake = e,
+									m(E(de), {
+										modelValue: $e.value.maximum_stake,
+										"onUpdate:modelValue": t[8] ||= (e) => $e.value.maximum_stake = e,
 										"data-field": "maximum_stake",
-										"aria-label": T(_)("predictionPages.fields.maximum_stake"),
-										disabled: !Je.value || !Ye.value.editable,
-										onInput: tt
+										"aria-label": E(y)("predictionPages.fields.maximum_stake"),
+										disabled: !Qe.value || !$e.value.editable,
+										onInput: at
 									}, null, 8, [
 										"modelValue",
 										"aria-label",
 										"disabled"
 									]),
-									l("small", null, C(T(_)("predictionPages.siteConfig.effectiveLimit", { amount: Ye.value.effective_maximum })), 1)
+									d("small", null, w(E(y)("predictionPages.siteConfig.effectiveLimit", { amount: $e.value.effective_maximum })), 1)
 								])])
 							])
 						])
-					], 64)) : s("", !0)
-				], 64)) : s("", !0)
-			])])) : (v(), c("p", Fc, C(T(_)("predictionPages.noPermission")), 1))], 64))])]),
+					], 64)) : l("", !0)
+				], 64)) : l("", !0)
+			])])) : (b(), c(E(a), {
+				key: 1,
+				type: "warning",
+				title: E(y)("predictionPages.noPermission")
+			}, null, 8, ["title"]))], 64))])]),
 			_: 1
 		}, 8, ["locale"]));
 	}
-}), [["__scopeId", "data-v-e709c275"]]), Ml = {
-	key: 0,
-	role: "alert"
-}, Nl = {
-	key: 2,
-	role: "alert"
-}, Pl = {
-	key: 5,
-	role: "alert"
-}, Fl = /* @__PURE__ */ p({
+}), [["__scopeId", "data-v-c596374d"]]), tl = /* @__PURE__ */ h({
 	__name: "index",
 	setup(e) {
-		let { t } = Te(), n = xe().api, r = Se(), i = ae(null), s = b(!1), l = b(!1), u = a(() => r.userInfo.can_manage_prediction_config === !0 && (r.perms.includes("*") || r.perms.includes("prediction_config:lists")) && Ki(r.userInfo.id) !== null), p = a(() => `${r.userInfo.id}:${r.token}`), m = 0, h;
+		let { t } = De(), n = Ce().api, r = we(), i = oe(null), o = x(!1), l = x(!1), u = s(() => r.userInfo.can_manage_prediction_config === !0 && (r.perms.includes("*") || r.perms.includes("prediction_config:lists")) && Bi(r.userInfo.id) !== null), d = s(() => `${r.userInfo.id}:${r.token}`), f = 0, h;
 		async function g() {
-			let e = ++m, t = p.value;
-			if (h?.abort(), i.value = null, l.value = !1, s.value = !1, !u.value) return;
-			h = new AbortController(), s.value = !0;
-			let a = () => e === m && t === p.value && u.value;
+			let e = ++f, t = d.value;
+			if (h?.abort(), i.value = null, l.value = !1, o.value = !1, !u.value) return;
+			h = new AbortController(), o.value = !0;
+			let a = () => e === f && t === d.value && u.value;
 			try {
 				let e = await n.ownerConfigurationModel(h.signal);
 				if (!a()) return;
-				if (e.actor?.operator_id !== Ki(r.userInfo.id) || ![
+				if (e.actor?.operator_id !== Bi(r.userInfo.id) || ![
 					"AGENT_V1",
 					"SITE_V1",
 					"OWNER_V1",
@@ -7642,8 +7703,8 @@ var Nc = {
 				].includes(e.config_model)) throw Error("INVALID_MODEL");
 				if (e.config_model === "SCOPED_OWNER_V1" && e.actor.kind === "SITE") {
 					let t = e.actor;
-					if (t.agent_id !== "0" || !X(t.tenant_id, !0) || !Array.isArray(t.site_ids) || t.site_ids.length !== 1 || !X(t.site_ids[0], !0)) throw Error("INVALID_SITES");
-					let r = Wa(localStorage), o = r?.operator_id === t.operator_id && r.kind === "SITE" ? r.config_site_id : void 0, s = jo(Bo(sessionStorage, t))?.command.site_id, c = t.site_ids[0];
+					if (t.agent_id !== "0" || !J(t.tenant_id, !0) || !Array.isArray(t.site_ids) || t.site_ids.length !== 1 || !J(t.site_ids[0], !0)) throw Error("INVALID_SITES");
+					let r = Ia(localStorage), o = r?.operator_id === t.operator_id && r.kind === "SITE" ? r.config_site_id : void 0, s = Co(Mo(sessionStorage, t))?.command.site_id, c = t.site_ids[0];
 					if (o && o !== c || s && s !== c || !n.initializeSiteConfigurations) throw Error("SITE_UNAVAILABLE");
 					if (!o && !s) {
 						let e = await n.initializeSiteConfigurations(c, h.signal);
@@ -7662,7 +7723,7 @@ var Nc = {
 					};
 					return;
 				}
-				if (!_a(e.actor) || e.config_model === "SCOPED_OWNER_V1" !== ga(e.actor)) throw Error("INVALID_MODEL");
+				if (!la(e.actor) || e.config_model === "SCOPED_OWNER_V1" !== ca(e.actor)) throw Error("INVALID_MODEL");
 				if (e.config_model === "SCOPED_OWNER_V1") {
 					if (!n.initializeOwnerConfigurations) throw Error("INITIALIZATION_UNAVAILABLE");
 					let e = await n.initializeOwnerConfigurations(h.signal);
@@ -7673,35 +7734,47 @@ var Nc = {
 			} catch {
 				a() && (l.value = !0);
 			} finally {
-				e === m && (s.value = !1);
+				e === f && (o.value = !1);
 			}
 		}
-		return oe(() => [p.value, u.value], () => {
+		return ce(() => [d.value, u.value], () => {
 			g();
 		}, {
 			immediate: !0,
 			flush: "sync"
 		}), ne(() => {
-			m++, h?.abort();
-		}), (e, n) => u.value ? s.value ? (v(), o(Tn, {
+			f++, h?.abort();
+		}), (e, n) => u.value ? o.value ? (b(), c(Tn, {
 			key: 1,
-			loading: s.value,
+			loading: o.value,
 			"min-height": "max(420px, calc(100dvh - var(--mm-navbar-height, 64px) - 24px))"
-		}, null, 8, ["loading"])) : l.value ? (v(), c("div", Nl, [d(C(T(t)("predictionPages.siteConfig.accountLoadFailed")) + " ", 1), f(T(j), { onClick: n[0] ||= (e) => g() }, {
-			default: D(() => [d(C(T(t)("predictionPages.retry")), 1)]),
+		}, null, 8, ["loading"])) : l.value ? (b(), c(E(a), {
+			key: 2,
+			type: "error",
+			title: E(t)("predictionPages.siteConfig.accountLoadFailed")
+		}, {
+			action: D(() => [m(E(j), { onClick: n[0] ||= (e) => g() }, {
+				default: D(() => [p(w(E(t)("predictionPages.retry")), 1)]),
+				_: 1
+			})]),
 			_: 1
-		})])) : i.value?.config_model === "OWNER_V1" || i.value?.config_model === "SCOPED_OWNER_V1" ? (v(), o(_c, {
-			key: `${p.value}:${i.value.actor.config_site_id ?? ""}`,
+		}, 8, ["title"])) : i.value?.config_model === "OWNER_V1" || i.value?.config_model === "SCOPED_OWNER_V1" ? (b(), c(Xs, {
+			key: `${d.value}:${i.value.actor.config_site_id ?? ""}`,
 			actor: i.value.actor
-		}, null, 8, ["actor"])) : i.value?.config_model === "SITE_V1" ? (v(), o(jl, { key: p.value })) : (v(), c("p", Pl, C(T(t)("predictionPages.siteConfig.unsupportedMode")), 1)) : (v(), c("p", Ml, C(T(t)("predictionPages.siteConfig.accountPermission")), 1));
+		}, null, 8, ["actor"])) : i.value?.config_model === "SITE_V1" ? (b(), c(el, { key: d.value })) : (b(), c(E(a), {
+			key: 5,
+			type: "warning",
+			title: E(t)("predictionPages.siteConfig.unsupportedMode")
+		}, null, 8, ["title"])) : (b(), c(E(a), {
+			key: 0,
+			type: "warning",
+			title: E(t)("predictionPages.siteConfig.accountPermission")
+		}, null, 8, ["title"]));
 	}
-}), Il = {
+}), nl = {
 	class: "mm-prediction-game-config mm-ui",
 	"data-mm-component": "prediction-game-config"
-}, Ll = {
-	key: 0,
-	role: "alert"
-}, Rl = /* @__PURE__ */ p({
+}, rl = /* @__PURE__ */ h({
 	name: "MmPredictionGameConfig",
 	__name: "MmPredictionGameConfig",
 	props: {
@@ -7715,7 +7788,7 @@ var Nc = {
 	},
 	setup(e) {
 		let t = e;
-		y(K, {
+		ie(W, {
 			get context() {
 				return t.context;
 			},
@@ -7734,11 +7807,15 @@ var Nc = {
 			hasTranslation: (e) => t.hasTranslation?.(e) ?? !1,
 			registerBeforeLeave: (e) => t.registerBeforeLeave?.(e)
 		});
-		let n = a(() => `${t.adapter.role}:${t.context.operatorId}:${t.context.identityKey}`), r = a(() => /^[1-9]\d*$/.test(t.context.operatorId) && !!t.context.identityKey);
-		return (t, i) => (v(), c("section", Il, [r.value ? (v(), o(S(e.adapter.role === "platform" ? Ui : Fl), { key: n.value })) : (v(), c("p", Ll, C(T(ye)(e.translate, "predictionPages.operatorIdentityUnavailable")), 1))]));
+		let n = s(() => `${t.adapter.role}:${t.context.operatorId}:${t.context.identityKey}`), r = s(() => /^[1-9]\d*$/.test(t.context.operatorId) && !!t.context.identityKey);
+		return (t, i) => (b(), u("section", nl, [r.value ? (b(), c(C(e.adapter.role === "platform" ? Li : tl), { key: n.value })) : (b(), c(E(a), {
+			key: 0,
+			type: "error",
+			title: E(xe)(e.translate, "predictionPages.operatorIdentityUnavailable")
+		}, null, 8, ["title"]))]));
 	}
 });
 //#endregion
-export { Rl as MmPredictionGameConfig, ge as predictionConfigMessages };
+export { rl as MmPredictionGameConfig, ye as predictionConfigMessages };
 
 //# sourceMappingURL=prediction-config.js.map

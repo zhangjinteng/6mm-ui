@@ -135,22 +135,16 @@
                 ></template
             >
         </MmDialog>
-        <MmDialog
+        <MmDeleteConfirmDialog
             v-model="deleteVisible"
             title="删除帮助分类"
-            width="420px"
-            :close-on-click-modal="false"
-            :before-close="() => !deleting"
-        >
-            <p>确认删除分类“{{ form.name }}”？有关联文章或子分类的分类无法删除。</p>
-            <MmAlert v-if="deleteError" type="error" :closable="false" :description="deleteError" />
-            <template #footer>
-                <MmButton :disabled="deleting" @click="deleteVisible = false">取消</MmButton>
-                <MmButton variant="danger" :loading="deleting" @click="removeCategory"
-                    >确认删除</MmButton
-                >
-            </template>
-        </MmDialog>
+            :target="savedName || form.id"
+            message="确认删除该帮助分类？"
+            description="有关联文章或子分类的分类无法删除。"
+            :loading="deleting"
+            :error="deleteError"
+            @confirm="removeCategory"
+        />
     </div>
 </template>
 <script setup lang="ts">
@@ -172,6 +166,7 @@ import {
     MmButton,
     MmIcon,
     MmLoading,
+    MmDeleteConfirmDialog,
     MmDialog,
     MmForm,
     MmFormItem,
@@ -306,6 +301,7 @@ const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
     deleting = ref(false),
+    savedName = ref(''),
     deleteVisible = ref(false),
     deleteError = ref(''),
     loadFailed = ref(false),
@@ -333,6 +329,7 @@ async function open(id?: string) {
         const data = await getHelpDetail('categories', id, current.signal)
         editorMetadata.value = await getHelpMetadata(current.signal, { space_id: String(data.space_id) })
         if (current.signal.aborted) return
+        savedName.value = data.name
         originalImageId = data.image_media_id || ''
         Object.assign(form, {
             image_media_id: originalImageId,

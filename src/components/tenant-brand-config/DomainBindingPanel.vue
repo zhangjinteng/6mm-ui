@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { MmAlert } from '../alert'
 import { MmButton } from '../button'
 import { MmDialog } from '../dialog'
 import { MmInput } from '../input'
@@ -153,7 +154,7 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
     </form>
     <p v-if="editable && rootBlocked" role="alert">{{t('暂不支持根域名的添加','Adding root domains is not supported yet.')}}</p>
     <small>{{t('已有线上流量的域名请先联系运维迁移；无需更换 DNS 服务器。','For an existing live site, contact operations before changing DNS.')}}</small>
-    <p v-if="error && !selected" role="alert">{{error}}</p>
+    <MmAlert v-if="error && !selected" type="error" :title="error" />
     <div v-if="displayRows.length" class="brand-domain-frame">
       <table class="brand-domain-table" :aria-label="t('已配置及接入中的域名','Configured and onboarding domains')">
         <thead><tr><th>{{t('域名','Domain')}}</th><th>{{t('类型','Type')}}</th><th>{{t('状态','Status')}}</th><th>{{t('操作','Actions')}}</th></tr></thead>
@@ -184,14 +185,14 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
           <span class="brand-domain-badge" role="status" :class="{'is-active':step===1?selected.ownershipVerified:step===2?routingVerified:selected.status==='active'}">
             {{step===1?(selected.ownershipVerified?t('已验证','Verified'):t('待验证','Not verified')):step===2?(routingVerified?t('已生效','Verified'):t('待验证','Not verified')):title(selected.status)}}
           </span></div>
-        <p v-if="selected.error" role="status">{{selected.error}}</p>
-        <p v-if="error" role="alert">{{error}}</p>
-        <p v-if="step===2 && selected.dnsAutoChecking" class="wl-dns-notice" role="status">
+        <MmAlert v-if="selected.error && selected.error !== error" type="error" :title="selected.error" />
+        <MmAlert v-if="error" type="error" :title="error" />
+        <MmAlert v-if="step===2 && selected.dnsAutoChecking" class="wl-dns-notice" type="info">
           {{t('DNS 解析尚未完全生效，系统将自动检测，您可以关闭此窗口，解析生效后将自动开通。','DNS changes are still propagating. You can close this window. We will check automatically and activate the domain once all records are verified.')}}
-        </p>
-        <p v-else-if="step===2 && selected.dnsCheckExpired" class="wl-dns-notice" role="status">
+        </MmAlert>
+        <MmAlert v-else-if="step===2 && selected.dnsCheckExpired" class="wl-dns-notice" type="warning">
           {{t('已等待 60 分钟，自动检测已暂停。请核对解析记录后点击「立即检测」。','Automatic checks paused after 60 minutes. Review your records and select Check now.')}}
-        </p>
+        </MmAlert>
         <template v-if="step<3">
           <p v-if="records.length">{{step===1?(records[0].ownershipZone?t(`请在 ${records[0].ownershipZone} 配置并保留此 TXT。若已配置相同值，无需重复添加。`,`Keep this TXT in ${records[0].ownershipZone}. An existing matching record can be reused.`):t('在域名的 DNS 中添加以下 TXT 记录。','Add this TXT record in DNS.')):t('在 DNS 中添加以下网站解析记录。','Add these routing records in DNS.')}}</p>
           <small v-if="step===1 && records[0]?.ownershipZone">{{t(`若 DNS 面板自动补全区域后缀，主机记录只填 ${records[0].name}。`,`If your DNS provider appends the zone, enter only ${records[0].name} as the host.`)}}</small>
@@ -234,7 +235,6 @@ onMounted(()=>void run());onBeforeUnmount(()=>{disposed=true;clearTimeout(timer)
   </section>
 </template>
 <style scoped>
-.wl-dns-notice{margin:0;padding:10px 12px;border-radius:6px;background:var(--mm-color-warning-soft);color:var(--mm-color-warning);line-height:1.6}
 .wl-record-cell{display:flex;align-items:center}
 .wl-record-cell button{flex:none}
 .wl-dns-state{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mm-color-warning)}

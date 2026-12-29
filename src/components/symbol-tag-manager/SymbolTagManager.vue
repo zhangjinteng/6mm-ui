@@ -239,14 +239,16 @@
       @saved="handleTranslationsSaved"
     />
 
-    <MmMessageBox
+    <MmDeleteConfirmDialog
       v-model="deleteVisible"
-      :cancel-button-text="copy.cancel"
-      :confirm-button-text="copy.delete"
-      :message="deleteMessage"
       :title="copy.deleteTitle"
-      type="confirm"
-      @action="handleDeleteAction"
+      :locale="locale"
+      :target="deleteName"
+      :message="format(copy.deleteConfirm, { name: deleteName })"
+      :description="copy.deleteDescription"
+      :loading="deleting"
+      @cancel="deleteTarget = undefined"
+      @confirm="confirmDelete"
     />
   </section>
 </template>
@@ -267,8 +269,7 @@ import type { FormExpose } from "../form";
 import MmIcon from "../icon/Icon.vue";
 import MmInput from "../input/Input.vue";
 import MmInputNumber from "../input-number/InputNumber.vue";
-import MmMessageBox from "../message-box/MessageBox.vue";
-import type { MessageBoxAction } from "../message-box";
+import { MmDeleteConfirmDialog } from "../delete-confirm-dialog";
 import MmProTable from "../pro-table/ProTable.vue";
 import type { ProTableColumn } from "../pro-table";
 import type { QueryBarField, QueryBarValue } from "../query-bar";
@@ -299,7 +300,7 @@ const emit = defineEmits<{
 const zh: SymbolTagManagerLabels = {
   actions: "操作", add: "新增", addChild: "新增子标签", all: "全部", availableActions: "可用操作", cancel: "取消", childTag: "子标签", close: "关闭",
   code: "标签编码", codeHint: "支持小写字母、数字、下划线和短横线，不能以短横线开头", collapseAll: "全部折叠", collapseTag: "折叠标签", confirm: "确定", delete: "删除标签",
-  deleteConfirm: "确认删除标签“{name}”？", deleteDescription: "删除后，当前标签及其关联关系将立即失效，此操作不可撤销。", deleteTitle: "删除标签",
+  deleteConfirm: "确认删除该标签？", deleteDescription: "删除后，当前标签及其关联关系将立即失效，此操作不可撤销。", deleteTitle: "删除标签",
   detail: "查看标签详情", dialogCreate: "新增标签", dialogEdit: "修改标签", dialogSubtitleCreate: "新增父标签或独立标签", dialogSubtitleEdit: "修改标签信息与前端多语言", disabled: "隐藏", display: "显示状态",
   displayHint: "隐藏后不会在前台标签列表中展示", edit: "编辑标签", editTranslation: "编辑译文", enabled: "显示", enName: "英文名称", expandAll: "全部展开", expandTag: "展开标签", filterSubtitle: "可按标签名称、父级标签和状态组合筛选", frontendDisplay: "前台显示",
   filterTitle: "筛选交易对标签", hideTag: "隐藏标签", invalidCode: "支持小写字母、数字、下划线和短横线，不能以短横线开头", loadingDescription: "正在准备当前查询的数据，请稍候。",
@@ -311,7 +312,7 @@ const zh: SymbolTagManagerLabels = {
 const en: SymbolTagManagerLabels = {
   actions: "Actions", add: "Add", addChild: "Add Child Tag", all: "All", availableActions: "Available Actions", cancel: "Cancel", childTag: "Child Tag", close: "Close",
   code: "Tag Code", codeHint: "Lowercase letters, numbers, underscores or hyphens; no leading hyphen", collapseAll: "Collapse All", collapseTag: "Collapse Tag", confirm: "Confirm", delete: "Delete Tag",
-  deleteConfirm: "Delete tag “{name}”?", deleteDescription: "The tag and its associations will be removed immediately. This action cannot be undone.", deleteTitle: "Delete Tag",
+  deleteConfirm: "Delete this tag?", deleteDescription: "The tag and its associations will be removed immediately. This action cannot be undone.", deleteTitle: "Delete Tag",
   detail: "View Tag Details", dialogCreate: "Add Tag", dialogEdit: "Edit Tag", dialogSubtitleCreate: "Add a parent or standalone tag", dialogSubtitleEdit: "Update tag details and frontend languages", disabled: "Hidden", display: "Status",
   displayHint: "Hidden tags are not shown in the frontend tag list", edit: "Edit Tag", editTranslation: "Edit translations", enabled: "Visible", enName: "English Name", expandAll: "Expand All", expandTag: "Expand Tag", filterSubtitle: "Filter by tag name, parent, and status", frontendDisplay: "Frontend visibility",
   filterTitle: "Filter Trading Pair Tags", hideTag: "Hide Tag", invalidCode: "Use lowercase letters, numbers, underscores or hyphens; no leading hyphen", loadingDescription: "Preparing data for the current query.",
@@ -409,9 +410,11 @@ const detailParentName = computed(() => {
   const parent = rows.value.find((item) => String(item.id) === String(detailRow.value?.parent_id));
   return displayText(parent?.tag_name_zh || parent?.tag_name || parent?.tag_code);
 });
-const deleteMessage = computed(() => deleteTarget.value
-  ? `${format(copy.value.deleteConfirm, { name: deleteTarget.value.tag_name_zh || deleteTarget.value.tag_name || deleteTarget.value.tag_code })} ${copy.value.deleteDescription}`
-  : "");
+const deleteName = computed(() => {
+  const row = deleteTarget.value;
+  const name = props.locale.startsWith("en") ? row?.tag_name_en : row?.tag_name_zh;
+  return displayText(name || row?.tag_name || row?.tag_code || row?.id);
+});
 const translationConfiguredCount = computed(() => {
   const values = { ...translationDraft, "zh-CN": form.tag_name_zh, en: form.tag_name_en };
   return Object.values(values).filter((value) => String(value || "").trim() !== "").length;
@@ -579,21 +582,25 @@ function requestEditDelete() {
   deleteTarget.value = row;
   deleteVisible.value = true;
 }
-async function handleDeleteAction(action: MessageBoxAction) {
-  if (action !== "confirm") { deleteTarget.value = undefined; return; }
-  if (!props.canDelete || deleting.value || !deleteTarget.value) return;
+async function confirmDelete() {
+  if (!deleteVisible.value || !props.canDelete || deleting.value || !deleteTarget.value) return;
   const row = deleteTarget.value;
   deleting.value = true;
   formError.value = "";
   try {
     await props.actions.remove(row.id);
     emit("action-success", "delete", row);
+    deleteVisible.value = false;
     if (dialog.editingId === row.id) dialog.visible = false;
     await load();
   } catch (error) {
+    deleteVisible.value = false;
     formError.value = errorMessage(error);
     emit("action-error", "delete", error);
-  } finally { deleting.value = false; deleteTarget.value = undefined; }
+  } finally {
+    deleting.value = false;
+    deleteTarget.value = undefined;
+  }
 }
 function runDetailAction(action: DetailAction) {
   const row = detailRow.value;

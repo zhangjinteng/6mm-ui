@@ -1,15 +1,13 @@
 <template>
     <section v-if="panelVisible" class="prediction-write" :data-action="action">
-        <el-alert v-if="error && !hideError" :title="error" type="error" :closable="false" show-icon />
-        <el-alert
+        <MmAlert v-if="error && !hideError" :title="error" type="error" />
+        <MmAlert
             v-if="pending && !hidePendingDetails"
             title="上次操作结果尚未确定。核验将使用原操作内容，不会重复创建新的操作。"
             type="warning"
-            :closable="false"
-        />
-        <div v-if="pending && !hidePendingDetails" class="pending-summary">
+        >
             操作号：{{ pending.body.client_request_id }}<span v-if="!automaticReason"> · 原因：{{ pending.body.reason }}</span>
-        </div>
+        </MmAlert>
         <el-form-item v-else-if="!pending && !automaticReason" label="操作原因" required>
             <el-input
                 v-model="reason"
@@ -30,11 +28,12 @@
         >
             {{ pending ? '核验原操作' : label }}
         </el-button>
-        <p v-if="success && !hideSuccess" role="status">{{ success }}</p>
+        <MmAlert v-if="success && !hideSuccess" type="success" :title="success" closable @close="success = ''" />
     </section>
 </template>
 <script setup lang="ts">
-import { ElAlert, ElFormItem, ElInput, ElButton } from 'element-plus'
+import { MmAlert } from '../../../../ui'
+import { ElFormItem, ElInput, ElButton } from 'element-plus'
 
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useConfigUser as useUserStore } from '../../../../runtime'
@@ -176,10 +175,5 @@ defineExpose({ submit, success, error, clearFeedback })
 }
 .prediction-write :deep(.el-button) {
     justify-self: start;
-}
-.pending-summary {
-    overflow-wrap: anywhere;
-    font-size: 12px;
-    color: var(--el-text-color-secondary);
 }
 </style>

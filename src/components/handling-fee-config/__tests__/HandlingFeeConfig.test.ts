@@ -174,6 +174,7 @@ describe("MmHandlingFeeConfig", () => {
     await wrapper.get('button[aria-label="删除"]').trigger("click");
     await flushPromises();
     dialog = document.body.querySelector<HTMLElement>('[role="dialog"]')!;
+    expect(dialog.querySelector('.mm-dialog__subtitle')?.textContent).toBe('操作对象：VIP1');
     expect(dialog.textContent).toContain("确认删除当前手续费等级?");
     expect(dialog.querySelector('[data-mm-component="alert"]')).toBeNull();
     findBodyButton("确认删除").click();

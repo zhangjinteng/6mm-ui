@@ -6,17 +6,24 @@
       </select></label>
       <span>各站点内容独立管理</span>
     </header>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <MmDataState v-if="error" kind="failed" :description="error" />
     <div v-else-if="loading" class="mm-cms-page__loading" aria-busy="true"><MmLoading /></div>
-    <div v-else-if="runtime.mode === 'white_label' && (!inlineSite || sitesResolved) && !selected?.space_id">
-      <p>{{ selected ? '该站点尚未初始化内容空间。' : '暂无可管理的内容站点。' }}</p>
-      <button v-if="selected && canInitialize" type="button" :disabled="initializing" @click="initialize">初始化空内容空间</button>
-    </div>
+    <MmDataState
+      v-else-if="runtime.mode === 'white_label' && (!inlineSite || sitesResolved) && !selected?.space_id"
+      :kind="selected ? 'setup' : 'empty'"
+      :title="selected ? '该站点尚未初始化内容空间' : '暂无可管理的内容站点'"
+    >
+      <template v-if="selected && canInitialize" #action>
+        <MmButton size="sm" variant="primary" :disabled="initializing" @click="initialize">初始化空内容空间</MmButton>
+      </template>
+    </MmDataState>
     <component :is="pageComponent" v-else :key="`${page}:${identityKey}:${inlineSite ? siteGeneration : selected?.space_id ?? 'platform'}`" />
   </section>
 </template>
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { MmButton } from '../components/button'
+import { MmDataState } from '../components/data-state'
 import { MmLoading } from '../components/loading'
 import { cmsRuntimeKey, type CmsRuntime, type CmsSite, type CmsSiteContext } from './runtime'
 import { createCmsSiteTransport } from './site-transport'

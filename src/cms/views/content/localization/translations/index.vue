@@ -215,9 +215,15 @@
                                 "
                             />
                         </button>
-                        <p v-if="!rows.length" class="region-status">
-                            {{ appliedKeyword ? '没有匹配的内容' : '暂无可翻译内容' }}
-                        </p>
+                        <MmDataState
+                            v-if="!rows.length && !error"
+                            :kind="appliedKeyword ? 'filtered' : 'empty'"
+                            :title="appliedKeyword ? '没有匹配的内容' : '暂无可翻译内容'"
+                        >
+                            <template v-if="appliedKeyword" #action>
+                                <MmButton size="sm" :disabled="busy" @click="keyword = ''; search()">清除筛选</MmButton>
+                            </template>
+                        </MmDataState>
                     </template>
                 </div>
                 <footer class="content-browser__footer">
@@ -339,11 +345,12 @@
                     </div>
                 </template>
                 <div v-else-if="!showListLoading" class="editor-state">
-                    <MmEmpty
-                        :description="
-                            error ? '内容加载失败，可点击刷新重试' : '选择左侧内容开始翻译'
-                        "
-                    /><MmButton v-if="error" size="sm" @click="refresh">重新加载</MmButton>
+                    <MmDataState v-if="error" kind="failed" title="内容加载失败" :description="error">
+                        <template #action>
+                            <MmButton size="sm" variant="primary" @click="refresh">重新加载</MmButton>
+                        </template>
+                    </MmDataState>
+                    <MmDataState v-else kind="empty" title="选择左侧内容开始翻译" />
                 </div>
             </section>
         </main>
@@ -422,7 +429,7 @@ import {
     MmAlert,
     MmButton,
     MmDialog,
-    MmEmpty,
+    MmDataState,
     MmFormItem,
     MmIcon,
     MmLoading,

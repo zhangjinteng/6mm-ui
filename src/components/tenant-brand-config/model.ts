@@ -95,23 +95,22 @@ export interface TenantEmailAdapter {
 }
 
 export function normalizeBrandDomains(rows: BrandDomain[]): BrandDomain[] {
-  return rows.map(row => ({ domain: row.domain.includes(':') ? row.domain.trim() : row.domain.trim().toLowerCase().replace(/\.$/, ''), is_primary: row.is_primary,
+  return rows.map(row => ({ domain: row.domain.trim().toLowerCase().replace(/^([^:]+)\.$/, '$1'), is_primary: row.is_primary,
     ...(row.domain_role ? { domain_role: row.domain_role } : {}) }))
 }
 export function brandDomainsEqual(a: BrandDomain[], b: BrandDomain[]): boolean {
   const sorted = (rows: BrandDomain[]) => JSON.stringify(normalizeBrandDomains(rows).sort((a, b) => a.domain.localeCompare(b.domain)))
   return sorted(a) === sorted(b)
 }
-function privateEndpoint(address: string): boolean {
-  const match = /^((?:\d{1,3}\.){3}\d{1,3}):([1-9]\d{0,4})$/.exec(address)
-  if (!match || Number(match[2]) > 65535) return false
-  const parts = match[1].split('.')
+function privateIPv4(host: string): boolean {
+  if (!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host)) return false
+  const parts = host.split('.')
   if (parts.some(part => Number(part) > 255 || String(Number(part)) !== part)) return false
   const [a, b] = parts.map(Number)
   return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)
 }
 
-export function brandDomainError(rows: BrandDomain[], english = false, manualRoles = false): string {
+export function brandDomainError(rows: BrandDomain[], english = false, manualDomains = false): string {
   if (rows.length > 20) return english ? 'Up to 20 domains are supported.' : '访问域名最多 20 个'
   if (!rows.length) return english ? 'At least one domain is required.' : '请保留至少一个站点域名'
   if (rows.some(row => row.is_primary && row.domain_role && row.domain_role !== 'website')) {
@@ -122,11 +121,17 @@ export function brandDomainError(rows: BrandDomain[], english = false, manualRol
   const names = normalized.map(row => row.domain)
   if (new Set(names).size !== names.length) return english ? 'Domains must be unique.' : '域名不能重复'
   for (const {domain, domain_role} of normalized) {
-    if (manualRoles && (domain_role === 'api' || domain_role === 'ws') && domain.includes(':')) {
-      if (privateEndpoint(domain)) continue
-      return english ? 'Enter a private IPv4 address and port (1–65535), e.g. 192.168.10.240:11011.' : '请输入内网 IPv4:端口，例如 192.168.10.240:11011，端口范围为 1–65535'
+    let host = domain
+    if (manualDomains && domain.includes(':')) {
+      const address = /^([^:]+):([1-9]\d{0,4})$/.exec(domain)
+      if (!address || Number(address[2]) > 65535 || domain.length > 253) {
+        return english ? 'Enter a domain and port (1–65535), e.g. 123.test:1231.' : '请输入域名和有效端口（1–65535），例如 123.test:1231'
+      }
+      host = address[1]
+      if ((domain_role === 'api' || domain_role === 'ws') && privateIPv4(host)) continue
     }
-    if (/^(?=.{1,253}$)(?:\*\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(domain)) continue
+    if (/^(?=.{1,253}$)(?:\*\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host)) continue
+    if (manualDomains) return english ? 'Enter a full domain with an optional port (1–65535), without a protocol or path. Use Punycode for internationalized domains.' : '请输入完整域名，可带端口（1–65535），不包含协议或路径；国际化域名请使用 Punycode'
     return english ? 'Enter a full domain without a protocol, port, or path. Use Punycode for internationalized domains.' : '请输入完整域名，不包含协议、端口或路径；国际化域名请使用 Punycode'
   }
   return ''

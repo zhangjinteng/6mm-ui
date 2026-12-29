@@ -8,7 +8,10 @@
         :close-on-click-modal="false"
 
     >
-        <p v-if="!portrait" class="profile-status" role="status">{{ error || tr('加载中…') }}</p>
+        <div v-if="!portrait" class="profile-status">
+            <span v-if="error" role="alert">{{ error }}</span>
+            <MmLoading v-else />
+        </div>
         <div v-else class="user-profile">
             <section class="profile-identity-card" aria-label="用户基础资料">
                 <mm-avatar
@@ -327,6 +330,7 @@ import {computed, ref, shallowRef, watch} from 'vue'
 import { useLocale } from '../../composables/use-locale'
 import { addDays, todayDateValue } from '../../shared/date'
 import { MmDialog } from '../dialog'
+import { MmLoading } from '../loading'
 import { MmAvatar } from '../avatar'
 import { MmTag } from '../tag'
 import { MmInfoGrid } from '../info-grid'
@@ -474,6 +478,8 @@ function numberTone(val: unknown) {
 }
 
 .profile-status {
+    position: relative;
+    min-height: 0;
     margin: 0;
     padding: 24px;
     color: var(--mm-color-text-muted);

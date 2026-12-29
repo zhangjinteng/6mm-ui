@@ -489,6 +489,11 @@ export interface MmUILocaleMessages {
         today: string;
         yesterday: string;
     };
+    deleteConfirm: {
+        target: string;
+        cancel: string;
+        confirm: string;
+    };
     dialog: {
         close: string;
         label: string;
@@ -572,6 +577,9 @@ export interface MmUILocaleMessages {
         autoRefreshInterval: string;
         columns: string;
         columnsMatrix: string;
+        cachedData: string;
+        cachedDataAt: (time: string) => string;
+        clearFilters: string;
         emptyDescription: string;
         emptyTitle: string;
         errorDescription: string;

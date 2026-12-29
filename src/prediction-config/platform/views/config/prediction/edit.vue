@@ -11,8 +11,8 @@
         title="玩法配置"
         @closed="emit('close')"
     >
-        <el-alert v-if="error" :title="error" type="error" :closable="false" />
-        <el-alert v-if="externalSave && editingState.saveError" :title="editingState.saveError" :type="pending ? 'warning' : 'error'" :closable="false" show-icon />
+        <MmAlert v-if="error" :title="error" type="error" />
+        <MmAlert v-if="externalSave && editingState.saveError" :title="editingState.saveError" :type="pending ? 'warning' : 'error'" />
         <PredictionLoadingRegion :loading="loading" :hide-content="loading && !model" :min-height="inline ? '0px' : '280px'" class="prediction-edit">
             <div ref="saveArea" data-config-save-area class="config-save-area" :class="{ 'config-save-area--external': externalSave }">
                 <write-panel
@@ -36,7 +36,7 @@
                 />
             </div>
             <template v-if="model">
-                <el-alert v-if="model.is_new" title="首次配置需填写全部五个周期的必填参数；保存后币种保持关闭。" type="info" :closable="false" />
+                <MmAlert v-if="model.is_new" title="首次配置需填写全部五个周期的必填参数；保存后币种保持关闭。" type="info" />
                 <el-card shadow="never" class="room-config">
                     <template #header
                         ><div class="group-heading">
@@ -204,7 +204,8 @@
     </component>
 </template>
 <script setup lang="ts">
-import { ElAlert, ElCard, ElSwitch, ElForm, ElFormItem, ElTag, ElButton, ElDrawer, ElMessage } from 'element-plus'
+import { ElCard, ElSwitch, ElForm, ElFormItem, ElTag, ElButton, ElDrawer } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
 
 import { usePlatformConfigRuntime } from '../../../../runtime'
 const { predictionConfigurationDetail, predictionConfigurationList, predictionConfigurationSave } = usePlatformConfigRuntime().api
@@ -218,7 +219,7 @@ import { roomLabel, errorMessage } from '../../prediction/format'
 import { hasPermission } from '../../prediction/query'
 import ParameterHelp from '../../prediction/components/ParameterHelp.vue'
 import ConstraintEditor from './constraint-editor.vue'
-import { MmInput } from '../../../../ui'
+import { MmAlert, MmInput } from '../../../../ui'
 import DecimalInput from '../../prediction/components/DecimalInput.vue'
 import FixedRoomControls from '../../prediction/components/FixedRoomControls.vue'
 import {
@@ -445,7 +446,7 @@ async function send(body: Record<string, unknown>) {
     return {...response,priorVersion:body.based_on_template_version}
 }
 function saved(response: unknown) {
-    ElMessage.success('保存成功')
+    mmMessage.success('保存成功')
     const {configuration,priorVersion}=response as {configuration:PredictionConfiguration;priorVersion:string}
     if (model.value && BigInt(model.value.based_on_template_version)>BigInt(configuration.template_version)) {
         void reload()

@@ -12,13 +12,23 @@ afterEach(async () => {
 })
 
 describe('message service', () => {
-  it.each(['success', 'warning', 'info', 'error', 'primary'] as const)('renders the %s shortcut without a close button by default', async (type) => {
+  it.each(['success', 'warning', 'info', 'error', 'primary'] as const)('renders the %s shortcut with a close button by default', async (type) => {
     message[type]('测试提示')
     await nextTick()
     const item = document.body.querySelector(`.mm-message--${type}`)
     expect(item?.textContent).toBe('测试提示')
     expect(item?.querySelector('.mm-message__icon')).not.toBeNull()
-    expect(item?.querySelector('button')).toBeNull()
+    expect(item?.querySelector('.mm-message__close')).not.toBeNull()
+  })
+
+  it('closes just the selected message and respects an explicit opt-out', async () => {
+    message.success({ duration: 0, message: 'First' })
+    message({ duration: 0, message: 'Second', closable: false })
+    await nextTick()
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.mm-message__close')
+    expect(buttons).toHaveLength(1)
+    buttons[0]!.click()
+    await vi.waitFor(() => expect(document.querySelector('.mm-message-stack')?.textContent).toBe('Second'))
   })
 
   it('queues messages and returns idempotent close handles', async () => {

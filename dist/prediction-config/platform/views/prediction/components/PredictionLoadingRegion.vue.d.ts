@@ -3,14 +3,12 @@ type __VLS_Props = {
     hideContent?: boolean;
     loading: boolean;
     minHeight?: string;
-    text?: string;
 };
 declare var __VLS_8: {};
 type __VLS_Slots = {} & {
     default?: (props: typeof __VLS_8) => any;
 };
 declare const __VLS_base: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{}>, {
-    text: string;
     minHeight: string;
     as: "div" | "aside" | "main" | "section";
     hideContent: boolean;

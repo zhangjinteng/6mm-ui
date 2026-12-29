@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { MmAlert } from '../alert'
 import { MmButton } from '../button'
 import { MmEmpty } from '../empty'
 import { MmIcon } from '../icon'
@@ -67,10 +68,14 @@ watch(period, load, { immediate: true })
       <span><MmIcon name="circle-dollar-sign" :size="13" />USDT</span>
       <span v-if="data.scope !== 'tenant'">{{ merchant ? '本商户用户' : '全部来源用户' }}</span>
     </div>
-    <div v-if="errors.length" class="mm-business-dashboard__warning" role="status">{{ errors.join('、') }}数据暂不可用 <MmButton size="sm" variant="text" @click="load">重试</MmButton></div>
+    <MmAlert v-if="errors.length" class="mm-business-dashboard__warning" type="warning" :title="errors.join('、') + '数据暂不可用'">
+      <template #action>
+        <MmButton size="sm" variant="text" :disabled="loading" @click="load">重试</MmButton>
+      </template>
+    </MmAlert>
     <div v-if="failed" class="mm-business-dashboard__empty"><MmEmpty description="加载失败，请稍后重试"><MmButton size="sm" variant="primary" @click="load">重新加载</MmButton></MmEmpty></div>
     <div v-else-if="loading" class="mm-business-dashboard__loading">
-      <MmLoading :backdrop="false" />
+      <MmLoading />
     </div>
     <template v-else-if="data">
       <h1 class="mm-business-dashboard__title">{{ currentTitle }}</h1>
@@ -137,7 +142,7 @@ watch(period, load, { immediate: true })
 .mm-business-dashboard__track { height:5px; margin-top:7px; background:var(--mm-color-bg,#f2f5f9); border-radius:2px; overflow:hidden; }
 .mm-business-dashboard__track b { height:5px; display:block; }
 .mm-business-dashboard__no-data { display:flex; min-height:220px; align-items:center; justify-content:center; color:var(--mm-color-text-muted,#657187); font-size:12px; }
-.mm-business-dashboard__warning { display:flex; align-items:center; gap:8px; padding:8px 12px; margin:10px 0; background:#fff8ed; border:1px solid #f4d39f; border-radius:4px; color:#945500; font-size:12px; }
+.mm-business-dashboard__warning { margin:10px 0; }
 .mm-business-dashboard__empty { min-height:350px; display:grid; place-items:center; }
 .mm-business-dashboard__loading { position:relative; min-height:350px; }
 @media(max-width:1200px) { .mm-business-dashboard__kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }

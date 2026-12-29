@@ -54,6 +54,7 @@ const agreementErrorCount = computed(
     () => Object.keys(errors.value).filter((k) => k.startsWith('agreements')).length
 )
 const statusText = computed(() =>
+    loading.value || loadFailed.value || !detail.value ? '' :
     saving.value
         ? '正在保存…'
         : serverErrors.value.expected_revision ||
@@ -266,7 +267,7 @@ onBeforeUnmount(() => {
     </header>
     <div class="compliance-body">
             <div ref="editor" class="compliance-editor" :aria-busy="loading">
-                <MmLoading v-if="loading" text="正在读取合规配置…" />
+                <MmLoading v-if="loading" />
                 <div v-else-if="loadFailed" class="load-message">
                     <p role="alert">读取失败，请重试。</p>
                     <mm-button @click="loadDetail">重新加载</mm-button>
@@ -485,7 +486,7 @@ onBeforeUnmount(() => {
                     class="save-status"
                     :class="{ invalid: (!fullPage || !saveState) && (Object.keys(errors).length || saveState === 'uncertain') }"
                     >{{ fullPage && (saveState === 'failed' || saveState === 'uncertain' || errors.expected_revision) ? '有未保存的修改' : statusText }}</span
-                ><mm-button :disabled="saving || (fullPage && (!dirty || saveState === 'uncertain' || Boolean(errors.expected_revision)))" @click="fullPage ? discardDraft() : closeEditor()">{{
+                ><mm-button :disabled="saving || (fullPage && (loading || !dirty || saveState === 'uncertain' || Boolean(errors.expected_revision)))" @click="fullPage ? discardDraft() : closeEditor()">{{
                     fullPage ? '放弃修改' : canSave ? '取消' : '关闭'
                 }}</mm-button
                 ><mm-button
@@ -683,7 +684,7 @@ onBeforeUnmount(() => {
 .compliance-header p { margin:0; font-size:12px; color:var(--mm-color-text-muted); }
 .compliance-updated { margin-left:auto; display:grid; gap:6px; text-align:right; font-size:11px; color:var(--mm-color-text-muted); }
 .compliance-updated > span { display:inline-flex; justify-content:flex-end; align-items:center; gap:5px; }
-.compliance-body { flex:1; min-height:180px; overflow:auto; padding:16px 20px 24px; }
+.compliance-body { position:relative; flex:1; min-height:180px; overflow:auto; padding:16px 20px 24px; }
 .compliance-site { display:flex; align-items:center; gap:12px; margin:0 0 12px; font-size:12px; }
 .section-intro .compliance-site { margin-top:12px; margin-bottom:0; color:var(--mm-color-text); }
 .compliance-site .mm-select { width:340px; max-width:calc(100% - 50px); }

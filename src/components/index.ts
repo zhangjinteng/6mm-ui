@@ -50,10 +50,12 @@ import { MmDatePickerPanel } from "./date-picker-panel";
 import { MmDateRangePicker } from "./date-range-picker";
 import { MmDescriptions, MmDescriptionsItem } from "./descriptions";
 import { MmDivider } from "./divider";
+import { MmDeleteConfirmDialog } from "./delete-confirm-dialog";
 import { MmDialog } from "./dialog";
 import { MmDrawer } from "./drawer";
 import { MmDropdown } from "./dropdown";
 import { MmEmpty } from "./empty";
+import { MmDataState } from "./data-state";
 import { MmExchangeLogo } from "./exchange-logo";
 import { MmFilterDrawer } from "./filter-drawer";
 import { MmFeeCommissionTable } from "./fee-commission-table";
@@ -172,10 +174,12 @@ export * from "./date-picker-panel";
 export * from "./date-range-picker";
 export * from "./descriptions";
 export * from "./divider";
+export * from "./delete-confirm-dialog";
 export * from "./dialog";
 export * from "./drawer";
 export * from "./dropdown";
 export * from "./empty";
+export * from "./data-state";
 export * from "./exchange-logo";
 export * from "./filter-drawer";
 export * from "./fee-commission-table";
@@ -273,10 +277,12 @@ export const components: InstallableComponent[] = [
   MmDescriptions,
   MmDescriptionsItem,
   MmDivider,
+  MmDeleteConfirmDialog,
   MmDialog,
   MmDrawer,
   MmDropdown,
   MmEmpty,
+  MmDataState,
   MmExchangeLogo,
   MmFilterDrawer,
   MmFeeCommissionTable,

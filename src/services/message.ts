@@ -37,6 +37,7 @@ function normalize(options: MessageOptions | string, type?: MessageType): Messag
   const value = typeof options === 'string' ? { message: options } : options
   return {
     ...value,
+    closable: value.closable ?? true,
     type: type ?? value.type,
   }
 }

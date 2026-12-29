@@ -30,8 +30,8 @@
                 aria-label="语言状态"
             />
         </div>
-        <div v-if="contextLoading" class="translation-notice">
-            <MmLoading size="sm" />正在读取翻译配置
+        <div v-if="contextLoading" class="translation-loading">
+            <MmLoading />
         </div>
         <MmAlert v-else-if="contextError" type="warning">
             翻译配置读取失败，请重试。
@@ -44,7 +44,7 @@
             {{ running ? '翻译中' : '翻译结束' }} {{ progress.done }}/{{ progress.total }}
             <MmButton v-if="running" size="sm" @click="stop">停止</MmButton>
         </div>
-        <MmMultilingualFields :locales="shownLocales" :fields="editorFields" :values="copies"
+        <MmMultilingualFields v-if="!contextLoading" :locales="shownLocales" :fields="editorFields" :values="copies"
             :errors="errors" :source-locale="sourceLocale" :disabled="readonly"
             @edit="(code, field, value) => edit(code, field as Field, value)" />
         <template #footer>
@@ -63,7 +63,7 @@
             >
                 <MmIcon name="languages" :size="14" />Google 一键翻译
             </MmButton>
-            <MmButton v-if="!readonly" variant="primary" :disabled="running" @click="apply"
+            <MmButton v-if="!readonly" variant="primary" :disabled="running || contextLoading" @click="apply"
                 >应用到配置</MmButton
             >
         </template>
@@ -370,7 +370,7 @@ onBeforeUnmount(() => {
     font-size: 12px;
     overflow-wrap: anywhere;
 }
-.translation-notice,
+.translation-loading { position: relative; flex: 1; min-height: 120px; }
 .translation-progress {
     display: flex;
     align-items: center;

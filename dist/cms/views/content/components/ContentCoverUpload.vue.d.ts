@@ -6,15 +6,15 @@ type __VLS_Props = {
     upload: (file: File, signal: AbortSignal) => Promise<MediaUploadResult>;
 };
 declare const __VLS_export: import('vue').DefineComponent<__VLS_Props, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
-    error: (error: unknown) => any;
     success: () => any;
+    error: (error: unknown) => any;
     "update:modelValue": (value: string) => any;
     start: () => any;
     "busy-change": (value: boolean) => any;
     "update:mediaId": (value: string | null) => any;
 }, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{
-    onError?: ((error: unknown) => any) | undefined;
     onSuccess?: (() => any) | undefined;
+    onError?: ((error: unknown) => any) | undefined;
     "onUpdate:modelValue"?: ((value: string) => any) | undefined;
     onStart?: (() => any) | undefined;
     "onBusy-change"?: ((value: boolean) => any) | undefined;

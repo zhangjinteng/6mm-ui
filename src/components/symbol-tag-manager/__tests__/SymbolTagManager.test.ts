@@ -33,13 +33,13 @@ describe("MmSymbolTagManager", () => {
     await wrapper.get("input[placeholder='例如：加密货币']").setValue('未保存名称');
     await footer.findAll('button')[1]!.trigger('click');
     expect(actions.remove).not.toHaveBeenCalled();
-    expect(wrapper.text()).toContain('确认删除标签“加密货币”？');
-    await wrapper.get('[data-message-box-cancel]').trigger('click');
+    expect(wrapper.get('.mm-delete-confirm .mm-dialog__subtitle').text()).toBe('操作对象：加密货币');
+    await wrapper.get('.mm-delete-confirm .mm-button--default').trigger('click');
     await flushPromises();
     expect(actions.remove).not.toHaveBeenCalled();
     expect((wrapper.get("input[placeholder='例如：加密货币']").element as HTMLInputElement).value).toBe('未保存名称');
     await footer.findAll('button')[1]!.trigger('click');
-    await wrapper.get('[data-message-box-confirm]').trigger('click');
+    await wrapper.get('.mm-delete-confirm .mm-button--danger').trigger('click');
     await flushPromises();
     expect(actions.remove).toHaveBeenCalledExactlyOnceWith(7);
     expect(actions.update).not.toHaveBeenCalled();
@@ -59,7 +59,7 @@ describe("MmSymbolTagManager", () => {
     await wrapper.get("input[placeholder='例如：加密货币']").setValue('保留草稿');
     const footer = wrapper.get('.mm-symbol-tag-manager__dialog-footer');
     await footer.findAll('button')[1]!.trigger('click');
-    await wrapper.get('[data-message-box-confirm]').trigger('click');
+    await wrapper.get('.mm-delete-confirm .mm-button--danger').trigger('click');
     await flushPromises();
     expect(actions.remove).toHaveBeenCalledExactlyOnceWith(7);
     expect(wrapper.get('.mm-symbol-tag-manager__dialog-footer').findAll('button').map(button => button.attributes('disabled'))).toEqual(['', '', '']);
@@ -99,7 +99,8 @@ describe("MmSymbolTagManager", () => {
     expect(footer.findAll('button').map(button => button.text())).toEqual(['Cancel', 'Delete Tag']);
     expect(wrapper.get("input[placeholder='e.g. Crypto']").attributes('disabled')).toBeDefined();
     await footer.findAll('button')[1]!.trigger('click');
-    await wrapper.get('[data-message-box-confirm]').trigger('click');
+    expect(wrapper.get('.mm-delete-confirm .mm-dialog__subtitle').text()).toBe('Target: Crypto');
+    await wrapper.get('.mm-delete-confirm .mm-button--danger').trigger('click');
     await flushPromises();
     expect(actions.remove).toHaveBeenCalledExactlyOnceWith(7);
     expect(actions.update).not.toHaveBeenCalled();

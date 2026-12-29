@@ -1,17 +1,21 @@
 <template>
     <section class="grid-config mm-ui" data-grid-config="platform">
-        <el-alert v-if="permissionError" :title="permissionError" type="warning" :closable="false" />
-        <el-alert v-else-if="storageError" title="本机保存的待确认操作记录已损坏或不可用，请停止操作并联系管理员核验" type="error" :closable="false" />
-        <el-alert v-else-if="foreignPending" title="检测到其他账号尚未确认的预测网格配置操作，当前账号不可覆盖，请切回原账号查询回执" type="error" :closable="false" />
-        <div v-if="error"><el-alert :title="error" type="error" :closable="false" /><el-button :loading="catalogLoading || detailLoading" :disabled="busy || !!pending" @click="refresh">重试</el-button></div>
-        <el-alert v-if="message" :title="message" :type="messageType" :closable="false" />
-        <div v-if="boundPending" class="pending-bar">
-            <div><strong>原配置操作结果待确认</strong><small>{{ boundPending.command.site_id }} · {{ boundPending.command.symbol }} · {{ boundPending.command.client_request_id }}</small></div>
-            <div class="pending-actions">
-                <el-button type="warning" :loading="busy" :disabled="!pendingCanQuery || reviewingRecovery" @click="queryReceipt">查询原操作回执</el-button>
-                <el-button v-if="pendingCanRecover || reviewingRecovery" type="warning" :disabled="!pendingCanRecover" @click="recoverOriginal">恢复原请求</el-button>
-            </div>
-        </div>
+        <MmAlert v-if="permissionError" :title="permissionError" type="warning" />
+        <MmAlert v-else-if="storageError" title="本机保存的待确认操作记录已损坏或不可用，请停止操作并联系管理员核验" type="error" />
+        <MmAlert v-else-if="foreignPending" title="检测到其他账号尚未确认的预测网格配置操作，当前账号不可覆盖，请切回原账号查询回执" type="error" />
+        <MmDataState kind="failed" v-if="error" :title="error">
+            <template #action><el-button :loading="catalogLoading || detailLoading" :disabled="busy || !!pending" @click="refresh">重试</el-button></template>
+        </MmDataState>
+        <MmAlert v-if="message" :title="message" :type="messageType" />
+        <MmAlert v-if="boundPending" type="warning" title="原配置操作结果待确认">
+            {{ boundPending.command.site_id }} · {{ boundPending.command.symbol }} · {{ boundPending.command.client_request_id }}
+            <template #action>
+                <div class="pending-actions">
+                    <el-button type="warning" :loading="busy" :disabled="!pendingCanQuery || reviewingRecovery" @click="queryReceipt">查询原操作回执</el-button>
+                    <el-button v-if="pendingCanRecover || reviewingRecovery" type="warning" :disabled="!pendingCanRecover" @click="recoverOriginal">恢复原请求</el-button>
+                </div>
+            </template>
+        </MmAlert>
 
         <PredictionLoadingRegion :loading="catalogLoading" :hide-content="catalogLoading" min-height="0px" class="grid-loading-workspace">
         <div class="grid-layout">
@@ -20,7 +24,9 @@
                 <el-select v-if="sites.length > 1" v-model="siteId" aria-label="选择站点" :disabled="blockingWork" @change="selectSite">
                     <el-option v-for="site in sites" :key="site.site_id" :label="site.site_id" :value="site.site_id" />
                 </el-select>
-                <p v-if="directoryError" class="directory-error" role="alert">{{ directoryError }}<el-button link type="primary" :disabled="blockingWork" @click="refresh">重试</el-button></p>
+                <MmAlert v-if="directoryError" type="error" :title="directoryError">
+                    <template #action><el-button link type="primary" :disabled="blockingWork" @click="refresh">重试</el-button></template>
+                </MmAlert>
                 <MmInput v-model="keyword" clearable placeholder="搜索交易对" aria-label="搜索交易对" />
                 <div class="symbol-list">
                     <div v-for="product in filteredProducts" :key="product.symbol" class="symbol-row" :class="{ active: product.symbol === symbol }">
@@ -31,7 +37,7 @@
                         <el-switch v-else :model-value="displayEnabled(product)" :disabled="switchDisabled(product)" :aria-label="`${product.symbol} 开放配置`" @change="changeEnabled(product, $event)" />
                         <small v-if="product.symbol === symbol && dirty">未保存</small>
                     </div>
-                    <el-empty v-if="!catalogLoading && selectedSite && !filteredProducts.length" description="当前站点没有已授权的预测网格产品" :image-size="56" />
+                    <MmDataState kind="empty" v-if="!catalogLoading && selectedSite && !filteredProducts.length" title="当前站点没有已授权的预测网格产品" />
                 </div>
             </aside>
 
@@ -45,10 +51,10 @@
                         </div>
                     </header>
                 <PredictionLoadingRegion :loading="detailLoading && !catalogLoading" :hide-content="detailLoading && !snapshot" min-height="0px" class="grid-config__detail">
-                <el-empty v-if="!catalogLoading && !detailLoading && !snapshot && !symbol && !error" :description="canCreate ? '请选择币种填写配置，首次保存后保持关闭' : '当前账号暂无已配置的产品'" />
-                <el-empty v-else-if="!catalogLoading && !detailLoading && !error && selectedSite && !symbol" description="请选择交易对查看配置" />
+                <MmDataState kind="empty" v-if="!catalogLoading && !detailLoading && !snapshot && !symbol && !error" :title="canCreate ? '请选择币种填写配置，首次保存后保持关闭' : '当前账号暂无已配置的产品'" />
+                <MmDataState kind="empty" v-else-if="!catalogLoading && !detailLoading && !error && selectedSite && !symbol" title="请选择交易对查看配置" />
                 <template v-else-if="snapshot && draft">
-                    <el-alert v-if="creating" title="请填写参数后保存，首次保存后保持关闭；确认配置后再单独开启。" type="info" :closable="false" />
+                    <MmAlert v-if="creating" title="请填写参数后保存，首次保存后保持关闭；确认配置后再单独开启。" type="info" />
                     <div class="grid-config__parameters">
                         <article class="parameter-card"><header class="parameter-heading"><h3>网格区间配置</h3><p class="parameter-description">网格区间由平台按币种统一设置，修改后自动用于该币种下的商户交易。</p></header>
                             <template v-if="draft.layout">
@@ -63,9 +69,9 @@
                                         <DecimalInput :input-component="MmInput" v-model="draft.layout.column_duration_seconds" :disabled="!layoutEditable" inputmode="numeric" min="1" max="10" step="1" aria-label="横向格子区间" @input="invalidateMessage"><template #append>秒</template></DecimalInput>
                                     </el-form-item>
                                 </el-form>
-                                <p v-if="!snapshot.layout?.editable" class="layout-notice">{{ creating ? '该币种已有公共网格区间，首次创建将直接沿用。' : '当前账号无法修改该币种全部受影响站点的公共网格区间，仅可查看。' }}</p>
+                                <MmAlert v-if="!snapshot.layout?.editable" type="info" :title="creating ? '该币种已有公共网格区间，首次创建将直接沿用。' : '当前账号无法修改该币种全部受影响站点的公共网格区间，仅可查看。'" />
                             </template>
-                            <el-alert v-else title="当前接口未返回网格区间，请刷新后重试；暂不支持编辑网格区间。" type="info" :closable="false" />
+                            <MmAlert v-else title="当前接口未返回网格区间，请刷新后重试；暂不支持编辑网格区间。" type="info" />
                         </article>
                         <article v-if="draft.layout" class="parameter-card" data-price-precision>
                             <header class="parameter-heading"><h3>价格精度</h3><p class="parameter-description">由平台按币种统一设置，保存后用于后续新订单。</p></header>
@@ -107,7 +113,7 @@
                                 </el-form-item>
                             </el-form>
                         </article>
-                        <el-alert v-if="!canSavePermission" title="当前账号只有预测网格配置查看权限" type="info" :closable="false" />
+                        <MmAlert v-if="!canSavePermission" title="当前账号只有预测网格配置查看权限" type="info" />
                     </div>
                 </template>
                 </PredictionLoadingRegion>
@@ -119,17 +125,19 @@
 </template>
 
 <script setup lang="ts">
-import { ElAlert, ElButton, ElSelect, ElOption, ElSwitch, ElEmpty, ElForm, ElFormItem } from 'element-plus'
+import { MmDataState } from '@work-gpt/6mm-ui'
+import { ElButton, ElSelect, ElOption, ElSwitch, ElEmpty, ElForm, ElFormItem } from 'element-plus'
 
 import { usePlatformConfigRuntime } from '../../../../runtime'
 const { gridConfigSymbols: readSymbolDirectory, gridConfigCatalog, gridConfigCreation, gridConfigReceipt, gridConfigSite, saveGridConfig } = usePlatformConfigRuntime().grid
 
 import { timeText as formatConfigTime } from '../../prediction/format'
 import DecimalInput from '../../prediction/components/DecimalInput.vue'
-import { MmInput } from '../../../../ui'
+import { MmAlert, MmInput } from '../../../../ui'
 import { toRaw, computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useConfigBeforeLeave as onBeforeRouteLeave } from '../../../../runtime'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
 import ParameterHelp from '../../prediction/components/ParameterHelp.vue'
 import GridGuide from '../../prediction/components/GridGuide.vue'
 import PredictionLoadingRegion from '../../prediction/components/PredictionLoadingRegion.vue'
@@ -165,7 +173,7 @@ const detailLoading = ref(false)
 const busy = ref(false)
 const error = ref('')
 const message = ref('')
-const messageType = ref<'success' | 'warning' | 'info'>('info')
+const messageType = ref<'success' | 'warning' | 'info' | 'error'>('info')
 const pending = ref<PendingGridCommand | null>(null)
 const storageError = ref(false)
 const recoverablePending = ref('')
@@ -427,7 +435,7 @@ async function reviewSave() {
     } catch (problem) {
         if (problem instanceof Error && problem.message === 'EMPTY_CHANGES') {
             message.value = ''
-            ElMessage.success('保存成功')
+            mmMessage.success('保存成功')
             return
         }
         messageType.value = 'warning'
@@ -511,7 +519,7 @@ async function send(original: PendingGridCommand, mode: 'save' | 'receipt' | 're
             if (savedOperator === operator.value) {
                 messageType.value = 'warning'
                 message.value = error.value ? '配置已保存；最新配置刷新失败，请手动刷新' : ''
-                if (!error.value) ElMessage.success('保存成功')
+                if (!error.value) mmMessage.success('保存成功')
             }
         } else if (mode === 'recover' && result.status === 'rejected' && (result.error as { error_code?: string })?.error_code === 'VERSION_CONFLICT') {
             if (!result.journalCleared || pending.value || storageError.value) {
@@ -528,7 +536,7 @@ async function send(original: PendingGridCommand, mode: 'save' | 'receipt' | 're
                 }
             }
         } else {
-            messageType.value = result.status === 'unknown' ? 'warning' : 'info'
+            messageType.value = result.status === 'unknown' ? 'warning' : 'error'
             if (mode === 'receipt' && isUnconfirmedReceipt(result.error) && JSON.stringify(boundPending.value) === JSON.stringify(original)) {
                 recoverablePending.value = JSON.stringify(original)
                 message.value = '未找到原操作回执，可使用原编号和原参数恢复请求'

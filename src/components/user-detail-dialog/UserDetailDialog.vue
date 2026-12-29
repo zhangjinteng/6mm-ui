@@ -7,6 +7,7 @@ import { MmButton } from '../button'
 import { MmCard } from '../card'
 import { MmDialog } from '../dialog'
 import { MmIcon } from '../icon'
+import { MmLoading } from '../loading'
 import { MmIpLocation } from '../ip-location'
 import { formatOnlineUserDateTime, firstOnlineUserValue, parseOnlineUserDateTime } from '../online-user-table/formatters'
 import { MmTabPane, MmTabs } from '../tabs'
@@ -255,11 +256,7 @@ defineExpose({ reload: load })
       </slot>
     </template>
 
-    <div v-if="loading" class="mm-user-detail-dialog__state" role="status">
-      <MmIcon class="is-loading" name="loader-circle" :size="24" />
-      <strong>{{ messages.userDetail.loading }}</strong>
-      <span>UID {{ userId || '-' }}</span>
-    </div>
+    <MmLoading v-if="loading" />
 
     <div v-else-if="loadError" class="mm-user-detail-dialog__state is-error" role="alert">
       <MmIcon name="alert" :size="24" />

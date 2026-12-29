@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MmAlert } from './ui'
 import { computed, provide } from 'vue'
 import type { Component } from 'vue'
 import PlatformConfig from './platform/views/config/prediction/index.vue'
@@ -29,7 +30,7 @@ const authenticated = computed(() => /^[1-9]\d*$/.test(props.context.operatorId)
 </script>
 <template>
   <section class="mm-prediction-game-config mm-ui" data-mm-component="prediction-game-config">
-    <p v-if="!authenticated" role="alert">{{ configText(translate, 'predictionPages.operatorIdentityUnavailable') }}</p>
+    <MmAlert v-if="!authenticated" type="error" :title="configText(translate, 'predictionPages.operatorIdentityUnavailable')" />
     <component v-else :is="adapter.role === 'platform' ? PlatformConfig : AgentConfig" :key="identity" />
   </section>
 </template>

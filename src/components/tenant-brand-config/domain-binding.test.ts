@@ -341,7 +341,7 @@ describe('shared domain onboarding', () => {
       await flushPromises()
       await w.get('tbody button').trigger('click')
       const dialog=w.get('[role=dialog]')
-      expect(dialog.get('.wl-dns-notice').text()).toContain('解析生效后将自动开通')
+      expect(dialog.get('.wl-dns-notice.mm-alert--info[role=status]').text()).toContain('解析生效后将自动开通')
       expect(dialog.find('[role=alert]').exists()).toBe(false)
       expect(dialog.findAll('.wl-dns-state').map(e=>e.text())).toEqual(['等待生效','已验证','已验证'])
       expect(dialog.findAll('.wl-dns-spinner')).toHaveLength(1)

@@ -5,7 +5,7 @@ import type { CSSProperties } from 'vue'
 import { useControlled } from '../../composables/use-controlled'
 import { useLocale } from '../../composables/use-locale'
 import { debugWarn } from '../../shared/warn'
-import { MmEmpty } from '../empty'
+import { MmDataState } from '../data-state'
 import { MmIcon } from '../icon'
 import type { TableColumn, TableKey, TableProps, TableRow, TableSortOrder, TableSortState } from './types'
 
@@ -353,7 +353,7 @@ function nextSortLabel(column: TableColumn<Row>): string {
           </template>
           </tbody>
           <tbody v-else>
-            <tr><td class="mm-table__empty-cell" :colspan="columnCount"><MmEmpty :description="resolvedEmptyText" :image-size="64" /></td></tr>
+            <tr><td class="mm-table__empty-cell" :colspan="columnCount"><MmDataState kind="empty" :title="resolvedEmptyText" /></td></tr>
           </tbody>
         </table>
       </div>

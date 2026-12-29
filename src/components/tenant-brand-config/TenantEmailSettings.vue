@@ -78,7 +78,7 @@ onBeforeUnmount(() => { disposed = true; controller?.abort() })
 <template>
   <section class="mm-tenant-email-settings" :aria-busy="busy" data-mm-component="tenant-email-settings">
     <header><h3>{{ english ? 'Email brand' : '邮件品牌' }}</h3><p>{{ english ? 'Publish site-specific branding. Existing subjects and message bodies stay unchanged.' : '仅发布本站邮件品牌信息，已有邮件主题和正文保持不变。' }}</p></header>
-    <MmLoading v-if="loading" :text="english ? 'Loading email settings…' : '正在读取邮件配置…'" />
+    <div v-if="loading" class="mm-tenant-email-settings__loading"><MmLoading /></div>
     <template v-else-if="detail">
       <div class="mm-tenant-email-settings__versions"><span>{{ english ? 'Email version' : '邮件版本' }}：{{ detail.version }}</span><span>{{ english ? 'Site publication' : '站点发布版本' }}：{{ detail.publication_version }}</span></div>
       <p v-if="!detail.can_publish" role="status">{{ english ? 'Publishing is disabled until the database and v5 consumers are ready.' : '发布尚未启用，请先确认数据库及 v5 消费者已就绪。' }}</p>
@@ -103,6 +103,7 @@ onBeforeUnmount(() => { disposed = true; controller?.abort() })
 
 <style scoped>
 .mm-tenant-email-settings { display: grid; gap: 16px; max-width: 720px; margin: 0 auto; }
+.mm-tenant-email-settings__loading { position: relative; min-height: 240px; }
 .mm-tenant-email-settings h3 { margin: 0 0 8px; font-size: 14px; }
 .mm-tenant-email-settings p, .mm-tenant-email-settings small { margin: 0; color: var(--mm-color-text-muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .mm-tenant-email-settings__versions { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--mm-color-text-muted); font-variant-numeric: tabular-nums; }

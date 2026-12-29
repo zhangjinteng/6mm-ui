@@ -4,9 +4,10 @@ import { computed, useSlots, watch } from "vue";
 import { useControlled } from "../../composables/use-controlled";
 import { useLocale } from "../../composables/use-locale";
 import { MmButton } from "../button";
+import { MmDataState } from "../data-state";
 import { MmFilterDrawer } from "../filter-drawer";
 import { MmIcon } from "../icon";
-import { materializeQueryBarValue, MmQueryBar } from "../query-bar";
+import { createQueryBarValue, materializeQueryBarValue, MmQueryBar } from "../query-bar";
 import type { QueryBarReturnContext, QueryBarValue } from "../query-bar";
 import { MmTable } from "../table";
 import type { TableKey, TableRow, TableSortState } from "../table";
@@ -71,7 +72,7 @@ const emit = defineEmits<{
   "update:sort": [state: TableSortState];
   "update:visibleColumnKeys": [keys: string[]];
 }>();
-const { messages } = useLocale();
+const { locale, messages } = useLocale();
 const resolvedAriaLabel = computed(
   () => props.ariaLabel ?? messages.value.proTable.tableLabel,
 );
@@ -174,6 +175,23 @@ const activeFilterCount = computed(
           value !== "all",
     ).length,
 );
+const hasChangedFilters = computed(() => {
+  const defaults = createQueryBarValue(props.queryFields);
+  return Object.entries(activeFilters.value).some(([key, value]) => {
+    const baseline = defaults[key];
+    return Array.isArray(value)
+      ? value.some(Boolean) && (!Array.isArray(baseline) || value.some((item, index) => item !== baseline[index]))
+      : value !== "" && value !== null && value !== undefined && value !== "all" && value !== baseline;
+  });
+});
+const cachedDescription = computed(() => {
+  const value = props.lastUpdatedAt;
+  const time = typeof value === "string" ? value.trim()
+    : value instanceof Date && Number.isFinite(value.getTime())
+      ? value.toLocaleString(locale.value, { hour12: false }) : "";
+  const note = time ? messages.value.proTable.cachedDataAt(time) : messages.value.proTable.cachedData;
+  return props.error ? `${note} ${props.error}` : note;
+});
 const stateType = computed<"empty" | "error" | "loading" | undefined>(() => {
   if (blockingBusy.value) return "loading";
   if (props.error && !hasRows.value) return "error";
@@ -258,38 +276,6 @@ function handleRowClick(row: TableRow, index: number, event: MouseEvent): void {
   emit("row-click", row as Row, index, event);
 }
 
-function stateCopy(): {
-  description: string;
-  icon: "inbox" | "loader-circle" | "search-x" | "triangle-alert";
-  title: string;
-} {
-  if (stateType.value === "loading") {
-    return {
-      description: messages.value.proTable.loadingDescription,
-      icon: "loader-circle",
-      title: messages.value.proTable.loadingTitle,
-    };
-  }
-  if (stateType.value === "error") {
-    return {
-      description: props.error || messages.value.proTable.errorDescription,
-      icon: "triangle-alert",
-      title: messages.value.proTable.errorTitle,
-    };
-  }
-  if (activeFilterCount.value > 0) {
-    return {
-      description: messages.value.proTable.filterEmptyDescription,
-      icon: "search-x",
-      title: messages.value.proTable.filterEmptyTitle,
-    };
-  }
-  return {
-    description: resolvedEmptyText.value,
-    icon: "inbox",
-    title: messages.value.proTable.emptyTitle,
-  };
-}
 </script>
 
 <template>
@@ -422,17 +408,18 @@ function stateCopy(): {
       />
     </div>
 
-    <div
+    <MmDataState
       v-if="error && hasRows"
       class="mm-pro-table__stale-warning"
-      role="alert"
+      kind="stale"
+      :description="cachedDescription"
     >
-      <MmIcon name="triangle-alert" :size="14" />
-      <span>{{ messages.proTable.loadFailedWithCachedData(error) }}</span>
-      <button type="button" @click="emit('retry')">
-        {{ messages.common.retry }}
-      </button>
-    </div>
+      <template #action>
+        <MmButton size="sm" variant="text" :disabled="loading" @click="emit('retry')">
+          {{ messages.common.retry }}
+        </MmButton>
+      </template>
+    </MmDataState>
 
     <div class="mm-pro-table__body" :class="{ 'has-empty-header': showEmptyHeader }">
       <MmTable
@@ -463,43 +450,57 @@ function stateCopy(): {
       </MmTable>
 
       <div
-        v-if="stateType"
+        v-if="stateType === 'loading'"
         class="mm-pro-table__state"
-        :class="{ 'is-overlay': hasRows && stateType === 'loading' }"
+        :class="{ 'is-overlay': hasRows }"
         :data-pro-table-state="stateType"
         role="status"
         aria-live="polite"
       >
-        <span
-          class="mm-pro-table__state-icon"
-          :class="`is-${stateType}`"
-          aria-hidden="true"
-          ><MmIcon
-            :name="stateCopy().icon"
-            :size="24"
-            :spin="stateType === 'loading'"
-        /></span>
-        <strong>{{ stateCopy().title }}</strong>
-        <p>{{ stateCopy().description }}</p>
-        <div v-if="stateType !== 'loading'" class="mm-pro-table__state-actions">
+        <span class="mm-pro-table__state-icon" aria-hidden="true">
+          <MmIcon name="loader-circle" :size="24" spin />
+        </span>
+        <strong>{{ messages.proTable.loadingTitle }}</strong>
+        <p>{{ messages.proTable.loadingDescription }}</p>
+      </div>
+      <MmDataState
+        v-else-if="stateType === 'error'"
+        class="mm-pro-table__state"
+        data-pro-table-state="error"
+        kind="failed"
+        :description="error || messages.proTable.errorDescription"
+      >
+        <template #action>
           <MmButton
-            v-if="stateType === 'error'"
             data-pro-table-action="retry"
             size="sm"
             variant="primary"
             @click="emit('retry')"
-            >{{ messages.proTable.reload }}</MmButton
           >
+            <template #icon><MmIcon name="refresh-cw" :size="14" /></template>
+            {{ messages.proTable.reload }}
+          </MmButton>
+        </template>
+      </MmDataState>
+      <MmDataState
+        v-else-if="stateType === 'empty'"
+        class="mm-pro-table__state"
+        data-pro-table-state="empty"
+        :kind="hasChangedFilters ? 'filtered' : 'empty'"
+        :title="hasChangedFilters ? undefined : resolvedEmptyText"
+        :description="hasChangedFilters ? messages.proTable.filterEmptyDescription : undefined"
+      >
+        <template v-if="hasChangedFilters && queryFields.length" #action>
           <MmButton
-            v-else
-            data-pro-table-action="refresh"
+            data-pro-table-action="clear"
             size="sm"
-            variant="primary"
-            @click="emit('refresh')"
-            >{{ messages.proTable.refreshData }}</MmButton
+            @click="handleReset(createQueryBarValue(queryFields))"
           >
-        </div>
-      </div>
+            <template #icon><MmIcon name="rotate-ccw" :size="14" /></template>
+            {{ messages.proTable.clearFilters }}
+          </MmButton>
+        </template>
+      </MmDataState>
     </div>
 
     <ProTablePagination

@@ -27,10 +27,10 @@ declare const __VLS_base: import('vue').DefineComponent<__VLS_Props, {}, {}, {},
     onConfirm?: ((reason: string) => any) | undefined;
     onClosed?: (() => any) | undefined;
 }>, {
-    width: number | string;
     loading: boolean;
-    confirmText: string;
+    width: number | string;
     description: string;
+    confirmText: string;
     objectId: number | string | null;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;

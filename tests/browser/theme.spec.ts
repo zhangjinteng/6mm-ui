@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test'
 
+test('@theme button styles survive base typography loading last', async ({ page }) => {
+  await page.goto('/')
+  const small = page.getByTestId('icon-preview-trigger')
+  await expect(small).toBeVisible()
+  await page.addStyleTag({ path: 'src/styles/base.css' })
+
+  await expect(small).toHaveCSS('font-size', '10px')
+  await expect(small).toHaveCSS('line-height', '10px')
+  await expect(small).toHaveCSS('color', 'rgb(255, 255, 255)')
+  const icon = page.getByRole('button', { name: '执行任务' }).locator('.mm-icon')
+  await expect(icon).toHaveCSS('color', 'rgb(255, 255, 255)')
+})
+
 test('@theme light and dark tokens reach the page and teleported overlays', async ({ page }) => {
   await page.goto('/')
 

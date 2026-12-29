@@ -1,12 +1,19 @@
 <template>
     <section class="grid-config mm-ui" data-grid-config="platform">
-        <el-alert v-if="message" :title="message" type="warning" :closable="false" />
-        <el-alert v-if="!canRead" title="当前账号没有预测网格配置查询权限" type="warning" :closable="false" />
-        <div v-if="pending" class="pending-bar">
-            <strong>{{ pending.command.symbol }} 配置结果待确认</strong>
-            <el-button :disabled="busy || !canSave" @click="submit('receipt')">查询原操作回执</el-button>
-            <el-button v-if="recoverable" :disabled="busy || !canSave" @click="submit('recover')">恢复原请求</el-button>
-        </div>
+        <MmAlert v-if="message" :title="message" :type="loadFailed ? 'error' : 'warning'">
+            <template v-if="loadFailed" #action>
+                <el-button :disabled="busy" @click="refresh">重新加载</el-button>
+            </template>
+        </MmAlert>
+        <MmAlert v-if="!canRead" title="当前账号没有预测网格配置查询权限" type="warning" />
+        <MmAlert v-if="pending" type="warning" :title="pending.command.symbol + ' 配置结果待确认'">
+            <template #action>
+                <div class="pending-actions">
+                    <el-button :disabled="busy || !canSave" @click="submit('receipt')">查询原操作回执</el-button>
+                    <el-button v-if="recoverable" :disabled="busy || !canSave" @click="submit('recover')">恢复原请求</el-button>
+                </div>
+            </template>
+        </MmAlert>
         <div class="grid-layout">
             <aside class="symbol-panel">
                 <div class="panel-heading"><strong>币种配置</strong><span>{{ filtered.length }} 条</span></div>
@@ -32,8 +39,7 @@
                     </div>
                 </header>
                 <PredictionLoadingRegion :loading="busy && !snapshot" :hide-content="busy && !snapshot" min-height="0px" class="grid-config__detail">
-                    <el-button v-if="loadFailed" :disabled="busy" @click="refresh">重新加载</el-button>
-                    <el-empty v-else-if="!snapshot && !busy" description="请选择交易对查看配置" />
+                    <MmDataState kind="empty" v-if="!loadFailed && !snapshot && !busy" title="请选择交易对查看配置" />
                     <div v-if="snapshot" class="grid-config__parameters">
                         <article class="parameter-card">
                             <header class="parameter-heading"><h3>网格区间配置</h3><p class="parameter-description">该币种的网格区间由平台统一设置。</p></header>
@@ -64,10 +70,12 @@
     </section>
 </template>
 <script setup lang="ts">
+import { MmDataState } from '@work-gpt/6mm-ui'
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
-import { ElAlert, ElButton, ElEmpty, ElForm, ElFormItem, ElMessageBox, ElMessage, ElSwitch } from 'element-plus'
+import { ElButton, ElEmpty, ElForm, ElFormItem, ElMessageBox, ElSwitch } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
 import { useConfigBeforeLeave, useConfigRuntime, useConfigSymbol, usePlatformConfigRuntime } from '../../../../runtime'
-import { MmInput } from '../../../../ui'
+import { MmAlert, MmInput } from '../../../../ui'
 import DecimalInput from '../../prediction/components/DecimalInput.vue'
 import GridGuide from '../../prediction/components/GridGuide.vue'
 import PredictionLoadingRegion from '../../prediction/components/PredictionLoadingRegion.vue'
@@ -186,7 +194,7 @@ async function submit(mode:'save'|'receipt'|'recover'){
         }else if (result.status==='rejected' && result.journalCleared && products.value.length && original.command.action==='set_enabled'){
             message.value=result.error instanceof Error ? result.error.message : '开关未生效，请重新读取币种配置。'
         }else if(result.status==='success' || result.status==='rejected' && result.journalCleared){
-            if(result.status==='success')ElMessage.success('保存成功')
+            if(result.status==='success')mmMessage.success('保存成功')
             busy.value=false;snapshot.value=null;symbol.value=original.command.symbol;await refresh()
             if(result.status==='rejected')message.value='保存未生效，请核对最新配置后再提交。'
         }else{

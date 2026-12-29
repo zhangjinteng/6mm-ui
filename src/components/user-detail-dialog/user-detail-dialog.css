@@ -10,8 +10,6 @@
 .mm-user-detail-dialog__state strong { color: var(--mm-color-text); font-size: 14px; }
 .mm-user-detail-dialog__state span { font-size: 11px; }
 .mm-user-detail-dialog__state.is-error { color: var(--mm-color-danger); }
-.mm-user-detail-dialog__state .is-loading { animation: mm-user-detail-spin .9s linear infinite; }
-@keyframes mm-user-detail-spin { to { transform: rotate(360deg); } }
 .mm-user-detail-dialog__content { display: grid; min-width: 0; gap: 10px; }
 .mm-user-detail-profile, .mm-user-detail-login, .mm-user-detail-business { overflow: hidden; }
 .mm-user-detail-profile > .mm-card__body, .mm-user-detail-login > .mm-card__body, .mm-user-detail-business > .mm-card__body { padding: 0; }

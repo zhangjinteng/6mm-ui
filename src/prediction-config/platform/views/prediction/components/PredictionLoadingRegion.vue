@@ -14,7 +14,7 @@
         >
             <slot />
         </div>
-        <MmLoading :visible="visible" size="md" :text="text" />
+        <MmLoading :visible="visible" />
     </component>
 </template>
 
@@ -27,12 +27,10 @@ const props = withDefaults(defineProps<{
     hideContent?: boolean
     loading: boolean
     minHeight?: string
-    text?: string
 }>(), {
     as: 'div',
     hideContent: false,
     minHeight: '280px',
-    text: '正在加载配置…',
 })
 
 const visible = ref(false)

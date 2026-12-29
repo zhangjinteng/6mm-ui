@@ -57,16 +57,12 @@
                 </div>
             </div>
         </header>
-        <div v-if="loading" class="course-editor__loading" role="status">
-            <MmIcon name="loader-circle" class="academy-spin" :size="28" /><span
-                >正在读取课程资料...</span
-            >
-        </div>
-        <div v-else-if="loadFailed" class="course-editor__failure">
-            <MmAlert type="error" :description="error" :closable="false" /><MmButton @click="load"
-                >重新加载</MmButton
-            >
-        </div>
+        <div v-if="loading" class="course-editor__loading"><MmLoading /></div>
+        <MmDataState v-else-if="loadFailed" kind="failed" :description="error">
+            <template #action>
+                <MmButton size="sm" variant="primary" @click="load">重新加载</MmButton>
+            </template>
+        </MmDataState>
         <template v-else>
             <div class="course-editor__body">
                 <aside class="course-editor__settings">
@@ -222,35 +218,16 @@
                 ><MmButton variant="primary" @click="seoOpen = false">确定</MmButton></template
             ></MmDialog
         >
-        <MmDialog
+        <MmDeleteConfirmDialog
             v-model="deleteOpen"
-            title="确认删除"
-            :subtitle="`操作对象：${form.title || '未命名课程'}`"
-            width="460px"
-            panel-class="course-delete-dialog"
-            :close-on-click-modal="false"
-            :before-close="() => !saving"
-        >
-            <template #header-actions>
-                <span class="course-delete-dialog__icon" aria-hidden="true">
-                    <MmIcon name="shield-alert" :size="18" color="var(--mm-color-danger)" />
-                </span>
-            </template>
-            <MmAlert
-                class="course-delete-dialog__notice"
-                type="warning"
-                :closable="false"
-                :show-icon="false"
-                description="确定删除这门课程吗？删除后将不再展示，请谨慎操作。"
-            />
-            <MmAlert v-if="deleteError" type="error" :closable="false" :description="deleteError" />
-            <template #footer>
-                <MmButton :disabled="saving" @click="deleteOpen = false">取消</MmButton>
-                <MmButton variant="warning" :loading="saving" @click="removeCourse"
-                    >确认删除</MmButton
-                >
-            </template>
-        </MmDialog>
+            title="删除学院课程"
+            :target="savedTitle || form.id"
+            message="确认删除这门学院课程？"
+            description="删除后，该课程将不再展示，请谨慎操作。"
+            :loading="saving"
+            :error="deleteError"
+            @confirm="removeCourse"
+        />
         <MmDialog v-model="discardOpen" title="放弃未保存的修改？" width="360px"
             ><template #footer
                 ><MmButton @click="discardOpen = false">继续编辑</MmButton
@@ -270,6 +247,7 @@
     </section>
 </template>
 <script setup lang="ts">
+import { MmDataState } from '../../../../../components/data-state'
 import { useCmsRuntime } from "../../../../runtime"
 import CmsCreateTargetField from '../../components/CmsCreateTargetField.vue'
 import { useCmsCreateScope } from '../../components/useCmsCreateScope'
@@ -280,6 +258,7 @@ import { onBeforeCmsLeave as onBeforeRouteLeave } from "../../../../runtime"
 import {
     MmButton,
     MmIcon,
+    MmLoading,
     MmAlert,
     MmForm,
     MmFormItem,
@@ -287,6 +266,7 @@ import {
     MmInputNumber,
     MmSelect,
     MmCheckbox,
+    MmDeleteConfirmDialog,
     MmDialog,
     MmRichTextEditor,
     message
@@ -309,7 +289,8 @@ const editorSourceName = ref(useCmsRuntime().mode === 'white_label' ? '当前站
 const metadata = ref<AcademyMetadata>(),
     currentStatus = ref('draft')
 const uploading = ref(false)
-const deleteOpen = ref(false),
+const savedTitle = ref(''),
+    deleteOpen = ref(false),
     deleteError = ref('')
 const canPublish = computed(() => hasPermission(['cms_academy:publish']))
 const canDelete = computed(
@@ -446,6 +427,7 @@ async function load() {
             metadata.value = await getAcademyMetadata(current.signal, { space_id: String(data.space_id) })
             editorSourceName.value = String(data.cms_source_name || '—')
             if (current.signal.aborted) return
+            savedTitle.value = data.title
             for (const key of [
                 'id',
                 'row_version',
@@ -577,61 +559,6 @@ onBeforeUnmount(() => {
 })
 </script>
 <style scoped>
-:global(.course-delete-dialog .mm-dialog__header) {
-    min-height: 68px;
-    padding: 0 16px;
-}
-:global(.course-delete-dialog .mm-dialog__header-actions) {
-    order: -1;
-}
-:global(.course-delete-dialog .mm-dialog__title) {
-    font-size: 16px;
-}
-:global(.course-delete-dialog .mm-dialog__heading) {
-    flex: 1;
-    min-width: 0;
-}
-:global(.course-delete-dialog .mm-dialog__subtitle) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-:global(.course-delete-dialog .mm-dialog__close) {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--mm-color-line-strong);
-}
-:global(.course-delete-dialog .mm-dialog__body) {
-    min-height: 84px;
-    padding: 16px;
-}
-:global(.course-delete-dialog .mm-dialog__footer) {
-    min-height: 54px;
-    padding: 10px 16px;
-    background: var(--mm-color-soft);
-}
-:global(.course-delete-dialog .mm-dialog__footer .mm-button) {
-    min-width: 76px;
-}
-.course-delete-dialog__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    color: var(--mm-color-danger);
-    background: var(--mm-color-danger-soft);
-}
-.course-delete-dialog__notice {
-    border-left-width: 1px;
-    border-radius: 6px;
-}
-.course-delete-dialog__notice :deep(.mm-alert__description) {
-    margin-top: 0;
-    color: var(--mm-color-warning);
-    font-size: 11px;
-}
 .course-editor {
     height: 100%;
     min-height: 0;
@@ -743,11 +670,8 @@ onBeforeUnmount(() => {
     background: var(--mm-color-soft);
 }
 .course-editor__loading {
+    position: relative;
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
 }
 .course-editor__failure {
     padding: 16px;
@@ -756,14 +680,6 @@ onBeforeUnmount(() => {
     display: grid;
     gap: 16px;
     justify-items: start;
-}
-.academy-spin {
-    animation: academy-spin 1s linear infinite;
-}
-@keyframes academy-spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 @media (max-width: 800px) {
     .course-editor__body {
@@ -774,11 +690,6 @@ onBeforeUnmount(() => {
     }
     .course-editor__content {
         padding: 18px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .academy-spin {
-        animation: none;
     }
 }
 </style>

@@ -3,10 +3,12 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { cmsRuntimeKey, type CmsRuntime } from './runtime'
 
-vi.mock('../index', () => {
+vi.mock('../index', async () => {
+  const { MmLoading } = await import('../components/loading')
   const control = defineComponent({ inheritAttrs: false, setup: (_, ctx) => () => h('div', ctx.attrs, [ctx.slots.default?.(), ctx.slots.footer?.()]) })
   const button = defineComponent({ inheritAttrs: false, setup: (_, ctx) => () => h('button', ctx.attrs, ctx.slots.default?.()) })
-  return { ...Object.fromEntries(['MmButton', 'MmIcon', 'MmAlert', 'MmForm', 'MmFormItem', 'MmInput', 'MmInputNumber', 'MmSelect', 'MmCheckbox', 'MmDialog', 'MmRichTextEditor'].map(key => [key, key === 'MmButton' ? button : control])), message: { success: vi.fn() } }
+  const { MmDeleteConfirmDialog } = await import('../components/delete-confirm-dialog')
+  return { MmLoading, MmDeleteConfirmDialog, ...Object.fromEntries(['MmButton', 'MmIcon', 'MmAlert', 'MmForm', 'MmFormItem', 'MmInput', 'MmInputNumber', 'MmSelect', 'MmCheckbox', 'MmDialog', 'MmRichTextEditor'].map(key => [key, key === 'MmButton' ? button : control])), message: { success: vi.fn() } }
 })
 vi.mock('./views/content/components/ContentCoverUpload.vue', () => ({ default: defineComponent({ render: () => h('div') }) }))
 import NewsEditor from './views/content/news/list/ArticleEditor.vue'
@@ -38,7 +40,7 @@ describe.each(modules)('%s shared white-label editor', (module, Editor, idProp) 
         post: vi.fn().mockResolvedValue({}),
       },
     }
-    const wrapper = mount(Editor, { props: existing ? { [idProp]: '1' } : {}, global: { provide: { [cmsRuntimeKey as symbol]: runtime } } })
+    const wrapper = mount(Editor, { props: existing ? { [idProp]: '1' } : {}, global: { stubs: { teleport: true }, provide: { [cmsRuntimeKey as symbol]: runtime } } })
     return Object.assign(wrapper, { post: runtime.request.post })
   }
   const buttons = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('button').map(button => button.text())
@@ -57,6 +59,14 @@ describe.each(modules)('%s shared white-label editor', (module, Editor, idProp) 
       expect(setup.form.category_id).toBe('8')
       wrapper.unmount()
     }
+  })
+  it('keeps the header outside the loading area until the form is ready', async () => {
+    const wrapper = editor([`cms_${module}:lists`], true)
+    expect(wrapper.get('header').find('[data-mm-component="loading"]').exists()).toBe(false)
+    expect(wrapper.get('header + div [data-mm-component="loading"]').attributes('role')).toBe('status')
+    await flushPromises()
+    expect(wrapper.find('[data-mm-component="loading"]').exists()).toBe(false)
+    wrapper.unmount()
   })
   it('list-only permission does not expose save/delete/publication controls', async () => {
     const wrapper = editor([`cms_${module}:lists`], true)
@@ -107,7 +117,16 @@ describe.each(modules)('%s shared white-label editor', (module, Editor, idProp) 
       const wrapper = editor(allowed ? [`cms_${module}:delete`] : [], true)
       await flushPromises()
       const setup = (wrapper.vm as any).$.setupState
-      await setup[module === 'academy' ? 'removeCourse' : 'removeArticle']()
+      if (allowed) {
+        setup.form.title = 'Unsaved edit'
+        await wrapper.findAll('button').find(button => /^删除/.test(button.text()))!.trigger('click')
+        expect(wrapper.get('.mm-delete-confirm .mm-dialog__subtitle').text()).toBe('操作对象：Draft')
+        expect(wrapper.post).not.toHaveBeenCalled()
+        await wrapper.get('.mm-delete-confirm .mm-button--danger').trigger('click')
+        await flushPromises()
+      } else {
+        await setup[module === 'academy' ? 'removeCourse' : 'removeArticle']()
+      }
       if (allowed) expect(wrapper.post).toHaveBeenCalledWith({
         url: `/cms/${module}/${module === 'academy' ? 'courses' : 'articles'}/delete`, params: { id: '1', row_version: '1' },
       }, { isOpenRetry: false })

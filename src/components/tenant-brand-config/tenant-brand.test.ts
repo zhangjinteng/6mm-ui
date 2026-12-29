@@ -15,6 +15,18 @@ const button = (wrapper: ReturnType<typeof mount>, text: string) => wrapper.find
 const options = { global: { stubs: { teleport: true } } }
 
 describe('brand domain model', () => {
+  it('keeps ports on local domain names and rejects malformed or duplicate addresses', () => {
+    const check = (domain: string) => brandDomainError([{ domain, is_primary: true }], false, true)
+    expect(check('123.test:1231')).toBe('')
+    expect(check('123.test:1')).toBe('')
+    expect(check('123.test:65535')).toBe('')
+    for (const bad of ['123.test:0', '123.test:01', '123.test:65536', '123.test:', '123.test:abc',
+      '123.test:80.', 'https://123.test:80', '123.test:80/', '123.test:80:80', '127.0.0.1:80', 'a..test:80']) {
+      expect(check(bad)).not.toBe('')
+    }
+    expect(brandDomainError([{ domain: '123.TEST:1231', is_primary: true },
+      { domain: '123.test:1231', is_primary: false }], false, true)).toContain('重复')
+  })
   it('only accepts private IPv4:port endpoints for local service roles', () => {
     const validate = (domain: string, domain_role: 'api'|'ws'|'website' = 'api', local = true) =>
       brandDomainError([{domain:'yhh.test', is_primary:true, domain_role:'website'}, {domain, domain_role, is_primary:false}], false, local)
@@ -41,6 +53,28 @@ describe('brand domain model', () => {
 })
 
 describe('shared tenant brand settings', () => {
+  it.each([true, false])('saves a local website port with or without usage selection (roles=%s)', async roles => {
+    const detail = fixture()
+    if (roles) {
+      detail.sites[0].roles_revision = 'c'.repeat(64)
+      detail.sites[0].domains[0].domain_role = 'website'
+    }
+    const save = vi.fn().mockResolvedValue({ changed: true, config_version: '9' })
+    const w = mount(TenantBrandSettings, { ...options, props: { load: async () => detail, save } })
+    await flushPromises()
+    const input = w.get('.mm-tenant-brand-settings__domains input')
+    await input.setValue('123.TEST:65536')
+    expect(button(w, '保存配置').attributes('disabled')).toBeDefined()
+    await input.setValue('123.TEST:1231')
+    await button(w, '保存配置').trigger('click')
+    await button(w, '确认保存').trigger('click')
+    await flushPromises()
+    expect(save.mock.calls[0][0].domains).toEqual([
+      { domain: '123.test:1231', is_primary: true, ...(roles ? { domain_role: 'website' } : {}) },
+    ])
+    expect((w.get('.mm-tenant-brand-settings__domains input').element as HTMLInputElement).value).toBe('123.test:1231')
+    w.unmount()
+  })
   it('groups the manual domain toolbar and table below the separate name section', async () => {
     const detail = fixture()
     detail.sites[0].roles_revision = 'c'.repeat(64)
@@ -149,6 +183,7 @@ describe('shared tenant brand settings', () => {
   })
   it.each([true, false])('confirms manual last-domain removal without submitting brand fields (fullPage=%s)', async fullPage => {
     const detail = fixture()
+    if (fullPage) detail.sites[0].domains[0].domain = '123.test:1231'
     detail.can_remove_last_manual_domain = true
     detail.sites[0].brand_revision = 'd'.repeat(64)
     const save = vi.fn().mockResolvedValue({ changed: true, config_version: '9' })

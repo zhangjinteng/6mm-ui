@@ -53,11 +53,7 @@
             :before-close="beforeClose"
         >
             <div class="taxonomy-editor" :aria-busy="loading">
-                <div v-if="loading" class="taxonomy-editor__loading" role="status">
-                    <MmIcon name="loader-circle" class="news-spin" :size="24" /><span
-                        >正在读取{{ noun }}...</span
-                    >
-                </div>
+                <MmLoading v-if="loading" />
                 <MmAlert v-if="error" type="error" :closable="false" :description="error" />
                 <MmForm
                     v-if="!loading && !loadFailed"
@@ -135,22 +131,16 @@
                 ></template
             >
         </MmDialog>
-        <MmDialog
+        <MmDeleteConfirmDialog
             v-model="deleteVisible"
             title="删除新闻分类"
-            width="420px"
-            :close-on-click-modal="false"
-            :before-close="() => !deleting"
-        >
-            <p>确认删除分类“{{ form.name }}”？有关联新闻或子分类的分类无法删除。</p>
-            <MmAlert v-if="deleteError" type="error" :closable="false" :description="deleteError" />
-            <template #footer>
-                <MmButton :disabled="deleting" @click="deleteVisible = false">取消</MmButton>
-                <MmButton variant="danger" :loading="deleting" @click="removeCategory"
-                    >确认删除</MmButton
-                >
-            </template>
-        </MmDialog>
+            :target="savedName || form.id"
+            message="确认删除该新闻分类？"
+            description="有关联新闻或子分类的分类无法删除。"
+            :loading="deleting"
+            :error="deleteError"
+            @confirm="removeCategory"
+        />
         <MmDialog v-model="discard" title="放弃未保存的修改？" width="360px"
             ><template #footer
                 ><MmButton @click="discard = false">继续编辑</MmButton
@@ -176,6 +166,8 @@ import {
     MmProTable,
     MmButton,
     MmIcon,
+    MmLoading,
+    MmDeleteConfirmDialog,
     MmDialog,
     MmForm,
     MmFormItem,
@@ -304,6 +296,7 @@ const visible = ref(false),
     loading = ref(false),
     saving = ref(false),
     deleting = ref(false),
+    savedName = ref(''),
     deleteVisible = ref(false),
     deleteError = ref(''),
     loadFailed = ref(false),
@@ -332,6 +325,7 @@ async function open(id?: string) {
         const data = await getNewsDetail('categories', id, current.signal)
         editorMetadata.value = await getNewsMetadata(current.signal, { space_id: String(data.space_id) })
         if (current.signal.aborted) return
+        savedName.value = data.name
         Object.assign(form, {
             id: data.id,
             row_version: data.row_version,
@@ -462,6 +456,7 @@ onBeforeUnmount(() => {
     color: var(--mm-color-text-muted);
 }
 .taxonomy-editor {
+    position: relative;
     min-height: 300px;
     display: flex;
     flex-direction: column;
@@ -475,26 +470,5 @@ onBeforeUnmount(() => {
 .taxonomy-editor__field {
     width: 100%;
     min-width: 0;
-}
-.taxonomy-editor__loading {
-    min-height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--mm-color-text-muted);
-}
-.news-spin {
-    animation: news-spin 1s linear infinite;
-}
-@keyframes news-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .news-spin {
-        animation: none;
-    }
 }
 </style>

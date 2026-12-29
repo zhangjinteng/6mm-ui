@@ -2,18 +2,13 @@
   <MmDialog :model-value="modelValue" title="翻译配置" :subtitle="subtitle"
     width="560px" :close-on-click-modal="false" :before-close="() => !actionPending"
     @update:model-value="emit('update:modelValue', $event)">
-    <MmAlert v-if="error" type="error">{{ error }}
-      <MmButton size="sm" :disabled="busy" @click="load">重新加载配置</MmButton>
+    <MmAlert v-if="error" type="error" :title="error">
+      <template #action>
+        <MmButton size="sm" :disabled="busy" @click="load">重新加载配置</MmButton>
+      </template>
     </MmAlert>
-    <div v-if="loading" role="status" aria-label="正在加载翻译配置">
-      <div class="mm-translation-settings mm-translation-settings__skeleton" aria-hidden="true">
-        <div>目标语言<span /></div>
-        <div class="mm-translation-settings__toggle">开启自动翻译<span /></div>
-        <div class="mm-translation-settings__credential">Google API Key<span /><span /><span /></div>
-        <div class="mm-translation-settings__grid">
-          <div v-for="label in ['并发上限', '请求超时（秒）', '最大尝试次数']" :key="label">{{ label }}<span /></div>
-        </div>
-      </div>
+    <div v-if="loading" class="mm-translation-settings__loading">
+      <MmLoading />
     </div>
     <div v-else-if="settings" class="mm-translation-settings">
       <label>目标语言<MmSelect v-model="settings.target_locales" :options="localeOptions"
@@ -54,6 +49,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import MmAlert from '../alert/Alert.vue';
 import MmButton from '../button/Button.vue';
 import MmDialog from '../dialog/Dialog.vue';
+import { MmLoading } from '../loading';
 import MmInput from '../input/Input.vue';
 import MmInputNumber from '../input-number/InputNumber.vue';
 import MmSelect from '../select/Select.vue';

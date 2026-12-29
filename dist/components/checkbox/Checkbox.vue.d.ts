@@ -10,12 +10,12 @@ declare const __VLS_base: import('vue').DefineComponent<CheckboxProps, {}, {}, {
     onChange?: ((value: CheckboxValue, event: Event) => any) | undefined;
     "onUpdate:modelValue"?: ((value: CheckboxValue) => any) | undefined;
 }>, {
-    value: CheckboxValue;
     disabled: boolean;
+    size: import('../..').FormControlSize;
+    value: CheckboxValue;
+    status: import('../..').FormControlStatus;
     modelValue: CheckboxValue;
     readonly: boolean;
-    size: import('../..').FormControlSize;
-    status: import('../..').FormControlStatus;
     indeterminate: boolean;
     falseValue: CheckboxValue;
     trueValue: CheckboxValue;

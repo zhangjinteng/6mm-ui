@@ -11,10 +11,10 @@ declare const __VLS_base: import('vue').DefineComponent<CheckboxGroupProps, {}, 
     "onUpdate:modelValue"?: ((value: CheckboxValue[]) => any) | undefined;
 }>, {
     disabled: boolean;
-    modelValue: CheckboxValue[];
-    readonly: boolean;
     size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
+    modelValue: CheckboxValue[];
+    readonly: boolean;
     direction: "horizontal" | "vertical";
     max: number;
     min: number;

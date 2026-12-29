@@ -2,7 +2,7 @@
 .grid-layout { display:grid; grid-template-columns:300px minmax(0,1fr); min-height:520px; border:1px solid var(--el-border-color-lighter); border-radius:8px; background:var(--el-bg-color); overflow:hidden; }
 .grid-loading-workspace, .grid-config__detail { flex:1; min-height:0; }
 .symbol-panel { min-width:0; padding:16px 12px; border-right:1px solid var(--el-border-color-lighter); }
-.panel-heading,.config-heading,.pending-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.panel-heading,.config-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .panel-heading { justify-content:flex-start; margin-bottom:14px; font-size:12px; font-weight:700; }
 .panel-heading span { color:var(--el-text-color-secondary); font-size:12px; font-weight:400; }
 .grid-config small { color:var(--el-text-color-secondary); font-size:10px; font-weight:400; }
@@ -41,13 +41,9 @@ h2,h3,p { margin:0; }
 .fields :deep(.el-form-item__label) { font-size:11px; font-weight:650; line-height:16px; margin-bottom:6px; }
 .fields small { display:block; margin-top:6px; font-size:10px; line-height:16px; }
 .fields .field-error { color:var(--el-color-danger); }
-.layout-notice { padding:0 14px 12px; color:var(--el-text-color-secondary); font-size:10px; line-height:16px; }
-.directory-error { color:var(--el-color-warning); font-size:11px; line-height:1.6; }
 .symbol-unconfigured { color:var(--el-text-color-secondary); font-size:11px; }
-.pending-bar { flex-wrap:wrap; padding:12px 16px; border:1px solid var(--el-color-warning-light-5); border-radius:8px; background:var(--el-color-warning-light-9); }
 .pending-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .pending-actions .el-button { margin-left:0; }
-.pending-bar small { display:block; margin-top:5px; overflow-wrap:anywhere; }
 /* 桌面配置区与涨跌、自选共用剩余高度，两栏分别滚动。 */
 @media (min-width: 701px) {
     .grid-config.grid-mode { flex:1; min-height:0; overflow:hidden; }

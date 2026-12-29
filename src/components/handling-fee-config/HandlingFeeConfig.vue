@@ -10,6 +10,7 @@ import { useMmProTable } from "../../composables/use-pro-table";
 import type { FormRules } from "../../shared/form";
 import { MmAlert } from "../alert";
 import { MmButton } from "../button";
+import { MmDeleteConfirmDialog } from "../delete-confirm-dialog";
 import { MmDialog } from "../dialog";
 import { MmForm, MmFormItem } from "../form";
 import type { FormExpose } from "../form";
@@ -461,10 +462,16 @@ defineExpose({ reload });
     :class="{ 'is-fill-height': fillHeight }"
     data-mm-component="handling-fee-config"
   >
-    <div v-if="pendingOperation" class="mm-handling-fee-config__pending" role="status">
-      <span>{{ retryError || copy.pendingConfirmation }}</span>
-      <MmButton v-if="actions.retry" size="sm" :loading="retrying" @click="retryOperation">{{ copy.retryConfirmation }}</MmButton>
-    </div>
+    <MmAlert
+      v-if="pendingOperation"
+      class="mm-handling-fee-config__pending"
+      :type="retryError ? 'error' : 'warning'"
+      :title="retryError || copy.pendingConfirmation"
+    >
+      <template v-if="actions.retry" #action>
+        <MmButton size="sm" :loading="retrying" @click="retryOperation">{{ copy.retryConfirmation }}</MmButton>
+      </template>
+    </MmAlert>
     <MmProTable
       v-bind="proTableBindings"
       :aria-label="ariaLabel || copy.tableAria"
@@ -638,48 +645,17 @@ defineExpose({ reload });
       </template>
     </MmDialog>
 
-    <MmDialog
+    <MmDeleteConfirmDialog
       :model-value="deleteVisible"
       :title="copy.deleteTitle"
-      width="460px"
-      :close-on-click-modal="false"
-      :show-close="!deleting"
-      @update:model-value="
-        (value) => {
-          if (!value) closeDelete();
-        }
-      "
-    >
-      <MmAlert v-if="deleteError" :description="deleteError" type="error" />
-      <div class="mm-handling-fee-config__delete-content">
-        <div class="mm-handling-fee-config__delete-icon" aria-hidden="true">
-          <MmIcon name="trash-2" :size="18" />
-        </div>
-        <div class="mm-handling-fee-config__delete-body">
-          <div class="mm-handling-fee-config__delete-title">
-            {{ copy.deleteMessage }}
-          </div>
-          <div class="mm-handling-fee-config__delete-description">
-            {{ allowScopedWrites && String(homeSiteId) !== '0' ? copy.scopedDeleteDescription : copy.deleteDescription }}
-          </div>
-        </div>
-      </div>
-      <template #footer>
-        <div class="mm-handling-fee-config__footer">
-          <MmButton size="sm" :disabled="deleting" @click="closeDelete">{{
-            copy.cancel
-          }}</MmButton>
-          <MmButton
-            size="sm"
-            variant="danger"
-            :loading="deleting"
-            @click="confirmDelete"
-          >
-            {{ copy.confirmDelete }}
-          </MmButton>
-        </div>
-      </template>
-    </MmDialog>
+      :target="deleteTarget?.level_name || `VIP ${deleteTarget?.level ?? '-'}`"
+      :message="copy.deleteMessage"
+      :description="allowScopedWrites && String(homeSiteId) !== '0' ? copy.scopedDeleteDescription : copy.deleteDescription"
+      :loading="deleting"
+      :error="deleteError"
+      @cancel="closeDelete"
+      @confirm="confirmDelete"
+    />
   </div>
 </template>
 

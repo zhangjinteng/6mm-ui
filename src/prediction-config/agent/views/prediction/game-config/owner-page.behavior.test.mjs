@@ -12,9 +12,15 @@ async function component(name){
  if(cache.has(name))return cache.get(name)
  const entry=resolve(root,name+'.vue'),out=await build({entryPoints:[entry],bundle:true,write:false,platform:'node',format:'esm',plugins:[{name:'owner-real-page',setup(b){
  b.onResolve({filter:/ui$/},()=>({path:'ui',namespace:'sdk-ui'}));
- b.onLoad({filter:/.*/,namespace:'sdk-ui'},()=>({contents:`import {h} from 'vue';export const MmInput={inheritAttrs:false,setup:(_,{attrs,slots})=>()=>h('mm-input',attrs,[slots.suffix?.(),slots.append?.()])};`}));
+ b.onLoad({filter:/.*/,namespace:'sdk-ui'},()=>({contents:`import {h} from 'vue';
+ export const MmAlert={inheritAttrs:false,setup:(_,{attrs,slots})=>()=>h('mm-alert',attrs,[attrs.title,attrs.description,slots.default?.(),slots.action?.()])};
+ export const MmInput={inheritAttrs:false,setup:(_,{attrs,slots})=>()=>h('mm-input',attrs,[slots.suffix?.(),slots.append?.()])};`}));
  b.onResolve({filter:/runtime$/},a=>({path:a.path,namespace:'sdk-runtime'}));
- b.onLoad({filter:/.*/,namespace:'sdk-runtime'},()=>({contents:`import {h} from 'vue';export const useConfigSymbol=()=>({render(){return h('stub',this.$attrs)}});export const useConfigUser=()=>globalThis.__ownerPage.user;export const useAgentConfigRuntime=()=>({api:{siteDirectorySymbols:async()=>globalThis.__ownerPage.api.directory?.()??['BTCUSDT'],ownerConfigurationModel:(...a)=>globalThis.__ownerPage.api.model(...a),ownerConfigurations:(...a)=>globalThis.__ownerPage.api.list(...a),ownerConfiguration:(...a)=>globalThis.__ownerPage.api.detail(...a),saveOwnerConfiguration:(...a)=>globalThis.__ownerPage.api.save(...a)}});`}));
+ b.onLoad({filter:/.*/,namespace:'sdk-runtime'},()=>({resolveDir:root,contents:`
+ import { configText } from '../../../../runtime.ts'
+ export { configText }
+ export const useConfigLocale=()=>({locale:{value:'zh-CN'},t:(key,params)=>configText(undefined,key,params),te:key=>configText(undefined,key)!==key})
+ import {h} from 'vue';export const useConfigSymbol=()=>({render(){return h('stub',this.$attrs)}});export const useConfigUser=()=>globalThis.__ownerPage.user;export const useAgentConfigRuntime=()=>({api:{siteDirectorySymbols:async()=>globalThis.__ownerPage.api.directory?.()??['BTCUSDT'],ownerConfigurationModel:(...a)=>globalThis.__ownerPage.api.model(...a),ownerConfigurations:(...a)=>globalThis.__ownerPage.api.list(...a),ownerConfiguration:(...a)=>globalThis.__ownerPage.api.detail(...a),saveOwnerConfiguration:(...a)=>globalThis.__ownerPage.api.save(...a)}});`}));
 
   b.onResolve({filter:/^element-plus$/},()=>({path:'elements',namespace:'elements'}));
  b.onLoad({filter:/.*/,namespace:'elements'},()=>({contents: "import {h,computed} from 'vue';export const useFormDisabled=()=>computed(()=>false);"+['Button','Input','Tag','FormItem','Switch','Dialog','Select','Option'].map(n=>`export const El${n}={inheritAttrs:false,setup:(_,{attrs,slots})=>()=>h('el-'+${JSON.stringify(n.replace(/[A-Z]/g,(s,i)=>(i?'-':'')+s.toLowerCase()))},attrs,[slots.default?.(),slots.footer?.()])};`).join('')}))

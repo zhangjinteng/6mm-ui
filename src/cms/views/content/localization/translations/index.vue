@@ -158,7 +158,10 @@
             </div>
         </nav>
 
-        <main class="translation-workspace surface">
+        <main v-if="loading && !metadata" class="translation-workspace surface">
+            <MmLoading />
+        </main>
+        <main v-else class="translation-workspace surface">
             <aside class="content-browser">
                 <div class="content-browser__header">
                     <div>
@@ -177,8 +180,12 @@
                         ><template #prefix><MmIcon name="search" :size="14" /></template
                     ></MmInput>
                 </div>
-                <div class="content-browser__list" :aria-busy="listLoading">
-                    <p v-if="listLoading" class="region-status" role="status">加载内容中…</p>
+                <div
+                    class="content-browser__list"
+                    :aria-busy="showListLoading"
+                    :inert="(detailLoading && listLoading) || undefined"
+                >
+                    <MmLoading v-if="showListLoading" />
                     <template v-else>
                         <button
                             v-for="row in rows"
@@ -208,9 +215,15 @@
                                 "
                             />
                         </button>
-                        <p v-if="!rows.length" class="region-status">
-                            {{ appliedKeyword ? '没有匹配的内容' : '暂无可翻译内容' }}
-                        </p>
+                        <MmDataState
+                            v-if="!rows.length && !error"
+                            :kind="appliedKeyword ? 'filtered' : 'empty'"
+                            :title="appliedKeyword ? '没有匹配的内容' : '暂无可翻译内容'"
+                        >
+                            <template v-if="appliedKeyword" #action>
+                                <MmButton size="sm" :disabled="busy" @click="keyword = ''; search()">清除筛选</MmButton>
+                            </template>
+                        </MmDataState>
                     </template>
                 </div>
                 <footer class="content-browser__footer">
@@ -234,10 +247,7 @@
             </aside>
 
             <section class="translation-editor" :aria-busy="detailLoading">
-                <div v-if="detailLoading" class="editor-state" role="status">
-                    <MmIcon name="loader-circle" :size="28" />
-                    <p>加载译文中…</p>
-                </div>
+                <MmLoading v-if="detailLoading" />
                 <template v-else-if="detail">
                     <header class="translation-editor__header">
                         <div class="translation-editor__title">
@@ -334,12 +344,13 @@
                         </div>
                     </div>
                 </template>
-                <div v-else class="editor-state">
-                    <MmEmpty
-                        :description="
-                            error ? '内容加载失败，可点击刷新重试' : '选择左侧内容开始翻译'
-                        "
-                    /><MmButton v-if="error" size="sm" @click="refresh">重新加载</MmButton>
+                <div v-else-if="!showListLoading" class="editor-state">
+                    <MmDataState v-if="error" kind="failed" title="内容加载失败" :description="error">
+                        <template #action>
+                            <MmButton size="sm" variant="primary" @click="refresh">重新加载</MmButton>
+                        </template>
+                    </MmDataState>
+                    <MmDataState v-else kind="empty" title="选择左侧内容开始翻译" />
                 </div>
             </section>
         </main>
@@ -418,9 +429,10 @@ import {
     MmAlert,
     MmButton,
     MmDialog,
-    MmEmpty,
+    MmDataState,
     MmFormItem,
     MmIcon,
+    MmLoading,
     MmInput,
     MmProgress,
     MmSelect,
@@ -491,6 +503,8 @@ let pollTimer: ReturnType<typeof setTimeout> | undefined,
 const canEdit = computed(() => hasPermission(['cms_translation:edit']))
 const canConfig = computed(() => hasPermission(['cms_translation:config']))
 const canTranslate = computed(() => hasPermission(['cms_translation:translate']))
+// loadList awaits the first detail. Show a single indicator in the pane still waiting for data.
+const showListLoading = computed(() => (loading.value || listLoading.value) && !detailLoading.value)
 const busy = computed(() => saving.value || configSaving.value || submittingJob.value)
 const dirty = computed(() => editsFor(detail.value, values.value).length > 0)
 const overall = computed(() => percent(metadata.value?.done || 0, metadata.value?.total || 0))
@@ -1019,6 +1033,11 @@ h1 {
     padding: 0 5px;
     line-height: 16px;
     font-size: 10px;
+}
+.translation-workspace,
+.content-browser__list,
+.translation-editor {
+    position: relative;
 }
 .translation-workspace {
     display: grid;

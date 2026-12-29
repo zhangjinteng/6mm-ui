@@ -1,14 +1,22 @@
 <template>
-    <p v-if="!allowed" role="alert">{{ t('predictionPages.siteConfig.accountPermission') }}</p>
-    <p v-else-if="loading" role="status">{{ t('predictionPages.siteConfig.reading') }}</p>
-    <div v-else-if="error" role="alert">{{ t('predictionPages.siteConfig.accountLoadFailed') }} <el-button @click="load()">{{ t('predictionPages.retry') }}</el-button></div>
+    <MmAlert v-if="!allowed" type="warning" :title="t('predictionPages.siteConfig.accountPermission')" />
+    <PredictionLoadingRegion
+        v-else-if="loading"
+        :loading="loading"
+        min-height="max(420px, calc(100dvh - var(--mm-navbar-height, 64px) - 24px))"
+    />
+    <MmAlert v-else-if="error" type="error" :title="t('predictionPages.siteConfig.accountLoadFailed')">
+        <template #action><el-button @click="load()">{{ t('predictionPages.retry') }}</el-button></template>
+    </MmAlert>
     <template v-else-if="model?.config_model === 'OWNER_V1' || model?.config_model === 'SCOPED_OWNER_V1'">
         <OwnerConfig :key="`${session}:${model.actor.config_site_id ?? ''}`" :actor="model.actor" />
     </template>
     <SiteConfig v-else-if="model?.config_model === 'SITE_V1'" :key="session" />
-    <p v-else role="alert">{{ t('predictionPages.siteConfig.unsupportedMode') }}</p>
+    <MmAlert v-else type="warning" :title="t('predictionPages.siteConfig.unsupportedMode')" />
 </template>
 <script setup lang="ts">
+import { MmAlert } from '../../../../ui'
+import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
 import { ElButton } from 'element-plus'
 import { computed, ref, shallowRef, watch, onBeforeUnmount } from 'vue'
 import { useAgentConfigRuntime, useConfigLocale, useConfigUser } from '../../../../runtime'

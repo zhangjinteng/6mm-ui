@@ -3,15 +3,19 @@
     <nav class="game-tabs" :aria-label="t('predictionPages.ownerConfig.chooseGame')">
         <el-button v-for="tab in tabs" :key="tab.key" :type="mode===tab.key?'primary':undefined" :aria-pressed="mode===tab.key" :disabled="locked" @click="selectGame(tab.key)"><svg class="game-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><template v-if="tab.key === 'UP_DOWN'"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></template><template v-else-if="tab.key === 'HIGH_LOW'"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/></template><template v-else><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></template></svg><span class="game-choice-content"><strong>{{ t(tab.label) }}</strong><small>{{ t(tab.description) }}</small></span></el-button>
     </nav>
-    <p v-if="legacyBlocked" role="alert">{{ t('predictionPages.ownerConfig.legacyBlocked') }}</p>
-    <p v-if="storageError" role="alert">{{ t('predictionPages.storageError') }}</p>
+    <MmAlert v-if="legacyBlocked" type="warning" :title="t('predictionPages.ownerConfig.legacyBlocked')" />
+    <MmAlert v-if="storageError" type="error" :title="t('predictionPages.storageError')" />
     <GridConfig v-if="mode==='GRID'" ref="gridRef" :actor="actor" class="grid-mode" />
+    <PredictionLoadingRegion v-else-if="loading" class="config-loading" :loading="loading" />
     <div v-else class="config-layout">
         <aside class="symbol-directory" :aria-label="t('predictionPages.ownerConfig.pairs')">
             <h3>{{ t('predictionPages.ownerConfig.pairs') }} <small>{{ t('predictionPages.ownerConfig.pairCount', { count: items.filter(visibleConfig).length }) }}</small></h3>
             <MmInput v-model="search" :placeholder="t('predictionPages.searchSymbol')" :aria-label="t('predictionPages.searchSymbol')" clearable />
-            <p v-if="loading" role="status">{{ t('predictionPages.loading') }}</p>
-            <div v-if="loadError" class="catalog-error" role="alert">{{ t(loadError) }} <el-button size="small" :disabled="busy||!!pending||loading" @click="load">{{ t('predictionPages.ownerConfig.reload') }}</el-button></div>
+            <MmAlert v-if="loadError" type="error" :title="t(loadError)">
+                <template #action>
+                    <el-button size="small" :disabled="busy||!!pending||loading" @click="load">{{ t('predictionPages.ownerConfig.reload') }}</el-button>
+                </template>
+            </MmAlert>
             <div class="symbol-list">
                 <div v-for="item in visible" :key="item.symbol" class="symbol-entry" :class="{selected:item.symbol===symbol}">
                     <button class="symbol-option" :aria-pressed="item.symbol===symbol" :disabled="locked" @click="selectSymbol(item.symbol)"><SymbolCell :symbol="item.symbol" /><span class="symbol-status" :title="periodSummary(item)">{{periodSummary(item)}}</span></button>
@@ -25,14 +29,15 @@
                 <div><h3>{{symbol || t('predictionPages.selectSymbol')}} · {{gameLabel}}</h3><p>{{scopeLabel}}</p></div>
                 <div class="config-title-actions"><span v-if="dirty" class="draft-label">{{ t('predictionPages.unsaved') }}</span><el-button v-if="selected||pending" type="primary" :loading="busy" :disabled="!editable||busy||loading||(!!pending&&!pendingActorMatches)" @click="save">{{pending ? t('predictionPages.confirmOriginal') : t('predictionPages.ownerConfig.save')}}</el-button></div>
             </header>
-            <p v-if="pending" role="alert">{{ t('predictionPages.ownerConfig.pending', { symbol: pending.body.symbol }) }}<span v-if="!pendingActorMatches"> {{ t('predictionPages.ownerConfig.otherActor') }}</span></p>
-            <p v-if="message" role="status">{{ t(message) }}</p>
+            <MmAlert v-if="pending" type="warning" :title="t('predictionPages.ownerConfig.pending', { symbol: pending.body.symbol })"
+                :description="!pendingActorMatches ? t('predictionPages.ownerConfig.otherActor') : undefined" />
+            <MmAlert v-if="message" :type="messageType" :title="t(message)" />
             <template v-if="selected">
                 <p v-if="scoped" class="config-note">{{ t('predictionPages.ownerConfig.inheritance') }}</p>
-                <p v-if="selected.blocked_reason" class="config-note" role="alert">{{ t('predictionPages.ownerConfig.restrictionsChanged') }}</p>
-                <p v-if="scoped&&!selected.platform_enabled" class="config-note">{{ t('predictionPages.ownerConfig.parentDisabled') }}</p>
+                <MmAlert v-if="selected.blocked_reason" type="warning" :title="t('predictionPages.ownerConfig.restrictionsChanged')" />
+                <MmAlert v-if="scoped&&!selected.platform_enabled" type="info" :title="t('predictionPages.ownerConfig.parentDisabled')" />
                 <p v-if="!scoped" class="config-note">{{ t(mode === 'UP_DOWN' && !maximumOddsEditingEnabled ? 'predictionPages.ownerConfig.platformPayoutLimits' : 'predictionPages.ownerConfig.platformOddsLimits') }}</p>
-                <p v-if="!coinEnabled" class="config-note">{{ t('predictionPages.ownerConfig.symbolDisabled') }}</p>
+                <MmAlert v-if="!coinEnabled" type="info" :title="t('predictionPages.ownerConfig.symbolDisabled')" />
                 <article class="parameter-card room-config"><header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.roomSettings') }}</h4><p class="field-description">{{symbol}} · {{scopeLabel}}</p></header><div class="room-config-body"><span class="field-label">{{ t('predictionPages.ownerConfig.supportedPeriods') }}</span>
                 <FixedRoomControls :translate="t" :description="`${symbol} · ${gameLabel}`" :rooms="roomChoices" :selected="selectedRoom" :disabled="!editable||busy||!!pending||loading" :context="`${actor.operator_id}:${actor.agent_id}:${actor.config_site_id}:${mode}:${symbol}:${roomGeneration}`" @select="selectedRoom=$event" @change="changeRoom" /><p class="config-note">{{ t('predictionPages.ownerConfig.newOrdersOnly') }}</p></div></article>
                 <div class="parameter-cards">
@@ -45,7 +50,7 @@
                     </article>
                 <template v-if="activeRow">
 
-                    <p v-if="!activeRow.platform_enabled" class="config-note">{{ t('predictionPages.ownerConfig.roomDisabled') }}</p>
+                    <MmAlert v-if="!activeRow.platform_enabled" type="info" :title="t('predictionPages.ownerConfig.roomDisabled')" />
                         <article class="parameter-card"><header class="parameter-heading"><h4>{{ t('predictionPages.ownerConfig.oddsHeading', { seconds: activeRow.observation_seconds }) }}</h4>
                             <p class="field-description">{{t(mode === 'UP_DOWN' ? 'predictionPages.ownerConfig.poolOdds' : 'predictionPages.ownerConfig.lockedOdds')}}</p></header>
                             <div v-if="mode==='UP_DOWN'" class="limit-fields odds-fields">
@@ -65,8 +70,10 @@
 </section>
 </template>
 <script setup lang="ts">
-import { ElButton, ElSwitch, ElFormItem, ElMessage } from 'element-plus'
-import { MmInput } from '../../../../ui'
+import PredictionLoadingRegion from '../../../../platform/views/prediction/components/PredictionLoadingRegion.vue'
+import { ElButton, ElSwitch, ElFormItem } from 'element-plus'
+import { message as mmMessage } from '../../../../../services/message'
+import { MmAlert, MmInput } from '../../../../ui'
 
 import { useAgentConfigRuntime, useConfigLocale } from '../../../../runtime'
 const api = useAgentConfigRuntime().api
@@ -102,6 +109,10 @@ const tabs = [
     { key: 'GRID', label: 'predictionPages.ownerConfig.grid', description: 'predictionPages.ownerConfig.gridDescription' },
 ] as const
 const mode=ref<SiteGame|'GRID'>('UP_DOWN'),items=shallowRef<OwnerConfig[]>([]),symbol=ref(''),search=ref(''),rows=ref<OwnerRow[]>([]),loading=ref(false),busy=ref(false),loadError=ref(''),message=ref(''),pending=shallowRef<OwnerPending|null>(null),legacyBlocked=ref(false),storageError=ref(false)
+const messageType = computed(() => (
+    message.value === 'predictionPages.ownerConfig.saveRejected' || message.value === 'predictionPages.ownerConfig.cannotSave'
+        ? 'error' : 'warning'
+))
 const gameLabel = computed(() => t(mode.value === 'UP_DOWN' ? 'predictionPages.games.UP_DOWN' : 'predictionPages.games.HIGH_LOW'))
 const scopeLabel = computed(() => t(props.actor.kind === 'SITE' ? 'predictionPages.ownerConfig.siteScope' : 'predictionPages.ownerConfig.merchantScope'))
 const gate=new OwnerReadGate();let mounted=true
@@ -174,13 +185,13 @@ async function save(){
         readPending()
         if(result.status==='success'){
             message.value=result.refreshFailed?'predictionPages.ownerConfig.savedRefreshFailed':''
-            if(!result.refreshFailed)ElMessage.success(t('predictionPages.ownerConfig.saved'))
+            if(!result.refreshFailed)mmMessage.success(t('predictionPages.ownerConfig.saved'))
             if(result.latest && result.latest.symbol===symbol.value && result.latest.game_type==='GAME_TYPE_'+mode.value){items.value=items.value.map(i=>i.symbol===symbol.value?result.latest!:i);project()}
             else {items.value=[];symbol.value='';project();loadError.value='predictionPages.ownerConfig.reloadAfterSave'}
         }else {message.value=result.status==='rejected'?'predictionPages.ownerConfig.saveRejected':'predictionPages.ownerConfig.saveUnknown';if(result.status==='rejected')loadError.value='predictionPages.ownerConfig.reloadAfterRejection'}
     }catch(error){
         if(error instanceof Error&&error.message==='NO_CHANGES'){
-            message.value='';ElMessage.success(t('predictionPages.ownerConfig.saved'))
+            message.value='';mmMessage.success(t('predictionPages.ownerConfig.saved'))
         }else message.value=error instanceof Error&&error.message==='SEPARATE_ENABLE'?'predictionPages.ownerConfig.separateEnable':'predictionPages.ownerConfig.cannotSave'
     }
     finally{busy.value=false}
@@ -201,6 +212,7 @@ h3,h4,p { margin:0; }
 .game-tabs :deep(.el-button > span) { display:block; white-space:normal; }
 .game-tabs strong { font-size:13px; font-weight:700; }
 .game-tabs small { display:block; margin-top:5px; font-size:10px; font-weight:400; line-height:14px; color:var(--el-text-color-secondary); }
+.config-loading { flex:1; }
 .config-layout { display:grid; grid-template-columns:290px minmax(0,1fr); flex:1; min-height:0; border:1px solid var(--el-border-color-lighter); border-radius:8px; overflow:hidden; background:var(--el-bg-color); }
 .symbol-directory { min-height:0; padding:14px 10px 10px; border-right:1px solid var(--el-border-color-lighter); display:flex; flex-direction:column; }
 .symbol-directory h3 { display:flex; justify-content:space-between; align-items:center; margin:2px 3px 10px; font-size:13px; font-weight:700; }
@@ -245,7 +257,7 @@ h3,h4,p { margin:0; }
 .room-config :deep(.room-tag .room-remove) { height:22px; }
 .room-config :deep(.room-add) { height:34px; font-size:10px; padding:3px 9px; border-radius:5px; }
 .draft-label { color:var(--el-color-warning); font-size:10px; }
-p[role=alert], .catalog-error { color:var(--el-color-danger); font-size:11px; line-height:1.6; margin:8px 0; }
+.mm-alert { margin: 8px 0; flex-shrink: 0; }
 @media(max-width:1000px) { .config-layout { grid-template-columns:290px minmax(0,1fr); } }
 @media(max-width:760px) { .prediction-config { height:auto; } .config-layout { grid-template-columns:1fr; } .symbol-directory { border-right:0; border-bottom:1px solid var(--el-border-color-lighter); } .symbol-list { max-height:220px; } .limit-fields { grid-template-columns:1fr; } .game-tabs .el-button { height:auto; min-height:72px; padding:10px; } }
 .game-choice-icon { flex:none; width:20px; height:20px; margin-right:12px; }

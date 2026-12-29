@@ -15,10 +15,10 @@ declare const __VLS_base: import('vue').DefineComponent<InputNumberProps, {}, {}
     "onUpdate:modelValue"?: ((value: number | null) => any) | undefined;
 }>, {
     disabled: boolean;
-    modelValue: number | null;
-    readonly: boolean;
     size: import('../..').FormControlSize;
     status: import('../..').FormControlStatus;
+    modelValue: number | null;
+    readonly: boolean;
     max: number;
     min: number;
     step: number;

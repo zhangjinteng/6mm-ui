@@ -199,7 +199,7 @@ async function confirm() {
       </template>
     </MmProTable>
     <MmDrawer :model-value="!!target && !decision" :title="t('申请审核详情')" :subtitle="target?.id" size="min(620px, 96vw)" @update:model-value="open => { if (!open) target = undefined }">
-      <MmLoading v-if="detailLoading" :text="t('正在加载申请详情')" />
+      <MmLoading v-if="detailLoading" />
       <div v-else-if="detailError"><MmAlert type="error" :closable="false" :title="t('申请详情加载失败')" /><MmButton @click="detailRevision++">{{ t('重试') }}</MmButton></div>
       <article v-if="selected" class="copy-details">
         <MmCard :title="t('基本信息')">

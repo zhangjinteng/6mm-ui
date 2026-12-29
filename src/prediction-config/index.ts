@@ -1,5 +1,4 @@
 // Only this optional entry requires Element Plus; the core UI entry stays Vue-only.
-import 'element-plus/es/components/alert/style/css'
 import 'element-plus/es/components/button/style/css'
 import 'element-plus/es/components/card/style/css'
 import 'element-plus/es/components/dialog/style/css'

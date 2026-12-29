@@ -66,14 +66,18 @@ describe('MmFundingOverviewTable', () => {
   })
 
   it('explicitly labels retained last-successful rows after a reload error', async () => {
-    const request = vi.fn().mockResolvedValueOnce({ rows: [{ id: 101, username: 'old-row' }], total: 1 })
+    const request = vi.fn().mockResolvedValueOnce({
+      rows: [{ id: 101, username: 'old-row' }], total: 1, updatedAt: '2026-10-15 10:00:00',
+    })
       .mockRejectedValueOnce({ msg: '查询失败' })
     const wrapper = mount(FundingOverviewTable, { props: { request } })
     await flushPromises()
     await (wrapper.vm as unknown as { reload: () => Promise<void> }).reload()
     await flushPromises()
-    expect(wrapper.text()).toContain('查询失败')
-    expect(wrapper.text()).toContain('上一次成功数据')
+    const warning = wrapper.get('[data-mm-data-state="stale"][role="alert"]')
+    expect(warning.text()).toContain('查询失败')
+    expect(warning.text()).toContain('2026-10-15 10:00:00')
+    expect(wrapper.get('tbody').text()).toContain('old-row')
     wrapper.unmount()
   })
 })
